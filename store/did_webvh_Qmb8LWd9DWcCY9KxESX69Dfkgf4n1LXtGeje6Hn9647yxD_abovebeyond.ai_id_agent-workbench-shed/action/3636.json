@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5a0a65c981c670d8945c7ad5cf162692454eee73",
+            "branch": "workbench/agy-fix-first",
+            "files_sha256": "fec4f89f525dff10ac059cbe00894a0f76fd68048217c58cf368f10449f0d68c",
+            "message": "Password reset: no link for blocked or team accounts, end other sessions\n\nThe reset never looked at disabled_at or the team role. A blocked account\ncould ask for a link, set a password and was signed in. A team account,\nwhose password lives on the pipeline, got a second one here, the one the\nsettings page refuses it (notTeam). And a completed reset left every other\nsession open, so whoever held the old password stayed signed in.\n\n- /forgot-password sends no site link to a blocked or team account. The\n  sentence stays the same for every address, and the pipeline is still asked\n  to send a team member its own mail.\n- /reset-password refuses a link issued before the block or the team role\n  with the answer any dead link gets, and deletes the account's reset and\n  invite tokens.\n- A completed reset deletes the account's sessions before signing the\n  person in. API keys are left alone.\n\nTeam members keep every way in they use today: the pipeline password on the\nlogin form, a linked provider, and the Observatory's gentells.com login.\n\ntests/Feature/PasswordResetClosedTest.php: four tests, all red before this\nchange (three mails sent instead of one, two resets accepted, the old\nsession kept), green after."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261128182314-ae553d"
+}

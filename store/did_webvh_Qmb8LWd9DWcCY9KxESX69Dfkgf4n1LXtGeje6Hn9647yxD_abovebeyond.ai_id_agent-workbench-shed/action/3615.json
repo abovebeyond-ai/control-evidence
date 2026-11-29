@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the vehicle page the photo was a single button that opened the lightbox, and each thumbnail opened the lightbox too. You could only browse inside the lightbox. The StockCars site moved away from that (stocklistdealer-eu/stockcars-website 2f6437e, db64be0): thumbnails keep you in the gallery and mark the photo on view, and the lightbox is the step for a larger view, not the first click.\n\n## On the photo\n\n- Previous and next arrows and a counter (`3 / 27`) sit on the photo itself.\n- On a mouse screen the arrows show with the pointer or keyboard focus. On a touch screen there is no hover, so they stay visible, and a horizontal swipe of 50px or more also browses.\n- The left and right arrow keys browse while focus is in the gallery.\n- With one photo there are no arrows and no thumbnails, as before.\n\n## Thumbnails\n\n- A thumbnail chooses the photo instead of opening the lightbox.\n- The one on view has an orange border, full opacity and `aria-current`. The others are dimmed and come up on hover.\n- Each thumbnail is labelled \"Foto n van N\", in the visitor's language.\n- There are still twelve, the last one counting the rest (`+N`). The arrows reach every photo.\n\n## Lightbox\n\n- A click on the photo opens the lightbox on that photo, not on the first.\n- Closing the lightbox leaves the page on the photo it ended on.\n- The next photo is preloaded, so an arrow click shows it at once.\n\n## Checks\n\n- `VehicleGalleryTest`:\n  - arrows, counter, twelve thumbnails with the first marked, the `+N`, and the lightbox opening on the current photo;\n  - one photo gives no arrows and no thumbnails.\n- In a browser at 1440x900 and 390x844 (touch), with fifteen photos:\n  - arrows, thumbnails, arrow keys and wrapping past the first photo;\n  - swipes in both directions, which do not open the lightbox;\n  - the lightbox opening on the photo you see and handing its photo back on close.\n  - No script errors.\n- Full suite: 87 tests green.\n",
+            "branch": "workbench/detail-photos",
+            "title": "Vehicle page: browse the photo on the page, thumbnails choose it"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261128151702-03d42d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d64d08da49bdd43f57467f01fc7681942e46bfff",
+            "branch": "workbench/atlas-uncapped",
+            "files_sha256": "83fe6978914569ad6e55b2eb5230ed610d25f59b99157334b8934a5162955c09",
+            "message": "Atlas: draw the whole graph in one call, words on demand\n\nThe Atlas drew a mesh with its own material per node and walked a\nchain of at most 200 nodes, on a graph capped at 4,000 signals. Its\nnumbers were its caps.\n\nIt now reads /graph-data/packed, every node and edge, into typed\narrays: one Points object with a lit-sphere shader for all nodes,\nneighbours as CSR, ids as one string with offsets, the background\nlinks as one indexed LineSegments over the node buffers. Picking goes\nthrough a grid per layer and the distance from the ray, not a raycast\nover every mesh. Chains are no longer capped: the panel gives each\nlayer's full count and lists its best-connected nodes. Titles are\nasked per node from /graph-data/labels, at most 100 ids a request,\nnever the same id twice, and kept in a bounded cache. A server\nwithout the packed route, or ?insight=, still gets the JSON graph.\n\nLayers with more nodes than the old caps draw them smaller, and\nsignals take the source colour the legend already showed.\n\nMeasured in headless Chromium on the same synthetic database: old\npage 28,769 nodes, 3.8 s to the first frame, 229 MB JS heap; new\npage 157,262 nodes, 1.2 s, 46 MB."
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261128182415-cf5f93"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dd61bc0c7494f75402abfac3fb69c56c8f2028f6",
+            "branch": "workbench/agy-fix-first",
+            "files_sha256": "2a92d70d848322f8f7287de75a992738606eba5fb123288e844f92f661cd475e",
+            "message": "Server review fixes: /logs without a shell, a server that stays up, live safety nets, an escaped curation page\n\n- Run /logs and the crontab write without a shell; /logs for admins only\n- Keep the server up on a bad request; machine switches for admins only\n- Safety-net crons: look for a worker process, not the gated /workers\n- Curation page: escape every field; signed links ask on GET, act on POST"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261128182149-61571a"
+}

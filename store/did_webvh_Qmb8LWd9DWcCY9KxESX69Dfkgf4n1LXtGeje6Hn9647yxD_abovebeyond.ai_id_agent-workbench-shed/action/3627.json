@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Atlas: build the chain and the explanation from text nodes\n\n`signal3d.html` put a signal's title, its source's name and a pattern's status into the chain panel through `innerHTML`, and the answer of Explain this chain (model output that reads those titles back) the same way. Titles and source names come from outside posts. The page shares its origin, and `tw_auth_token` in localStorage, with the Observatory, and gentells.com guests read it. The CSP (`script-src 'self'`) blocks inline handlers, so this was markup injection, not script, but the page did nothing to stop it.\n\n- Chain rows are built as elements with `textContent`.\n- `renderExplanation` builds paragraphs, `<strong>` and `<em>` from text nodes and drops `#` headers as before, so the explanation looks the same.\n\n## Checked\n\n- e2e/atlas-text.spec.js: a mocked graph with markup in a title and a source name, and an explanation with bold, italic and an `<img>`. Both tests fail before the change.\n- Full e2e: 114/114. Lint: 42 problems, the same as main; none in the touched files.\n",
+            "branch": "workbench/agy-fix-first",
+            "title": "Atlas: build the chain and the explanation from text nodes"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261128182235-e0abd1"
+}

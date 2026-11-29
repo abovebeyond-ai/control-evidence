@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6603023e4f510daffc831540d30382f0dcf5ae95",
+            "branch": "workbench/agy-fix-first",
+            "files_sha256": "cf3020e0aeca206e4e6baaafe6a89c73e46fd71d6afaac05569a4d239a9d0c09",
+            "message": "One safeUrl for every link the Studio renders\n\nA piece's inline markdown link put any address in href, and so did the\nsource cards, signal links, report sources and the research list. Most of\nthose addresses are outside text: a model's suggestion, a feed's URL, a\nsource's address. React 19 already replaces a javascript: href with one\nthat throws, but data:, vbscript: and any other scheme pass through it.\n\nsafeUrl (src/safe-url.js) keeps http, https, mailto and addresses on the\nsite, ignores the tabs and control characters browsers drop inside a\nscheme, and gives undefined for anything else, so the link renders without\nan href. All eight dynamic hrefs use it; the links to gentells.com (SITE)\nstay as they are.\n\nsrc/safe-url.test.js: what passes, javascript:/data:/vbscript:/file:/blob:\nin their disguises, and a scan of src/*.jsx that fails on any href that\nneither uses safeUrl nor points at SITE (it lists all eight before this\nchange). npm test 108/108, build ok."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261128182250-b99c1e"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Password reset: no link for blocked or team accounts, end other sessions\n\nThe reset never checked `disabled_at` or the team role:\n\n- a blocked account could ask for a link, set a password, and was signed in;\n- a team account, whose password lives on the pipeline, got a second one here, which the settings page refuses it (`notTeam`);\n- a completed reset left every other session open, so whoever held the old password stayed in.\n\nNow:\n\n- `/forgot-password` sends no site link to a blocked or team account. Every address gets the same sentence, and the pipeline is still asked to send a team member its own mail.\n- `/reset-password` refuses a link issued before the block or the team role, with the answer any dead link gets, and deletes that account's reset and invite tokens.\n- A completed reset deletes the account's sessions before signing the person in. API keys are left alone.\n\nTeam members keep every way in they use today: the pipeline password on the login form, a linked provider, and the Observatory's gentells.com login.\n\n## Checked\n\n- tests/Feature/PasswordResetClosedTest.php: four tests, all red before the change, green after.\n- Full suite: 732/733; the one red is BuildStampTest, which answers 404 in any worktree (no build stamp in the checkout), as on main. Pint: clean.\n",
+            "branch": "workbench/agy-fix-first",
+            "title": "Password reset: no link for blocked or team accounts, end other sessions"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261128182314-ae553d"
+}

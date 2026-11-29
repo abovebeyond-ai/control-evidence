@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dd61bc0c7494f75402abfac3fb69c56c8f2028f6",
+            "branch": "workbench/atlas-uncapped",
+            "files_sha256": "bc8a573284f2d7608535991ecae5699e208d97b3d3d2f6697f8fe2ffc0de70a0",
+            "message": "Atlas: serve the whole graph, packed, with labels on demand\n\nThe JSON build behind the Atlas took 5,000 patterns, 10,000 concepts,\n4,000 signals and the first 50,000 mentions in table order, so the\nAtlas showed a sample and its counts were the caps.\n\nGET /graph-data/packed carries every node and every edge with no text\nbut the ids: nodes ordered by layer, edges as pairs of positions, a\nplatform byte per signal (atlas-packed.mjs has the layout). It is\nbuilt on the heavy thread, gzipped, kept ten minutes, and an older\nbuild answers while the next one is made. GET /graph-data/labels\ngives the words for up to 100 nodes at a time.\n\nA guest gets a build without the signals of sources read for\ninspiration only and without unchecked insights: the answer is\nbinary, so the guest guard cannot screen it, and it is screened where\nit is built. The labels are JSON and pass the guard; an insight is\nsent as `headline`, the field the insight check rewrites.\n\nThe full build also joins each tension to its two poles, which the\nJSON build never did.\n\nMeasured on a synthetic database of today's size (110,864 signals,\n11,629 patterns, 9,169 insights, 25,000 concepts, 659,000 edges):\n157,262 nodes, 5.2 MB gzipped, built in 1.1 s, peak RSS 203 MB\nagainst 177 MB for the capped JSON build."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261128182337-73925c"
+}

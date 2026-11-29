@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d64d08da49bdd43f57467f01fc7681942e46bfff",
+            "branch": "workbench/agy-fix-first",
+            "files_sha256": "0983b920663701591e49da2ddecfa758778f61a387713fe07e330f73711dc73a",
+            "message": "Atlas: build the chain and the explanation from text nodes\n\nsignal3d.html put a signal's title, its source's name and a pattern's\nstatus into the chain panel through innerHTML, and the answer of Explain\nthis chain (model output that reads those titles back) the same way, after\nturning **bold** and *italic* into tags. Titles and source names are what\noutside posts said. The page shares its origin, and tw_auth_token in\nlocalStorage, with the Observatory, and guests from gentells.com read it.\nThe CSP there (script-src 'self') blocks inline handlers, so this was\nmarkup injection rather than script, but the page itself stopped nothing.\n\n- The chain rows are elements with textContent; the dot colour is set as a\n  style property.\n- renderExplanation builds paragraphs, <strong> and <em> from text nodes and\n  drops # headers as before, so the explanation looks the same.\n\ne2e/atlas-text.spec.js mocks a graph whose signal title and source name\ncarry markup, and an explanation with bold, italic and an <img>. Both tests\nfail before this change and pass after."
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261128182235-e0abd1"
+}
