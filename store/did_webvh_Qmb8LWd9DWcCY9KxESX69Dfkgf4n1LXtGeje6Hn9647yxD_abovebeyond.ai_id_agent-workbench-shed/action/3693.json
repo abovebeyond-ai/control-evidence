@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "64d0e916a784806947412422f4b12b4dad359204",
+            "branch": "workbench/pattern-evidence-specific",
+            "files_sha256": "12416c81813d52de70e0ea9dc3ed7fd4708dc2113f0360e83ada371352dd0ca9",
+            "message": "Patterns back an insight by specific evidence; a tie is never broken by id\n\nThe signal path of suggest.mjs added the five patterns that share the most signals with a\ncluster. A report signal mentions dozens of concepts, so three report signals share all three\nwith hundreds of patterns, and that tie was broken by the pattern's id: insights on three\nsignals carried pattern-absurdist-*, -academic-*, -accelerated-*, and the model wrote them\ninto the text. Five of the 40 newest insights on 29 November 2026 looked like that.\n\nA shared concept now weighs by how few signals mention it, each shared signal counts for its\nmost specific concept, and a group of equal backing that the limit would split is left out\nwhole. bin/insight-pattern-evidence.mjs --ties lists (and with --apply takes off, undoably)\nthe patterns the old rule chose by id on live insights, unless today's rule backs them too."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129110313-1790a3"
+}

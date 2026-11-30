@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "89b1aa42f17f25c369585ac0bf7b8040924c20d1",
+            "branch": "workbench/agy-review",
+            "files_sha256": "4a65c438f17028768562ec87573aa0d050488c52165019e6a549158476526a7f",
+            "message": "Harden /beheer, forms, clicks, webhook and import; robust Sanity content\n\nFixes from a review of 89b1aa4: /beheer fails closed and throttles failed logins,\nJSON-LD escaping, throttled public forms without stored sell photos, real clicks only\non /go, fresh webhook signatures with one sync at a time, reviewed features kept on\nimport, prune guard, leads.phone widened to 150, security headers, and content\nrobustness for service buttons, opening hours, array query values, image fields,\nhotspots, photos and line breaks."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261129102546-05125c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nOn the Atlas, an insight's chain shows the signals it cites. The other signals that share one of its concepts are counted on one line (\"4,812 other signals share a concept with it\"), and Explain is told the same split.\n\n## Why\n\nThe chain walked from an insight to its patterns, their concepts and every signal mentioning one of those concepts. An insight that cites 54 signals therefore showed thousands, which read as if they all supported it.\n\nThe pipeline PR \"Atlas packed build: an insight to the signals it cites\" adds an edge from an insight to each signal it cites. When an insight has such edges, those are its signals. A signal reached later in the walk, through a concept, is counted and not listed. An insight without such edges keeps the walk through its concepts, so the two PRs can merge in either order.\n\n## Checked\n\n- `e2e/atlas-packed.spec.js`: an insight citing three of 6,000 signals on a shared concept shows \"Signals (3)\" and \"5,997 other signals share a concept with it\". An insight without cited-signal edges still shows all 6,000.\n- Full e2e 119/119.\n",
+            "branch": "workbench/atlas-own-signals",
+            "title": "Atlas: an insight's chain shows the signals it cites"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261129112457-675034"
+}

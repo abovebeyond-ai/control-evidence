@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The sign-in and register pages showed \"Continue with Google / LinkedIn / Microsoft\" as text only. Google's branding rules for sign-in buttons ask for its four-colour G, unaltered, on a white (or dark) button; Microsoft and LinkedIn ask the same of their own marks.\n\nEach button now leads with its provider's mark (inline SVG, 18 px, `aria-hidden`), the label in medium weight. The white hairline button stays, so the form's green button is still the one solid button on the page. Only configured providers show, as before.\n\nChecked: SocialLoginTest 27/27; screenshots of /login at 1280 and 390 px with all three providers configured locally.\n",
+            "branch": "workbench/social-button-logos",
+            "title": "Show each provider's own mark on the social sign-in buttons"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261129110039-e6c0c7"
+}

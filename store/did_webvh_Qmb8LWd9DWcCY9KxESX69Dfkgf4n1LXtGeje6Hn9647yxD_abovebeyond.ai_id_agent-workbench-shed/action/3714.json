@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe packed Atlas build (`packages/server/atlas-packed.mjs`) now links an insight to each signal it cites (`insights.signals`), next to its patterns.\n\n## Why\n\nAn insight was linked only to its patterns. The Atlas could reach its signals only through those patterns and their concepts, and so counted every signal that mentions one of its concepts: thousands for an insight that cites fifty (`insight-2026-08-07-f0c7c0e8` cites 54). With the direct edges the dashboard can show the signals an insight rests on, and count the rest separately (dashboard PR \"Atlas: an insight's chain shows the signals it cites\").\n\nA cited signal that is not on the Atlas (not yet read, gone, or one a guest may not see) has no position, and `link()` drops its edge, so the guest screening is unchanged.\n\n## Cost\n\nOne edge, eight bytes before gzip, per cited signal on the Atlas. The 40 newest insights cite a median of 47 signals. After deploy, the `X-Atlas-Edges` header gives the real count.\n\n## Checked\n\n- `test/atlas-packed.test.mjs`: an insight citing two read signals, a raw one and a missing one gets the two edges and no more.\n- Full suite 1904/1904, `tsc` clean.\n",
+            "branch": "workbench/atlas-own-signals",
+            "title": "Atlas packed build: an insight to the signals it cites"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129112438-361cdc"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Sign-in with Google is live, so the legal pages and the sign-in page need to say what it does.\n\n**Privacy policy (1.1 to 1.2)**\n- Section 2: what a provider tells us at sign-in (name, email address, whether it is confirmed, the account identifier) and that we receive nothing else; disconnecting from the account page.\n- Section 4: Google Ireland, LinkedIn Ireland and Microsoft Ireland confirm who you are as independent controllers, not as our processors.\n- Section 6: connected services are kept with the account; a disconnected one is deleted at once.\n\n**Terms (1.2 to 1.3)**\n- Opening words: creating an account through Google, LinkedIn or Microsoft accepts the terms, like the form.\n- Article 3: the provider account is part of keeping access confidential; the password reset is the way back if it is lost.\n- Article 5: a chargeback may suspend the paid plan until it is settled; an unjustified one leaves the amount and the provider's costs due; contact first if a payment was taken in error.\n\nBoth pages still say \"draft for legal review\"; the text is up for review.\n\n**Sign-in page**\n- Under the social buttons: \"By continuing, you agree to the Terms and acknowledge the Privacy Policy\", on /login too, because a provider can make an account from there.\n- A provider's refusal now shows above the buttons as an alert. It was a small green line under the password form, easy to take for a link.\n- Before launch, the refusal for an address without an account names the address and says why: \"There is no Gentells account for \u2026 yet. New accounts open when Gentells launches; until then only invited readers can sign in.\"\n\nChecked: full suite 733/734 (BuildStampTest fails in any worktree: the branch ref lives in the common git dir), Pint clean, screenshots of /login at 390 and 1280 px.\n",
+            "branch": "workbench/social-new-account",
+            "title": "Cover social sign-in in the terms and privacy policy, and show its refusals"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261129125321-0faeea"
+}

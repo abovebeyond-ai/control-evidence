@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "db231d3715e08c19437fb0ee6e929e13c7b84e83",
+            "branch": "workbench/atlas-loading",
+            "files_sha256": "8cca2bc85dbf660ec9da2f027c6d4bb98e421583836a886edafc6401b4d3be56",
+            "message": "Atlas: a loader that draws the graph as it arrives, links on from the start\n\nThe packed answer streams in its own order (header with every layer's count, ids layer by\nlayer, then the connections), so the loader reads it as it comes in: the five discs fill\nwith their nodes where the Atlas will put them, the connections are drawn as their bytes\nland, and every figure on it (nodes per layer, connections, megabytes) is read from the\nstream. It replaces a spinner and 'Fetching graph data...'.\n\nThe whole graph's links are on when the Atlas opens; the button hides them."
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261129105506-e88ca9"
+}

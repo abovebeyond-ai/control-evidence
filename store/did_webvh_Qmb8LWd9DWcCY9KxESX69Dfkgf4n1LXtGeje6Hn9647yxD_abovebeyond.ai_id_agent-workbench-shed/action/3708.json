@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #515, which was cut before the second half of this was known.\n\n## What\n\n`bin/insight-pattern-evidence.mjs --ties` (from #514) now looks only at the insights the faulty rule could have touched: born on or after 23 October 2026, and written by the signal path of `suggest.mjs`. Every other insight gets the evidence check alone, as without `--ties`.\n\n## Why\n\nThe rule that broke a tie by id, adding the five patterns that share the most signals, ran from 23 October 2026 (4e12ea9), and only on the signal path. The first `--ties` dry run on the box listed 29 insights, of which:\n\n- 11 were born between May and October, most with 30 to 83 signals and losing one of five patterns;\n- one was born on 12 November by the pattern path: 32 signals, 37 concepts stored, losing one of five.\n\nNo tie at a cut of five chose those patterns. They came another way, and recomputing the tie over their signals today flags them anyway. The run without `--ties` showed that every one of them shares evidence with all its patterns.\n\nThe two paths are told apart by what they store. The pattern path writes the cluster's concepts on the insight (`suggest.mjs`, the first `writeInsight`); the signal path writes none. On the box, the three larger insights after 23 October were checked: the pattern-path one has 37 concepts, the two from the signal path have none, like the three-signal ones.\n\nThe day an insight was born is read from its id (`insight-YYYY-MM-DD-\u2026`), else from `created_at`. `planInsightPatterns` hands the insight to a keep-rule only when the rule asks for it (`takesInsight`): the fourth parameter of `patternsSharingEvidence` is its threshold.\n\n## Checked\n\n- `test/pattern-evidence.test.mjs`: the same signals and five tied patterns on an insight from September, one from the pattern path in November, and one from the signal path in October. Only the last loses them. The default check is unchanged.\n- Full suite 1904/1904, `tsc` clean.\n\n## After merge\n\nOn the box, again first without `--apply`:\n\n```\ncd /home/pipeline/app && node bin/insight-pattern-evidence.mjs --ties --out=/home/pipeline/ties-plan.json\n```\n\nExpected: the 17 insights of the first run born on or after 23 October by the signal path.\n",
+            "branch": "workbench/pattern-ties-path",
+            "title": "insight-pattern-evidence --ties: only the signal path, after the tie rule"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129111656-c95f13"
+}

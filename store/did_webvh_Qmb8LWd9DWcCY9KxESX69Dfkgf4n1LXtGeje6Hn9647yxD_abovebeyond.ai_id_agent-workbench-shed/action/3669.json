@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Validation fixes from a review of c7ac43e. The gateway packs the branch as one commit; the per-finding history is on the workbench (`workbench/agy-review`, 3 commits).\n\n- **T1 locale fields.** `localeString`/`localeText` required Dutch on every instance, so an optional field with nothing filled in still blocked publishing. Dutch is now required only when the field itself is required (`validation: requiredLocale`, set on the ten required fields) or when another language is filled in.\n- **T2 service slugs.** The slug is generated with a slugify that strips accents and keeps `[a-z0-9-]`, and a custom rule refuses anything else, so a service URL cannot carry spaces or uppercase.\n- **README / CONTRACT** updated: company details live in `siteSettings` since 2026-11-26.\n\n## After the merge\n\nDeploy the Studio (`npm run deploy`).\n\n## Checks\n\n21 tests, `tsc` and `eslint` clean, `sanity build` OK.\n",
+            "branch": "workbench/agy-review",
+            "title": "Require Dutch only where needed, keep service slugs clean"
+        },
+        "resource": "ShaneDeconinck/schoutteet-sanity"
+    },
+    "run": "workbench-20261129102927-915cc6"
+}

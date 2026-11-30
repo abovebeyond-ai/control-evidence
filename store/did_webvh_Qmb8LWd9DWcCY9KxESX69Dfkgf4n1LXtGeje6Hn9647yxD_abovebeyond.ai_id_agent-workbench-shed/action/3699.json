@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "08e3bd3837f254e74d4a49ed2c33de00417846fb",
+            "branch": "workbench/pattern-ties-since",
+            "files_sha256": "cdc299797b32e0cf31c30e81600d6a350cdd90977d539ef9e69d9fdc91d3c590",
+            "message": "insight-pattern-evidence --ties: only insights born after the tie rule\n\nThe rule that broke a tie by id ran in suggest.mjs from 23 October 2026 (4e12ea9). The first\n--ties run on the box listed 29 insights, 11 of them from May to October: insights of 30 to\n83 signals losing one of five patterns that no tie at a cut of five had chosen. An insight\nborn before 23 October now gets the evidence check alone, as without --ties."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129111246-a748b1"
+}

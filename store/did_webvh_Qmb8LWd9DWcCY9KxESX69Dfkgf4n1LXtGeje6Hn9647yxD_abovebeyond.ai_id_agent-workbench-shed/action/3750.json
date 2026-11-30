@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "777042c4af6ae3a38dcf08982050f703c4846f5b",
+            "branch": "workbench/review-before-site",
+            "files_sha256": "4ad4df53a389f16c3c4a7d926839371bced0d0c044bb5de07425c29350d535ba",
+            "message": "Editors' feedback is kept; a check can start with nothing on the site\n\n- expert-feedback.mjs: an editor takes a pattern or tag off a trend (or puts a missing tag\n  on) with a reason, kept as a hand edit and in expert_feedback, and can take it back.\n  expertFeedback reads every editor finding as one list: checks, take-offs, signal\n  verdicts, rewrites and this feedback, people only. Routes GET/POST\n  /insights/:id/feedback, POST /expert-feedback/:n/undo, GET /expert-feedback; editors and\n  admins write, guests reach none. bin/expert-feedback.mjs counts the last week.\n- checkQueue: a trend a published post cites comes first, also one outside the site's rule\n  (why 'cited'). The queue route, the desk and bin/insight-checks.mjs pass the posts.\n- bin/insight-checks.mjs --start --carry=none: nothing carried, so gentells.com shows no\n  trend until someone approves one.\n\nA post's insight evidence says whether it was approved; feedback view of a trend\n\n- enrichArticleEvidence: an insight a post cites carries approved (true or false once the\n  check started, null before), for the Studio to tell the writer.\n- GET /insights/:id/feedback answers what the trend rests on now: its patterns with names,\n  its topic and region tags, the reasons to choose from, and the feedback that stands."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129210435-8493e3"
+}

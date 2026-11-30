@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "08e3bd3837f254e74d4a49ed2c33de00417846fb",
+            "branch": "workbench/pattern-ties-path",
+            "files_sha256": "6ab757d62d06cb0970b8ecf09cdb04b7c68e4765451891ede159ed1980baa643",
+            "message": "insight-pattern-evidence --ties: only the signal path, after the tie rule\n\nThe rule that broke a tie by id ran from 23 October 2026 (4e12ea9), and only on the signal\npath of suggest.mjs. The first --ties run on the box listed 29 insights: 11 born before that\nday, with 30 to 83 signals and losing one of five patterns, and one from the pattern path\n(37 concepts stored), none of which a tie at a cut of five had chosen. The pattern path stores\nthe cluster's concepts on the insight and the signal path none, so an insight born before 23\nOctober, or with concepts, now gets the evidence check alone, as without --ties."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129111656-c95f13"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe Atlas loader draws the graph as it arrives, and the whole graph's links are on when the Atlas opens.\n\nThe packed answer (`/graph-data/packed`) streams in its own order: the header with every layer's count, the ids layer by layer (insights first, signals last), then the connections. The page now reads the stream instead of waiting for the whole body, so the loader knows what is in at every chunk:\n\n- the five discs fill with their nodes where the Atlas will place them, strongest first from the centre;\n- a sample of the connections is drawn as their bytes land;\n- every figure on it is read from the stream: nodes per layer, connections, megabytes received of the total the header gives.\n\nIt replaces a spinner and \"Fetching graph data...\". Before the first byte the empty discs show the shape of what is coming; after 1.5 s without an answer it says it is waiting for the server. While the scene is built it names how many nodes and connections it is placing. A stream that ends early, or runs past the length its header gives, says so on the loader.\n\nThe loader costs the same for a large graph as for a small one: a dot is drawn once and kept by the canvas, at most a share of 2,500 dots a disc by its area, and at most 2,000 connections.\n\n\"Show all links\" is now \"Hide all links\" from the start. A chain on screen still hides the whole graph's lines until it closes.\n\n## Checked\n\n- e2e 118/118; a new test reads the loader's own count after the stream: every id and every connection, and the received bytes equal the total.\n- By eye in Chromium on a synthetic build of today's size (157,262 nodes, 658,957 connections, 11.6 MB), served at about 3 MB/s: discs, rows and groove fill in step; done at 4.6 s.\n- Lint 42 problems, as on main; brand ratchet ok.\n",
+            "branch": "workbench/atlas-loading",
+            "title": "Atlas: a loader that draws the graph as it arrives, links on from the start"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261129105506-e88ca9"
+}

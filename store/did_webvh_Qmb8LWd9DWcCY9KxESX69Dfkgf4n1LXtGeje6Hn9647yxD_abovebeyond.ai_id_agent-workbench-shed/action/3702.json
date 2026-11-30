@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`bin/insight-pattern-evidence.mjs --ties` (from #514) now looks only at insights born on or after 23 October 2026. An older insight gets the evidence check alone, as without `--ties`.\n\n## Why\n\nThe rule that broke a tie by id, adding the five patterns that share the most signals, ran in `suggest.mjs` from 23 October 2026 (4e12ea9). The first `--ties` dry run on the box listed 29 insights. Eleven of them were born between May and October, most with 30 to 83 signals and losing one of five patterns. No tie at a cut of five chose those patterns: they came another way, and recomputing the tie over their signals today flags them anyway. The run without `--ties` showed that every one of them shares evidence with all its patterns.\n\nThe day an insight was born is read from its id (`insight-YYYY-MM-DD-\u2026`), else from `created_at`.\n\n`planInsightPatterns` hands the insight to a keep-rule only when the rule asks for it (`takesInsight`): the fourth parameter of `patternsSharingEvidence` is its threshold.\n\n## Checked\n\n- `test/pattern-evidence.test.mjs`: the same signals and five tied patterns on an insight from September and one from 24 October. The September one is left alone; the October one loses all five. The default check is unchanged.\n- Full suite 1904/1904, `tsc` clean.\n",
+            "branch": "workbench/pattern-ties-since",
+            "title": "insight-pattern-evidence --ties: only insights born after the tie rule"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261129111246-a748b1"
+}

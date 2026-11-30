@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2fe11b691994520394a7f3e11a64bdbfd7aca95f",
+            "branch": "workbench/turnstile-2",
+            "files_sha256": "10cc17d44eb171ded96d353d4b54a8f82c00a935442bcdbc94ea0d13a19f5650",
+            "message": "Check booking submissions with Cloudflare Turnstile before Netlify Forms\n\nAn edge function runs on every POST to the site (the /r/ analytics proxy\nexcepted) and only hands a submission to Netlify Forms when Cloudflare's\nsiteverify accepts its token for action 'boeking' on the same hostname. The\ntoken is stripped before Netlify stores the submission. Honeypot and\nNetlify's spam filter remain behind it. The widget is invisible unless\nCloudflare asks for a click, waits for its token on a very quick submit and\nresets after each attempt. The CSP allows challenges.cloudflare.com. Off\nuntil TURNSTILE_SECRET is set; lets submissions through when Cloudflare\ncannot be reached. Deploy previews use Cloudflare's always-pass test key,\nrecognised by shape so its value never appears in the repo (Netlify's\nsecret scan fails a build that contains it).\n\nThe README also documents a Sanity webhook filter that excludes system\ndocuments instead of listing content types."
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261129151010-b167bf"
+}

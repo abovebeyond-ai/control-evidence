@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n- **What it rests on**, on a trend's page under its text (`src/TrendRestsOn.jsx`):\n  - its patterns, sectors and regions, each with \"Does not fit\" and a reason (not what it is about, too general, wrong, or something else in words);\n  - a missing sector or region can be put on;\n  - the message after each correction offers Undo.\n- **The queue** names a trend that a published post cites but that does not pass the site's rule (\"In a post\"), and says that trends a post cites come first.\n- **Writing:** a source that is a trend nobody approved yet says so under it (\"This trend is not approved yet.\").\n\n## Why\n\nA trend should only reach gentells.com once an editor has approved it, and what the editors correct should be kept so the engine can learn from it. Rejecting a trend, taking it off and judging a signal already kept a reason. A wrong pattern or tag had nowhere to go. On 29 November beauty trends carried \"Banking & Finance\", and 56 patterns had to come off 17 trends by a script.\n\nA post that leans on a trend nobody approved should tell its writer, and that trend is first in the editors' queue.\n\nNeeds the pipeline PR \"Editors' feedback is kept; a check can start with nothing on the site\". Without it the new panel does not show (its route answers 404), and nothing else changes. So either can merge first.\n\n## Checked\n\n- `src/trend-check.test.js`: the queue's word for a cited trend, the message after a correction, the tags that can still be put on, and the line under an unapproved source. 113/113.\n- `npm run build` green.\n- Seen in a browser against mocked pipeline answers: the queue with \"In a post\" first, the panel under the text, the reasons opening inline, and the message with Undo after taking \"Banking & Finance\" off.\n",
+            "branch": "workbench/review-before-site",
+            "title": "Trends: say what does not fit; a post's source shows it is not approved"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261129210508-aea1e7"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Since the Studio got its approval desk (studio #92 to #94), the Observatory had a second one from #149: a queue on the Insights page, and approve, reject, a gentells.com preview and a rewrite field on each trend page. Two places to approve meant two places to look, and they used different words (\"We stand behind this\" here, Approve in the Studio).\n\nWhat changes:\n\n- **Trend page:** the \"For the team\" card now shows the approval state only, with who, when and what members read, plus a link to the trend in the Studio (`/studio/?mode=site&tab=trends&trend=<id>`). \"Edit the text\" and the gentells.com line (take off / put back) stay.\n- **Insights page:** the desk becomes one line, \"N trends wait for approval. Approve them in the Studio\".\n- **Words** follow the Studio: Approved, Rejected, Waiting for approval, Changed since approval, From before approval.\n- **Removed:** `SitePreview.jsx`, `InsightShape.jsx`, their styles, the Newsreader font file and its exception in BRAND.md. The pipeline routes they used (`/site-preview`, `/shape`) stay; the Studio uses them.\n\nBoth still say nothing until the check is started on the box.\n\nTests: `e2e/insight-check.spec.js` rewritten (5 cases); all 109 e2e pass, build ok, brand ratchet ok, lint at the same 42 as main (none in the changed files).\n",
+            "branch": "workbench/desk-to-studio",
+            "title": "Approval lives in the Studio: the Observatory shows where a trend stands"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261129125055-0e10b3"
+}

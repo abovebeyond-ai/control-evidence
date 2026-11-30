@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c7ac43e11d5be9aabed9fa76b1e2f25c7afbc419",
+            "branch": "workbench/agy-review",
+            "files_sha256": "1e6dc5b7507df73494d7a9d792a84b5925cc38fea34e6c401da734e816711ec2",
+            "message": "Require Dutch only where needed, keep service slugs clean\n\nFixes from a review of c7ac43e: locale fields require Dutch only when the field is\nrequired or another language is filled in; service slugs are slugified to [a-z0-9-]\nand checked; README and CONTRACT point to siteSettings for company details."
+        },
+        "resource": "ShaneDeconinck/schoutteet-sanity"
+    },
+    "run": "workbench-20261129102927-915cc6"
+}

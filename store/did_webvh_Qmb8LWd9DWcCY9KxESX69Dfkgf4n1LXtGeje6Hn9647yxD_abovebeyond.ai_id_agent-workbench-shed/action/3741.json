@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2fe11b691994520394a7f3e11a64bdbfd7aca95f",
+            "branch": "workbench/turnstile",
+            "files_sha256": "bc4bb60e12c93a72db25b61b5c9ee3619e4fb206b98d3660041425c098653ded",
+            "message": "Keep Cloudflare's test secret out of the repo\n\nNetlify's secret scan fails any build whose files contain the value of a\nsecret variable, and on deploy previews TURNSTILE_SECRET holds Cloudflare's\nalways-pass test secret. The edge function now recognises the test secrets\nby shape, and the README points to Cloudflare's docs instead of spelling the\nvalue out."
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261129150942-6a331e"
+}
