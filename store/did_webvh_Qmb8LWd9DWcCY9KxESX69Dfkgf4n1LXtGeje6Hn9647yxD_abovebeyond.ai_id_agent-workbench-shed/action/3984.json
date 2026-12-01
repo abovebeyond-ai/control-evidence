@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Ask Gen's figures set euros against dollars with the European Central Bank's rate, so the margin no longer waits for someone to type one.\n\nAsk Gen's costs are billed in dollars and its prices are in euros. Until now the figures (`/internal/ask-gen`) only gave a margin once the team had set `usd_per_eur` in the offer, and that rate would go stale.\n\n- `App\\Billing\\ExchangeRate` keeps the bank's daily reference rate (the public `eurofxref-daily.xml`, free, no key, the rate bookkeeping uses) in a new `exchange_rates` table, one row per day.\n- `rates:fetch` runs every hour. The bank publishes once a working day, so most runs find the same day and change nothing; an answer that cannot be read fails the run, is reported, and keeps the last rate.\n- The figures use the team's own rate when one is set in the offer, else the bank's latest. `/internal/ask-gen` adds `rate` ({usd_per_eur, source, date}); `/internal/offer` adds `bank_rate` for the Settings page to show beside the field.\n\n## Going live\n\nMerge, then `php artisan migrate --force` on the site server. The first rate arrives within the hour, or at once with `php artisan rates:fetch`. The dashboard pull request can follow in any order.\n\n## Checked\n\nFull suite 760 of 761; the one failure is `BuildStampTest`, which needs a checkout's build stamp and fails in every worktree. New: `ExchangeRateTest` (one row per day, a bad answer keeps the last, the team's rate goes first) and a figures test with the bank's rate and then the team's.\n",
+            "branch": "workbench/ecb-rate",
+            "title": "Ask Gen figures: the euro-dollar rate comes from the European Central Bank"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130164436-aab12e"
+}

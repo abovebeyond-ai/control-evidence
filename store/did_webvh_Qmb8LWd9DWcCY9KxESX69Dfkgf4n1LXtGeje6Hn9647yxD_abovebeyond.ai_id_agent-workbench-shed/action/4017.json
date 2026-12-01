@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1fec52b648f03706fed63019be743da722dc1ae2",
+            "branch": "workbench/ask-gen-conversations",
+            "files_sha256": "16b5f6023095e8a6087443103f045bae9a864806d7d5a6f534cbc7f43ef402e7",
+            "message": "Ask Gen becomes a work screen in the site's own look: conversations to return to, rename and delete, and Gen's mark\n\nThe page was built like a content page: a header band, a list of past questions\nthat read as body text, the question field scrolling away with the answer, and\ndelete only at the bottom of a conversation. Now it fills the screen under the\nmenu (no footer): a column of conversations in Newsreader under hairlines,\ngrouped by Today, Yesterday, Last 7 days and Earlier and searchable by name,\nthe open one renamed or deleted in place; beside it the conversation, with the\nquestion field fixed at the bottom (Enter sends on a keyboard). Each\nconversation has its own address, /ask/{id}; old ?thread= links redirect. A\nnew conversation opens on the collage band with questions to start from,\nthree from the trends on the site. On a phone the column opens as a panel.\n\nGen gets a mark: GEN in the letters of the Gentells wordmark itself, drawn in\none component (components/gen-mark) so a face can replace it there once Gen\nhas one. It stands over every answer; in the menu Ask Gen carries a square\nspeech bubble (components/chat-icon)."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130173835-f19e62"
+}

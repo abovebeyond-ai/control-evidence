@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Technical fixes from an SEO audit of the live site (2026-11-30). Each fix below was observed on www.trucks-schoutteet.com first.\n\n## One URL per page\n\n- **`/index.php` and trailing slashes.** `/index.php` answered 200 with a canonical to itself, so it was a copy of the home page. `/voertuigen/trekker/` also answered 200. The new `CleanPath` middleware sends both to the clean path with a 301 and keeps the query. It handles GET and HEAD only.\n- **Pages past the last one.** `/voertuigen/trekker?page=999` answered 200 with an empty list, which is a soft 404. A page past the last one is now a 404. An empty selection keeps its single page.\n- **Page numbers in the title.** Page 2 and later had the same title as page 1. They now end in \", pagina 2\" in each language (Seite, page, p\u00e1gina).\n\n## Old category paths\n\nThe site before 2025 used Dutch plurals. `/nl/aanbod/vrachtwagens` already worked, but `/nl/aanbod/trekkers` went to the whole stock. trekkers, kipwagens, betonmixers, brandweerwagens and kranen now go to their category. So do a few German and French plurals (sattelzugmaschinen, feuerwehrfahrzeuge, tracteurs, bennes, grues, remorques, semi-remorques).\n\n## 404 page\n\nA missing page showed Laravel's \"Not Found\" in English. It now shows the site layout with links to the stock and the home page. The page is in the language of the path prefix and carries `noindex`. The status stays 404.\n\n## HSTS\n\nHTTPS responses now carry `Strict-Transport-Security: max-age=31536000`. `includeSubDomains` is left out, so no subdomain is forced onto HTTPS by it.\n\nNot in this change: the duplicate `X-Frame-Options` and `X-Content-Type-Options` headers. nginx on the server adds them as well, so they are removed in Forge's nginx config, not here.\n\n## Checks\n\n- `CleanUrlsTest`:\n  - `/index.php`, `/index.php/voertuigen?sort=prijs`, `/voertuigen/trekker/` and `/de/?x=1` redirect to the clean path. The trailing-slash cases go through the kernel, because the test client trims slashes.\n  - page 3 of 30 vehicles is a 404, and page 2 names its number in NL and DE.\n  - the 404 is in the site layout, in NL and FR.\n  - HSTS is sent over HTTPS only.\n- `LaunchPrepTest`: trekkers, brandweerwagens and grues redirect to their category.\n- Locally with `artisan serve`, every case above answered as expected.\n- Full suite: 125 tests green. Pint clean.\n",
+            "branch": "workbench/tech-cleanup",
+            "title": "One URL per page, real 404s, HSTS, old plural category paths"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130150346-d81a33"
+}

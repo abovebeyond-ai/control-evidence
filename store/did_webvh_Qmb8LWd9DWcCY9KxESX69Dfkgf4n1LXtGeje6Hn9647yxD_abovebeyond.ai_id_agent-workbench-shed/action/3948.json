@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The offer moves to gentells.com; the Settings page reaches it through a signed relay.\n\nThe offer (plans, prices, abilities) lived in `store/plans.json` and the site pulled a copy through `/internal/projection/plans`. Nothing on this side used it. The site now owns it, with Ask Gen's allowances and credit pack beside it, and keeps every save with who made it (gentells-site, `App\\Plans\\Offer`, `offer_versions`).\n\n- `routes-offer.mjs`: `GET /config/plans` reads the offer from the site for anyone signed in; `POST /config/plans` saves `{plans, ask_gen}` for admins, with the admin's address as `by` (what the caller typed for `by` is ignored); `GET /site/ask-gen` reads Ask Gen's figures for admins. All signed with `signSiteRequest`, like the accounts relay.\n- A Settings page from before sends the plans at the top level; that still saves.\n- `plans.mjs`, its test and `/internal/projection/plans` go. `store/plans.json` on the box is no longer read; the site took its contents over when its migration ran.\n- `docs/design/customers-and-seams.md` says where the offer lives now.\n\n## Going live\n\nAfter the site pull request is merged and migrated, before the dashboard one. Between the site's deploy and this one, a save under Plans would land in the old store, so nobody should save there in that window.\n\n## Checked\n\n`npm test` 1915 of 1915, `tsc` clean. New `test/offer-relay.test.mjs`: the signature the site checks, who may read and save, `by` taken from the session, the older body shape, the figures for admins only.\n",
+            "branch": "workbench/offer-on-site",
+            "title": "The offer moves to gentells.com; the Settings page reaches it through a signed relay"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130155714-3ab76d"
+}

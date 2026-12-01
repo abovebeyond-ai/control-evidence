@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Ask Gen moves from a menu link to a field in the menu. A question typed there is answered in a panel beside the page, so the reader stays where they were; the full conversation is one step further, at `/ask/{id}`.\n\n## What changes\n\n- **The question line** (`partials/ask-line`): \"Gen\" in the stamp face and \"Ask about youth culture\", where the Ask Gen link was. `/` focuses it from anywhere. Opening it shows three questions to start from and the three newest conversations, fetched once from the new `GET /ask/line`.\n- **The panel** (`partials/ask-panel`): Enter opens the answer beside the page. Follow-ups continue the same conversation, \"Open full\" goes to it on the Ask Gen page, Esc or \u00d7 closes it. It sits outside `<nav>`, whose backdrop blur would otherwise become its containing block.\n- **On a phone** a Gen button opens the same panel full width, starting from the starters.\n- **The account** folds into an initials square (`partials/account-menu`) holding Your plan, the Observatory when it opens for the member, and Sign out. That frees the room the line needs.\n- **On the Ask Gen page** the line is outlined as the current page and hands its question to the page's own field; the panel is not rendered there.\n- **A refusal** (a plan without Ask Gen, no questions left) sends the member to the Ask Gen page, which already explains it and offers the upgrade or a pack. `/ask/line` reports the refusal so the line knows before anything is sent.\n- **Without JavaScript** the line is a GET form to `/ask?q=\u2026`, and the page puts the question in its field.\n- **The Ask Gen page's empty state** loses the collage band, the large Gen mark and the visible \"Ask Gen.\" heading (now `sr-only`): the menu already names Gen, and the starters are in view at once.\n- The stream reading moves to `resources/js/ask-stream.js`, shared by the page (`ask-gen.js`) and the panel (`gen-line.js`). `components/chat-icon` is removed; nothing uses it any more.\n\n## Checked\n\n- `AskGenTest`: new cases for `/ask/line` (starters, only the member's own three newest conversations, the refusal), the `?q=` handover, the initials square, and no panel on the Ask Gen page. The full suite passes apart from `BuildStampTest`, which needs a real checkout.\n- ESLint and `bin/lint-tailwind` clean.\n- Looked at in a browser at 1440, 1280, 1024, 800 and 390 px wide: the line, its list, the panel with a streamed answer, the account square, the empty state and the phone panel.\n",
+            "branch": "workbench/ask-gen-line",
+            "title": "Ask Gen as a question line in the menu, with the answer beside the page"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201070754-8a602f"
+}

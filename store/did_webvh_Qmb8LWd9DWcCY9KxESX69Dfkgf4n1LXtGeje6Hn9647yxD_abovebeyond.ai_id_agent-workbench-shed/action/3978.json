@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The \"Afmelden\" button from #62 sat between the page title and its intro text, so it read as part of the content, below the site's main menu.\n\nThe beheer pages now get a thin band under the site header, `resources/views/beheer/bar.blade.php`:\n\n- on the left, \"Beheer\" and its sections, \"Leads\" and \"Kenmerken\", with the current one underlined in the accent colour and marked `aria-current=\"page\"`;\n- on the right, the address signed in on this device, or \"Aangemeld met het wachtwoord\", and \"Afmelden\".\n\nThe band is on the leads page, the feature queue and the feature edit page. The sign-out forms inside the page content are gone.\n\n`BeheerAccess::who()` returns the signed-in address from the cookie. `signedIn()` now uses it. It reads only the cookie, so the per-IP limit on wrong passwords still counts every basic-auth attempt.\n\n## Checks\n\n- `BeheerMailLoginTest`: a signed-in leads page shows the band in order: sections, current marker, address, sign-out.\n- In a browser at 1280px and 390px: the band sits under the header, wraps to two lines on a phone, and nothing scrolls sideways.\n- Full suite: 150 tests green. Pint clean.\n",
+            "branch": "workbench/beheer-bar",
+            "title": "Beheer band with its sections and the sign-out"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130164408-0ab7e8"
+}

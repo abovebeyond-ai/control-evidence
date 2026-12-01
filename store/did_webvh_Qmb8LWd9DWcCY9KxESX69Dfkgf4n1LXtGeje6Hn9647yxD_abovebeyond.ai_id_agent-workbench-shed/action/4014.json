@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The beheer pages used the public site's layout: the contact bar, the logo with the full public menu and the language flags, then a beheer band, and the map at the bottom. Two menus stacked on top of each other, and nothing set the page apart from the public site. This replaces the band from #63 and #64 with a layout of its own, as admin areas usually have.\n\n## `layouts/beheer.blade.php`\n\n- **A dark header** in brand-700, with the logo, \"Beheer\", \"Ronny Schoutteet Trucks\", and on the right \"Aangemeld als <address>\" and \"Afmelden\".\n- **A white row of tabs:**\n  - Leads and Kenmerken, the current one underlined in orange and marked `aria-current`;\n  - \"Teksten en foto's\": the Sanity Studio, in a new tab, from `sanity.studio_url` (since #64);\n  - \"Naar de website\".\n  \n  On a phone the tabs scroll sideways instead of wrapping.\n- **The content**, on the light mist background. There is no public menu, flags, contact bar, map, hreflang or OG tags, and `noindex,nofollow` is always set.\n\nThe sign-in page and the link page use the same layout without the tabs and the sign-out.\n\n## Other changes\n\n- `resources/views/beheer/bar.blade.php` is gone.\n- The feature pages now have the same width and title style as the leads page. \"Kenmerken-wachtrij\" is now \"Kenmerken\", matching the tab.\n- `phpunit.xml` sets `BEHEER_EMAILS` and `BEHEER_PASSWORD` empty. An address in a developer's `.env` otherwise turned five beheer tests red.\n\n## Checks\n\n- `BeheerMailLoginTest`:\n  - the signed-in leads page shows the header, the address, the sign-out, the tabs with the current one marked, the Studio link and \"Naar de website\";\n  - it has no hreflang and no map link, and it carries `noindex,nofollow`;\n  - the sign-in page has no tabs and no sign-out.\n- In a browser: leads at 1280px and 390px, the feature queue at 1280px, the sign-in page at 390px. The page never scrolls sideways.\n- Full suite: 150 tests green, also with `BEHEER_EMAILS` set in `.env`. Pint clean.\n",
+            "branch": "workbench/beheer-layout",
+            "title": "Own layout for the beheer pages"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130170755-633c0c"
+}

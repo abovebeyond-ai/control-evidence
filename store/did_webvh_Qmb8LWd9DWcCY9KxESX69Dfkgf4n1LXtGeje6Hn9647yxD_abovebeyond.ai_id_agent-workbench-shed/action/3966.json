@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "After sending the contact form or the sell form, the visitor landed at the top of the page. The thanks, or the list of errors, sat inside the form further down, out of view. The redirect went back to the page without an anchor.\n\n## What changes\n\n- **`FormAnchor` middleware** on the two form posts. It adds the form's id to every redirect the post returns:\n  - `/contact` goes to `#contactformulier`;\n  - `/aankoop` goes to `#formulier`;\n  - a price request from a vehicle page (`vehicle_id` set) goes to `#bevestiging`. That is the confirmation at the top of the vehicle page, which now carries that id and `role=\"status\"`. With errors, the request modal reopens there as before.\n- **Every redirect is covered:** success, validation errors and the throttle message. The throttle middleware would otherwise run first because of Laravel's middleware priority, so `FormAnchor` is placed before it in that list.\n- Both forms already have `scroll-mt-24`, so the sticky header does not cover them.\n\n## Checks\n\n- `FormAnchorTest`:\n  - contact (in German), contact with an error, and the sell form land on their anchor;\n  - a price request lands on `#bevestiging`, and the page it lands on has that id.\n- The existing throttle, mail-failure and sell-page tests now expect the anchor.\n- Full suite: 143 tests green. Pint clean.\n",
+            "branch": "workbench/form-scroll",
+            "title": "Form posts land on their form, not at the top of the page"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130162253-2efae7"
+}

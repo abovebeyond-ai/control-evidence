@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6b6e38e3959e251d2edaecff7e4484dd891ae4b7",
+            "branch": "workbench/ask-gen-line",
+            "files_sha256": "b7597f0a3932082fd1a21aa962eeca83ab61c21d21a10b175cfc1451c21e3629",
+            "message": "Ask Gen as a question line in the menu, with the answer beside the page\n\nThe menu link becomes a field to type in. Opening it offers three questions to\nstart from and the newest conversations (GET /ask/line); Enter opens the answer\nin a panel beside the page, where follow-ups continue it and Open full goes to\n/ask/{id}. On a phone a Gen button opens the same panel. The account folds into\nan initials square that holds Your plan, the Observatory and Sign out. The Ask\nGen page's empty state loses its band and repeated name, so the starters are in\nview at once. The stream reading moves to ask-stream.js, shared by the page and\nthe panel."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201070754-8a602f"
+}

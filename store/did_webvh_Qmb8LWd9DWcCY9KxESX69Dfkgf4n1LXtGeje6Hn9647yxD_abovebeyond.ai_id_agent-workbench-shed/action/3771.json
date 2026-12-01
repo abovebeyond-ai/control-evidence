@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P1\nSummary: Platform copies whose background removal failed while the Leonardo wallet was empty stay failed for good, also after the wallet is topped up. Colleagues see those copies as the original photo, with the garage behind the car and a readable plate.\n\nSource: Portal mail:74 (forwarded by the owner, 30 November 2026).\n\n## What is wrong\n\nA garage's Leonardo.Ai tokens ran out. The office topped them up, but several shared vehicles still show \"Niet gelukt. De beeldverwerking gaf geen resultaat terug.\" on every tile under \"Zo staat het op Stocklist\". One example in the mail is a 2026 vehicle with 17 copies, none of them cut out.\n\n## Why it stays that way\n\n`ProcessImage` cuts the background out of a platform copy. When the cut-out service answers with a fault (no tokens, a refused key, a 5xx), `removeBG()` returns `PhotoFailure::SERVICE_REFUSED`, and `mislukt()` ends the run: `processing = 0`, the reason goes on the tile, and Blurit is never called.\n\nAfter that, nothing sends the copy again:\n\n- `stocklist:platformfotos` only makes copies that are missing, and this copy exists.\n- `stocklist:blur-pending` only looks at rows waiting for Blurit (`processed_uuid`).\n- The only actions on a copy are \"unblur\" (a redo without blur, which leaves the plate readable) and delete (a soft delete, which blocks the copy for good, R S1-6.26).\n\nR S1-6.39 shows every copy with `processing = 0` to colleagues. A failed copy therefore goes out as the original upload, with no cut-out and no blurred plate. The screen promises the opposite: \"achtergrond weg en nummerplaat geblurd\".\n\n## What should happen\n\n- A copy whose cut-out failed on a service fault is not finished. It stays hidden from colleagues and is tried again later.\n- It is tried again only when the service can take it (for Leonardo: the wallet has tokens), so an empty wallet does not burn attempts or fill the error list.\n- A copy that keeps failing gets an end, the same way as a failed Blurit task (R S1-6.9): it is removed hard, so it counts as missing again.\n- The copies that already ended this way are sent again once.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P1"
+            ],
+            "title": "A platform copy whose cut-out failed is never tried again"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261130085149-c4e7f8"
+}

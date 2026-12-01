@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a33450cf23d5652d3aa1d074b711129767f892a3",
+            "branch": "workbench/approved-set",
+            "files_sha256": "680c5965fa3bd2e65dfe641d2aa5dbc4e84d0d992738882fb56060531778bf1f",
+            "message": "Take an empty or smaller trend set when the editors decided it\n\nThe pipeline says since when an editor decides the trend set (approval.since).\nFor such a set, nothing approved means nothing on the site, and taking most\ncards off in one run is a decision, so neither the empty-set guard nor the\ndelete brake holds it back. A set chosen by rule keeps both brakes."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130111423-bf74f2"
+}

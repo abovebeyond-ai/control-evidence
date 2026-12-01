@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A video link typed on the vehicle sheet (Foto's, Video's) was gone after Opslaan. Reported for a Citro\u00ebn C4 of Ucars: the YouTube link did not stay, so it never reached Hexon.\n\n## Cause\n\nOn the Livewire sheet the video field stood inside the photo island, which is `wire:ignore`: Livewire never reads what is typed there. `VehicleForm::toBackendArray()` then rebuilt `video_url` from the stored videos, so `syncVideos` wrote back what was already in the database. A new link was dropped, and an emptied one came back. The classic sheet posts the field and was not affected.\n\n## Change\n\n- `VehicleForm` owns the links as `$video_url` (keyed by `sort_order`, as `syncVideos` expects), loads them on mount, trims a pasted link, and sends them on save.\n- The field is drawn by the Livewire view, under the photo island and outside it. The shared partial skips it when `lw` is set; the classic sheet keeps its own field, which now shows each video's own url (it showed the first one on every row) under its own order.\n- `video_url.*` is validated on save. An error jumps to the Foto's step and names the field \"Video url\" in the banner. The jump-to-field selector escapes the id, since `video_url.0` holds a dot.\n- `EveryFieldOfTheSheetIsSavedTest` now also reads names with an expression in their brackets (`video_url[{{$i}}]`), which its pattern skipped.\n- R S1-6.14 says where the field is, what save does, and where a video goes: the partner API (`videos`, what Hexon reads) and the Modix XML. The shared Stocklist and the garage's website do not show it, and never did.\n\n## Tests\n\n`AVideoLinkIsSavedOnTheSheetTest`: a typed link is saved and appears in the partner API resource; a saved link shows on the sheet and survives a save of another field; an emptied link removes the video; a link that is no url stops the save on the photo step; the classic partial keeps its field and the Livewire island does not draw one. All five fail on main.\n\nFull suite green, phpstan clean, pint clean on the new file.\n",
+            "branch": "workbench/video-url-save",
+            "title": "Save the video link typed on the vehicle sheet"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261130182706-4ef1af"
+}

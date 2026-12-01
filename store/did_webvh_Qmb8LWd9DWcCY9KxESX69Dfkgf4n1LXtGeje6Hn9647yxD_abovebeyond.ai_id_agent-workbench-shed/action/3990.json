@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Settings: the dollars-per-euro field shows the European Central Bank's rate in use.\n\ngentells.com now keeps the bank's daily rate and Ask Gen's figures use it unless the team sets its own (gentells-site, `App\\Billing\\ExchangeRate`).\n\n- Empty, the field shows the bank's rate as its placeholder, with the day it is from. Filled, its line says the team's own rate goes first and that emptying it brings back the bank's.\n- The figures name the rate they used and where it comes from; with no rate at all they say there is no margin yet.\n- Without `bank_rate` in the answer (a site from before), the field says the first rate is still to come.\n\n## Checked\n\nLint and brand ratchets, build, e2e 121 of 121, with a new test for the empty field, the placeholder and the line once a rate is typed.\n",
+            "branch": "workbench/ecb-rate",
+            "title": "Settings: the rate field shows the European Central Bank's rate in use"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261130164509-165719"
+}

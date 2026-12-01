@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "68a5caf23fc0f66b49c99514a45c2a4cd50294f5",
+            "branch": "workbench/offer-on-site",
+            "files_sha256": "bd620dab9369899a238f77e028fc98280275605b1f2e661c61167dbcbc2d514e",
+            "message": "Settings: Ask Gen in the offer, and what it costs and earns\n\nThe offer now belongs to gentells.com; the Plans editor edits it there through\nthe pipeline. Per plan it gains Ask Gen questions a day and whether the plan may\nbuy credits; for the whole offer an Ask Gen block holds the credit pack (questions,\nprice, months valid), the team's questions a day, the monthly spending ceiling\nand the dollars per euro the margin is figured at. A save sends plans and Ask Gen\ntogether, numbers as numbers, and shows the site's refusal as it is worded.\n\nBelow the editor, for admins, the figures from GET /site/ask-gen: what a credit\nquestion earns against what a question costs, this month's spend against the\nceiling as a groove, the cost per member set against each plan's price, and per\nmonth the questions, how they were paid, the tokens in the four kinds billed\napart, the share served from cache, the cost and the credit revenue."
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261130155742-772b8d"
+}

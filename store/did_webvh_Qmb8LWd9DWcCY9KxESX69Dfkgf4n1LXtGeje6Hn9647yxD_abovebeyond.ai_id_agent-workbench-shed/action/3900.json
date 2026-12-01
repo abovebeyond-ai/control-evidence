@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The \"Aanbod\" dropdown was fixed at a minimum of 220px. On staging, \"Brandweerwagens (103)\" ran 6px past its edge, and in German two names ran 10px past. In French, English and Spanish the longest names wrapped onto two lines.\n\nThe box is now `w-max`, so it is as wide as its longest name, and it is still at least 220px. Measured on staging with that width, per language: nl 242px, de 257px, en 277px, fr 266px, es 301px. No name overflows or wraps.\n\n## Checks\n\n- Staging, all five languages: nothing overflows with `width: max-content` on the box, and a screenshot of the open dropdown looks right.\n- `npm run build` emits `.w-max{width:max-content}`.\n- Full suite: 121 tests green.\n\n## DEPLOY.md\n\nThe go-live step listed only `schoutteet.com` as a Forge domain, with *No redirect*. nginx then did not answer for `www.schoutteet.com`: asked directly, the server closed the connection. `www.schoutteet.com` is now added as its own domain, also with *No redirect*, so `CanonicalHost` sends both hosts to www.trucks-schoutteet.com in one hop.\n",
+            "branch": "workbench/dropdown-width",
+            "title": "Category dropdown as wide as its longest name"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130130115-db7eb3"
+}

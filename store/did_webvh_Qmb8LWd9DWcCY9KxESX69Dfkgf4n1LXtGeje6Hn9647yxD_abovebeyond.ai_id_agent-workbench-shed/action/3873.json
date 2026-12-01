@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Small on-page follow-ups from an SEO check of the live site. Lighthouse already gives the live page 100 for SEO; what it lacks here is detail in the structured data and contrast for small text.\n\n## What changes\n\n**Structured data and social media**\n- `LocalBusiness.telephone` in international form: `0476 54 80 36` becomes `+32 476 54 80 36` (`intlPhone()`, with tests).\n- New Studio field **Sociale media** (Algemene gegevens, tab Onderaan): full https addresses of the business's pages. They go into `sameAs`, which tells search engines those pages belong to this business, and show in the footer after the existing links, named by platform (`platformName()`: Instagram, Facebook, TikTok, YouTube, LinkedIn, otherwise the host). Empty field: nothing changes.\n\n**Contrast (WCAG AA, 4.5 for small text)**\n- `--muted` `#566138` \u2192 `#48512E`: 4.07 \u2192 5.16 on the page pink.\n- Darker pink parts (`.tint`) use their own shades of brand green and rose ink (`--brand-tint` `#454E2C`, `--rose-ink-tint` `#713D3D`); olive parts use a lighter rose for their small labels (`--rose-olive` `#DEABAA`, also the \"light\" button there). The section colours themselves stay as designed.\n- Dark mode keeps its colours: the new tokens equal the existing dark values.\n\n## Not changed, on purpose\n\n`areaServed` stays the service-area sentence. The Studio's `radiusKm` is not used on the page; a `GeoCircle` needs coordinates the content does not have, and Google takes a service-area business's area from its Business Profile, not from page markup.\n\n## Checked\n\n- `npm test` (16 passed, 2 new), `npm run check` (0 errors).\n- Fixture build with two sample social links (not committed): footer shows \"Instagram \u00b7 Facebook\", JSON-LD has `sameAs` and the +32 number.\n- Lighthouse on the fixture build: accessibility 100, SEO 100, 0 contrast failures. On the live page: accessibility 95, 111 contrast failures.\n- Screenshots of a pink and an olive part in light and dark mode.\n\n## After merge\n\n`npm run studio:deploy` for the new field.\n",
+            "branch": "workbench/seo-details",
+            "title": "Tell search engines more and give small text enough contrast"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261130121921-28abcd"
+}

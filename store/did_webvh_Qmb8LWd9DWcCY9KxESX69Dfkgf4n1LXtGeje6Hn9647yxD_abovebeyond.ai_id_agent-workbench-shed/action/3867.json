@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`Projection::reconcileShowcaseGraph` reads `approval.since` from the pipeline's graph, as `reconcileTrends` does since #327. When it is set, an empty graph is stored as empty instead of refused. `/graph.json` then answers 404 and the home page leaves the section out (both already did so for an empty graph). Without the marker an empty graph is still refused.\n\n## Why\n\nAfter #327 the trend cards came off: nothing is approved yet. The next run reported \"showcase graph: the source returned an empty showcase graph\". The site kept the old shape, drawn from trends nobody approved, and because a section failed, the run never stamps `last_reconcile` and the health check reads the copy as stale.\n\nNeeds the pipeline PR \"Say when the editors decide the set the showcase graph is drawn from\". Either can merge first.\n\n## After merge\n\nNothing to run; to see it at once: `php artisan gentells:reconcile --trends` should print \"showcase graph: 0 nodes\".\n\n## Checked\n\n- `tests/Feature/ProjectionTest.php`: by rule an empty graph is refused and the held one stays; decided, it is stored empty and `/graph.json` answers 404.\n- Full suite 736/737 in a worktree; the one failure is `BuildStampTest`, which reads `.git`.\n- `pint --test` clean on the changed files.\n",
+            "branch": "workbench/approved-graph",
+            "title": "Keep an empty showcase graph when the editors decided the set"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130113518-a71ff0"
+}

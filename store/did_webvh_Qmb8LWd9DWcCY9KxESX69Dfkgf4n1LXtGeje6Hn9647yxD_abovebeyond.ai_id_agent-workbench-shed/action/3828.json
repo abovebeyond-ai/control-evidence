@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe trends projection (`/internal/projection/trends`, `heavy.mjs`) carries `approval: {since}`: when the editors' check started, or null while the set is chosen by rule alone.\n\n## Why\n\nOnce the check started, a trend is on gentells.com only when an editor approved it. On 30 November the 38 carried trends came off (`--uncarry`, #519) and nothing is approved yet, so the set this endpoint serves is empty. The site guards its copy against a truncated answer: it refuses an empty trend set and a run that removes more than half of its cards. Both guards held the old cards on the site.\n\nWith this field the site can tell a set the editors decided from a fault upstream. The site side is in gentells-site, \"Take an empty or smaller trend set when the editors decided it\". Either can merge first: the site ignores a field it does not know, and without the field it behaves as before.\n\n## Checked\n\n- `test/site-trends-by-rule.test.mjs`: before the start `approval.since` is null and the trend is served; after a start with nothing carried the set is empty and `approval.since` is the start.\n- Full suite 1916/1916, `tsc` clean.\n",
+            "branch": "workbench/approved-set",
+            "title": "Say when the editors decide the site's trend set"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130111404-725e93"
+}

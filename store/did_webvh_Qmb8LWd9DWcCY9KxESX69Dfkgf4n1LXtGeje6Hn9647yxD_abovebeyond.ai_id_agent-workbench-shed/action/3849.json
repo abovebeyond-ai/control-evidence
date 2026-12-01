@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The menu lives only in the opening photo: one scroll and it is gone, and below 1000px it is hidden altogether, so on a phone the page has no menu. On a long one-page site that leaves no way to see where you are or to jump on.\n\n## What changes\n\n- A slim bar in the site's olive (`#bar`, after the opening) slides in once the menu in the opening is out of view, and stays at the top. On a phone, where the opening has no menu, that is almost at once.\n- The part of the page in the upper third of the screen is underlined in the bar (`aria-current=\"location\"`). At the very bottom the last part counts, since a short contact part never reaches the line.\n- On a phone the names are one strip you can swipe; it scrolls itself so the marked name stays in view (no smooth scroll with reduced motion).\n- Parts without a menu name in the Studio (now Voor wie, Impressie and Welzijn) mark nothing, rather than leaving the previous name underlined. Giving them a menu name in the Studio adds them to both menus.\n- Anchors land below the bar: `scroll-padding-top` 16px \u2192 72px.\n- Without JavaScript the bar stays hidden; the page is as before.\n\n## Checked\n\n- `npm test`, `npm run check`.\n- Fixture build served with the production CSP, Chromium at 1440\u00d7900, 1024\u00d7768 (light) and 390\u00d7844 (dark): bar hidden at the top, shown after 200px; Dieren and Formules marked in their parts, nothing in Voor wie and Welzijn, Contact at the bottom; on the phone the marked name is inside the strip each time; a click on Sarah in the bar puts the section 16px below the bar. No page errors. All seven names fit in one row from 1024px.\n",
+            "branch": "workbench/menu-bar",
+            "title": "Keep the menu in view while scrolling and mark where you are"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261130112751-01a91c"
+}

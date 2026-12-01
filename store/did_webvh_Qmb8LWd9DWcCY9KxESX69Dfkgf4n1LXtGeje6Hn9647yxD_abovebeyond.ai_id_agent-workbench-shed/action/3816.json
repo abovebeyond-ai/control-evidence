@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "After a sent booking, the confirmation was one small line under the send button (`#msg`, 0.95rem, in the rose ink), and it was easy to miss, especially on a phone where the button sits at the bottom of a long form.\n\n## What changes\n\n- On success the form makes way for the message (`#offerte.sent`): the fields and button are hidden, the message is set in the heading face, centred, at 1.35 to 1.75rem.\n- The panel keeps about the form's height, capped at 60% of the screen, so the page does not jump on a desktop and a phone does not show a near-empty panel of 950px.\n- The page scrolls the message into view and moves focus to it (`tabindex=\"-1\"`, it is still `role=\"status\"`).\n- A failed send is unchanged: the form stays, with the error line under the button, so it can be sent again.\n- Without JavaScript nothing changes: the browser lands on `/bedankt/`.\n\n## Checked\n\n- Fixture build with Cloudflare's always-pass test site key, served with the production CSP, sent in Chromium at 1440\u00d7900 (light) and 390\u00d7844 (dark): only the message is shown, it is in view, focus is on it, no page errors. Form height 608 to 540px on desktop, 953 to 506px on the phone.\n- `npm test` (11 passed) and `npm run check` (0 errors).\n",
+            "branch": "workbench/form-confirmation-2",
+            "title": "Let the booking confirmation take the form's place"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261130110534-28cd1d"
+}

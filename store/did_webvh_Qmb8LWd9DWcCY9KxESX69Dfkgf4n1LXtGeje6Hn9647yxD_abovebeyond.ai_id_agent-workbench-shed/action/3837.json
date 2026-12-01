@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`Projection::reconcileTrends` reads `approval.since` from the pipeline's trend set. When it is set (the editors decide the set), the sync:\n\n- accepts an empty set: nothing approved means no trend card on the site;\n- lets the delete brake go (`deleteMissing(..., brake: false)`): taking most cards off in one run is a decision.\n\nWithout it (a set chosen by rule) both brakes stay as they were. Articles, reports and the other sections are untouched.\n\n## Why\n\nSince the pipeline's check started, a trend is on gentells.com only when someone from the editorial team approved it. On 30 November the trends that were online without an approval came off in the pipeline, and nothing is approved yet. The pipeline now serves an empty set; the sync refused it as a fault upstream (\"the source returned an empty showcase set\") and kept every old card. The first approval would have hit the other brake (37 of 38 removed). And because the trends section fails, the run never stamps `last_reconcile`, so the health check reads the copy as stale.\n\nNeeds the pipeline PR \"Say when the editors decide the site's trend set\". Either can merge first.\n\n## After merge\n\nNothing to run: the next reconcile (every 5 minutes) takes the cards off. To see it at once: `php artisan gentells:reconcile --trends`.\n\n## Checked\n\n- `tests/Feature/ProjectionTest.php`: an empty set by rule is still refused and keeps the cards, an empty decided set takes every card off; nine of ten gone by rule is still refused, by decision it goes through.\n- Full suite 735/736 in a worktree; the one failure is `BuildStampTest`, which reads `.git` and fails in any worktree.\n- `pint --test` clean on the changed files.\n",
+            "branch": "workbench/approved-set",
+            "title": "Take an empty or smaller trend set when the editors decided it"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130111438-cac1f5"
+}

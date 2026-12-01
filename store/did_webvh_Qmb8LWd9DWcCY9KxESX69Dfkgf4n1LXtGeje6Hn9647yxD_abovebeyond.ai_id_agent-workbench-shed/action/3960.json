@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The underline under the active tab on Settings (Machine, Plans) and Analytics bent up at both ends.\n\n`index.css` gives every button a 6px corner. A tab draws its underline as a bottom border, and with that corner the border curves up at its ends. The header's tabs already set `borderRadius: 0`; these two tab rows did not. Both now do, so the underline is a straight line.\n\n## Checked\n\nLint and brand ratchets, build.\n",
+            "branch": "workbench/flat-tab-underline",
+            "title": "Settings and Analytics tabs: a straight underline"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261130160954-bc13aa"
+}

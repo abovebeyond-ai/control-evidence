@@ -1,0 +1,48 @@
+{
+    "certificate": "@[package:cross-spawn]{cross-spawn} moves from %[from]{7.0.6} to %[to]{7.1.0}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:cross-spawn.advisories": "inferred",
+        "package:cross-spawn.from": "inferred",
+        "package:cross-spawn.name": "inferred",
+        "package:cross-spawn.semverSafe": "gateway",
+        "package:cross-spawn.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:cross-spawn.advisories": 1,
+        "package:cross-spawn.from": "7.0.6",
+        "package:cross-spawn.name": "cross-spawn",
+        "package:cross-spawn.semverSafe": 1,
+        "package:cross-spawn.to": "7.1.0"
+    },
+    "verified": true
+}

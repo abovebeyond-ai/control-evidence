@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Since #3 the confirmation takes the form's place, but it is the whole success message set in the heading face: four lines of large serif that read like a heading that ran too long.\n\n## What changes\n\n- The confirmation is a short title (`h3`, heading face) with the sentence under it in body text, centred in the form's place.\n- New Studio field **Titel na het versturen** (`contact.successTitle`) next to the existing text, now labelled **Tekst na het versturen**. Empty title: \"Bedankt!\".\n- A text that still starts with the title loses it there (`confirmation()` in `web/src/lib/format.ts`, with tests). The current live text starts with \"Bedankt!\", so the site shows \"Bedankt!\" over \"Je aanvraag is verstuurd. We nemen \u2026\" without anyone editing Sanity, and never says it twice.\n- `/bedankt/` (the page without JavaScript) shows the same title and text.\n- The seed has the two fields split; the README names them.\n- A failed send is unchanged: the form stays, the error line shows under the button.\n\n## Checked\n\n- `npm test` (14 passed, 3 new), `npm run check` (0 errors) and the Studio type check.\n- Fixture build with Cloudflare's always-pass test site key, served with the production CSP, sent in Chromium at 1440\u00d7900 (light) and 390\u00d7844 (dark): only the confirmation shows, title 38px / 29px over 18px text, in view, focus on it, no page errors. A forced 500 on the POST shows the error line and keeps the form.\n\n## After merge\n\nThe site works with the current content as it is. For the new title field to appear in the Studio, deploy it once: `npm run studio:deploy`.\n",
+            "branch": "workbench/confirmation-title",
+            "title": "Give the booking confirmation a title and a line of text"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261130111528-0fd003"
+}

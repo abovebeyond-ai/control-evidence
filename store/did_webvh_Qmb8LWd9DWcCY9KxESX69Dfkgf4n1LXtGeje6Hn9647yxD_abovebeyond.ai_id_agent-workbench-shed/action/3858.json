@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "396a4c4abd6b3c43affdc0508005581371f04431",
+            "branch": "workbench/approved-graph",
+            "files_sha256": "7791f37962ccc84019f41a8896549ba4e90354a9aa32f2d787dd79dde9364989",
+            "message": "Say when the editors decide the set the showcase graph is drawn from\n\nThe showcase graph is drawn from the site's trend set. With nothing approved it\nis empty, and the site refused it as a fault upstream (\"the source returned an\nempty showcase graph\"): it kept the old shape, drawn from trends nobody\napproved, and every reconcile counted as failed.\n\nThe graph now carries approval.since, as the trend set does (#520)."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130113500-002c56"
+}

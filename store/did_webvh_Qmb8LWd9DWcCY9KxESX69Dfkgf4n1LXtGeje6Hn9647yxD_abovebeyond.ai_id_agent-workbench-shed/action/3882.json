@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fb856c9a2cc71dd8314841f3ba80b7aabf99fe9f",
+            "branch": "workbench/ask-gen",
+            "files_sha256": "57aee2a52e10cd36b34f8c8ddca04a1527cbc4430db84ffc2dbaa94cdba8a8f0",
+            "message": "Ask Gen: members ask Gentells a question on gentells.com\n\nA question box for Decode and Intelligence members, answered by Claude from\nwhat Gentells holds. Claude reads through the member's own MCP tools, called\nin-process as that member, so the plan's abilities, archive window, daily\nreads, full-reading count and copying brake apply unchanged.\n\n- Messages API tool loop with streaming (anthropic-ai/sdk), the answer\n  streamed to the page as server-sent events\n- Questions a day per plan (ask_daily in the offer: Decode 20,\n  Intelligence 50, team 100) and a monthly dollar ceiling for all of Ask Gen\n- Conversations kept per member, deletable; usage and cost per answer\n- Model, effort, rounds and ceiling configurable; closed without a key\n\nPortal: Ask Gen built for gentells.com: members on Decode and Intelligence ask questions and get answers from Gentells' own trends, posts and reports."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130123722-5afc8e"
+}

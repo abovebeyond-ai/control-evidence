@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "67482b7b9290aa3d4c9c39f99a502afb7b064e89",
+            "branch": "workbench/search-trends-words",
+            "files_sha256": "f08306729a36db0b8df8b93e0c8b72e0287d9d07965a2fcbd6341e72a436a831",
+            "message": "Trend search by words: questions asked the way people talk find their trends\n\nsearch_trends (Ask Gen, the MCP agents) and q on /api/trends looked for the whole\nquery as one phrase inside a headline, so \"cheap luxury meals\" or \"Gen Z beauty\"\nfound nothing while the trends were there. TrendCard::matching now counts each word\nwhere it is found, in the headline or in the name of a sector the trend is tagged\nwith, and keeps the trends that carry at least half of the words; a generation named\nin the question keeps only the trends tagged with it; small words are left out and\na plural finds its singular. search_trends puts the trends that carry the most words\nfirst; /api/trends keeps its own order so its cursor holds. MCP contract 4.2.1."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130180327-d97659"
+}

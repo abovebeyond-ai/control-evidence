@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Each language listed\n\nThe sitemap listed only the Dutch URLs, 2860 of them, with the four other languages as hreflang alternates. Google asks for every language version to be listed as its own entry, and five times 2860 is too much for one file.\n\n`/sitemap.xml` is now an index of five sitemaps, `/sitemap-nl.xml` to `/sitemap-es.xml`. Each holds every page under its URL in that language, with all five versions and `x-default` as alternates. The address in robots.txt and Search Console stays `/sitemap.xml`.\n\n## lastmod from the feed, not from the sync\n\nAll 2627 vehicles had the same lastmod, the time of the last hourly import. The import writes `synced_at` on every run, so `updated_at` moved too. A date that changes on every vehicle every hour teaches Google to ignore it.\n\n- **Import:** it hashes what the feed says about a vehicle. `content_changed_at` moves only when that hash changes, or when the vehicle is new.\n- **`/beheer`:** a changed reviewed feature list also counts as a change, since the page shows it.\n- **Sitemap:** lastmod comes from `content_changed_at`.\n- **Vehicles imported before this change:** they have no known last change. They get no lastmod until the feed changes them, because no date is better than a wrong one.\n- **Index:** each sitemap carries the latest change in the stock.\n\nThe migration adds `content_hash` and `content_changed_at`. The deploy script runs it.\n\n`priority` and `changefreq` are gone, since Google ignores both. The service sections stay one page, `/diensten`, as before.\n\n## Checks\n\n- `SitemapTest`:\n  - the index lists five sitemaps, with the latest change;\n  - `/sitemap-it.xml` is a 404;\n  - the German sitemap has `/de/...` locs and the Dutch alternates;\n  - every language has the same pages;\n  - lastmod is present or absent as above;\n  - a feature review moves the date.\n- `ImportVehiclesTest`:\n  - the same feed an hour later leaves the date alone but still stamps `synced_at`;\n  - a new price moves it;\n  - a vehicle from before the hash gets no date until it changes.\n- The sitemap tests that already existed now read `/sitemap-nl.xml`.\n- Locally, with 2627 vehicles:\n  - each language sitemap is 2.2 MB and answers in about 0.17 s;\n  - all files are well-formed XML.\n- Full suite: 127 tests green. Pint clean.\n",
+            "branch": "workbench/sitemap",
+            "title": "Sitemap per language, lastmod from real changes"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130143216-f99d96"
+}

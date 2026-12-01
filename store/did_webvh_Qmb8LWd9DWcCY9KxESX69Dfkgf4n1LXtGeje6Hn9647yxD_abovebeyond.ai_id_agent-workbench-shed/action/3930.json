@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every vehicle photo was loaded at the size the feed stores, 1600px (about 470 kB), even for a card about 300px wide or a 72px thumbnail. Measured on www.trucks-schoutteet.com with a headless browser:\n\n| Page | Phone (390px, 3x) | Desktop (1440px) |\n|---|---|---|\n| `/voertuigen` | 18 photos, 6.3 MB | 24 photos, 7.9 MB |\n| a vehicle page (16 photos) | 2.6 MB | 3.5 MB |\n\nThe 2S image server scales on the url (`.../WebService/{dealer}/{width}/{quality}/{file}`). For one photo:\n\n| Width | Size |\n|---|---|\n| 1600 (stored) | 467 kB |\n| 1200 | 231 kB |\n| 640 | 72 kB |\n| 480 | 34 kB |\n| 320 | 16 kB |\n| 200 | 7 kB |\n\nNo proxy or storage is needed: the page asks for the width it shows.\n\n## What changes\n\n- `Vehicle::photo($url, $width)` rewrites the width, at quality 80. A url without that pattern comes back unchanged. `Vehicle::photoSrcset()` builds a srcset from it.\n- **Cards** (listing, home, similar vehicles): `src` at 480, with a srcset of 320, 480, 640 and 800 and `sizes` for the 2 to 4 column grids.\n- **Main photo on the vehicle page**: a srcset of 800, 1200 and 1600, and `fetchpriority=\"high\"`, since it is the largest element in view. The gallery script switches the srcset along with the photo, and preloads the next one at the same size.\n- **Thumbnails** (gallery, lightbox strip, sticky bar): 200px.\n- **Lightbox**: still the full 1600px photo, and only once it opens. Before, its hidden `<img>` loaded a full photo on every vehicle page.\n- **One preconnect** to the image host, on pages that show vehicle photos.\n\n`og:image`, the JSON-LD image and the stored urls stay at 1600px.\n\n## Checks\n\n- `ScaledPhotosTest`:\n  - the url rewrite, and an unknown url left alone;\n  - a card's `src` and `srcset`, with no 1600px photo on the listing;\n  - on the vehicle page: the main photo's srcset and `fetchpriority`, thumbnails at 200, the lightbox `<img>` without a src, and the gallery script holding the scaled urls;\n  - a single preconnect.\n- In a headless browser, against a local copy with real 2S photo urls:\n  - **Phone (3x):** the card picks 640 and the main photo 1200.\n  - **Desktop (1x):** the card picks 320 and the main photo 800.\n  - A thumbnail click shows that photo at the same size, and the lightbox opens on the full photo.\n  - Two cards weighed 70 kB on the phone and 18 kB on the desktop.\n- Full suite: 140 tests green. Pint clean.\n\nThe 2S server sends no cache headers, so browsers revalidate these photos on their own schedule. That would take a proxy with its own cache, which this PR does not add.\n",
+            "branch": "workbench/images",
+            "title": "Vehicle photos at the size they are shown"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130154831-d363fe"
+}

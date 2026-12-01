@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "125217427e051fd172322e8daec558c35b6be6fd",
+            "branch": "workbench/offer-on-site",
+            "files_sha256": "23f2c915c1aa23c7437385a542afbf42a7daf32c0d01a4d65d958c300abac107",
+            "message": "The offer moves to gentells.com; the Settings page reaches it through a signed relay\n\nThe offer (plans, prices, abilities) lived in store/plans.json and the site\npulled a copy, although nothing on this side used it. The site now owns it,\nwith Ask Gen's allowances and credit pack beside it, and keeps every save with\nwho made it. /config/plans reads and saves it on the site, signed like the\naccounts, with the admin as by; /site/ask-gen reads Ask Gen's figures for\nadmins. plans.mjs and /internal/projection/plans go.\n\nA Settings page from before sends the plans at the top level; that still\nsaves."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130155714-3ab76d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The light band from #63 looked like part of the public site: a grey strip in the same tone as the top bar, with the signed-in address in small grey text. Nothing said that the visitor was on the beheer side of the site.\n\nThe band now has two rows.\n\n- **A dark strip** in brand-700, with a shield icon and \"U bent aangemeld als beheerder\", the signed-in address (or \"met het wachtwoord\") and \"Afmelden\".\n- **A white row** with the beheer pages and the places outside them:\n  - Leads and Kenmerken, the current one underlined in orange;\n  - \"Teksten en foto's\": the Sanity Studio, in a new tab, from the new `sanity.studio_url` (`SANITY_STUDIO_URL`, default `https://schoutteet.sanity.studio`);\n  - \"Naar de website\".\n  \n  On a phone the row scrolls sideways instead of wrapping.\n\n## Checks\n\n- `BeheerMailLoginTest`: the signed-in leads page shows, in order, the \"aangemeld als beheerder\" line, the address, \"Afmelden\", the tabs with the current one marked, the Studio link and \"Naar de website\".\n- In a browser at 1280px and 390px: the page does not scroll sideways; on the phone only the tab row does.\n- Full suite: 150 tests green. Pint clean.\n",
+            "branch": "workbench/beheer-band",
+            "title": "Beheer band: signed in as beheerder, link to the Studio"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130170313-5cfab2"
+}

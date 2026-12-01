@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Settings: Ask Gen in the offer, and what it costs and earns.\n\nThe offer now lives on gentells.com and this page edits it through the pipeline's relay (gentells-pipeline `routes-offer.mjs`, gentells-site `App\\Plans\\Offer`). The paths stay `/config/plans`; the save body is `{plans, ask_gen}`.\n\n- **Plans editor** (`Plans.jsx`): two fields per plan, \"Ask Gen questions a day\" and \"Can buy credits\"; below the plans an Ask Gen block with the credit pack (questions, price excl. VAT, months valid), the team's questions a day, the monthly spending ceiling and the dollars per euro, each with a one-line explanation. A save sends both; the site's 422 sentence is shown as the site wrote it. The header names who saved last.\n- **Figures** (`AskGenFigures.jsx`, admins only, under the editor so a price change shows its margin at once; reloaded after a save), from `GET /site/ask-gen`: what a credit question earns against what a question costs, this month's spend against the ceiling, per plan the members, askers, cost per member and its share of the price, and a table per month (questions, what paid for them, tokens in four kinds, cache share, cost spread, credits sold and used). Every figure says where it comes from. No rate set means no margin.\n- Two middle dots left `Plans.jsx`, so the brand ratchet's ceiling went down by one.\n\n## Going live\n\nLast of the three: after the site and the pipeline pull requests.\n\n## Checked\n\nLint and brand ratchets, build, e2e 120 of 120 including `e2e/ask-gen-offer.spec.js` (4 tests: the fields, the save body, the error sentence, the figures).\n",
+            "branch": "workbench/offer-on-site",
+            "title": "Settings: Ask Gen in the offer, and what it costs and earns"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261130155742-772b8d"
+}

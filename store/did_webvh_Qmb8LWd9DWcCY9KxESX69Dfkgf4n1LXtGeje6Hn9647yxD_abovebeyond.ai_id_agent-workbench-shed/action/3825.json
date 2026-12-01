@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bfe012d7d243800b48656863a61f6329dc3f4b8b",
+            "branch": "workbench/approved-set",
+            "files_sha256": "9ac4d2d1debdd3c3442086d41910775679c7c0475c417af2ed5f8c2a97c499ff",
+            "message": "Say when the editors decide the site's trend set\n\nOnce the check started, a trend is on gentells.com only when an editor approved\nit. The site guards its copy against a truncated answer: it refuses an empty\ntrend set and a run that removes more than half of its cards. On 30 November\nthe 38 carried trends came off, the set the pipeline serves is empty, and the\nsite kept showing the old cards.\n\nThe trends projection now carries approval.since (when the check started, null\nbefore), so the site can tell a decided set from a fault."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130111404-725e93"
+}

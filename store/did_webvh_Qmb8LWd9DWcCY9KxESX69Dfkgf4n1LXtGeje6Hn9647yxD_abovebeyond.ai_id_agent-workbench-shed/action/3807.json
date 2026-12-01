@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-up to #1167. Fixes Nightwatch #87.\n\n## What went wrong\n\nRight after #1167 was deployed, the first `stocklist:cutout-pending` run (10:15 UTC) sent every waiting copy to Leonardo. Each was refused with:\n\n```\n{\"extensions\":{\"code\":\"HttpException\",\"details\":\"An error occurred processing your request.\",\"statusCode\":402},\"message\":\"Insufficient tokens\"}\n```\n\nThe sweep's wallet check (`GET /v1/me`) had not stopped it, so `/v1/me` did not show an empty wallet while Leonardo refused every cut-out for want of tokens. As a result:\n\n- every copy was reported (Nightwatch #87);\n- every refusal counted as one of the five tries, so after five quarter-hours the copies would have been removed hard.\n\n## What changes\n\n- `LeonardoRemover` recognises the refusal for want of tokens (HTTP 402, or `statusCode` 402 in the error, or \"Insufficient tokens\") and throws `LeonardoWalletEmpty`.\n- The first such refusal marks the wallet as empty (`LeonardoWallet::markEmpty`), together with the balance `/v1/me` showed at that moment.\n- The sweep sends nothing while that mark stands. The mark goes away when `/v1/me` shows a higher balance than at the refusal, which means a top-up. When either balance cannot be read, the sweep tries once an hour.\n- A refusal for want of tokens costs the copy no try (`CutoutPending::forgetAttempts`).\n- Only the refusal that found the wallet empty is reported; the rest of the batch is not.\n- `stocklist:leonardo-wallet` treats the mark as empty, so the office gets the mail even when `/v1/me` still shows tokens. The mail names the refusal and its time.\n- R S1-6.48 and R S1-6.49 are extended.\n\n## Tests\n\n- `AFailedCutOutIsTriedAgainTest`, new case built on the real production answer: two copies are refused, the copies wait hidden, no try is counted, and only one report is made. The sweep then stays silent at the same balance and sends both copies after a top-up.\n- `LeonardoWalletTest`, new case: a refusal mark sends the \"zijn op\" mail even though `/v1/me` shows 120 tokens.\n- The refused variant of the mail is added to `EveryMailFollowsTheHouseRulesTest`.\n",
+            "branch": "workbench/leonardo-empty-wallet-pause",
+            "title": "Pause the cut-out sweep when Leonardo refuses for want of tokens"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261130102518-ddeec8"
+}

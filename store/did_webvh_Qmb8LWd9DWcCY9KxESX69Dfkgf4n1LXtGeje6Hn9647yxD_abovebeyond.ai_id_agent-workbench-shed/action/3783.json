@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The lookup window named the providers while it waited: \"VWE wordt opgevraagd\", then \"VWE is binnen. AutoConnect wordt opgevraagd\". A dealer does not know VWE or AutoConnect and does not need to; what matters is what is coming in and that the second step can take longer.\n\nThe three lines now say that, in nl, fr, en and de (es only has the first line):\n\n| Key | nl before | nl after |\n|---|---|---|\n| `vin_lookup_running` | Gegevens worden opgevraagd, dit duurt even. | Voertuiggegevens worden opgehaald, dit duurt even. |\n| `vin_lookup_step_vwe` | VWE wordt opgevraagd. | Voertuiggegevens worden opgehaald. |\n| `vin_lookup_step_autoconnect` | VWE is binnen. AutoConnect wordt opgevraagd, dat duurt soms meer dan een minuut. | De eerste gegevens zijn binnen. Technische gegevens worden opgehaald, dat duurt soms meer dan een minuut. |\n\n\"Technische gegevens\" because AutoConnect is the only source of category, body style, fuel, weight and dimensions (see `RunChassisLookup`).\n\nOnly translation values change; keys, code and the poll flow are untouched.\n\n## Tested\n`LanguageParityTest`, `ButtonLabelCapitalizationTest`, `AChassisLookupWaitsForAutoConnectTest`: 25 tests green (one incomplete, as on main). The lookup test reads the step messages through `trans()`, so it follows the new text.\n",
+            "branch": "workbench/vin-lookup-step-copy",
+            "title": "VIN lookup: name what is fetched, not the provider"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261130094646-c3554c"
+}

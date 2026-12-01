@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`bin/ask-gen-corpus.mjs`: freezes what gentells.com would hold into one gzipped JSON file, for the Ask Gen benchmark (`ask-gen@1`, in gentells-site). Ask Gen answers from the site's trends, posts and reports through the site's own tools; to compare models on it, every model has to read the same thing.\n\nThe file holds the payloads the site pulls from this box (`/internal/projection/trends`, `/articles` and each article, `/reports`, `/internal/taxonomy`), built by the same code that serves them. `projectedArticle` is now exported, and the taxonomy and report payloads moved into exported functions (`taxonomyPayload`, `reportsPayload`) that the routes call; the routes answer as before.\n\n## Approval only in a copy\n\nSince the insight check, a trend reaches the site with its reading only once an editor approved it, and few are approved. So the script takes an online backup of the database, marks the top `--trends` (default 40) of the trends the site's rule makes ready as standing in that copy (by \"ask-gen bench\"), and builds the projection from the copy. The live database is only read; nothing is approved there, and the copy is deleted at the end. The file says that its readings were not checked by an editor: material for a benchmark, not for a page.\n\n## Run on the box, after the deploy\n\n```\ncd ~/app && node bin/ask-gen-corpus.mjs --out ~/ask-gen-corpus.json.gz --trends 40\n```\n\n## Checked\n\n- `test/ask-gen-corpus.test.mjs`: the trend comes out approved with its reading, the payloads are all there, and the live database has no approval afterwards.\n- Projection tests 33/33; full suite 1919/1919; type check clean.\n",
+            "branch": "workbench/ask-gen-corpus",
+            "title": "Freeze what gentells.com would hold, for the Ask Gen benchmark"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130135845-000a52"
+}

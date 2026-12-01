@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Terms 1.4: Ask Gen and its question packs, in article 4.\n\nAsk Gen is live on Decode and Intelligence and members can buy packs of extra questions (#331), but the terms did not mention either. The new paragraph, under the plan table and before the VAT paragraph so VAT applies to packs as to plans:\n\n- what Ask Gen is and that the questions a day per plan are on the pricing page;\n- packs: bought at the price and validity shown before paying, used once the day's questions are asked, lapse when their validity ends, usable only on a plan that includes Ask Gen, tied to the account;\n- packs are not refunded, also when unused, except where mandatory law requires (the wording article 5 uses for subscriptions). The buy line on `/ask` already says \"Packs are not refunded.\"\n\nVersion 1.3 becomes 1.4, last updated 30 November 2026. The terms stay marked \"draft for legal review\": the text still needs the sign-off the rest of the terms is waiting for.\n\n## Checked\n\nFull suite 760 of 761 (the one failure is `BuildStampTest`, which needs a checkout's build stamp and fails in every worktree). `TermsPageTest` checks version 1.4 and the no-refund sentence.\n\nReplaces #333, whose CI failed on `TermsPageTest` still expecting 1.3.\n",
+            "branch": "workbench/terms-ask-gen-v2",
+            "title": "Terms 1.4: Ask Gen and its question packs"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130170731-d7d9e8"
+}

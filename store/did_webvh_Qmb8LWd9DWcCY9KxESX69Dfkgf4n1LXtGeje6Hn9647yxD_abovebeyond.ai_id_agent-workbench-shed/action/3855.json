@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Camper category\n\nMotorhomes get their own category, in the bar, the header dropdown, the home tiles and the sitemap, as fire engines and passenger cars did.\n\n- **Icon:** `public/images/cat/camper.png`. It is an alcove motorhome in the style of the existing set: #f16823, 99x60, with cut-out windows, door and wheels.\n- **Import:** a body-type label with \"wohnmobil\", \"reisemobil\", \"mobilhome\", \"motorhome\" or \"camper\" makes a vehicle a Camper. The same words are in `VehicleCategories::guess()`. The PKW branch still wins over every body type, as its test pins.\n- **Names:** Campers, Wohnmobile, Motorhomes, Camping-cars, Autocaravanas.\n- **Old URLs:** the motorhome pages of the earlier site (`/fahrzeugsuche-wohnmobile.html`, `/nl/aanbod/mobilehomes`, ...) now go to `/voertuigen/camper` instead of the whole stock.\n\nThere are no motorhomes in stock today (no such body type among the 2627 vehicles). Like every empty category, it stays out of the navigation until one arrives, and `/voertuigen/camper` answers.\n\n## No showroom\n\nThe business has no showroom.\n\n- The \"Zo vindt u ons\" text on the contact page no longer mentions one, in all five languages.\n- The building photo (`2012.webp`) was labelled \"Toonzaal\". Its alt text is now \"Bedrijfsgebouw van Ronny Schoutteet Trucks...\" on the contact page and in the history-page fallback.\n- On the history page itself the alt comes from Sanity (`historyPage`, second photo). It is changed in the Studio.\n\n## Checks\n\n- `CategoryNavTest`: a camper in stock shows \"Campers (1)\" and its icon in the bar, the dropdown and the mobile menu. The English and German pages show the translated name.\n- `TwoSApiSourceTest`: a \"Wohnmobil\" body type in a truck branch becomes Camper.\n- `LaunchPrepTest`:\n  - the old motorhome paths redirect to the category;\n  - `/contact` says nothing about \"toonzaal\", and `/de/contact` nothing about \"Showroom\".\n- In a browser, with one demo vehicle per category: the home bar shows the camper icon next to the fire engine and the car, and the contact text reads as intended.\n- Full suite: 121 tests green. Pint clean.\n",
+            "branch": "workbench/camper-showroom",
+            "title": "Camper category with its icon; the location text names no showroom"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261130113108-5f3e72"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "722ac01c47567bd53e41045177d71e22dc880cbb",
+            "branch": "workbench/review-in-studio",
+            "files_sha256": "b5fc72fe8336c044b22a7bcb02a0c875f8706e61dad40aff967ea022a4c756e5",
+            "message": "Reviewing moves to the Studio: the Observatory's review queue goes\n\nThe Insights page had a review queue (?review=1, and the Overview's \"Review\nthe best backed\") that set an insight's status to reviewed, published or\narchived. Since the trend check (29 November) what reaches gentells.com is\ndecided in the Studio, where an editor stands behind a trend and the reasons\nare kept for the engine to learn from; the queue's Publish put nothing on the\nsite any more, and two queues for the same trends left editors guessing which\none counts. Both entries now open the Studio's trend check. The status stays\nas data and as a filter on Insights."
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261130173912-a16d2b"
+}

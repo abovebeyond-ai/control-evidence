@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`bin/insight-checks.mjs --uncarry --by=<person> [--apply]` takes the carried trends off gentells.com until someone approves them (`uncarryChecks` in `packages/core/insight-check.mjs`).\n\n- Without `--apply` it lists the trends it would take off and writes nothing.\n- With `--apply` it removes every `carried` check and writes one `uncarried` line per trend in `insight_check_log`. Approved and rejected checks are not touched.\n- Taken off, a trend waits in the queue like any other: new by the site's rule, or cited by a post (those first).\n- A second `--start` now says how many carried trends are still online and points to `--uncarry`, instead of only \"carried nothing new\".\n\n## Why\n\nThe check was started on 27 November with the trends on the site carried. On the box 38 trends are on gentells.com that nobody approved. `--carry=none` (#518) only applies to a first start, so it cannot take them off, and a second start said nothing about it. A trend should only be on gentells.com once someone from the editorial team approved it.\n\n## After merge, on the box\n\n```\ncd /home/pipeline/app\nnode bin/insight-checks.mjs --uncarry --by=<name>\nnode bin/insight-checks.mjs --uncarry --by=<name> --apply\n```\n\nThe first lists the 38. The second takes them off gentells.com at once.\n\n## Checked\n\n- `test/insight-check.test.mjs`: refused before the start and for a non-person; a dry run writes nothing; only the carried ones come off, the approved one stays on the site and the rejected one stays out; both wait as new; the log has a line per trend; a second run takes nothing.\n- The CLI on a throwaway database: second `--start` message, dry run, apply, and a run with nothing left.\n- Full suite 1915/1915, `tsc` clean.\n",
+            "branch": "workbench/uncarry",
+            "title": "Take carried trends off gentells.com until someone approves them"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130081357-0df881"
+}

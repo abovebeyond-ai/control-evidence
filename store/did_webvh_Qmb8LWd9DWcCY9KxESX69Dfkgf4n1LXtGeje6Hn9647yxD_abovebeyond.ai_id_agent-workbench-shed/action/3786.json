@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "75e4c9a8236e125d47e4d11a176de2903b071878",
+            "branch": "workbench/cutout-retry-after-refill",
+            "files_sha256": "e4874629fcc56ee6c9a61be1c3cd437ae464e2a16f3fe9620a9c5c02295d6e15",
+            "message": "Retry platform copies whose cut-out failed, warn before Leonardo tokens run out\n\nWhen the Leonardo wallet ran dry, copies ended with processing 0 and were\nnever sent again, so topping up changed nothing and colleagues saw the\noriginal with a readable plate. Such a copy now waits hidden, and\nstocklist:cutout-pending resends it once Leonardo has API tokens\n(R S1-6.48). The smoke line names the tokens left.\n\nstocklist:leonardo-wallet reads the API tokens every morning, measures the\ndaily use from the kept balances, and mails the office when they last less\nthan a week or are gone (R S1-6.49).\n\nCloses #1165\n\nPortal: Foto's waarvan het weghalen van de achtergrond mislukte, worden nu vanzelf opnieuw verwerkt zodra er weer Leonardo-tokens zijn, en het kantoor krijgt een mail voor de tokens op raken."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261130095919-116cec"
+}

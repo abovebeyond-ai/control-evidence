@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "895a40a88c9b3211ae07153c608f8e915fdd56d5",
+            "branch": "workbench/approved-graph",
+            "files_sha256": "004c0a76042dfbc51483876ea8b4996abedf531c798b958e27f6bf9fa543019f",
+            "message": "Keep an empty showcase graph when the editors decided the set\n\nLike the trend set (#327): when the pipeline says an editor decides the set the\ngraph is drawn from (approval.since), an empty graph means nothing is approved\nyet. It is stored as empty, the graph route answers 404 and the home page leaves\nthe section out. Without the marker an empty graph is still refused."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261130113518-a71ff0"
+}

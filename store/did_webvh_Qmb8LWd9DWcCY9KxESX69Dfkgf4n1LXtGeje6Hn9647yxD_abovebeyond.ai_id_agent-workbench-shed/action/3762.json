@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b4b6502f71681a67d2b83d76b3eaf5f371e834a9",
+            "branch": "workbench/uncarry",
+            "files_sha256": "e4d44aa7538e9400100d3ef7ff270dd3ba2a9d7b829e482a97e055b79106b099",
+            "message": "Take carried trends off gentells.com until someone approves them\n\nThe check was started on 27 November with the trends on the site carried, so 38 of\nthem are still on gentells.com without an approval. --carry=none only works on a\nfirst start, and a second start said nothing about it.\n\nuncarryChecks removes the carried checks and logs each one as 'uncarried'; approved\nand rejected checks stay. bin/insight-checks.mjs --uncarry --by=<person> shows which\ntrends it would take off, and --apply takes them off. A second --start now says how\nmany carried trends are still online."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261130081357-0df881"
+}

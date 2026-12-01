@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The menu bar from #5 is always olive, a heavy band over the pink parts of the page.\n\n## What changes\n\n- `initMenuBar()` gives the bar the class of the part right below it: `olive`, `tint`, or none. The existing `.olive` and `.tint` rules then set its background and text colours, so the bar matches the part exactly, in light and dark mode; without a class it is the page pink (`--bg`).\n- Links use `--muted` on pink and `--on-olive-muted` on olive; the marked one and hover take the bar's text colour, with the rose underline as before.\n- Background and text colours fade in 0.3 s between parts (off with reduced motion).\n- The point is taken 24px under the bar: a jump from the menu lands a part 16px under the bar (`scroll-padding-top`), and the bar should already match that part.\n\nIndependent of #6; with #6 merged the links on pink and on the darker pink also pass WCAG AA (its darker `--muted`).\n\n## Checked\n\n- `npm test`, `npm run check`.\n- Fixture build, Chromium at 1280\u00d7800 (light) and 390\u00d7844 (dark), scrolled to Mobiele boerderij, Dieren, Formules, Wandelingen and Contact: the bar's computed background equals the part's each time (the opening part has no background of its own, the bar is the page pink there). No page errors.\n",
+            "branch": "workbench/bar-tone",
+            "title": "Let the menu bar take the colours of the part below it"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261130122612-0d4293"
+}
