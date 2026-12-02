@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5e245d67d9abda50489925632594aedf0b121323",
+            "branch": "workbench/trend-addresses",
+            "files_sha256": "7a36e07bddeb70d20b401f50f1c07b703036892445a351448b43af919c2c9bcf",
+            "message": "A trend keeps its address: quiet and taken-off trends answer instead of 404\n\ntrend_cards carries a state (listed, quiet, off), since when, and the editor's\nreason for an off one. A global scope keeps every list, count, search, the\nsitemap, the home page and Ask Gen to listed trends; the lookups by address\n(TrendAlias::resolve, the trend page) reach every card.\n\n- A quiet trend keeps its page, with a line on top: off the list since when,\n  last seen when, and that it goes back on the list when it is seen again.\n- An off trend answers with its headline and why it was taken off, without\n  the reading, and is not indexed.\n- The API and MCP answer for both with a new listing field (state, since,\n  note); contract 4.3.0.\n- A new card never takes the slug of a quiet one.\n- A source that sends no state is the list, so this can deploy before the\n  pipeline sends kept trends; it must deploy before it."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201081655-794afd"
+}

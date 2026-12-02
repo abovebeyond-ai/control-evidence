@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio's shaping page needs more than a signal count to decide whether a trend holds up: five signals from one source are one voice, a trend tagged Gen Alpha whose signals are all about students is tagged wrong, and twenty signals in one week are a news item. This adds one read-only endpoint for that.\n\n## `GET /insights/:id/evidence-shape` (editors and admins)\n\nFrom `core/evidence-shape.mjs`, over the same evidence every public number counts (`trendEvidence`: only signals a judge found to bear the trend out):\n\n- **sources**: how many, the top five, and `oneVoice` when one source holds more than half;\n- **platforms** and **regions** (countries): how many, the top ones;\n- **generations**: the trend's tags, the generations its signals are about, and `unseen`, tagged generations no signal is about;\n- **weeks**: sightings per week over the last twelve, empty weeks included, and their **shape**: `rising`, `steady`, `fading`, `spike` (70% or more in one week) or `quiet`;\n- **twins**: up to three trends that look like it, by the engine's existing rules (patterns or signals overlapping by the twin line, or the same wording by `WORDING_LINE`), among live trends and any a person checked. Approved and rejected ones come first, with their state, so a rejected idea that comes back is recognised.\n\nNothing is written. Guests do not reach it (not on `guest.mjs`'s list).\n\n## Checked\n\n- `test/evidence-shape.test.mjs`: 9 cases (counts over judged evidence only, one voice, an unseen generation, the twelve weeks and their shape, twins by evidence and by wording, a rejected twin, none). Full suite 1924/1924, `npm run typecheck` clean.\n\nThe Studio change that uses it is in gentells-studio. Merge this one first.\n",
+            "branch": "workbench/shape-desk",
+            "title": "The shape of a trend's evidence and its twins, for the editor who shapes it"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261201074741-33bd92"
+}

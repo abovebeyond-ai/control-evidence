@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4c29dfc6c4d42e25781a68be9b722f868a676a41",
+            "branch": "workbench/trend-addresses",
+            "files_sha256": "9d85b9a85b5bec596d472e2e0bd490ccb0f3399b72d6cfd4545e59d6aa788ff1",
+            "message": "A trend keeps its address on gentells.com once it had one\n\nUntil now the projection sent only the trends that pass the site's rules, and\nthe site deleted the rest: a trend that went quiet answered 404 everywhere it\nwas linked (client decks, our own posts, Ask Gen's answers, what an agent\nfetched). Now the projection also sends every trend that had an address and is\nnot on the list (keptTrendRows), with its state:\n\n- quiet: nobody took it off or rejected it; it is no longer seen often or\n  lately enough. It goes with everything a listed trend has and comes back on\n  the list, at the same address, when it is seen again;\n- off: taken off or rejected by an editor (with the reason), or online before\n  the check started and not approved since (unchecked). It goes with its\n  headline and why, without the reading.\n\nA folded trend still forwards to the one that carries it, now also when that\none is quiet. Only listed trends are recorded as shown."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261201081739-4d7a58"
+}

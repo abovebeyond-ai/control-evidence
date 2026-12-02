@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "gentells.com now sends Gentells This Week itself (site PR), and each reader gets the parts of an edition their plan has. Which plan gets which part is part of the offer, so it is set on Settings next to what each plan opens, and saved with it through the same signed relay.\n\n- A group \"In the weekly letter\" with four rows: the posts named in the letter, their Opportunity, the figures of the week, the latest report and what is coming.\n  - The posts are ticked for every plan and can't be unticked.\n  - The rows come from the site's `letter_parts`, so a part the site adds shows up without a dashboard change.\n- A \"Limits\" heading above the archive window and the rates, so the longer table stays readable.\n\nLint and build pass. Merge after the site PR: until then the site ignores the field, and saving it does nothing.\n",
+            "branch": "workbench/letter",
+            "title": "Settings: what each plan receives of the weekly letter"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261202061753-e74d30"
+}

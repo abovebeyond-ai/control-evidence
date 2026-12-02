@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Ask Gen on gentells.com read only the trends listed on the site. That list is what editors approve for the shop window, and it will never be wide enough to answer the range of questions members ask. With it empty while the check runs, Gen answered \"which platforms matter most to 13 year olds?\" with \"Gentells holds no answer\", while the store held hundreds of trends and thousands of cited observations on it.\n\n## What Gen reads now (`core/gen-read.mjs`)\n\n- **Every live trend.** One an editor approved is marked `reviewed`, in its approved text. Any other comes as the engine's reading.\n- **Never a trend a person rejected** (in the text it was rejected in) **or took off the site.**\n- **Observations**, by full-text search (bm25 over `signals_fts`), filtered by cohort (any spelling: \"Teens\", \"Gen Alpha\"), sector, region and window.\n- **Per trend:** how often it was observed, the last day it was seen, and its newest sources.\n- **The guest screens still apply:** a report gives its summary, never its passage, and nothing comes from a source read for inspiration only.\n\nServed behind the projection token as `GET /internal/gen/search` and `GET /internal/gen/trends/:id`. The site side is gentells-site (Ask Gen's `find_trends` and `read_trend`). **Merge this one first**: until then the site's new tools answer \"could not be read\".\n\n`bin/gen-read.mjs \"<question>\" [--cohort=\u2026 --region=\u2026]` prints what Gen would read, to judge the search on the real store:\n\n```\nnode bin/gen-read.mjs \"which platforms matter most to 13 year olds\" --cohort=teens\n```\n\n## Not changed\n\n- The site's list, the approval check, and what a guest of the Observatory reads.\n- The Observatory's own Ask (`approvedFor`) still reads approved trends only.\n\n## Checked\n\n- `test/gen-read.test.mjs`, 5 tests:\n  - approved and unreviewed trends, each marked as such;\n  - rejected and taken-off trends left out;\n  - cohort filter;\n  - observations found by their words, a report by its summary only;\n  - the routes behind the token.\n- Full suite 1935/1935, typecheck clean.\n- The ranking was only checked on fixtures: the workbench has no copy of the store. The script above is the first look on the box.\n",
+            "branch": "workbench/gen-reads-engine",
+            "title": "What Ask Gen reads: every current trend, approved or not, and the observations"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261201085843-26c0ae"
+}

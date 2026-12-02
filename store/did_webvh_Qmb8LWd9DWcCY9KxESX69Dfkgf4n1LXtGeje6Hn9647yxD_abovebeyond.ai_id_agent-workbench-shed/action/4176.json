@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds the three texts the site was missing for who runs it and what it does with a visitor's data.\n\n## Change\n\n- **Privacy statement** at `/privacy/` and `/en/privacy/` (`sections/PrivacyPage.astro`), in the sitemap with hreflang. The text is the one written for Cides on 30 November, with what the site actually does filled in:\n  - the contact form fields (name, company, email, phone, stage, message, language) go to Netlify Forms;\n  - Google Ads and Analytics load only after consent, the choice stays twelve months in the browser's localStorage, \"Cookie settings\" reopens it, and refusing later removes Google's cookies (as `ConsentBanner.astro` does);\n  - Netlify and Google as recipients, both in the EU-U.S. Data Privacy Framework;\n  - privacy questions go to info@cides.be (`COMPANY.privacyEmail`), not the site's product@ address.\n- **Footer legal line**: Cides Product Design BV, the address, company number BE 0505.766.215, RPR Gent (afdeling Brugge), and a link to the statement. Separate items that wrap, no separator characters. The company details live in `content/company.ts`, checked against the KBO on 1 December 2026 (BV since 30 December 2023).\n- **Home**: the intro opens with who Cides is, where, and since when. The existing napkin sentence follows as body text.\n\n## Checks\n\nBuild (91 pages), `npm test` (53), `astro check` 0 errors. Looked at the statement, the footer and the Home intro at 1440 and 375 px: no horizontal scroll.\n",
+            "branch": "workbench/privacy-footer",
+            "title": "Add the privacy statement, the legal footer line and the Home opening sentence"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261201154230-0b9c38"
+}

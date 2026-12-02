@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gentells This Week moves from Mailchimp to gentells.com. The site holds the confirmed list and sends each plan its own version. Which parts a plan gets is set with the offer on the Observatory's Settings page. This adds the desk where the letter is written.\n\n## What changes\n\nCurate gets a **Letter** tab (`LetterDesk.jsx`).\n\n- **The list:** every letter with its state and delivery counts, plus how many readers would get which version today.\n- **The composer:**\n  - subject, preview line, opening;\n  - up to eight published posts, in order, each marked Premium or not and with or without an Opportunity. The picker shows the newest posts, and typing searches every post by title on the site. A saved letter's posts keep their titles however old they are (`named_posts`);\n  - up to three figures (number, line, source, link);\n  - the latest report and Coming soon.\n- **Preview per plan:** the site's own rendering in a sandboxed frame. A switch picks Explore, Signal, Decode or Intelligence, with the parts that plan receives named above it.\n- **Send me a test:** one mail per version, to the editor's own address.\n- **Send to N readers:** opens only when the latest test covers the letter as it stands. The confirm names how many readers get which version, and the send carries that total. If the list changed meanwhile, the site refuses and the desk shows the new counts to confirm again.\n- **While it goes out:** the counts refresh every ten seconds. A batch the mail service refused shows what the service said, with a Try again.\n\nThe rules (what is sent, what blocks a send, how versions read) are in `letter-desk.js`, with tests.\n\n## Checked\n\n- `npm test`: 134 tests pass, 10 of them new.\n- `npm run build` passes.\n- Not seen in a browser against a live site yet. Merge after the site and pipeline PRs.\n",
+            "branch": "workbench/letter",
+            "title": "A Letter desk in Curate: write, test and send Gentells This Week"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202061732-f9bdc2"
+}

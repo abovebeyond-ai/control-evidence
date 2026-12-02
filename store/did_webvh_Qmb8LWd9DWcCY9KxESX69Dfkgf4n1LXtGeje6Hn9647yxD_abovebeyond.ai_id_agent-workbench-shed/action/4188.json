@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gentells This Week moves from Mailchimp to gentells.com. The site holds the confirmed list, knows each reader's plan, renders each plan's version and sends it (site branch `workbench/letter`). The Studio writes the edition. This carries the Studio's requests to the site.\n\n## What changes\n\n`packages/server/routes-letters.mjs` relays the Letter desk to the site's `/internal/letters*` doors, signed like the offer (`callSite`):\n\n| Studio | Site |\n|---|---|\n| `GET /site/letters` | the letters, and who would receive one |\n| `GET /site/letters/content?q=` | the posts and reports a letter can name, and each plan's parts (`q` narrows the posts to titles with those words) |\n| `POST /site/letters` | write a draft |\n| `GET /site/letters/:slug` | one letter |\n| `GET /site/letters/:slug/preview?plan=` | the letter as that plan gets it (HTML) |\n| `POST /site/letters/:slug/test`, `/retry`, `/delete` | test, send refused mails again, drop a draft |\n| `POST /site/letters/:slug/send` | send, with `expect`: the readers the editor confirmed |\n\n- `by` is always the signed-in editor, never what the page sent. It is who saved and who sent, and the only address a test goes to.\n- Editors and admins only.\n- The preview is a page, not data, so it is passed on as HTML.\n- The preview's plan and the search words travel in the query, outside the signature, because the site signs the path alone.\n- A send passes on only a whole-number `expect` from what the page sent.\n\n## Checked\n\n- `test/letter-relay.test.mjs`: roles, signatures, `by` from the session, `expect` on a send, the search words, the HTML preview, an unreachable site.\n- `npm test`: 1,947 tests pass.\n- Merge after the site PR. Until then every call answers with the site's 404.\n",
+            "branch": "workbench/letter",
+            "title": "Letters: relay the Studio's letter to gentells.com"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202061716-a78bdb"
+}

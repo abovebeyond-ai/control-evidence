@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "83ba00a5eabe8dbdbddbdf807fe17becfb924c85",
+            "branch": "workbench/gen-reads-engine",
+            "files_sha256": "3809629c17ad9e042d261765bf76df43739a76a8b5edd9c16002b86a2e9b0f57",
+            "message": "Ask Gen reads every trend Gentells holds, not only the listed ones\n\nGen searched with search_trends and get_trend, which read the trends listed on\ngentells.com. That list is what editors approve for the site and will never be\nwide enough to answer from: with it empty, Gen answered that Gentells holds\nnothing on a plain question.\n\nGen now has find_trends and read_trend (AskGen/Tools), which read the\npipeline's engine (GET /internal/gen/search, /internal/gen/trends/:id): every\ncurrent trend except the ones a person rejected or took off, and the\nobservations under them. Each trend says whether an editor approved it. An\napproved one is a Gentells trend with its page; any other is cited as what\nGentells sees in the signals, by its sources, without a page. Sources follow\nthe plan as on a trend page.\n\nGen's instructions say how to cite each kind, and to search again with other\nwords, a cohort or a sector, and to look at posts and reports before saying\nGentells holds nothing. Members' own agents keep search_trends and get_trend;\nthe MCP contract does not change."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201085902-13e37d"
+}

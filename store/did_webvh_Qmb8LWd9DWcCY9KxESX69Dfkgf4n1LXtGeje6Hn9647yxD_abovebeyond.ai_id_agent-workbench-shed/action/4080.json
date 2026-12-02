@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Posts, Trends and Reports sat in a 940px column, with the screen empty on both sides. The posts band took a full screen before the first post: a tall weekly chart and one row per sector, 13 rows.\n\n## What changes\n\n- **Curate takes the width**, up to 1680px. Paragraphs keep their own measure.\n- **The pace is one line:** the counts, a small strip of posts per week (4px bars, about 80px wide for 13 weeks), and how many trends on gentells.com have no post.\n- **The sectors flow across the width** in short rows: name, count, a hairline groove for the share, and \"3 unwritten\" when trends on the site have no post in that sector. Each is still a filter.\n\nThe band went from about 600px tall to about 150px at a laptop's width.\n\n## Checked\n\n- `npm test` 124/124, build clean.\n- Posts and the Trends list looked at in a browser at 1413px wide.\n",
+            "branch": "workbench/curate-wide",
+            "title": "Curate uses the width; the posts band is small"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261201083110-3ae4e0"
+}

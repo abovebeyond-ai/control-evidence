@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Trends tab in Curate was text on paper:\n\n- the state filter (All, New, In a post) was a row of words, with an underline that bent along the rounded corners every button gets from `index.html`;\n- the waiting list was bare lines;\n- on a trend, \"What it rests on\" listed patterns, sectors and regions as plain text with \"Does not fit\" in grey beside each, which read as a label rather than a control.\n\n## What changes\n\n- **State filter:** one boxed control. The chosen part is filled in the pale accent, with its count. No underline.\n- **Waiting and rejected lists:** a white sheet with a border. Rows light up under the pointer and show a focus ring. Why a trend waits is a small tag: In a post in the accent, New in aqua, the rest grey.\n- **What it rests on:** a panel.\n  - Patterns are rows on a sheet, each with a Does not fit button.\n  - Sectors and regions are tags with a \u00d7 to take one off, plus a dashed tag to add one.\n  - The reasons open in a box under the group, edged in the accent, with the item they are about highlighted.\n\n## Checked\n\n- `npm test` 124/124, build clean.\n- Looked at in a browser at 1440px: the list with mixed states, the panel, and the reasons opened for a sector.\n",
+            "branch": "workbench/trend-page-controls",
+            "title": "Trends in Curate look like controls: a state switch, a sheet of rows, tags"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261201090706-eba461"
+}

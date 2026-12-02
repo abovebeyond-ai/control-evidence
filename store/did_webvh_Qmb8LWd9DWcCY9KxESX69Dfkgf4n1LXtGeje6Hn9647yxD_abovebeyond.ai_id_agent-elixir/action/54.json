@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"symfony\\/http-client\",\"to\":\"7.4.23\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/routing\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.40.0\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/http-kernel\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"follow-redirects\",\"to\":\"1.16.2\",\"lock\":\"package-lock.json\"},{\"pkg\":\"source-map-js\",\"to\":\"1.2.2\",\"lock\":\"package-lock.json\"},{\"pkg\":\"vite\",\"to\":\"8.2.4\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 7,
+            "plan_sha256": "b5fa66d9f25ceaf6f788695f617d32e1d75222b546bf65c722b98c6c499c3303",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/good-governance"
+    },
+    "run": "01M8SVDMBCWAMSV00Z60R66G1F"
+}

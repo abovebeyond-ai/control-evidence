@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7d02a7f0bd9d4bb975c5f43434046bb68b955923",
+            "branch": "workbench/cohort-implied",
+            "files_sha256": "ff95c4b3f1a815211cc80e1d25244a40705251dc0c5e6fdd750a5a5572e24db3",
+            "message": "Tag the generation a lifestage settles, from the standard's years\n\nThe standard's tagging rule (rules/cohort.json#tagging.lifestageOnly) says a\nlifestage-only signal gets a generation when its whole age range falls within\none macro generation that year. The pipeline had the rule (generationOfLifestage)\nand its tests, but never applied it: a signal about kids or tweens carried Gen\nAlpha only when the source wrote \"Gen Alpha\". Over the last 90 days that gave\nGen Alpha 772 signals against 2,311 for Tweens, and 7 against 63 in beauty, so a\ntrend or an answer about Gen Alpha was built from what was left.\n\ncohortTags now adds that generation (impliedGenerations), at the signal's own\nyear, beside any generation the model named and never in its place. It is\nworked out from the standard's ages and birth years, so it moves by itself:\nKids and Tweens are Gen Alpha now, Teens cross the Gen Z border and get none,\nand from 2031 Teens are Gen Alpha while Kids reach Gen Beta. The agent path in\nprocess.mjs writes through cohortTags too, like classify.mjs.\n\nimply-generations.mjs applies the same rule to the signals already tagged, no\nmodel asked: a dry run with counts per generation and topic, --apply with the\nprevious tags kept, --undo. derive-cohort.mjs then gives the trends the cohort\ntheir signals carry."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261201095030-7720e1"
+}

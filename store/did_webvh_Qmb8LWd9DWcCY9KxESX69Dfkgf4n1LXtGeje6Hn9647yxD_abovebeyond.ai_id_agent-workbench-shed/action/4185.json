@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "42a27bc1e2ad89d8581567de3264546150f9cbec",
+            "branch": "workbench/letter",
+            "files_sha256": "42a810ab42a2ea2ff31d405e86ec1f3204c91a5736af22fab76db7a85eb7101a",
+            "message": "Carry the Studio's letter to gentells.com, signed, with the editor as by\n\nGentells This Week moves from Mailchimp to gentells.com: the site holds the\nconfirmed list, knows each reader's plan and sends each plan its own version.\nThe Studio writes the edition, and these routes carry each request to the\nsite's /internal/letters doors signed like the offer (callSite), with the\nsigned-in editor as by: who saved, who sent, and the only address a test goes\nto. Editors and admins only.\n\nThe preview is the site's page, not data, so it is fetched as text and passed\non as HTML; the plan travels in the query, outside the signature, as the site\nsigns the path alone.\n\nLetters: carry a retry, a post search and the confirmed count to the site\n\nThe site can now send a refused batch again (retry), find older posts by\ntitle (letters-content?q=) and stop a send when the list changed since the\neditor confirmed it (send with expect). The relay carries all three: retry\nwith nothing but the editor as by, the words in the query outside the\nsignature as the preview's plan is, and only a whole-number expect from what\nthe page sent."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202061716-a78bdb"
+}

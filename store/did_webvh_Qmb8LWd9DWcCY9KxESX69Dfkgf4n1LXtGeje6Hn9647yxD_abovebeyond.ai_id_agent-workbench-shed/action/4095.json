@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "41d34df1a4f6f8a9ffae7241c72aab8a4ae478f2",
+            "branch": "workbench/gen-reads-engine",
+            "files_sha256": "785e3f990138e9ad38cba688dc74f4bcacbd35dc6e1c70e08f689d64f13bad4c",
+            "message": "What Ask Gen reads: every current trend, approved or not, and the observations\n\nAsk Gen on gentells.com read only the trends listed on the site. The list is\nwhat editors approve for the shop window and will never be wide enough to\nanswer the range of questions members ask; with it empty while the check runs,\nGen answered a plain question (which platforms matter to 13 year olds) with\n\"Gentells holds no answer\" while the store held hundreds of trends and\nthousands of cited observations on it.\n\ncore/gen-read.mjs reads for Gen:\n- every live trend, marked reviewed when an editor approved it (in the\n  approved text), the rest as the engine's reading;\n- never a trend a person rejected (in the text it was rejected in) or took off;\n- observations by full-text search, filtered by cohort, sector, region, window;\n- each trend's observed count, last seen day and newest sources;\n- screened as for a guest: a report's summary only, never its passage, and\n  nothing from a source read for inspiration only.\n\nGET /internal/gen/search and /internal/gen/trends/:id serve it behind the\nprojection token. bin/gen-read.mjs prints what Gen would read for a question,\nto judge the search on the real store."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261201085843-26c0ae"
+}

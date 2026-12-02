@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen searched with `search_trends` and `get_trend`, which read the trends listed on gentells.com. That list is what editors approve for the site, and it will never be wide enough to answer from. With it empty, Gen answered that Gentells holds nothing on a plain question about which platforms matter to 13 year olds.\n\n## What changes\n\n- **Gen reads every trend Gentells holds** through two new tools, `find_trends` and `read_trend` (`app/AskGen/Tools`). They call the pipeline's engine read (`/internal/gen/search`, `/internal/gen/trends/:id`): every current trend except the ones a person rejected or took off, plus the observations under them.\n- **Each trend says what it is:**\n  - an approved trend is a Gentells trend, with its page on gentells.com;\n  - any other is cited as what Gentells sees in the signals, by its sources, without a page.\n- **Sources follow the plan** as on a trend page: without the Sources ability, no source names and no links. Ask Gen is on Decode and Intelligence, which both have them.\n- **Gen's instructions** say how to cite each kind of trend. Before saying Gentells holds nothing, Gen searches again (other words, a cohort or a sector alone) and looks at the posts and reports.\n- **Members' own agents keep `search_trends` and `get_trend`.** The MCP contract does not change.\n\n**Merge after the pipeline PR.** Until then `find_trends` answers \"could not be read\" and Gen says so.\n\n## Checked\n\n- `AskGenTest` 22/22. New and updated cases:\n  - Gen gets both kinds of trend, each marked;\n  - an unreviewed trend has no url;\n  - Decode reads sources;\n  - a plan without the Sources ability gets no names or links;\n  - an engine that does not answer becomes an error Gen can say.\n- Full suite 778/779: `BuildStampTest` fails in a worktree on main as well.\n",
+            "branch": "workbench/gen-reads-engine",
+            "title": "Ask Gen reads every trend Gentells holds, not only the listed ones"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201085902-13e37d"
+}

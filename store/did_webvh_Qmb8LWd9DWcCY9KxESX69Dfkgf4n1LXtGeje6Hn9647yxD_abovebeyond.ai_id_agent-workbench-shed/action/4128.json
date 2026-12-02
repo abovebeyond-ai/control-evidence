@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen was told which trends an editor had approved, and to call the rest \"the engine's reading, not reviewed by an editor yet\". It passed that on to members as a disclaimer ahead of the answer, for example: \"Gentells has no approved (editor-reviewed) trend on Gen Alpha and beauty yet. What follows is what Gentells sees in the signals, and it is early and thin.\" That reads as a service that does not trust its own work.\n\n## What changes\n\n**What Gen is told.** Whether an editor reviewed a trend is the team's business, so Gen no longer sees it (`EngineShapes`). Each trend carries:\n- a `url` when it has a page on gentells.com;\n- a `cite` line saying how to cite it: by its url, or by one or two of its sources by name and date.\n\nThere is nothing about review in what the tools return.\n\n**Gen's instructions:**\n- It speaks for Gentells about every trend it reads.\n- It never mentions approval, review, editors, \"the engine\", or a trend being unconfirmed.\n- It lets the evidence carry the weight (how often, where, since when). Early evidence is named in passing (\"an early signal\").\n- It never opens with what Gentells does not have. When Gentells holds nothing, one sentence, then the closest thing it does hold.\n\nUnchanged: which trends Gen reads, which have a page, and the public list.\n\n## Checked\n\n- `AskGenTest` 22/22. The tool result Gen receives contains neither \"review\" nor \"editor\".\n- Full site suite passes, apart from `BuildStampTest`, which fails in a worktree on main as well.\n- Not checked: how the model words a real answer. The workbench has no Anthropic key. Asking the Gen Alpha beauty question again on gentells.com after merge is the test.\n",
+            "branch": "workbench/gen-voice",
+            "title": "Gen speaks as Gentells about every trend, without its inner workings"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201093839-6f51fb"
+}

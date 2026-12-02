@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Under the \"Mail me\" and \"Bel me\" buttons, the phone number and email address were plain text. People tap them as well, especially on a phone.\n\n## What changes\n\n- The number is a `tel:` link (+32 form) and the address is a `mailto:` link with the same subject as the button. Umami counts them as `bel` and `mail`, like the buttons.\n- They look as before, with a thin rose underline that thickens on hover. The service area stays plain text.\n\n## Checked\n\n- `npm test` (13 passed), `npm run check` (0 errors, 0 warnings), fixture build.\n- Chromium at 1440\u00d7900 (light) and 390\u00d7844 (dark): `tel:+32476548036` and `mailto:rechiclettes@gmail.com?subject=Via%20de%20website`. No page errors.\n",
+            "branch": "workbench/contact-links",
+            "title": "Make the phone number and email address under the contact buttons links"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261201122051-745205"
+}

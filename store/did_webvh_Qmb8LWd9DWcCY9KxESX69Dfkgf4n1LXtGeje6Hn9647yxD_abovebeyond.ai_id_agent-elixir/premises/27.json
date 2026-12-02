@@ -1,0 +1,78 @@
+{
+    "certificate": "@[package:symfony_http-client]{symfony/http-client} moves from %[from]{8.1.6} to %[to]{8.1.11}, closing %[advisories]{2} advisories, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:symfony_routing]{symfony/routing} moves from %[from]{8.1.6} to %[to]{8.1.11}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:laravel_framework]{laravel/framework} moves from %[from]{13.31.0} to %[to]{13.40.0}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:symfony_http-kernel]{symfony/http-kernel} moves from %[from]{8.1.6} to %[to]{8.1.11}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:laravel_framework.advisories": "inferred",
+        "package:laravel_framework.from": "inferred",
+        "package:laravel_framework.name": "inferred",
+        "package:laravel_framework.semverSafe": "gateway",
+        "package:laravel_framework.to": "inferred",
+        "package:symfony_http-client.advisories": "inferred",
+        "package:symfony_http-client.from": "inferred",
+        "package:symfony_http-client.name": "inferred",
+        "package:symfony_http-client.semverSafe": "gateway",
+        "package:symfony_http-client.to": "inferred",
+        "package:symfony_http-kernel.advisories": "inferred",
+        "package:symfony_http-kernel.from": "inferred",
+        "package:symfony_http-kernel.name": "inferred",
+        "package:symfony_http-kernel.semverSafe": "gateway",
+        "package:symfony_http-kernel.to": "inferred",
+        "package:symfony_routing.advisories": "inferred",
+        "package:symfony_routing.from": "inferred",
+        "package:symfony_routing.name": "inferred",
+        "package:symfony_routing.semverSafe": "gateway",
+        "package:symfony_routing.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:laravel_framework.advisories": 1,
+        "package:laravel_framework.from": "13.31.0",
+        "package:laravel_framework.name": "laravel/framework",
+        "package:laravel_framework.semverSafe": 1,
+        "package:laravel_framework.to": "13.40.0",
+        "package:symfony_http-client.advisories": 2,
+        "package:symfony_http-client.from": "8.1.6",
+        "package:symfony_http-client.name": "symfony/http-client",
+        "package:symfony_http-client.semverSafe": 1,
+        "package:symfony_http-client.to": "8.1.11",
+        "package:symfony_http-kernel.advisories": 1,
+        "package:symfony_http-kernel.from": "8.1.6",
+        "package:symfony_http-kernel.name": "symfony/http-kernel",
+        "package:symfony_http-kernel.semverSafe": 1,
+        "package:symfony_http-kernel.to": "8.1.11",
+        "package:symfony_routing.advisories": 1,
+        "package:symfony_routing.from": "8.1.6",
+        "package:symfony_routing.name": "symfony/routing",
+        "package:symfony_routing.semverSafe": 1,
+        "package:symfony_routing.to": "8.1.11"
+    },
+    "verified": true
+}

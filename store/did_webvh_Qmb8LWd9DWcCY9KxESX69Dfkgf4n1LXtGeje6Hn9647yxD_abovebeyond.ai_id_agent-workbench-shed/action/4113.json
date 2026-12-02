@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ff1b7d7bd132fe02426181003c309b076e69df4b",
+            "branch": "workbench/trends-open-on-list",
+            "files_sha256": "a5e97f57744b5659f814354e8054c9b656b294ac2746bbe8c51499507c637ad3",
+            "message": "Trends opens on the list, not inside the first trend\n\nSince the shaping page, opening Trends in Curate went straight into the first\ntrend that waits. That put the editor inside one trend before they had seen\nwhat there is to do: how many wait, which are in a post, which are new.\n\nTrends opens on the list again. A trend opens when it is clicked, or from a\nlink to it (?trend=)."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261201091054-92d2f2"
+}

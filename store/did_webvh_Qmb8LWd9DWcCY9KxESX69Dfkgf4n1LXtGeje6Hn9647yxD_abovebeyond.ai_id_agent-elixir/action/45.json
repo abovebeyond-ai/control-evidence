@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"symfony\\/serializer\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"phpunit\\/phpunit\",\"to\":\"13.4.4\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/routing\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.40.0\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/http-kernel\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"}]"
+            },
+            "packages": 5,
+            "plan_sha256": "c6e25bf7c2b2611d6fe6d831246590bec6313908f46e435b9e1aa75df060b95b",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "01M8SV5E959YV4NF88PY9D01VN"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "243b08f17ae1b75d2f2b3abbb7e9812105882909",
+            "branch": "workbench/gen-line-open-2",
+            "files_sha256": "f0a00d1f8f60b5cbb25b26e4b39e431ac0b10506b12b36b0cbfc7b1cd3badf14",
+            "message": "Ask Gen in the menu opens the panel instead of a list under a narrow field\n\nThe line in the menu was a field of its own, 230px wide, with a list under it.\nToo narrow to write a question in, the list crammed under it, and in Safari the\nlist closed before a click on it landed. The line keeps its look and opens the\npanel beside the page: a large field with the cursor in it, the questions to\nstart from and the newest conversations. \"/\" does the same; nothing closes on a\nlost focus. New conversation in the panel starts over once one is open. On the\nAsk Gen page the line puts the cursor in the page's own field; without\nJavaScript it is a link to the Ask Gen page."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201083928-b4c78b"
+}

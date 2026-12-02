@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Posts was one list of every live post, nearly a hundred, with no way to see which sectors are thin or which trends nobody has written about yet, and no way to find a post except by scrolling.\n\n## What changes\n\n- **In review stays first**, whatever the filters: it is work to do.\n- **One row of filters:** words in the title, period (last 30 days, last 90 days, this year, all time, or from and to), sector, generation. The band and the list follow it. \"Show all\" clears it.\n- **The pace:** every live post, how many in the last 30 days, and posts per week over the period, empty weeks included.\n- **By sector**, most posts first, each one a filter. A groove shows the posts. Beside it, the trends on gentells.com that no published post cites yet: the next posts to write. A post with two sectors counts in both. The sector list leaves its own filter out, so choosing a sector keeps the others in sight.\n- Each row names its sectors. The line marking which posts are open to everyone only shows without filters, where it means something.\n- **The sector table leaves Trends:** its useful part (trends without a post) is here now. The rules text there now says a quiet or taken-off trend keeps its page (the gentells-site and gentells-pipeline PRs).\n\nNo pipeline change: the post list already carries sectors, generations and dates. It answers up to 200 posts; past that, the page says over how many it counted.\n\n## Checked\n\n- `src/posts-desk.test.js`: 5 cases (periods, words, sector and generation; posts per week with empty weeks and without scheduled posts; sectors with trends without a post; the pace line). `npm test` 124/124, build clean.\n- Looked at in a browser against mocked posts, with a sector chosen and at phone width.\n",
+            "branch": "workbench/posts-desk",
+            "title": "Posts: the pace and the sectors on top, filters for the list"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261201081758-6f7283"
+}

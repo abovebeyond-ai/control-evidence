@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The projection sent only the trends that pass the site's rules, so gentells.com deleted every other card and its address answered 404. This sends, after the listed trends, every trend that had an address and is not listed now, with its state.\n\n## What changes\n\n- `publicTrendIds()`: the trends that had an address (site_shown, cited by a post on the site, legacy approved). Same set as before, now shared.\n- `keptTrendRows(listed)`: each of those that is not listed, with\n  - `quiet`: nobody took it off or rejected it; it is no longer seen often or lately enough. Since: the last day the site listed it;\n  - `off`: taken off by an editor (the take-off reason), rejected (the check's reason), or online before the check started and not approved since (`unchecked`).\n- `listShowcaseInsights({kept: true})` appends them after the list. Each row says `state`, `state_since` and `off_reason`. Without `kept`, every other caller gets the list as before.\n- The projection job sends a quiet trend with everything a listed one has, so its page reads as before. An off one goes with its headline and reason only. **Only listed trends are recorded as shown**, so `since` stays the day it left the list.\n- A folded trend's old address now also forwards when the trend that absorbed it is quiet.\n\n## Order\n\n**Merge after the gentells-site PR** that stores the state. Before that, the site would list quiet and off trends.\n\n## Checked\n\n- `test/kept-addresses.test.mjs`: 6 cases (quiet after the list and back when seen again; taken off with reason; rejected and unchecked; never a trend without an address or a folded one; the projection without a reading for off, and only listed ones shown).\n- `site-trends-by-rule`: the empty-set case now expects the one listed trend to come back as off and unchecked, not to disappear.\n- Full suite 1930/1930, typecheck clean.\n",
+            "branch": "workbench/trend-addresses",
+            "title": "A trend keeps its address on gentells.com once it had one"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261201081739-4d7a58"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "96b9e2dcfd3a1fa76886a37780fc8db234802f8f",
+            "branch": "workbench/letter",
+            "files_sha256": "4379f327d2fca0402f6c7b137159563ea6915a051f7109c63402a403b6fd6607",
+            "message": "A Letter desk in Curate: write Gentells This Week, test it, send it\n\nThe weekly letter moves from Mailchimp to gentells.com, which holds the\nconfirmed list and sends each plan its own version. Curate gets a Letter tab\nto write the edition: subject, preview line, opening, up to eight published\nposts in order, up to three figures, the latest report and Coming soon.\n\nBeside the form the letter shows as each plan gets it, with the parts that\nplan receives named above it, so the editor sees what Explore misses before a\nreader does. Send me a test mails one copy of every version to the editor's\nown address. Send opens only when the latest test covers the letter as it\nstands, and its confirm names how many readers get which version; a letter\nthat is going out shows its delivery counts.\n\nThe rules (what is sent, what blocks a send, how versions read) are in\nletter-desk.js with tests.\n\nLetter desk: try a refused batch again, search every post, confirm the count\n\nA batch the mail service refused stopped the send with no way on: the desk\nnow shows what the service said and a Try again that sends those mails again.\nThe post picker searched only the newest forty; typing now asks the site,\nwhich searches every post by title. A send carries the number of readers the\nconfirm showed, and when the list changed meanwhile the desk shows the new\ncounts and asks again.\n\nLetter desk: a named post older than the newest forty keeps its title\n\nThe desk knew a post's title only from the content list, which holds the\nnewest forty, so an older post in a saved letter showed as its id. The site\nnow returns the letter's own posts (named_posts), and the desk reads their\ntitles, tier and Opportunity from there."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202061732-f9bdc2"
+}

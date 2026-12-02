@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"symfony\\/http-client\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/routing\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.40.0\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/http-kernel\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"}]"
+            },
+            "packages": 4,
+            "plan_sha256": "d184480c70097ef08fd35298a664a8d0d0dae46f4706d47300d005416751415e",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Hoet-design/cabrio-eyewear"
+    },
+    "run": "01M8STW99KM91NH83911QNS4BA"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Only the photos in Impressie opened large. The other parts have photos worth a closer look too (Sarah in the stable, the animals, the walks), and a tap on them did nothing.\n\n## What changes\n\n- Every photo except the opening one opens in the existing lightbox on a click or tap, and with Enter or Space from the keyboard. The parts are Voor wie, Dieren, Impressie, Wandelingen, Begrazing and Sarah.\n- The arrows, the swipe and the counter stay inside the part the photo came from: Sarah's photos page through each other, not through the gallery.\n- A part with a single photo shows no arrows and no counter.\n- In Dieren the animal's name is the caption under the large photo.\n- `Img` takes a `zoom` prop that names the set. It adds the full-size source, `tabindex` and `role=\"button\"`, which the gallery used to set by hand.\n- These photos get the zoom-in cursor and a visible keyboard focus ring. The gallery photos had no focus ring before.\n\n## Checked\n\n- `npm test` (16 passed), `npm run check` (0 errors).\n- Fixture build served with the production CSP, in Chromium at 1440\u00d7900 (light) and 390\u00d7844 (dark). Each of the six sets opens from a click, on the right photo and with the right count. ArrowRight goes to the next photo of the same set. Escape closes and puts focus back on the photo. Enter opens a focused photo. The opening photo is not zoomable. No page errors.\n- With a set reduced to one photo, the arrows and the counter are hidden, and Tab stays on the close button.\n",
+            "branch": "workbench/photo-zoom",
+            "title": "Open every photo but the opening one large on a tap"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261201112356-e722bb"
+}

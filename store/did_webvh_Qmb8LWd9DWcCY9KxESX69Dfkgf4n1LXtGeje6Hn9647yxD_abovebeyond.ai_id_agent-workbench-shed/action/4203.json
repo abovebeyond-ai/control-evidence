@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "42a27bc1e2ad89d8581567de3264546150f9cbec",
+            "branch": "workbench/cohort-implied-span",
+            "files_sha256": "4cca25ba4b8b8b508719c3f5ed3e15374e99da3db6e4166a6a78fcf5349a56f9",
+            "message": "A lifestage settles a generation over the signal's whole age range\n\nThe first version asked each lifestage on its own, so a signal tagged Teens\nand Tweens got Gen Alpha through Tweens. The standard's rule is about the whole\nage range (rules/cohort.json#tagging.lifestageOnly), and Teens with Tweens is 9\nto 17, born 2009 to 2017, across the Gen Z border: no generation. A dry run on\nthe box showed what that meant: of 15,931 signals that would gain Gen Alpha,\nabout 9,500 carried Teens beside Tweens, mostly Minecraft, anime and Douyin\nchallenges where Tweens was added as a broad \"young\".\n\nimpliedGenerations now spans every lifestage on the signal, the status ones\nfrom 18 included (Students alone, born 2001 to 2008, is Gen Z in 2026), and\nleaves out Young Families, whose ages are the parents'."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202061806-65bb98"
+}

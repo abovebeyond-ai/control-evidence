@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend that went quiet used to leave `trend_cards`, and every link to it answered 404: client decks, our own posts that cite it, Ask Gen's earlier answers, what an agent fetched through the API or MCP. Now a trend keeps its address once it had one. Going quiet, or being taken off by an editor, changes whether it is listed, not whether its page exists.\n\n## What changes\n\n- `trend_cards` gets `state` (`listed`, `quiet`, `off`), `state_since` and `off_reason`.\n- **A global scope keeps everything that lists or counts to listed trends:** the trends page, the home page, search, the sitemap, Ask Gen, the API and MCP lists. The four raw `DB::table('trend_cards')` counts (Meter, connect page) filter on `listed` explicitly. Only the lookups by address see every card: `TrendAlias::resolve` (which the API and MCP single-trend tools use) and the trend page.\n- **Quiet:** the page stays as it was, with one line on top: off the list since when, last seen when, and that it goes back on the list when it is seen again.\n- **Off** (taken off or rejected): a small page with the headline and why (\"Taken off Gentells' list on 1 December 2026: it was a news item, not a trend.\"), no reading, `noindex`. A trend not approved since the editors started checking says so.\n- **API and MCP:** a trend carries `listing` (`state`, plus `since` and `note` when not listed). Contract 4.3.0, changelog and fixture updated.\n- **Slugs:** a new card never takes the slug of a quiet one, and a quiet trend that comes back keeps its slug.\n- The two August slug migrations read past the scope (they load cards before the `state` column exists). They have already run in production, so this only matters on a fresh database.\n\n## Order\n\n**Merge this before the gentells-pipeline PR.** A source without `state` counts as listed, so this is safe on its own. If the pipeline goes first, quiet and off trends would arrive as listed.\n\n## Checked\n\n- `TrendKeptTest`: 7 cases (every state kept, only listed ones listed and in the sitemap; quiet page and its line; off page without a reading, noindex; coming back at the same slug; an older source without a state; no slug taken from a quiet card; the API's `listing`).\n- Full suite 776/777. The one failure, `BuildStampTest`, also fails on main in a worktree, where `.git` is a file.\n- Both pages looked at in a browser.\n",
+            "branch": "workbench/trend-addresses",
+            "title": "A trend keeps its address: quiet and taken-off trends answer instead of 404"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201081655-794afd"
+}

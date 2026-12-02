@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #339, which failed CI.\n\nThe Ask Gen line in the menu was a field of its own, 230px wide, with a list under it (questions to start from, the newest conversations, a footer). It had three problems:\n\n- it was too narrow to write a question in;\n- the list was crammed under it;\n- in Safari the list closed before a click on it landed. A click does not focus a button in Safari, so the field lost focus to nothing and the list closed.\n\n## What changes\n\n- The line keeps its look and opens the panel beside the page, as the Gen button on a phone already did. The panel has a large field with the cursor in it, the questions to start from, and now the newest conversations too. `/` does the same.\n- Nothing closes on a lost focus. The panel closes with its close button or Escape.\n- On the Ask Gen page the line puts the cursor in the page's own field.\n- Without JavaScript the line is a link to the Ask Gen page.\n- **New conversation** in the panel's header, once a conversation is open: asking from the old line started a new one, and without this the panel would only ever continue the last.\n- The dropdown and its keyboard handling are gone. `ask.line` now feeds the panel (its URL moved to the panel's `data-line-url`).\n\n## Checked\n\n- `npm run lint` clean (#339 failed CI on an unused `startOver`, which the new button uses). `AskGenTest` 20/20. Full suite 776/777: `BuildStampTest` fails in a worktree on main as well.\n- In a browser (Chromium): clicking the line opens the panel with the cursor in its field, clicking a question to start from asks it, and New conversation appears after it and brings the questions back. WebKit is not installed on the workbench, so the Safari path was not clicked through. Nothing there depends on focus any more.\n",
+            "branch": "workbench/gen-line-open-2",
+            "title": "Ask Gen in the menu opens the panel instead of a list under a narrow field"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261201083928-b4c78b"
+}

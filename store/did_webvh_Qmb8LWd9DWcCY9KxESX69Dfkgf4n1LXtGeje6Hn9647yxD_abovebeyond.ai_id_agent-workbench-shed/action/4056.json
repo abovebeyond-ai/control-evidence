@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The editor shapes every trend before approving it, so the trend page is rebuilt around that work. Shaping one round used to take a rewrite, then \"Put it in the fields\", then Save, then Approve, with the evidence behind a toggle at the bottom of the page.\n\n## What changes\n\n- **Trends opens on the first trend that waits**, as the list orders it, once per visit. \"All trends\" goes to the list.\n- **The text reads as one piece**, in the order gentells.com shows it, one column, typed in directly. A field looks like text until it is pointed at.\n- **Evidence and the rewrite conversation stay in view beside the text** (sticky column; stacked below 1100px):\n  - the evidence in one sentence (\"11 signals bear it out, from 7 sources on 3 platforms, in 4 countries\"), the sightings per week over twelve weeks, the platforms and countries;\n  - what does not hold up yet: fewer than three sources, one source carrying most of it, a tagged generation no signal is about, one spike, quiet, fading;\n  - the signals, each with \"Use in the rewrite\", which adds it to the next request as an example.\n- **A rewrite goes straight into the text**, marked per field, with Undo per rewrite and per field. One-click requests sit above the chat (Shorter, Name who, Name where, Closer to the evidence, Less hype, Sharper for brands).\n- **Approve saves and approves in one move** (\"Save and approve\" while something changed); \"Save without approving\" and \"Undo all\" stay at hand in the same bar, which stays at the bottom of the screen.\n- **Unsaved changes are kept in the browser per trend** and come back on the same saved text, so leaving half-way loses nothing (and Previous/Next no longer ask).\n- **Trends that look like this one** are named above the text with their state (approved, rejected, not checked) and open with a click.\n- **The next trend is read ahead**, so Next is instant.\n- On the list, the sector counts and the rules move below the lists.\n\nUses `GET /insights/:id/evidence-shape` from gentells-pipeline: merge that first.\n\n## Checked\n\n- `src/evidence-shape.test.js` (7 cases: the summary, each warning, twin lines, the main move's label, the signal request, drafts). `npm test` 120/120, build clean.\n- Looked at in a browser against a mocked pipeline: opening on the first trend, a rewrite landing in the text, a signal handed to the conversation, the list.\n",
+            "branch": "workbench/shape-desk",
+            "title": "Trends: a page built for shaping a trend, with its evidence beside it"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261201074801-aeb149"
+}
