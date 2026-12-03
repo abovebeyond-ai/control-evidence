@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Below 1000px the names of the page's parts do not fit in the opening and were hidden (`.top nav{display:none}`), so a visitor on a phone saw no menu until the bar slid in after the opening. In the bar, the ten names ran off the side of a strip that scrolled sideways, with nothing showing there were more.\n\n## Change\n\n- A **Menu** button in the opening below 1000px, and in the bar below 760px. There the bar now shows the name of the farm and Menu instead of the strip; between 760 and 1000px the strip stays, it fits there.\n- The button opens every part of the page over the whole screen: olive like the deep parts of the page, the names in Young Serif, the part you are in underlined in rose as in the bar.\n- A name jumps to that part and closes the menu; so do Sluiten and Esc. The page does not scroll behind it.\n- A native `<dialog>` opened with `showModal()`: focus stays in it, the rest of the page is inert, and focus returns to the button that opened it. `aria-expanded` follows.\n\nDesktop is unchanged: the buttons do not show from 1000px up.\n\n## Checks\n\n`astro check` clean, 13 tests pass, fixture build compiles. In a 390px browser: the button in the opening and in the bar opens the menu, the current part is marked, a jump lands just under the bar (Formules at 73px with the 72px scroll padding) and the page scrolls again afterwards, Esc closes, no console errors; at 1280px both buttons are hidden.\n",
+            "branch": "workbench/phone-menu",
+            "title": "Give phones a menu"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261202131936-fb7b26"
+}

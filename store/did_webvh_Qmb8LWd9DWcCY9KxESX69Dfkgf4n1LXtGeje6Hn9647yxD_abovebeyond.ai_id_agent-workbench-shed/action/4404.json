@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #46\n\nStocklist counts each answered `GET /vehicles/{id}` as a view of the car on the garage's own website, and the garage sees that number next to the car in \"Eigen wagenpark\". The request comes from this site's Netlify function, so Stocklist only leaves crawlers and link previews out when the site passes on its visitor's agent in `X-Visitor-User-Agent` (platform rule R P3-16.21). The car pages did not send it: Stocklist saw `node`, and every render counted, Googlebot, Bingbot and the WhatsApp/Facebook previews of a shared link included. Those cluster right after a car goes online.\n\n## What changes\n\n- `getStockVehicleDetailForVisitor(id, scope, agent)` in `src/lib/stocklist.ts` asks for one car with the visitor's `User-Agent` in `X-Visitor-User-Agent`. A visitor without an agent is sent as an empty one, which Stocklist treats as a machine. Without the header it would judge this server's agent instead.\n- `/aanbod/<slug>/` and `/aanbod/online-voorraad/<slug>/` use it with `Astro.request.headers.get('user-agent')`.\n- Those pages no longer go through the module-level detail cache. It was written for the static build, but on a request-rendered page a warm function instance keeps it between requests: a later visit made no API call, so it was not counted, and it showed the car as it was at the first visit (price, photos, sold). The cached `getStockVehicleDetail` stays for build-time use.\n\n## Checked\n\n- `npm test`: 56 passed, including `test/visitor-agent.test.ts` (header sent, empty agent for none, a new request per visit).\n- `npm run build`: complete.\n- `astro check` reports the same `process` type errors on `src/lib/stocklist.ts` as on `main`; nothing new.\n\nAfter merge, a car page opened by a crawler or a link preview no longer adds to \"op je website\". Views counted before stay as they are.\n",
+            "branch": "workbench/forward-visitor-agent",
+            "title": "Forward the visitor's user agent when a car page asks Stocklist"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261202155125-087c7c"
+}

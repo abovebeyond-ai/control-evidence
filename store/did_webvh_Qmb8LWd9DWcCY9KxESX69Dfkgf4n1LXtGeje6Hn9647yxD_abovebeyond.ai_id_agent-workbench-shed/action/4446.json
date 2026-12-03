@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Dutch site gets Dutch headings throughout, Home gets its approved new copy, and the structured data names the company the way the registers do.\n\n**Home** (#29). Hero, intro, section headings and the closing band follow the client-approved text in NL and EN. Phase names on Home are now the ones on Our approach. The closing band on Home lists four reasons (label and sentence) where the cross-pollination line was. Buttons and navigation stay English.\n\n**Dutch names and headings** (#32, #33). The Dutch site shows the sector names (Wonen, Verlichting, ...), the blog categories and the case labels (De uitdaging, Onze oplossing, Klant, Wat we deden) in Dutch. The footer heading reads Sectoren. The Studio keeps one English name per sector and category, so the Dutch names come from a table by slug that falls back to the Studio name. The page heading \"Cases\" stays.\n\n**Sector pages** (#31). A sector route now renders only its own sector, with the sector name as its H1. Before, every sector page carried all seven sectors (hidden) and the overview's H1, which made it a copy of /cases/ for search engines.\n\n**Structured data** (#30). The organisation adds legalName, vatID, foundingDate, founder, a description and knowsLanguage. sameAs was already live from the Studio. A case shows its year next to Client and Product once the Studio has one, and carries it as dateCreated. The Year field moves from the old-site tab to the case tab. A blog post shows its date when one is set. BreadcrumbList is on every page.\n\n**Sitemap** (#34). Each URL gets a lastmod from the Studio document behind it (prebuild `gen-lastmod`).\n\n**Sector count** (#36). llms.txt, About us and the Home clients line no longer say \"seven sectors\".\n\nChecked: `npm test --workspace web` (65 passed), `astro check` (0 errors), a local build against the production dataset, and screenshots of Home NL/EN (desktop and mobile), a sector page and a case page. No console errors.\n\nAfter merge, in the Studio: the Home title and description set there override the new default title, so update them (NL: \"Productontwikkeling en industrieel ontwerp in Brugge\"). The Moderna note needs its Dutch heading, and the case years and post dates need to be filled in. Deploy the Studio for the moved Year field.\n\nCloses #29\nCloses #30\nCloses #31\nCloses #32\nCloses #33\nCloses #34\nCloses #36\n",
+            "branch": "workbench/nl-copy-structured-data",
+            "title": "Dutch headings, the new Home copy and fuller structured data"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261202163811-d25d6a"
+}

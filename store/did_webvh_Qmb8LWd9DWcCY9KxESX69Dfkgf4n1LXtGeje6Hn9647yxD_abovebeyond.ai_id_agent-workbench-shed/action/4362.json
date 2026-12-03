@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0057f08bb110ad0c9729b22d6e74c65259332ae6",
+            "branch": "workbench/arrival-landing-throttle",
+            "files_sha256": "f35478e713de048d70f05864cb531071fb982bc48354a761ffd4d9e70ed31637",
+            "message": "Keep readers out of arrival landings and count each throttled route on its own\n\nA reader who came in through a link signed for them in Gentells This Week\nhad the read link's path as their arrival landing, subscriber id included.\nArrival now takes route parameters that name a person out of the landing:\n/letters/{slug}/read/{post}/{subscriber} lands as /letters/{slug}/read/{post}.\n\nEvery throttle:N,M on the site counted in one bucket per visitor (account,\nelse IP), so opening five letter links in a minute used up the five tries\nPOST /register allows, and polling /ask/line counted against asking.\nThrottlePerRoute keys the count on the route as well, at the limit written\non it. Named limiters (throttle:agent) are unchanged."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202135932-74a2af"
+}

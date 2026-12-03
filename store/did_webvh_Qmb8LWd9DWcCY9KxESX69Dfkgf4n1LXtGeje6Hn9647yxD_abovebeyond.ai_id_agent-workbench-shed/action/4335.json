@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The public API detail is getting a vehicle's videos (`videos`, each with `url` and `embed_url`; a change in stocklistdealer-eu/platform that is built but not merged yet). This shows them on the vehicle page, under \"Over deze wagen\".\n\n- A YouTube or Vimeo video plays in its player. YouTube comes through youtube-nocookie.com, so no cookie is set before play. Any other web address is a link \"Bekijk de video\", styled like the site's other text links.\n- Only those two player addresses go into an iframe, and only an http or https address is linked, whatever the API sends.\n- The API gives an empty list for a colleague's vehicle, and no field at all until the platform change is live. Both show nothing, so this can merge before or after the platform.\n\nTests: `test/vehicle-video.test.ts` (4), the suite (53) passes. `astro check` adds no errors (19, all already on main), and the build completes.\n\nChecked in a browser against a stand-in API, at 1280 and 390 px wide: a vehicle without the `videos` field and one with an empty list look as before (no block); one with a YouTube video and a plain link shows the player at 16:9 and the underlined link.\n",
+            "branch": "workbench/vehicle-video",
+            "title": "Show the vehicle's video on the detail page"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261202132406-828c5a"
+}

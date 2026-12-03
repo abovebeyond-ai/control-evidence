@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "gentells.com now keeps how members use the site and where accounts came from (gentells-site, *Keep how members use the site and where readers came from*). The accounts list shows it.\n\n## Change\n\n- **Opened, 30 days** (was *Reads, 30 days*): posts, trends and reports a member opened on gentells.com, with the API and assistant reads below as \"N by agents\" when there are any.\n- **Last seen** gets \"N sign-ins in 30 days\" under the date.\n- The opened row of a member gets **Came from**: the campaign tags of the link, the site that sent them and the page they landed on (\"A link tagged linkedin, social, campaign launch; landed on /pricing on 2 Dec 2026.\"), or that it is not known for accounts made before 2 December 2026.\n- Above the members: how many accounts each channel brought since 2 December (campaign source, else the referring site), the biggest first. Team accounts are left out.\n\nUntil the site deploys its side, the fields are missing and the column shows the API reads as before.\n\n## Order\n\nAfter the site's PR.\n\n## Tests\n\n`e2e/accounts.spec.js`: a member with opened items, agent reads, sign-ins and a LinkedIn arrival, the channel line over three accounts, and an account without an arrival. The six account tests pass; lint ratchet at its ceiling, brand ratchet ok, build compiles.\n",
+            "branch": "workbench/usage-and-arrival",
+            "title": "Show what members open on the site and where they came from"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261202130312-a3553a"
+}

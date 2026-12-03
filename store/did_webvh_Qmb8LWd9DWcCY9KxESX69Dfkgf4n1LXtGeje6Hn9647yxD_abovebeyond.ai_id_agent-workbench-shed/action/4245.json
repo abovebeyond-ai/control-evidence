@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`cite-statistics` failed in CI on #530 (tests 7 and 9), which does not touch it. The cause is in the test itself, not in that PR.\n\n## Why it failed\n\nTest 7 records a second Vinted figure (`stat-vinted-gmv-2025`) built from the first one, so it keeps the first figure's `passage` (\"88% of buyers check Vinted before buying new\"). A search for `buyers check` then finds both, and the test read `statistics[0]`.\n\n`statistics()` sorts by `created_at` (to the second), then by id:\n\n- **Same second as test 3:** the cited figure sorts first by id, and the test passes.\n- **A second later (a slower CI runner):** the new figure comes first with 0 citations, and test 7 fails. Test 9 then fails too, because test 7 stopped before its own undo and left that figure behind.\n\n## The change\n\nThe assertion finds the cited figure by its id.\n\n## Checked\n\n- **Before the change:** a one-second wait added at the start of test 7 gave exactly the CI failures (7 and 9).\n- **After the change:** 9 of 9 pass, with and without that wait.\n",
+            "branch": "workbench/flaky-statistic-test",
+            "title": "Test: cite-statistics finds the cited figure by id"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202111450-72216c"
+}

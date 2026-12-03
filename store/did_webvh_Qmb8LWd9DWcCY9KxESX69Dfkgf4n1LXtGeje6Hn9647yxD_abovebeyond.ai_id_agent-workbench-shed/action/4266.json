@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "95853e94038be6bce1d82da4257ca0fc53c75b8a",
+            "branch": "workbench/dependency-audit-december",
+            "files_sha256": "d73c08516824b92e010a32a1a0ef3f3733ab6358c72d7cce413897bf25dc0fe1",
+            "message": "Patch the packages that fail the dependency audit in December\n\nEvery pull request failed the dependency audit on advisories published\nafter #285 was prepared: laravel/framework (task output injection, fixed\nin 13.40), league/csv (9.28.1), phpseclib (3.0.58), symfony/http-kernel,\nsymfony/mailer and symfony/routing (8.1.12), and in npm cross-spawn\n(critical), ws (high) and minimatch.\n\nOnly these packages and what they require move, each within its own line:\nlaravel/framework 13.30.1 to 13.40.0 with laravel/prompts 0.3.28, Symfony\nstays on 8.1, league/csv on 9.28. The npm fixes come from npm audit fix on\nthe lockfile alone."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261202121814-182165"
+}

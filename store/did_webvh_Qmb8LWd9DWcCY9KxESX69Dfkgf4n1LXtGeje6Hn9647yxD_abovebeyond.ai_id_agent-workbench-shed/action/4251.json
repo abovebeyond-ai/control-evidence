@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On 1 December one Claude login answered \"Claude Code can't use your Claude subscription, usually because a payment is past due \u00b7 Pay or renew at \u2026\". The failover was never triggered:\n\n- The words matched none of `AUTH_REFUSAL`, so the answer counted as an ordinary LLM error and not as a refused login.\n- The account was not marked down, and the call was not passed to the other account.\n- Every web-browse source in that collect failed on it: about 55 sources now listed as broken in Needs a look.\n\n## The change\n\n`AUTH_REFUSAL` also knows this wording (`can't use your Claude subscription`, `payment is past due`, `pay or renew`). A subscription with a payment past due is now handled the same way as an expired login:\n\n- that account sits out and the other answers the same call;\n- the engine halts only when every account is refused;\n- the refused account is retried on its own until it answers again.\n\n## Checked\n\n- `auth-refusal` has the new wording among the refusals.\n- `one-dead-login` has a new case: a2's payment is past due, a1 answers the call, and a2 is down with that reason while the engine keeps running.\n- Both new assertions fail without the change.\n- Full suite: 1953 of 1953 pass.\n",
+            "branch": "workbench/account-failover",
+            "title": "Models: a payment past due fails over to the other account"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202114341-83cff1"
+}

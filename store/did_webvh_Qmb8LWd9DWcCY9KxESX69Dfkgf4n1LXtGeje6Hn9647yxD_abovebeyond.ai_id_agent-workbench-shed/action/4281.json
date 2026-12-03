@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A source that was approved, dismissed or muted stayed on screen until the whole source list had been fetched again, so a click looked as if it had not taken.\n\n## The change\n\n- `useUpdateSource` and `useDeleteSource` change the cached list as soon as they are called. The reload still follows and has the last word. A save that fails puts the list back as it was, and says why.\n- Approve all changes the list once, when the last source is saved. Until then its progress line counts them as before.\n- Once a row leaves its list it unmounts, and the `mutate` callbacks would no longer run: no \"Approved \u2026\", and no \"Approve failed \u2026\". So the message comes from the promise of `mutateAsync`. This covers Approve, Dismiss, the decision on a cited publisher, Mute or Switch on, a change on a source's row, Delete, and Approve all.\n\n## Checked\n\n`e2e/approve-at-once.spec.js` runs with a save that takes 1.5 s and a reload that takes 4 s:\n\n- **Approved:** the source has left Needs a look within half a second, and \"Approved Zine Weekly\" follows.\n- **Refused:** the error is shown, and the source is back in the list.\n- **Muted:** a failing source leaves Needs a look within half a second, and \"Muted Retail Gazette \u2026\" follows.\n- **On main:** the first and third fail.\n\nAlso passing: lint ratchet (at its ceiling), brand ratchet, build, and Playwright 124 of 124, including `sources-approve-all`.\n",
+            "branch": "workbench/approve-at-once",
+            "title": "Sources: approve, dismiss and mute show at once"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261202122944-cc3c63"
+}

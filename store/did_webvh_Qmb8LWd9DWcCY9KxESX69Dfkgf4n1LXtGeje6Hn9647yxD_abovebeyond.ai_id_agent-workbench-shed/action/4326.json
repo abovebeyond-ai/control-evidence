@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a7492bf6e84ef2e1db4749555a116b7595eccbdc",
+            "branch": "workbench/favicon-for-search",
+            "files_sha256": "b6a26577912f1b5ffdff4e0621955bcb5ee62822b9a375d2509341319de62c7b",
+            "message": "Give search engines an icon they take\n\nThe site had one icon, an SVG, and /favicon.ico was a 404. Google shows a favicon from a\nsquare icon in a multiple of 48px that it can crawl, and falls back on /favicon.ico. Add\n/favicon.ico (48px), 96 and 192px PNGs and an apple-touch-icon, drawn from the same mark (olive\nsquare, rose R in Young Serif), and name them in the head next to the SVG."
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261202132000-410a24"
+}

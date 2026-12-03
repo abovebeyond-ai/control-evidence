@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A failure that is ours (a limit, a refused login) is not counted against the source that was being read. On 1 December the rule missed one: a login answered \"Claude Code can't use your Claude subscription, usually because a payment is past due\". Its words matched none of the signatures, so every web-browse source in that collect had a failure counted against it, and about 55 sources stood under Needs a look for an account problem.\n\n## The change\n\n- `isOurFault` moves from `collect.mjs` to `source-state.mjs` and is exported. The test imported a copy of the pattern, because `collect.mjs` runs a pipeline at import time; it now tests the rule the collector uses.\n- Ours now also:\n  - `can't use your Claude subscription`;\n  - `payment is past due`;\n  - any error starting with `LLM auth failure`, which `models.mjs` raises for every refused login whatever its wording.\n- `HTTP 401` and `HTTP 403` stay the source's: there, a site said no.\n\n## Checked\n\n- `source-health`: 8 of 8, including both wordings as ours, with the existing 401/403/404 cases still the source's.\n- Full suite: 1954 of 1954 pass.\n",
+            "branch": "workbench/outage-not-source",
+            "title": "Collect: a refused login is not counted against the source"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202122927-5e3504"
+}

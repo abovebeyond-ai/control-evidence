@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "73d37855dcb2ff3c9d6f9602a4d8d9fce3d29ea5",
+            "branch": "workbench/livewire-photo-order",
+            "files_sha256": "6677662165abd0e8297c49c995a6d63e84dc8a6213a8b37aa2e42e4ca1d31b0f",
+            "message": "Put the first photos in file-name order on the Livewire sheet too\n\nOn the Livewire sheet, everyone's sheet since 15 September, the uploader\nnever asked for the file-name order of a vehicle's first photos: only the\nclassic sheet called reset_image_order when its uploader was done. The\nphotos stayed in the order they arrived, which follows the file dialog. An\nOpel Astra on the biddings came in as IMG_1325 to 1337, then 1315 to 1324,\nand was put in order by hand.\n\nThe gallery now says how many own photos the vehicle had when it was drawn\n(data-own-photos), the island carries the reset address, and the Livewire\nuploader asks for the order once its run is done when the vehicle had none\nbefore. R S1-6.3."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261202121119-daf881"
+}

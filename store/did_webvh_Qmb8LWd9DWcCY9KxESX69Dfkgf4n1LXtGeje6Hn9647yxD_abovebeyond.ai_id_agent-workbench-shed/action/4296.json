@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fb52d88480e65fb7df7693a8c30927c029199cd1",
+            "branch": "workbench/letter-draft-preview",
+            "files_sha256": "5976f6e7afb149f2beed8cf8547357bb55d271a0822ecdfa4893cbc3f68f53a4",
+            "message": "Carry the preview of a letter being written to the site\n\nPOST /site/letters/preview passes the plan, subject, preheader, intro and blocks to the\nsite's /internal/letters-preview, signed, and answers its page. Nothing that names a saved\nletter or a person travels with it."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202124859-919891"
+}

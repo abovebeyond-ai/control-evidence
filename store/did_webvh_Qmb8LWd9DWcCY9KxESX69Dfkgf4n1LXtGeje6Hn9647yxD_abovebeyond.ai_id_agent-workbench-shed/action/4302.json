@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fe12ed109ed27924451c03eb1195a1f29eaacbd5",
+            "branch": "workbench/letter-draft-preview",
+            "files_sha256": "43955f57174333162d2208d9f3148628f98ca94f35e66aa17bad267133865b86",
+            "message": "Preview the letter as it stands in the editor, saved or not\n\nThe preview drew the saved letter, so a new letter showed nothing until it was saved and an\nedit only after saving again. It now sends the letter as it stands, half a second after the\nlast change, and the site draws it as the mail. A letter that went out is still drawn as the\nsite keeps it."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202124914-a3cde7"
+}

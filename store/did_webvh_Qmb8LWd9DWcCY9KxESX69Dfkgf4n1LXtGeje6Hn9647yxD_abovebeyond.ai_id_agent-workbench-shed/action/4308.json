@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "963142726af00f2260f9d2124df6e558800e45d9",
+            "branch": "workbench/usage-and-arrival",
+            "files_sha256": "ff767f910e6fd53ccaad262373a9c26068c958c2a4f8e09180695fce2ab4d3ae",
+            "message": "Keep how members use the site and where readers came from\n\nThe site kept an account's last visit and nothing else of its use on gentells.com, and\nnothing of where a subscriber or a new account came from. So whether a plan is used, and\nwhich channel (a Mailchimp campaign, LinkedIn) brings readers, could not be answered.\n\n- site_visits: a sign-in, and a post, trend or report opened or downloaded by a signed-in\n  member, with the plan and whether they got the whole of it. Its own table: every row of\n  api_reads counts against the plan's daily reads. The same item within half an hour is\n  one visit.\n- arrival: the first visit of a browser, kept in its session (no cookie of its own): the\n  utm_source, utm_medium and utm_campaign of the link, the referring host (host only) and\n  the landing path. Written on a new newsletter subscription and a new account.\n- gentells:usage-prune (daily): API reads and site visits older than twelve months go, as\n  the privacy policy says. API reads were kept for ever until now.\n- The Observatory's accounts carry sign-ins and items opened in 30 days, and the arrival.\n- The privacy policy says what is kept and why."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202130222-ad1145"
+}

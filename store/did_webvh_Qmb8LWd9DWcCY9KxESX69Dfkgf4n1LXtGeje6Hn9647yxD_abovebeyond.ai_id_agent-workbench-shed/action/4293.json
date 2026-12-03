@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio's preview of Gentells This Week drew the saved letter: a new letter showed \"The preview shows once the letter is saved\" until it was saved, and every edit showed only after saving again. This adds a route that draws the letter as it stands in the editor.\n\n## Change\n\n- `POST /internal/letters-preview` (signed by the pipeline, like the other letter routes): the subject, preheader, opening, blocks and one plan in, the mail as that plan gets it out. It is drawn by `LetterView::html`, the same view as the mail that goes out and the existing preview, from a `Letter` kept in memory. Nothing is saved.\n- A block that is not finished yet (a text without words, a figure without a value, an image without an https address) is left out, so the preview keeps following the editor while they type. Saving still refuses that block with the reason (`Blocks::errors`). Lengths are cut to what saving allows.\n- The route is let past the pre-launch cover and the CSRF check, like the other letter routes.\n\nThe existing `GET /internal/letters/{letter}/preview` stays: the Studio still uses it for a letter that went out.\n\n## Order\n\nMerge this first, then pipeline (relay) and Studio.\n\n## Tests\n\n`LettersTest::test_the_preview_draws_the_letter_as_it_stands_in_the_editor_without_saving_it`: a letter never saved draws per plan (no figures for Explore, with its offer line; figures and Opportunity for Decode), the empty text block is left out, nothing is stored, an empty subject and a malformed block list still draw, and an unsigned call is refused. Full suite 791 of 793; `BuildStampTest` fails in a git worktree only and the pre-launch test passes with the route added.\n",
+            "branch": "workbench/letter-draft-preview",
+            "title": "Draw the letter as it stands in the editor, without saving it"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202124838-621db4"
+}

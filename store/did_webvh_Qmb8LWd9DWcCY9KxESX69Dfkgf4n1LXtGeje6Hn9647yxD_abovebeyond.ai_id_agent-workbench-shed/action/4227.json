@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The trend page read flat, and the evidence panel on the right was hard to follow while scrolling.\n\n## The text\n\n- The four parts of the trend's text sit on a white sheet with a border, each part ruled off from the next. Before, they were words on the page's paper.\n- Field labels are in ink instead of pencil.\n- The state (\"Waiting for approval. Not on gentells.com: \u2026\") is a strip on a light ground, its first sentence in bold, instead of a line of body text.\n\n## The evidence panel\n\n- Each signal is its own card (paper ground, border) instead of text separated by a hairline.\n- The group's heading (On the site, Not judged yet, Does not belong, with its count) is sticky at the top of the panel while its signals scroll under it, so a scrolled list always says which group is in view. It is opt-in (`sticky` on `TrendSignals`), so the list under a trend on the Site page is unchanged.\n- A fade at the bottom edge shows that more follows. It sits over the content, since the cards have a ground of their own, and lies over empty space at the end of the list.\n- The evidence takes three fifths of the column and the rewrite two fifths (the rewrite at least 240px), since the evidence is what is read and the rewrite starts empty.\n- The rewrite conversation gets a shade at its edges when it scrolls.\n\n## Checked\n\n- `npm test` 134/134, `vite build` passes.\n- Rendered against a mocked pipeline at 1440x900, at the top and with the evidence scrolled: the heading covers the scrolled cards cleanly and the bottom fade shows.\n",
+            "branch": "workbench/shape-depth",
+            "title": "Trend page: the text on a sheet, and an evidence panel that shows what scrolls"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202092211-1b96c7"
+}

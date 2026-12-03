@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7226de73928cf6e369e44514b3919fd0bb88fd10",
+            "branch": "workbench/color-rounding-2",
+            "files_sha256": "9da3f06985fb1e321ae3815f2388cd99f8b3c34af504232c1cbe9057babacbd6",
+            "message": "Colour a level by the same average that decides whether it is achieved\n\nThe colour rounded the average to whole percents before placing it in a\nband, while \"achieved\" took the average as it is. A level at 109 out of 220\n(49.55 percent) was green and read \"50%\", yet did not count as achieved, so\nthe progress bar of a course said 44 percent where its colours showed 56.\n\nThe colour now judges the average as it is (only the float noise of a sum\ntaken off), as \"achieved\" does, and the number next to a colour is cut to a\nwhole percent instead of rounded, so it never reads 50 on orange. Presence\nis cut the same way. Rule S4-4.10."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261202123005-f8a6ea"
+}

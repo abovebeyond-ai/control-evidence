@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "09a3062f45b70defdbad0ff65754e2b9f864d11c",
+            "branch": "workbench/forward-visitor-agent",
+            "files_sha256": "37ff42741123ad4cc89940b1b8ab3b219fde120acc5a81858ddbc5a759b9d93e",
+            "message": "Forward the visitor's user agent when a car page asks Stocklist\n\nStocklist counts every answered vehicle detail request as a view on the\ngarage's own website, and leaves crawlers and link previews out only when\nthe site passes its visitor's agent in X-Visitor-User-Agent. The car pages\ndid not, so every render counted, bots included.\n\nThe pages also no longer go through the build-time detail cache: a warm\nfunction kept it between requests, so later visits were neither counted\nnor shown the current car.\n\nCloses #46"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261202155125-087c7c"
+}

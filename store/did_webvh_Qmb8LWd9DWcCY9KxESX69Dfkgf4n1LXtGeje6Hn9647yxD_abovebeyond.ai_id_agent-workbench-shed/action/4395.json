@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: question  Priority: P3\nSummary: The office asks whether the view count next to a car in \"Eigen wagenpark\" is right, and whether three views can be told apart as three different visitors (IP addresses). It matters because garages read the number as customer interest.\n\nSource: Portal mail:75.\n\n## What was asked\n\nA garage entered a car in the morning and it showed views on its own website almost at once (the tooltip read \"3 op je website, 0 op het platform\"). Two questions:\n\n1. Do these figures add up?\n2. Can we see whether three views came from three different visitors (different IP addresses)?\n\n## The answer, from the code\n\n**What is counted.** `RecordVehicleView` adds one to a daily total per car and per side (`vehicle_views`, R P3-16.17). \"Op je website\" is the widget (`embed`) plus a garage's own site on the public API (`site`, R P3-16.21). A view is one successful `GET` of the car's detail, on that route, by something whose user agent is not a known crawler.\n\n**Different visitors: no, by design.** No IP, cookie or fingerprint is stored for a visitor (R P3-16.9, R P3-16.18): these are our clients' customers. The table holds a count per day, so it cannot be answered afterwards either. On the `site` side an IP would not help anyway: the caller is the site's web server, not the visitor.\n\n**Do the figures add up: they count requests, and for this garage the crawler filter does not work.** On the `site` side the crawler check only works when the site forwards its visitor's agent in `X-Visitor-User-Agent` (R P3-16.21). The StockCars site does not send it, so Stocklist judges the Netlify function's own agent (`node`), which is never a crawler. Every render of a car page counts: the garage checking its own new car, Google and Bing following the sitemap, and the link previews of WhatsApp, Facebook and the like when the link is shared. A few views right after a car goes online are typical for exactly those. The fix belongs in the site and is tracked in stocklistdealer-eu/stockcars-website.\n\nNothing to change on the platform for this question.\n",
+            "labels": [
+                "mail",
+                "question",
+                "priority:P3"
+            ],
+            "title": "Do the view counts on own stock add up, and can a view be traced to a distinct visitor?"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261202154949-e70638"
+}

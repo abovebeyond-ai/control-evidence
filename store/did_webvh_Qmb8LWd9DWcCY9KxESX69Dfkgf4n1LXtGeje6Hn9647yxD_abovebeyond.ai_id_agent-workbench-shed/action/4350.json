@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bc413f78b8f46af240b6a37933c23c1c4bf7d7df",
+            "branch": "workbench/letter-utm",
+            "files_sha256": "2af48ff76d48f474e14c381a7e6e03f8def3cf1b952232e84091a710e6f18e2c",
+            "message": "Tag links in Gentells This Week so readers who come in through it count as the letter\n\nMail clients send no referrer, so a reader who arrived through a link in the\nletter was counted as \"direct\". Every link that leads to gentells.com now\ncarries utm_source=gentells-this-week, utm_medium=email and\nutm_campaign=<letter slug>, which App\\Usage\\Arrival keeps on the first request.\n\nOn the links signed per reader (letters.read, letters.view) the tags are\npassed to URL::signedRoute, so they are part of the signature and a changed\ntag is refused. The unsubscribe link carries no tags. Links elsewhere, and\ntags an editor already put on a link, are left as they are.\n\nPortal: Links in Gentells This Week now show which letter brought a new reader or account."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202134743-2faf9f"
+}

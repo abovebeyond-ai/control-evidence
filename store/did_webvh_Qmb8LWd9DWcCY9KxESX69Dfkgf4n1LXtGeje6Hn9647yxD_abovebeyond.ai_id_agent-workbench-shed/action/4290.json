@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "963142726af00f2260f9d2124df6e558800e45d9",
+            "branch": "workbench/letter-draft-preview",
+            "files_sha256": "85bd1f92aa09739cff3f6b65c30f230a62b798392f24356285b6abfa167e00a1",
+            "message": "Draw the letter as it stands in the editor, without saving it\n\nPOST /internal/letters-preview takes the letter's fields and one plan and answers the mail as\nthat plan gets it, drawn by the same LetterView as the mail that goes out, from a Letter kept\nin memory only. A block that is not finished yet is left out rather than refusing the preview;\nsaving still refuses it with the reason."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202124838-621db4"
+}

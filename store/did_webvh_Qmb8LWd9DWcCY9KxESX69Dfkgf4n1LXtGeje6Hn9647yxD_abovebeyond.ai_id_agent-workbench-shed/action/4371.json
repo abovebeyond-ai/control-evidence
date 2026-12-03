@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A letter can name a trend, in the same way it names a post. The blocks so far followed the old fixed letter (posts, figures, a report, what is coming), which had no trend in it.\n\n## The block\n\n`trend {slug}`:\n\n- **In the mail:** a small \"Trend\" label, then the headline in the post's italic serif, the summary, and one line on how long and how often we have seen it (`TrendCard::recordLine()`, the record that is free on every plan). Then \"Read the trend\". It stands on the paper, like a post. There is no picture, because a trend has none.\n- **For whom:** every plan. A trend is not a part of the letter (`LetterPart`), so there is no offer line for it. The reading is free on gentells.com, and the trend page opens its sources per plan, as it does for any visitor.\n- **The link:** `/trends/{slug}` with the letter's campaign tags (#348: `utm_source=gentells-this-week`, `utm_medium=email`, `utm_campaign=<letter>`). The page is public, so the link is not signed, unlike a premium post's `letters.read`.\n- **Rules:**\n  - only a trend on the list (the `listed` scope);\n  - at most five per letter (`Blocks::MAX_TRENDS`), and none twice.\n  - A trend taken off the list after the letter was written is left out without a word, as a post taken down is.\n- **Plain-text version:** headline, summary, the record line and the link.\n\n## For the Studio\n\n`/internal/letters-content` gives `trends` as well: the trends on the list, latest seen first, with headline, summary, `last_seen` and the record line. `?q=` searches them by headline, as it searches posts by title. A letter's `named_trends` keep a chosen trend's headline in the picker.\n\nThe pipeline relay passes blocks and `?q=` through unchanged, so nothing changes there. The Studio side follows in its own PR.\n\n## Checked\n\n`LettersTest`: 18 of 18.\n\n- **New test, a trend for every plan:**\n  - the picker's order and search;\n  - `named_trends`;\n  - Explore and Decode both get headline, summary, record line and \"Read the trend\";\n  - every trend link carries the tags and no signature;\n  - the plain-text version has the same;\n  - a trend taken off the list drops out.\n- **The block checks** also cover a trend: none named, one not on the list, one twice, more than five.\n\nElsewhere:\n\n- **Pint** passes.\n- **Full suite:** 802 of 803 pass. `BuildStampTest` fails in any worktree on a branch, main included.\n- **The mail:** an Explore version with a post and a trend was rendered and checked.\n",
+            "branch": "workbench/letter-trend-block",
+            "title": "Letters: a trend block"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202141812-2f66c9"
+}

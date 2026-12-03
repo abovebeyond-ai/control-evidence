@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The reading address only read newsletters it received directly. A newsletter someone on the team got in their own inbox and forwarded there came from them, not from the publisher, so the pipeline treated it as a person writing and passed it on to the team. Nothing was read.\n\n## What changes\n\n- **A forward from a trusted sender is read as the original.** The forward's own header (\"From: Vogue Business <newsletters@mail.voguebusiness.com>\", \"Van:\", \"De :\", \"Von:\") names the publisher. The mail is then read as that publisher's edition: same source, subject without the `Fwd:`, the original date when the header gives one, and the body from the header on. What the forwarder wrote above it, and the links in their signature, are not read as stories.\n- **Trusted forwarders:** the team's domains (`gentells.com`, `trendwolves.com`) by default, or the addresses and domains in `NEWSLETTER_FORWARDERS` (comma separated). A forward from anyone else could name any publisher, so it still goes to a person.\n- **A forward without a recognisable header** still goes to a person, as before.\n- **The forwarder is not stored.** A signal's meta says `forwarded: true`; the sender it keeps is the publisher's address.\n- Recognised: Gmail (\"Forwarded message\", \"Doorgestuurd bericht\"), Outlook (From/Sent/To/Subject and the Dutch, French and German equivalents) and Apple Mail (\"Begin forwarded message\"), in HTML or plain text.\n\n## On the box\n\nNothing to run. To let someone forward from a personal mailbox, add it to `NEWSLETTER_FORWARDERS` in the pipeline's env, together with the team domains, e.g. `gentells.com,trendwolves.com,someone@gmail.com`.\n\nA forward that reached the reading address before this change went to the newsletter mail list and was not read. Forward it again after the merge.\n\n## Tests\n\n- `test/newsletter.test.mjs`: a Gmail forward from the team is read as Vogue Business (two stories, original date, forwarder's link left out, forwarder not stored); an Outlook forward in Dutch and an Apple Mail forward in plain text; a forward from an untrusted mailbox and a team forward without a header go to a person.\n- Full suite 1952/1952, `tsc` clean.\n",
+            "branch": "workbench/newsletter-forward",
+            "title": "Newsletters: a forward from the team is read as the newsletter it carries"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202091847-38f38f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every pull request fails the dependency audit job (`composer audit --locked`, `npm audit --audit-level=high`) on advisories published after #285 was prepared. This is lockfiles only.\n\n## Composer\n\nEight packages, each within its own line:\n\n| Package | From | To | Advisory |\n|---|---|---|---|\n| laravel/framework | 13.30.1 | 13.40.0 | task output injection in the Concurrency process driver |\n| laravel/prompts | 0.3.22 | 0.3.28 | required by laravel/framework 13.40 |\n| league/csv | 9.28.0 | 9.28.1 | CharsetConverter denial of service |\n| phpseclib/phpseclib | 3.0.57 | 3.0.59 | unbounded PBKDF iteration count |\n| symfony/http-kernel | 8.1.11 | 8.1.13 | inline fragments and forwarded headers |\n| symfony/http-foundation | 8.1.11 | 8.1.13 | required by http-kernel 8.1.12 |\n| symfony/mailer | 8.1.2 | 8.1.12 | Symfony advisory of 25 November |\n| symfony/routing | 8.1.11 | 8.1.12 | Symfony advisory of 25 November |\n\nSymfony stays on 8.1: a plain update would have moved 60 packages, Symfony to 8.2 and brick/math to 1.0.\n\n## npm\n\n`npm audit fix --package-lock-only`: cross-spawn (critical), ws (high), minimatch (moderate). No major versions.\n\n## Checks\n\n`composer audit --locked` and `npm audit`: nothing found. Full suite 1445 passed; `BuildStampTest` fails in a git worktree only (it reads `.git` as a folder). phpstan clean, `vite build` compiles.\n\nAfter this merges, #286 is behind main and is proposed again on the new main.\n",
+            "branch": "workbench/dependency-audit-december",
+            "title": "Patch the packages that fail the dependency audit in December"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261202121814-182165"
+}

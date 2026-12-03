@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Curate tab and the desk say \"Newsletter\" instead of \"Letter\". The composer also shows how the subject and the preview line will sit in an inbox.\n\n## Newsletter\n\nThe tab is called Newsletter in both tab rows, in Studio and in Site. Every word the editor reads on the desk says newsletter as well:\n\n- the list and its buttons;\n- the composer headings;\n- the send box;\n- the checks that block a save or a send.\n\nCode names (`LetterDesk`, `letter-desk.js`, the `?letter=` address, the site routes) stay as they are.\n\n## In an inbox\n\nAbove Subject, a row shows the newsletter as a mail client lists it, and it fills in as the editor types:\n\n- the sender the site sends as (Gentells This Week);\n- the subject in bold;\n- after it, the preview line.\n\nThe mail carries the preview line as hidden text at the top (`letters/mail.blade.php`). Without a preview line, a client shows the first text of the mail, which is the opening, so the row shows that instead, and the field's hint says so.\n\nThe layout follows the screen:\n\n- **Wide screen:** one line, cut where a desktop inbox cuts it.\n- **Below 640 px:** three lines, as a phone mail app shows it (sender and time, subject, then two lines of preview).\n\n## Checked\n\n- `npm test`: 136 pass. The two checks that name the newsletter have their tests updated.\n- `npm run build` passes.\n- Seen in a browser at 1440 and 390 px, with mocked site answers: an empty draft, a draft without a preview line (the opening shows), and one with both.\n",
+            "branch": "workbench/newsletter-tab",
+            "title": "Newsletter: the tab says newsletter, and the composer shows the inbox row"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202133740-dc132e"
+}

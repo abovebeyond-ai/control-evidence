@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A level could be green and yet not achieved. The colour rounded the average to whole percents before placing it in a band; \"achieved\" took the average as it is. A pupil at 109 out of 220 on a French level (49.55 percent) saw it green with \"50%\", while the progress bar of the course did not count it: 44 percent achieved where the colours showed 56. At the school's request the colour now follows \"achieved\".\n\n## Change\n\n- `App\\Support\\Reporting\\Percent`: `forJudgement()` takes the average as it is, with only the float noise of a sum taken off (nine decimals); `shown()` gives the whole percent next to a colour, cut instead of rounded.\n- `ScoringService::calculateScaleForScore` and `StudentProgressService::isAttainmentLevelAchieved` both judge through `forJudgement()`, so a green level is an achieved one and an orange level is not. 49.55 percent is orange.\n- Every average and presence percentage next to a colour is cut: the progress report, the report preparation, the deliberation screen and its export, the score popups, the term report sheet and its print. `resources/js/percent.js` is the same rule for the Vue components. 49.55 reads 49%, and 69.6 percent present no longer reads \"70% aanwezig\" on grey.\n- The value scale (R S4-4.2) still rounds to three decimals: an average of values does not come that close to a boundary in practice.\n- R S4-4.10 in the rule book; the class comment of `ColourScalesTest` says what changed.\n\nVisible effect: levels between 49.5 and 50 percent turn from green to orange (they were already not achieved), levels just above 35 percent turn from red to orange, and shown percentages can read one lower than before (52.9 reads 52).\n\n## Tests\n\n- `ColourScalesTest::the_score_is_judged_as_it_is`: 109/220 orange, 110/220 green, 0.354 orange, float noise under one half green.\n- `WhenALevelIsAchievedTest::a_level_is_green_exactly_when_it_is_achieved`: 105 to 115 out of 220, green exactly when achieved; 109/220 not achieved, orange, shown 49.\n- `PercentTest`: cut not rounded, no float cut of whole percents (0.29 is 29), null stays null.\n\nBoth new feature tests fail on main. Full suite: 1448 passed; `BuildStampTest` fails in a git worktree only (it reads `.git` as a folder). phpstan clean, pint clean, `vite build` compiles.\n",
+            "branch": "workbench/color-rounding-2",
+            "title": "Colour a level by the same average that decides whether it is achieved"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261202123005-f8a6ea"
+}

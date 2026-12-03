@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: The organisation's structured data gains its legal name, company number, founder and founding year; cases carry their year and image, blog posts their date and image. Those are the facts AI answers and search results need to name Cides correctly.\n\nLive today: ProfessionalService with name, address, phone, email and sameAs (LinkedIn, Facebook, Instagram, read from the Studio). The three profile links asked for are already in the Studio and on the page, so sameAs needs no change.\n\nMissing:\n- Organization: legal name, VAT/company number, founder, founding date (2000), description.\n- Case: image, and the year once it is filled in (the `year` field exists in the Studio but the site neither reads nor shows it). Show the year on the case page when it is set.\n- Blog post: date and image.\n\nSource: Portal mail:76.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Structured data: legal name, number, founder; year and image per case, date and image per post"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261202163150-3045f2"
+}

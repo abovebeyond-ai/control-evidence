@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Each sector page gets the sector name as its H1 instead of \"Cases\". Today every sector page carries the overview's heading and all sectors' text, so search engines see seven copies of /cases/.\n\nSector routes (/cases/<sector>/) should show only their own sector, with its name as the H1 (in the page language once sector names are translated, see the sector-names issue).\n\nSource: Portal mail:76.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Sector pages: the sector name as H1, only that sector's content"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261202163153-9989b1"
+}

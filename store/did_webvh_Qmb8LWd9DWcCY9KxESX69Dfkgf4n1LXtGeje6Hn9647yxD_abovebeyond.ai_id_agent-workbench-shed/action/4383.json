@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Ask Gen panel beside a page and the full Ask Gen page were a one-way street. \"Open full\" left the page you were reading, and nothing led back to it. A conversation listed in the panel also went to the full page, which was the only place to delete one.\n\n## In the panel\n\n- **A conversation opens in the panel.** Its questions and answers are shown there, and the field takes a follow-up. A click with Cmd, Ctrl or Shift still opens it in full, in a new tab.\n- **Every conversation in the list has Delete.** It asks once (\"Delete this conversation?\", with Delete and Keep) and then removes the conversation. If the conversation being deleted is the one open in the panel, the panel starts over.\n- `GET /ask/{id}` answers with JSON when asked for it (`id`, `title`, `url`, `messages`), using the same messages and the same sanitised HTML as the page. `/ask/line` gives each conversation's `id`.\n\n## Back from the full page\n\n- **\"Side view\"** sits beside \"Your conversations\" on a wide screen, and beside \"New\" on a phone.\n- **Where it goes:** \"Open full\" keeps the page it left from in `sessionStorage`. \"Side view\" goes back there with `?gen=<conversation>`, and the panel opens on that conversation. A conversation started on the full page goes too, because the link is built at the click.\n- **The address:** the parameter is taken off the address, so a reload does not open the panel again.\n- **Without that stored page,** for example in a new tab or in private mode, \"Side view\" goes to the home page.\n- **The note under the list** now says how to rename or delete: \"Open one to rename or delete it.\"\n\n## Checked\n\n- **New test:** `test_the_panel_opens_a_conversation_as_data_and_the_page_leads_back_to_it`. It covers:\n  - the conversation as data, for its owner only;\n  - the ids in `/ask/line`;\n  - the \"Side view\" link on the page.\n- **`AskGenTest`:** 23 of 23.\n- **Full suite:** 802 of 803. `BuildStampTest` fails in any worktree on a branch.\n- **Pint, ESLint, `bin/lint-tailwind` and the build** pass.\n- **In a browser, at 1440 and 390 px,** against a local server with a Decode member and two conversations:\n  - opened the panel on /trends;\n  - deleted one conversation from the panel, and on the phone chose Keep;\n  - opened the other in the panel;\n  - went to \"Open full\", then \"Side view\", and landed back on /trends with the panel open on that conversation.\n",
+            "branch": "workbench/ask-gen-side-view",
+            "title": "Ask Gen: a way back to the side view, and delete from the panel"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261202141901-844f88"
+}

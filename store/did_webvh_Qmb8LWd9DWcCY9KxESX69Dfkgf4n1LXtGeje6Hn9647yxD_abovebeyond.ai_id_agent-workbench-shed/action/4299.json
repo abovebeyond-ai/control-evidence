@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Carries the Studio's preview of a letter being written to the site (gentells-site, `POST /internal/letters-preview`), so the preview follows the editor instead of showing the saved letter.\n\n## Change\n\n`POST /site/letters/preview`, editors and admins only like the rest of `/site/letters`: it takes `{plan, subject, preheader, intro, blocks}`, checks the plan, signs the request and answers the site's page as HTML (`no-store`). Only what the letter is made of travels: no slug and no `by`, so the route cannot save, test or send anything.\n\nThe page answer of both previews now goes through one helper.\n\n## Order\n\nAfter the site's PR; before the Studio's.\n\n## Tests\n\n`letter-relay.test.mjs`: the body sent is exactly the letter's fields and the plan, signed over that body, answered as HTML; an unknown plan is 400 and a writer is 403. Full suite 1955 passed, typecheck clean.\n",
+            "branch": "workbench/letter-draft-preview",
+            "title": "Carry the preview of a letter being written to the site"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261202124859-919891"
+}

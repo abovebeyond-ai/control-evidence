@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Letter desk's preview showed the saved letter: a new letter read \"The preview shows once the letter is saved\" until it was saved, and after an edit it read \"The preview shows the saved letter; save to see your changes\". The site draws the letter, with the same view as the mail, so it needed the letter saved to have something to draw.\n\n## Change\n\n- While a letter is a draft, the preview sends the letter as it stands in the editor (`previewBody`: the plan and what the letter is made of, no slug) to `POST /site/letters/preview`, half a second after the last change. The first drawing goes at once. A request overtaken by a newer one is dropped.\n- Both lines about saving are gone: the preview is there from the first keystroke of a new letter and always matches the editor.\n- A letter that went out, or is going, is drawn as the site keeps it, as before.\n\n## Order\n\nAfter the site's and the pipeline's PRs.\n\n## Tests\n\n`letter-desk.test.js`: the preview body is the trimmed letter for one plan and carries no slug. 136 tests pass, `vite build` compiles. Not checked in a browser against a running site.\n",
+            "branch": "workbench/letter-draft-preview",
+            "title": "Preview the letter as it stands in the editor, saved or not"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202124914-a3cde7"
+}

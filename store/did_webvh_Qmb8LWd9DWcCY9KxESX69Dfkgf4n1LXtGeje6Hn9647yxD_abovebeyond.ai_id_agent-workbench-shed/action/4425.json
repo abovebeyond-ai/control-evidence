@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Headings on case pages, the blog and the client note read in Dutch on the Dutch site. The client decided on 2 December that all titles are translated, not only on Home.\n\n- Case pages: De uitdaging, Onze oplossing; labels Klant, Product, Wat we deden.\n- Client note heading (Moderna): 25 jaar ontwerp voor huisdierproducten (the NL value is empty in the Studio).\n- Blog categories: Projectverhalen, Op het terrein, Inzichten.\n- The page heading \"Cases\" stays; buttons, navigation and case titles (product names) stay English.\n\nThis replaces the earlier rule (in `web/src/i18n/ui.ts`) that these headings stay English in both languages.\n\nSource: Portal mail:76.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Dutch headings on case pages, the client note and blog categories"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261202163159-2f3892"
+}

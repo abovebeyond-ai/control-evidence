@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: The car pages do not forward the visitor's user agent to Stocklist, so crawlers and link previews count as website views. The garage reads that number as customer interest.\n\nSource: Portal mail:75 (the question itself is stocklistdealer-eu/platform#1172).\n\n## What is wrong\n\nStocklist counts a view on the `site` side each time `GET /api/v1/public/vehicles/{id}` answers 200 (platform rule R P3-16.21). The caller is this site's Netlify function, so its user agent says nothing about the visitor. Stocklist leaves crawlers out only when the site forwards the visitor's agent in `X-Visitor-User-Agent`. This site does not, so Stocklist sees `node` (Node's `fetch`) and counts every render: Googlebot and Bingbot from the sitemap, and the WhatsApp, Facebook and Telegram previews when a link is shared. Those cluster right after a car goes online, which is when the garage is most likely to look at the number.\n\nA second effect, from the same code: `getStockVehicleDetail` caches each car in a module-level `Map` that was written for the static build (\"cached per build\"). The car pages now render on request, and a warm function instance keeps that map between requests. A second visit served by the same instance makes no API call, so it is not counted at all, and it gets the car as it was at the first visit (price, photos, sold).\n\n## What should change\n\nOn the two car pages (`/aanbod/<slug>/` and `/aanbod/online-voorraad/<slug>/`), ask Stocklist per request and pass the visitor's `User-Agent` in `X-Visitor-User-Agent`.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Car pages do not forward the visitor's user agent, so crawlers count as website views"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261202155003-44fe1e"
+}

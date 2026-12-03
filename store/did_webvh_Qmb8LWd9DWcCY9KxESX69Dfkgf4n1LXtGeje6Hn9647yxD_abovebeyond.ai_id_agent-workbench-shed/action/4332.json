@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3a574dc1892826cfcf07a184954300ec3bd2201b",
+            "branch": "workbench/vehicle-video",
+            "files_sha256": "01adb6343acd6a6ac188338e838281cdfa212bae1706f75dba1e4e670bce6c4c",
+            "message": "Show the vehicle's video on the detail page\n\nThe public API detail is getting videos (url, embed_url). A YouTube or\nVimeo video plays under the description; any other web address is a link.\nOnly the two player addresses go into an iframe. Without videos the page\nis unchanged.\n\nPortal: De detailpagina van een wagen toont zijn video onder de beschrijving, zodra het platform die doorgeeft."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261202132406-828c5a"
+}

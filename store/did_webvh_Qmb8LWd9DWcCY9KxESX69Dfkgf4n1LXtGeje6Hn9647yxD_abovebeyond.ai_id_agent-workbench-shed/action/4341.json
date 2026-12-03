@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The footer showed \"Algemene voorwaarden \u00b7 Privacybeleid\" as plain text: `siteSettings.footerLinks` holds two entries with a label but no page and no address, and the layout rendered such an entry as text. A visitor saw two words that looked like links and went nowhere.\n\n## What changes\n\n- `web/src/lib/footer.ts`: `footerEntries()` builds the footer links. An entry shows only when it has a label and a target (a linked `legalPage` that is on the site, or a URL). A link to a page that is not published stays out too. Social pages follow as before.\n- `Layout.astro` uses it and always renders an `<a>`; the text-only branch is gone.\n- `content/seed.json`: the two label-only entries are dropped, so a fresh seed does not bring them back.\n- Studio: the \"Links onderaan\" field now says a link only shows when it goes to a page or an address, and the URL field's help text no longer promises a text without a link.\n\nOnce a privacy or terms page is added in the Studio and linked from one of these entries, it appears in the footer without a code change. The live entries in Sanity are left as they are: with this change they no longer show.\n\n## Checked\n\n- `npm test`: 19 passed (6 new for `footerEntries`).\n- `npm run check`: astro check 0 errors, studio tsc clean.\n- `npm run build:fixture`: builds; the footer holds only \"\u00a9 Rechiclettes \u00b7 Sarah Perquy \u00b7 BTW \u2026\", checked at 390px and 1280px.\n\nAfter merge: a Studio deploy brings the new help texts (optional, no content change needed).\n",
+            "branch": "workbench/footer-links-need-target",
+            "title": "Show a footer link only when it points somewhere"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261202132520-302263"
+}

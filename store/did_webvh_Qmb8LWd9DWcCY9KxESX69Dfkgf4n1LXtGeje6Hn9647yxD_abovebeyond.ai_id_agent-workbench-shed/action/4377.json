@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three changes to the Newsletter desk. Merge the site PR that adds the trend block first: until then, the site refuses a trend block.\n\n## A Trend block\n\n- **The picker:** \"Trend\" sits among the kinds. It lists the trends on gentells.com, latest seen first, and typing searches them all by headline, as with posts.\n- **A chosen trend** shows its headline and the line on how long we have seen it, with \"Choose another\".\n- **Who gets it:** \"Every reader gets this\".\n- **The checks:** at most five trends, none twice, and a trend block needs a trend before saving. The Trend tile is off once there are five.\n\n## The inbox row moves to the preview\n\nThe row showing how the newsletter sits in an inbox (sender, subject, preview line) now stands in the right column, above the plan switch and the mail itself:\n\n- first how it looks in the inbox, then the mail;\n- it still follows what is typed;\n- below 640 px it still takes the phone form.\n\n## A tile for each kind of block\n\n\"Add a block\" was a link that opened a list of names with a sentence each, and a \"Not now\". Now:\n\n- each kind is a tile under the blocks, always there, and a click adds it;\n- a strip on each tile shows the ground the block stands on in the mail: paper, the green of the figures, the dark of a report and what is coming;\n- the line under each name is short.\n\n## Checked\n\n- **`npm test`:** 137 pass. One new test covers the trend: what goes to the site, read back unchanged, every reader, and the checks.\n- **`npm run build`** passes.\n- **In a browser** at 1440 and 390 px, with mocked site answers: the tiles, the inbox row above the preview, and picking a trend.\n",
+            "branch": "workbench/letter-trend-block",
+            "title": "Newsletter: a Trend block, the inbox row beside the mail, and block tiles"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202141839-254efd"
+}

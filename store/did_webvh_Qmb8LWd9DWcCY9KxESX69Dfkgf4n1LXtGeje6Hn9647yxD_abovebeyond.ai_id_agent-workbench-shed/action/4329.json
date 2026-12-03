@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Google shows no icon next to rechiclettes.be in its results. The site had one icon, an SVG (`/favicon.svg`), and `/favicon.ico` answered 404. Google shows a favicon from a square icon in a multiple of 48px that it can crawl, and falls back on `/favicon.ico`.\n\n## Change\n\n- `/favicon.ico` (one 48px PNG inside), `/favicon-96.png`, `/favicon-192.png` and `/apple-touch-icon.png` (180px, square corners: iOS rounds them itself).\n- All drawn from the same mark as the SVG: the olive square with the rose R, in Young Serif (the SVG falls back on Georgia).\n- Named in the head next to the SVG.\n\n## After merge\n\nGoogle fetches favicons apart from pages and slowly, often days to weeks. Asking Search Console to index the home page again speeds it up.\n\n## Checks\n\nThe fixture build puts all five icons in `dist/` and the head names them.\n",
+            "branch": "workbench/favicon-for-search",
+            "title": "Give search engines an icon they take"
+        },
+        "resource": "ShaneDeconinck/rechiclettes"
+    },
+    "run": "workbench-20261202132000-410a24"
+}

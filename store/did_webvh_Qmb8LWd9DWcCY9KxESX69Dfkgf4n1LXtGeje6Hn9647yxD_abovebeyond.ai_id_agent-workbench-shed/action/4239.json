@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #102. That desk had fixed sections. Here an editor composes the letter from typed blocks in any order (text, post, figures, report, coming soon, image), and each kind keeps its per-plan rule. It goes with the site PR that keeps a letter as blocks; merge that one first.\n\n## What changes\n\nThe **Letter** tab in Curate (`LetterDesk.jsx`):\n\n- **The list:** every letter with its state and delivery counts, plus how many readers would get which version today.\n- **The composer:**\n  - subject, preview line, opening;\n  - then the blocks, in order. \"Add a block\" offers six kinds: text, post, figures, report, coming soon, image. Each block is a panel with Up, Down and Remove, and its own fields:\n    - a post: the picker shows the newest posts, and typing searches every post by title on the site. Each is marked Premium or not and with or without an Opportunity. A saved letter's posts keep their titles however old they are (`named_posts`);\n    - the figures: up to three (number, line, source, link);\n    - a report: chosen from the site's reports;\n    - coming soon and a text: words, a text with an optional heading;\n    - an image: an https address, a description and an optional link.\n  - Each block says which readers get it. A post, the figures, a report and what is coming follow the plan's letter parts from Settings. A text or an image goes to everyone, or to the plans ticked under it.\n  - The checks before saving name the block a problem is in.\n- **Preview per plan:** the site's own rendering in a sandboxed frame. A switch picks Explore, Signal, Decode or Intelligence, with the parts that plan receives named above it.\n- **Send me a test:** one mail per letter that differs, to the editor's own address.\n- **Send to N readers:** opens only when the latest test covers the letter as it stands. The confirm names how many readers get which version, and the send carries that total. If the list changed meanwhile, the site refuses and the desk shows the new counts to confirm again.\n- **While it goes out:** the counts refresh every ten seconds. A batch the mail service refused shows what the service said, with a Try again.\n\nThe rules (what is sent, what blocks a send, how versions read) are in `letter-desk.js`, with tests.\n\n## Checked\n\n- `npm test`: 135 tests pass, including the block rules (what goes to the site, the checks per block, who gets each block, no send without a post).\n- `npm run build` passes.\n- Not seen in a browser against a live site yet.\n",
+            "branch": "workbench/letter-blocks",
+            "title": "Letter desk: compose the letter from blocks, in any order"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261202092543-6872bf"
+}
