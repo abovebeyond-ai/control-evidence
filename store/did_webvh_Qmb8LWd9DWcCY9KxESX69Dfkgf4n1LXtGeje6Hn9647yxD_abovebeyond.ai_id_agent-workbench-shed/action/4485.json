@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A test of the newsletter went only to the editor who asked for it. To let a colleague read it in their own inbox, or to run it past a mail checker, the editor had to forward it, and a forward is not what the reader gets.\n\n## The change\n\n`POST /internal/letters/{letter}/test` takes `also`: up to five more addresses.\n\n- **Each address gets a mail of its own,** one per version of the letter, with the same `[Test, \u2026]` subject. No one sees the other addresses.\n- **The editor's own address** (`by`) always gets one. Named again in `also`, it is not sent twice, and the same address in another case counts once.\n- **Refused, and nothing sent:** an entry that is not an address (\"Not an address: \u2026\"), or more than five (`MAX_TEST_ALSO`).\n- **A test is a test:** `test_sent_at` is set as before, so a send still needs a test of the letter as it stands.\n- The answer carries `also`, the addresses it went to besides the editor's.\n\nThe pipeline carries `also` in its own PR, and the Studio adds the field in another. Until those are merged nothing sends `also`, so this can go first.\n\n## Checked\n\n- **New test:** `test_a_test_also_goes_to_the_other_addresses_the_editor_names_each_in_a_mail_of_its_own`. It covers nine mails for three versions and three addresses, one recipient per mail, the duplicates, a bad address and six addresses.\n- **`LettersTest`:** 19 of 19.\n- **Full suite:** 806 of 807. `BuildStampTest` fails in any worktree on a branch.\n- **Pint** passes.\n",
+            "branch": "workbench/letter-test-to",
+            "title": "Letters: a test also goes to up to five addresses the editor names"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261203085221-f154dd"
+}

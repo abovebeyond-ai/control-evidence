@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two changes to the page where an editor shapes and approves a trend.\n\n## Save beside Approve\n\nThe only button in the bar under the text was Approve, or \"Save and approve\" once a field had changed. Keeping a change without putting it on gentells.com was a quiet text link, \"Save without approving\", that only appeared after typing. It did not read as a save.\n\n- **Save** is now a button beside Approve, always there. It says Saved when nothing has changed, Save when something has, and Saving\u2026 while it saves.\n- **Cmd or Ctrl and S** saves as well, also from inside a field, as in the writing desk.\n- What it does is unchanged: the text is kept, and gentells.com shows it once the trend is approved. The toast says so.\n\n## The signals under the text\n\nThe signals sat in the evidence panel at the top right, in a box with its own scroll under the summary. With a dozen signals, most of them were behind a small scrolling window.\n\n- **The signals** now follow the text and what the trend rests on, on a sheet of their own, and scroll with the page.\n- **The evidence panel** keeps the summary, the weeks, the spread and the warnings, and takes only the room it needs. The conversation gets the rest of the column.\n- \"Use in the rewrite\" on a signal still hands it to the conversation, which stays in view beside the page.\n\n## Checked\n\n- **`npm test`:** 137 pass.\n- **`npm run build`** passes.\n- **In a browser** at 1440 and 390 px, with mocked pipeline answers:\n  - Saved before typing, Save after, and a click and Ctrl+S each send one `/store/patch` with the changed field;\n  - all twelve signals under the text, none in the side panel;\n  - \"Use in the rewrite\" from a signal below;\n  - no sideways scroll on a phone.\n",
+            "branch": "workbench/trend-save-and-signals-below",
+            "title": "Trend page: a Save button beside Approve, and the signals under the text"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261203083758-d6d276"
+}

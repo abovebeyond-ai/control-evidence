@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the trend page, the headline and the three parts of the text are typed in directly, but they were drawn as bare text: no border and no ground until the pointer was on one. Nothing said they could be changed.\n\n## The change\n\n- **A field that can be changed looks like one:** a light ground and a border, darker under the pointer, and the accent border with a white ground while typing.\n- **A line above the text** says so: \"Type in any part to change it. Save keeps the change; Approve puts it on gentells.com.\" It shows only to an editor.\n- **Read-only, for an account that cannot approve,** the text stays bare as before.\n- **The rules between the parts** are gone: with a border round each field, they drew a line next to a line. The parts keep their spacing.\n\n## Checked\n\n- **`npm test`:** 137 pass.\n- **`npm run build`** passes.\n- **In a browser** at 1440 px, with mocked pipeline answers: the fields with their border and ground, the line above them, and typing, Save and Cmd or Ctrl and S as before.\n",
+            "branch": "workbench/trend-fields-look-editable",
+            "title": "Trend page: the parts of the text an editor can change look like fields"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261203085307-cdf7a7"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A Google search for \"hoet\" listed the dealer login page (hoet.be \u203a login, \"Login Hoet ... Inloggen E-mailadres Wachtwoord\"). The menu links to /nl/login from every page, the page carried a self-referencing canonical, and nothing told search engines to leave it out.\n\nThe dealer pages now carry `<meta name=\"robots\" content=\"noindex\">`. That covers login, forgot and reset password, downloads and the ordering area (`bestellen*`), and it is set in `partials/seo.blade.php` next to the existing staging noindex. Links on these pages may still be followed (no nofollow). robots.txt stays open on purpose: a crawler that may not fetch a page never sees its noindex, and Google would keep the URL listed without a snippet.\n\nTest: `AuthPagesTest::test_de_dealerschermen_worden_niet_geindexeerd` requests the dealer screens on the real domain and expects the noindex; it fails with the change reverted. Full suite: 485 of 486 pass; `BuildStampTest` fails only because it runs in a worktree on a branch, not on main.\n\nAfter deploy, Google drops the page at its next crawl. To speed that up, request removal of hoet.be/nl/login (and /en, /fr, /de) in Search Console under Removals.\n",
+            "branch": "workbench/noindex-dealer-pages",
+            "title": "Keep dealer pages out of search results"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261203082933-841531"
+}

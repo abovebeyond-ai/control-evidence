@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When a frame has no SEO description in the Studio, the page derives one from `frame_meta`: \"HOET COUTURE F8 \u2014 Titanium montuur. Ontdek de kleuren, ...\". That covers every frame page today, 42 per language. The em dash becomes a colon in nl, en and de, and \" : \" in fr, following French typography.\n\nTest: `PaginaTitelTest::test_the_derived_frame_description_has_no_em_dash` checks the derived description on a frame page in nl and en, and the `frame_meta` string in all four languages. It fails with the old texts. Full suite: 487 of 488 pass; `BuildStampTest` fails only because it runs in a worktree on a branch.\n",
+            "branch": "workbench/frame-description-colon",
+            "title": "Join model and material with a colon in the frame description"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261203085938-42a791"
+}

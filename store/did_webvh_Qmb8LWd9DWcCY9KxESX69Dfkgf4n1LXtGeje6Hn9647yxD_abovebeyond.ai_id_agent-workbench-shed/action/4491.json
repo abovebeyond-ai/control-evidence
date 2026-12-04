@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio can now send a test of the newsletter to more addresses than the editor's own. A test used to carry nothing but who asked; this relay now passes the other addresses on.\n\n## The change\n\n`POST /site/letters/:slug/test` takes `also`, a list of addresses, and passes it to the site with the signed-in editor as `by`, as before.\n\n- **Checked here first,** as on the site: a list, each entry an address, each once whatever its case, at most five (`MAX_TEST_ALSO`).\n- **Anything else** answers 422 in words (\"Not an address: \u2026\", \"at most 5\") and nothing goes to the site.\n- **Retry and delete** still carry nothing but who asks.\n\nMerge the site PR first: until then, the site ignores `also` and the test goes to the editor only.\n\n## Checked\n\n- **New test in `test/letter-relay.test.mjs`:** `also` reaches the site cleaned and deduplicated, and a string, a non-address, a number and six addresses are each refused without a call to the site.\n- **`npm test`:** 1956 pass.\n",
+            "branch": "workbench/letter-test-to",
+            "title": "Letters: carry the other addresses of a test to the site"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261203085235-24cc44"
+}

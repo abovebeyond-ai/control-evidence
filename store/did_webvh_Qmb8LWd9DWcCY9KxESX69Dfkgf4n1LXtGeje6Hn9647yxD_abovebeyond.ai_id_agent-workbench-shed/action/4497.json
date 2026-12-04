@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two changes to sending a test of the newsletter.\n\n## A test to more addresses\n\nUnder the buttons, \"A test also to\" takes up to five addresses, separated by commas, semicolons or spaces.\n\n- **Who gets it:** each address gets every version, as the editor does; the editor's own address always gets one.\n- **Checked as typed:** something that is not an address, or a sixth one, is named under the field, and the test is not sent.\n- **Remembered:** the addresses stay in this browser for the next edition.\n- **The toast** says who it went to: \"6 tests on the way to you and 1 more address\".\n\n## The button from the first word\n\n\"Send me a test\" only appeared once a draft was saved, and was greyed out while there were unsaved changes. Now it is always there:\n\n- **\"Save and send a test\"** for a new or changed draft: it saves first, then sends, so a test never shows an older version.\n- **\"Send a test\"** once everything is saved.\n\nMerge the site PR first, then the pipeline PR: until both are in, the other addresses do not get the test.\n\n## Checked\n\n- **`npm test`:** 139 pass. Two new tests cover reading the typed addresses and the toast.\n- **`npm run build`** passes.\n- **In a browser** at 1440 and 390 px, with mocked pipeline answers, on a new draft:\n  - a bad address is named and nothing is sent;\n  - with two good addresses, one click saves the draft and sends the test with both;\n  - the button then reads \"Send a test\" and the addresses are kept;\n  - no sideways scroll on a phone.\n",
+            "branch": "workbench/letter-test-to",
+            "title": "Newsletter: a test to more addresses, and the test button from the first word"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261203085250-0306e8"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ce84cbb6a92bd8b1e9b98fa1e78329d6b25b96a7",
+            "branch": "workbench/noindex-dealer-pages",
+            "files_sha256": "e7d8dcdd31a369d223d5def6d7459503b4e4e762b5800ed48d544f8f65f12b1f",
+            "message": "Keep dealer pages out of search results\n\nThe menu links to the dealer login from every page and nothing told search engines\nto leave it out, so Google listed it as a result for \"hoet\". Login, password reset,\ndownloads and the ordering area now carry noindex (without nofollow). robots.txt\nstays open, because a crawler that may not fetch a page never sees its noindex."
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261203082933-841531"
+}

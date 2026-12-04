@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Google shows \"Hoet Eyewear\" as the site name above the home page result, while the title starts with \"Hoet\". The two come from different places: the site name from the brand name in the Studio (WebSite and Organization schema, og:site_name), the titles from `PageTitle`, which uses \"Hoet\".\n\nThe WebSite schema now carries the other spelling as `alternateName`. If the Studio says \"Hoet\", the alternate is \"Hoet Eyewear\", and the other way round. Google can then match both names to this site, whichever one is the name. The brand name in the Studio itself is set to \"Hoet\" separately, so the site name, the titles and the domain agree.\n\nTest: `OrganisatieSchemaTest::test_the_other_brand_spelling_is_an_alternate_name` checks both cases and fails with the change reverted. Full suite: 486 of 487 pass; `BuildStampTest` fails only because it runs in a worktree on a branch.\n\nGoogle updates site names slowly, over a few weeks of crawling.\n",
+            "branch": "workbench/site-alternate-name",
+            "title": "Give the site the other brand spelling as alternateName"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261203083948-97bfd0"
+}

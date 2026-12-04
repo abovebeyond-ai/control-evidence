@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The filters on /aanbod/ were built from the own-stock facets only. \"Toon online voorraad\" updated the counts on those values but never added any, so the online stock could only be filtered on what StockCars itself has.\n\nLive on 3 December, own stock against online stock:\n\n| Filter | Own | Online |\n|---|---|---|\n| Fuel | 4 | 8 (Elektrisch: 39 cars, none own) |\n| Makes | 16 | 44 |\n| Colours | 7 | 14 |\n| Body styles | 7 | 24 |\n| Options | 88 | 96 |\n\n## What changes\n\n- The page also fetches `facets?scope=all` (in parallel, only used when there is partner stock) and draws those values. A failed request falls back to the own values; the page never fails on it.\n- A value only the online stock has gets `online-only`. CSS hides it while the own stock is shown, unless it is picked (then it stays, and its chip clears it). Select options are also rendered `disabled`; `updateCounts` already enables them once the online facets come in.\n- The own view is unchanged: same values in the same order (the API sorts by name).\n- One visible difference in the Options tab: an option with more than 8 values in the online stock now renders as a select in the own view too.\n\n## Checked\n\n- `vitest` 56/56, `astro build` green.\n- Dev server against the live proxy, in headless Chromium:\n  - Own view: 4 fuels; the make select has 44 options, 16 enabled.\n  - \"Toon online voorraad\": 8 fuels, 44 makes enabled, 712 cars.\n  - Elektrisch: 39 cars, all electric.\n  - Hiding the online stock with Elektrisch picked: Elektrisch stays visible and ticked.\n  - `?voorraad=online&fuel_type=3` restores to 39 cars.\n",
+            "branch": "workbench/online-stock-filter-values",
+            "title": "Offer the online stock's filter choices when it is shown"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261203091355-74e588"
+}

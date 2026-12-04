@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "84a2e6178853438d59f833f21baca046bf6aac81",
+            "branch": "workbench/online-stock-filter-values",
+            "files_sha256": "a51dc72adef94e87600e0c52de3bd3e75db0199e1aeadb9c2dad0f985612b3b5",
+            "message": "Offer the online stock's filter choices when it is shown\n\nThe stock page drew every filter value from the own-stock facets. Showing\nthe online stock only updated the counts on those values and never added\nany, so a visitor looking through the online stock could not pick a fuel,\nmake, model, colour, body style or option the own stock lacks: Elektrisch\n(39 cars online, none of StockCars' own) was missing from Brandstof.\n\nThe page now also asks the facets of the online stock and draws those\nvalues. The own values keep their order, since the API sorts by name. A\nvalue only the online stock has is marked online-only and stays hidden\nwhile the visitor looks at the own stock, unless it is still picked.\nLosing that extra request only loses the extra choices, never the page.\n\nPortal: De filters op de voorraadpagina tonen nu ook de keuzes van de online voorraad, zoals Elektrisch."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261203091355-74e588"
+}
