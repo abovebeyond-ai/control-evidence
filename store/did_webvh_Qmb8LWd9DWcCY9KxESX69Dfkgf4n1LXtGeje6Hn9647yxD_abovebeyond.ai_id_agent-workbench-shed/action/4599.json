@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "73fde0f06f98d873299caae3e18fd208c6ccc6f4",
+            "branch": "workbench/service-pages-2026-12-04",
+            "files_sha256": "f02c73c8c874e7347d16527681e420ee00c8a38d362a32a56514110e44a5bc62",
+            "message": "Services: an overview and a page of its own per service\n\nAll services were one page with tabs (/diensten#tachograaf). Search engines\nignore the part after #, so the five services shared one title and description,\nand someone searching for one of them landed on the general page.\n\n- /diensten/{slug} is now the service's own page: text, before/after pairs,\n  photos, questions and facts. It has its own title, a description from its\n  lead, and Service and FAQPage structured data, in all five languages.\n- /diensten is an overview: per service its first lines and a link.\n- The row of buttons stays on both pages as navigation; on a service page the\n  current one is marked (aria-current=\"page\"), lighter than the old tab.\n- Menu, footer and home list link to the pages (Services::url). The sitemap\n  lists them. The old rental URL redirects to /diensten/overname, and an old\n  /diensten#slug link opens its page.\n- resources/js/services.js (the tabs) is removed.\n- The selected button is lighter: brand-50 with a navy edge instead of solid navy.\n\nPortal: Elke dienst heeft nu een eigen pagina met een eigen titel, zodat ze apart te vinden zijn in Google. De knoppen bovenaan leiden naar de andere diensten."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204102035-c12327"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Technical data in the old sheet's order\n- **The problem:** the importer writes `specs` in the old site's order, but MySQL keeps a JSON object with its keys sorted by length. The vehicle page and the print therefore showed Merk, Verf, Brandstof, Wielbasis and so on in a jumble, and a row like Wielbasis was easy to miss.\n- **The fix:** `Vehicle::orderSpecs` puts the rows back in the old print sheet's order (`Vehicle::SPEC_ORDER`), on the page and on the print: Standplaats, Merk, Model / Type, Eerste registratie, Kilometerstand, Transmissie, Lichaamsvorm, Motor / Euronorm, Cilinderinhoud, Keuring geldig tot, Verf, Wielbasis, Toelaatbaar totaal gewicht, Nuttige last.\n- **Rows the old sheet did not have:** Brandstof and Aandrijving follow Transmissie, and Leeggewicht comes before the total weight. Rows outside the list (special fields) follow at the end, in their stored order.\n\n## Print sheet\n- The reference (\"Referentie 17641\") is bold.\n- The labels are ink instead of 60% ink, as dark as the equipment list below them. The small disclaimer at the bottom stays light.\n\n## Checked\n- 171 tests and Pint pass. A new print test stores the specs in MySQL's length order and checks the order on the sheet and on the page, the bold reference and the dark labels.\n- Printed the MAN TGX 26.470 (17641) from a local import of the live API: the rows run in the old sheet's order, two columns, read left to right.\n- Still not in the two S API: Bandenmaat, Afmetingen (missing for this vehicle) and Opbouw.\n",
+            "branch": "workbench/print-order-2026-12-04",
+            "title": "Vehicle data in the old sheet's order; print: bold reference, dark labels"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204102950-b2771a"
+}

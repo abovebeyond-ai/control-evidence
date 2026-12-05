@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dde658d288b1b8dc9e68713c81ba7ae69e05707e",
+            "branch": "workbench/old-addresses",
+            "files_sha256": "00639e66b837cf9c738ae614b3f9647a40ab2394a2659ceda42af42f21794a79",
+            "message": "Redirect the old addresses Search Console still reports as 404\n\nSearch Console listed 82 addresses as 404; about half already redirect. The rest:\n- the subpages of the other old collection slugs (couture-, costume, costume-1) and the\n  old CMS remnants (1, -1, an empty segment, a bare /collectie, /collectie/-1)\n- the old Cabrio line pages, now on cabrio-eyewear.be\n- the static files of the site before (index.htm, *.html, *.asp), with the language\n  in capitals or not: the home page in that language\n- a page slug without a language (/verkooppunten, /points-de-vente): that page, in the\n  language of the slug"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261204165802-dfa6e6"
+}

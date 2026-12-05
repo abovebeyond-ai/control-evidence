@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: printing a vehicle page should give a sheet like the old site's print: logo on top, a smaller photo, and the key facts (title, price, details) on the first page.\n\nSource: Portal mail:77.\n\nThe office printed the same vehicle (MAN TGX 26.470, ref 17641) from the old site and from the new one and compared the two.\n\nThe old print (the two S widget's `drucken.php`) is a two-page data sheet:\n- header with the logo and www.trucks-schoutteet.com, repeated on each page;\n- the main photo next to a grid of nine thumbnails, about a third of the page high;\n- the full title, then gross price, VAT and net price;\n- a details table (reference, location, make, model, first registration, mileage, gearbox, body, engine, capacity, T\u00dcV, colour, wheelbase, tyres, GVW, payload, dimensions, body text);\n- equipment in two columns, description, tyre data;\n- a footer with the \"no binding offer\" line and the page number.\n\nThe new print is the browser printing the whole screen: no logo, the photo fills most of page 1, the buttons (price proposal, WhatsApp, call) show as faded text, and the price and facts only start at the bottom of page 1.\n\nWhat is asked: a print layout for the vehicle page in the spirit of the old one: logo and address on top, the photo smaller with a few thumbnails beside it, title, price and the key facts on page 1, then technical data, equipment and description. No buttons, no lightbox, no similar vehicles.\n\nNot in this issue: the fields the old sheet has and the new site does not import yet (wheelbase, tyre size, GVW, payload, body text, T\u00dcV, tyre tread per axle). Those come from the 2S feed and are being looked at separately.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Print a vehicle page like the old data sheet"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204090421-cb8f80"
+}

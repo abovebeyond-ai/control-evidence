@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "133ce19e5dd3cc86f498d695b2775064bb37a1f2",
+            "branch": "workbench/office-round-2026-12-04",
+            "files_sha256": "06fe884250b30091ad01fa74e1306f746443f40a21c4d0ef38f1bd45b821e902",
+            "message": "Vehicle data in the office's order, print prices as the old sheet, search price steps\n\n- Technical data in the office's order (Leeggewicht after Nuttige last), read\n  down the columns on page and print instead of across a grid.\n- Print: Prijs (bruto) and BTW 21% on one row, Prijs (netto) under it, all\n  at the same size, as on the old sheet.\n- Search: price steps run on past EUR 200.000 to the first step at or above\n  the dearest vehicle in stock; the VAT-deductible checkbox is removed.\n\nPortal: De technische gegevens staan in de volgorde van het kantoor, de afdruk toont de prijs zoals op de oude site, en bij het zoeken gaat de prijs nu hoger dan 200.000 euro."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204171842-dc46a5"
+}

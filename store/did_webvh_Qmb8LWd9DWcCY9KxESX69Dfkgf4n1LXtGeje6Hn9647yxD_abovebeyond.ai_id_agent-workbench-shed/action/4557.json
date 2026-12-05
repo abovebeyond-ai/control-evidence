@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "96ab20d3aa32bf5be56f238f207109dfa46a1047",
+            "branch": "workbench/after-67-2026-12-04",
+            "files_sha256": "777b91a4c70d6dbaede97d931dfd11f5d966a89dcd4a3cf2983061e6e987f3b1",
+            "message": "Vehicle data and video from two S, print sheet, services one at a time, body text font\n\n- Vehicle page: reference large above the title; Standplaats Oudenburg-Roksem for\n  every vehicle; the 'viewable in Oudenburg' list filter removed; the two S YouTube\n  video under the photos, loaded only on a click.\n- Import: wheelBase, grossWeight, payload and generalInspection, which two S answers\n  although its spec does not list them; the video link (new vehicles.video_url).\n- Print sheet like the old site's, and Mailen to forward a vehicle.\n- Services: one service at a time behind tabs, photos uncropped, before/after pairs\n  from the new service.beforeAfter Studio field.\n- Running text in Source Sans 3; Montserrat stays for headings.\n\nPortal: Meer voertuiggegevens (wielbasis, gewichten, keuring, video) op de voertuigpagina, een printfiche zoals voorheen, en de diensten per stuk met voor-en-na-foto's."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204093009-6d826a"
+}

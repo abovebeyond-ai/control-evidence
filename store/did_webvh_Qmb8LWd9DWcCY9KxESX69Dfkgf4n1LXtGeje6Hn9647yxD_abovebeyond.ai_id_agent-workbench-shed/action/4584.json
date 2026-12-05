@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## The category bar ends the first screen again\n- **The problem:** #74 gave the photos at least two thirds of the screen (`66svh`), which pushed the category bar with its counts below the first screen.\n- **Now:** the photos take what the header, the band and the bar leave (`lg:flex-1`), so the bar always closes the first screen.\n- The 320px floor (`lg:min-h-80`) remains for low screens and for a long band text. The reading-text band and the smaller long sentence from #74 stay.\n\n## Tighter header\n- **Before:** a 96px logo with 16px above and below (128px).\n- **Now:** from lg the logo is 80px with 10px around it (101px); on a phone it is 64px with 8px (81px). The menu keeps its size.\n- The home page's first screen subtracts the new height: 147px with the top bar, instead of 175px.\n- With the band's padding at 20px from lg, the photos get 540px on a 1440\u00d7900 screen.\n\n## Checked\n- 170 tests and Pint pass.\n- Headless Chromium: the bottom of the category bar falls exactly on the screen's edge at every size below.\n\n| Screen | Photo height |\n|---|---|\n| 1440\u00d7900 | 540px |\n| 1366\u00d7768 | 408px |\n| 1920\u00d71080 | 720px |\n| 1280\u00d7720 | 360px |\n",
+            "branch": "workbench/header-bar-2026-12-04",
+            "title": "Home: the category bar ends the first screen; tighter header"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204100343-760e56"
+}

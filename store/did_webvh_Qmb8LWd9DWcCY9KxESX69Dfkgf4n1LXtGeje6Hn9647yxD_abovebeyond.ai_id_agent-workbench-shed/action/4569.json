@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "830ba027b016a05fb3c71af171aa0d76e88f1c8c",
+            "branch": "workbench/fonts-whatsapp-2026-12-04",
+            "files_sha256": "219a1909f990ef93146eee81cc17a896f3ecdecccac66115e685d4d1fafbea1d",
+            "message": "Montserrat for titles and controls again; WhatsApp links straight to wa.me\n\nSource Sans 3 had become the body font, and everything without an explicit\nfont-display class followed it: the menu, buttons, filter labels, category tiles,\nbadges and the figures in the buy box. A base rule now gives headings, nav,\nbuttons, summaries, labels and any semibold or bold text Montserrat; running text\nat regular weight keeps Source Sans 3.\n\nThe WhatsApp buttons went through /go/whatsapp, a redirect that counted the\nclick. After a redirect, a phone with both WhatsApp and WhatsApp Business no\nlonger offers the choice of app, as the old site's direct link did. The buttons\nnow link to wa.me with the same message (App\\Site\\WhatsApp) and count the click\nwith the beacon the phone buttons use (kind whatsapp, or taxatie via whatsapp on\nthe sell page). /go/whatsapp stays for links to it that are still around. The\nconsent script counts wa.me links as WhatsApp conversions.\n\nPortal: Titels, menu en knoppen staan weer in Montserrat. De WhatsApp-knop laat op de telefoon weer kiezen tussen WhatsApp en WhatsApp Business."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204094125-40e018"
+}

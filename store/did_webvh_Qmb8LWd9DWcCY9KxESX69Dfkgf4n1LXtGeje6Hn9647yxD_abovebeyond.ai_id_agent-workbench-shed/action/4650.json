@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The members of gentells.com and the offer move to the Studio, under Curate (Studio PR \"Curate: the members of gentells.com and the offer, for an admin\"). The Observatory keeps the engine and the people who work in it.\n\nMerge the Studio PR first. Then the members and the offer are never missing from both places.\n\n## What goes\n\n- **From Accounts:**\n  - the list of members of gentells.com, with the panel that opens on a member (plan, trial, Observatory access, where they came from);\n  - Add a test account;\n  - Recent changes;\n  - the count of where accounts came from.\n- **From Settings:** the Plans tab (the offer, the Ask Gen settings and the Ask Gen figures).\n- **Removed:** `components/Plans.jsx`, `components/AskGenFigures.jsx`, `arrival.js` and `e2e/ask-gen-offer.spec.js`. They live on in the Studio.\n\n## What stays\n\n- **The team:**\n  - each person's role, invitations, the morning mail, blocking and deleting a team member's site account, and what they read on gentells.com;\n  - the groups.\n- **The page and the menu item are now called Team.** `/accounts` and `/team` still open it. The page says where the members went, with a link to `/studio/?mode=site&tab=members`.\n- **Settings keeps the machine:** Claude accounts, model routing, the Studio provider and the read-only key. Its first line links to `/studio/?mode=site&tab=offer`. `?tab=plans` now opens plain Settings.\n\n## Deliveries\n\nThe pipeline now sends a writer a read without the names and addresses of the people at the customer (pipeline PR \"Deliveries: a writer gets how many people a customer has, not who\"). The page then shows how many there are, for example \"2 people at the customer\", and leaves out the Contact line. An editor and an admin see the same as before.\n\n## Checked\n\n- **Playwright:** the full suite passes. Changed and new tests:\n  - **`accounts.spec.js`:** the page holds the team only, with no member and no test account, and links to the Studio. Groups and the morning mail are unchanged.\n  - **`settings-offer-moved.spec.js`:** Settings has no Plans tab and links to the Studio. Neither `/settings` nor `/settings?tab=plans` reads the offer or the figures.\n  - **`deliveries.spec.js`:** a writer sees \"2 people at the customer\" and \"1 person at the customer\", and no Contact line.\n- **`npm run build`** passes.\n- **`bin/lint-ratchet.mjs`:** 21 errors, the same as the ceiling. The touched files are clean.\n",
+            "branch": "workbench/members-to-studio",
+            "title": "Accounts holds the team; the members and the offer are in the Studio"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261204182444-4de045"
+}

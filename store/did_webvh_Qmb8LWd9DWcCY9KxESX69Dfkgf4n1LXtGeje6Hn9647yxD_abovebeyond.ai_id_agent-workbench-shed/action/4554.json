@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two Studio fields for the site changes in ShaneDeconinck/schoutteet#70: a list of photos for the home carousel, and before/after pairs for a service.\n\n## Home: `hero.images`\n- `hero.images` (siteImage[], grid layout), titled \"Foto's\". The description says the order is the order on the site, that the photos change every six seconds, that one photo stays put, and that the sentence sits in a navy box at the bottom left, so no important detail belongs there.\n- `hero.image` stays as the site's fallback while the list is empty. It is hidden in the Studio once the list holds a photo, so editors see one place for photos.\n\n## Services: `service.beforeAfter`\n- An array of pairs, each with `before` and `after` (siteImage, both required) and an optional `caption` (localeString), previewed by its caption and the after photo.\n- The site shows each pair side by side above the gallery, labelled Voor / Na, both photos whole. Photos used in a pair are left out of the gallery.\n\n## Contract and tests\n- `CONTRACT.md` describes both fields and the hero layout: the sentence on the photo, the line and buttons in a band under it.\n- `tests/contract.test.ts` covers the new fields, the hide rule (empty list, no list, a list with a photo), the pair's fields and their types, and checks that the story photo is never hidden.\n\nChecked: 21 tests, tsc, eslint and `sanity build` pass.\n\nAfter merge: deploy the Studio. A separate dry-run-first Sanity script then moves today's hero photo into the list and sets the new copy; the bodywork pairs can be filled in the Studio.\n",
+            "branch": "workbench/hero-photos-before-after",
+            "title": "Home carousel photos and service before/after pairs"
+        },
+        "resource": "ShaneDeconinck/schoutteet-sanity"
+    },
+    "run": "workbench-20261204092637-4d3570"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Personenwagens en campers\" showed 0 vehicles, while the motorhome S100084 (a Monaco Windsor, vehicle 47599) was listed under Vrachtwagens as \"Andere\".\n\n## Cause\n- two S has a branch \"Reisemobil\" (4), but `config/twos.php` did not map it. Only PKW (1) decided the category before the body type.\n- S100084 itself is entered in two S as branch LKW with body type \"Spezialfahrzeug\", make and model \"Andere\". Only its equipment text says it is a motorhome.\n- Across all 2,610 online vehicles, none uses branch Reisemobil and none has PKW, so the category is honestly empty today.\n\n## Change\n- Branch 4 (Reisemobil) is added to `branch_first`. Like PKW, it puts the vehicle under Personenwagens en campers, whatever its body type.\n- No guess from the equipment text: words such as \"keuken\" or \"bed\" also appear on trucks with a sleeper cab.\n\n## After merge\n- The office sets S100084's branch to Reisemobil in two S, and ideally its make \"Monaco\" and model \"Windsor\". The next hourly import then moves it.\n\n## Checked\n- `TwoSApiSourceTest` passes, with a vehicle on branch 4 and a fire-engine body type landing under Personenwagen.\n",
+            "branch": "workbench/reisemobil-2026-12-04",
+            "title": "two S: the Reisemobil branch goes to Personenwagens en campers"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204100415-61d47b"
+}

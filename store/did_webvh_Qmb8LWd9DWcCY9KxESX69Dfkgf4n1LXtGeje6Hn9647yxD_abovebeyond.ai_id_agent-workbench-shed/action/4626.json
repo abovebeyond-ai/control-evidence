@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Search Console lists 82 addresses as 404 for hoet.be. Checked live on 2026-12-04, about half already answer with a 301. This covers the rest, by extending the existing list of old addresses in `PageController`:\n\n- The subpages of the other old collection slugs: `/couture-/filosofie` goes to Couture\u00b2, `/costume/filosofie` and `/costume-1/impressie-collectie` go to Costume. The old CMS remnants (`/1/\u2026`, `/-1/\u2026`, an empty segment as in `/de//filosofie`, a bare `/collectie`, `/collectie/-1`) go to the home page, like `1` and `-1` already did.\n- The old Cabrio line pages (`/cabrio-brillen/\u2026`) go to cabrio-eyewear.be, in the visitor's language.\n- The static files of the site before the previous one (`/NL/index.htm`, `/en/frame_frameset.htm`, `/interieur.asp`, `/FR/Creation/\u2026/CabrioCooper.html`) go to the home page in their language. That site wrote the language in capitals, so the fallback now reads it case-insensitively. This also clears the six soft 404s, which are those `.html` pages.\n- A page slug without a language (`/verkooppunten`, `/points-de-vente`, `/store-locator`) goes to that page, in the language the slug belongs to.\n\nAddresses that never meant anything (`/de/404`, `/nl/EN`) stay 404.\n\nNot changed: the 14 server errors are all on `new.hoet.be`, the old staging host, last crawled in June; that name no longer resolves. Four \"duplicate, Google chose a different canonical\" pages are language versions of a frame or collection with correct hreflang and nearly the same content; nothing to fix there.\n\nTests: three new cases in `OudeLinksTest` (old collection paths, static files, slug without a language); they fail with the controller change reverted. Full suite: 490 of 491 pass; `BuildStampTest` fails only because it runs in a worktree on a branch.\n",
+            "branch": "workbench/old-addresses",
+            "title": "Redirect the old addresses Search Console still reports as 404"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261204165802-dfa6e6"
+}

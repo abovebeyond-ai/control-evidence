@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c79ed27b1537d12040f472eb18428ec309a42650",
+            "branch": "workbench/header-bar-2026-12-04",
+            "files_sha256": "887ff5d21c25daa8cd0ebc934f336201fe1bd29d9335a984c6ca37ba9230b63c",
+            "message": "Home: the category bar ends the first screen; tighter header\n\nThe photos took at least two thirds of the screen (#74), which pushed the\ncategory bar with its counts below the first screen. They now take what the\nheader, the band and the bar leave again, so the bar always closes the first\nscreen. The 320px floor remains for low screens and a long band text.\n\nThe header held a 96px logo with 16px above and below (128px). The logo is now\n80px with 10px around it from lg (101px), and 64px with 8px on a phone (81px).\nThe band under the photos has 20px padding from lg. Together that gives the\nphotos 540px on a 1440x900 screen.\n\nPortal: De homepagina toont de categorie\u00ebn met aantallen weer op het eerste scherm, met een grotere foto dankzij een compactere kop."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204100343-760e56"
+}

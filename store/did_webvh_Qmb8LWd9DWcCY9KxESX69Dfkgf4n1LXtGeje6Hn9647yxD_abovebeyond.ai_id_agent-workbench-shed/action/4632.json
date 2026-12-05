@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A round of changes from the office: the order of the technical data, the price block on the print sheet, and two search filters. Three commits, one per change.\n\n## Technical data: the office's order, read down the columns\n- **Order:** `Vehicle::SPEC_ORDER` follows the office's list. It is the order from #79, with Leeggewicht moved after Nuttige last, followed by Afmetingen and Opbouw.\n- **Reading direction:** the two columns were a CSS grid, so the list ran left to right, row by row. Read down a column, as one reads a list, it looked out of order. On both the page and the print the `dl` now uses CSS columns (`columns-2`, each row `break-inside-avoid`), so it reads down the first column, then the second.\n- **Rows still empty:** for the MAN TGX 26.470 (67632) the API answers length/width/height = 0 and has no field for the body text, so Afmetingen and Opbouw only show once two S provides them.\n\n## Print sheet: gross, VAT, net\n- The old sheet lists \"Prijs (bruto)\" and \"BTW 21%\" on one row and \"Prijs (netto)\" under it. The print sheet now does the same, all three at the same size (`text-xl` bold), with labels in five languages.\n- The VAT amount is price minus net price.\n- Margin vehicles and prices incl. VAT only keep their single price.\n\n## Search\n- **Price steps:** the price select stopped at \u20ac 200.000, while nine vehicles cost more (up to \u20ac 855.360 net in a local import of the live API). The steps now go on to 250.000, 300.000, 400.000, 500.000, 750.000 and 1.000.000, and stop at the first step at or above the dearest vehicle in stock.\n- **VAT filter removed:** the \"Alleen btw aftrekbaar\" checkbox, its chip and the query clause are removed, because nearly every vehicle is VAT deductible. An old `?btw=1` link shows the whole list.\n\n## Checked\n- 171 tests and Pint pass. New or changed tests cover:\n  - the order on the sheet and the page, with specs stored in MySQL's key order;\n  - the columns;\n  - gross, VAT and net on the print;\n  - the price steps with cheap stock and with an \u20ac855k vehicle;\n  - the missing VAT checkbox and the old `?btw=1` link.\n- Headless Chromium with the MAN 17641:\n  - the page and the print read down the columns;\n  - the print shows \u20ac 198.503 / \u20ac 34.451 / \u20ac 164.052;\n  - the price select runs to \u20ac 1.000.000.\n",
+            "branch": "workbench/office-round-2026-12-04",
+            "title": "Vehicle data in the office's order, print prices as the old sheet, search price steps"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204171842-dc46a5"
+}

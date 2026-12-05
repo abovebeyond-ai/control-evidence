@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dde20e7206da9bc58984d96933c749783a982746",
+            "branch": "workbench/print-order-2026-12-04",
+            "files_sha256": "f4f2f0a804adbee08240ae769284ad55b88b4d1ed775bc734554216cbf1f2c33",
+            "message": "Vehicle data in the old sheet's order; print: bold reference, dark labels\n\nThe importer writes the technical data in the old site's order, but the\ndatabase keeps them as a JSON object with its keys sorted by length, so page\nand print showed Merk, Verf, Brandstof, Wielbasis and so on in a jumble.\nVehicle::orderSpecs puts them back in the old print sheet's order\n(Vehicle::SPEC_ORDER) on the page and on the print; rows outside that list\nfollow at the end.\n\nOn the print sheet the reference is bold, and the labels are ink instead of\n60% ink, as dark as the equipment list below them.\n\nPortal: De technische gegevens staan op de voertuigpagina en de afdruk weer in de volgorde van de oude site; op de afdruk staat de referentie vet."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204102950-b2771a"
+}

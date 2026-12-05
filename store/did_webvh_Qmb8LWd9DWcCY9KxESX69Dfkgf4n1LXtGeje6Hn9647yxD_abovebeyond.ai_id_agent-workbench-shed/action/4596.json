@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Without the orange rules\n- The sentence box on the home photos loses its orange left edge (`border-l-4 border-accent`).\n- The band under the photos loses its orange top rule (`border-t-4 border-accent`).\n\n## The sentence can be selected again\n- The layer that holds the box lets clicks through to the photos (`pointer-events-none`), and the box inherited that, so its text could not be selected.\n- The box now takes the pointer again (`pointer-events-auto`, marked `data-hero-sentence`). The rest of the layer still lets clicks through.\n\n## Checked\n- 170 tests and Pint pass. The box test now also checks that the box takes the pointer.\n- Headless Chromium at 1440\u00d7900: a triple-click on the sentence selects \"Een partner met power, sinds 1970\". The screenshot shows neither orange rule.\n",
+            "branch": "workbench/hero-plain-2026-12-04",
+            "title": "Home: no orange rules on the hero, the sentence can be selected again"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204101049-e69220"
+}

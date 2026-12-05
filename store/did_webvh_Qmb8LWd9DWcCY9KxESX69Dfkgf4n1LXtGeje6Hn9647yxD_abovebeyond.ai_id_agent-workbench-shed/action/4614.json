@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Each service page opened with a small breadcrumb (\"Diensten / Carrosserie en ombouw\") and went straight into the buttons. It now opens with the same top as the overview, so all six services pages start alike.\n\n- `pages/diensten/intro.blade.php` holds the top: \"Diensten\", \"Meer dan verkopen\" and the sentence with the years since 1970 (computed, 56 today). The overview and every service page include it.\n- On the overview \"Meer dan verkopen\" stays the `h1`. On a service page it is a `p` set in the same style, so the service's own name stays the page's only `h1` and the five pages stay distinct in search. \"Diensten\" links back to the overview there, in place of the breadcrumb.\n\n## Checked\n- 170 tests and Pint pass. The service page test now checks the sentence with the computed years, the title as a `p`, and a single `h1`.\n- Headless Chromium at 1280 (Carrosserie en ombouw) and 390 (Tachograaf).\n",
+            "branch": "workbench/service-intro-2026-12-04",
+            "title": "Services: the overview's top above every service page"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204103600-d6908d"
+}

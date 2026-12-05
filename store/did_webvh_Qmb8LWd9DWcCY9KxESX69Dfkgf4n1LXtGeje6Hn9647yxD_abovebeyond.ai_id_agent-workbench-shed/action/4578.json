@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Home: the photos keep their height\n- **The problem:** from lg the photos took whatever height the band and the category bar left, with a floor of 320px. With the old long hero text in Sanity (several sentences and a list), the band grew and the photos dropped to that floor.\n- **Height:** the photos now keep at least 66svh, which is 594px on a 900px screen. Photos and band fill the first screen together, and the category bar starts below it. A longer band pushes the bar further down instead of shrinking the photos.\n- **Long band text:** over 90 characters, or more than one line, it is set as reading text (Source Sans, base/lg) instead of large display type.\n- **Long sentence on the photo:** over 45 characters, it gets a smaller size, so the box covers less of the photo.\n- **Phone and tablet:** the photo is 4:3 on a phone instead of 3:2, and 16:9 on a tablet instead of 16:7.\n\n## Services intro\n- The intro ended with \"Alles in Oudenburg, regio Brugge, met meer dan vijftig jaar ervaring.\" It now ends with \"Met 56 jaar ervaring.\", counted from 1970 like the footer and the history page, in all five languages.\n\n## Checked\n- 170 tests and Pint pass. A new test covers the long hero text (photo floor, reading-text band, smaller sentence) and the short one (display type kept).\n- Headless Chromium with the live Sanity texts:\n  - 1440\u00d7900, old long text: the photo is 522px instead of 320px;\n  - 1440\u00d7900, new one-line text: the photo is 594px, with the band under it on the same screen;\n  - 390 wide: the photo is 293px, and a long sentence takes three lines instead of five.\n",
+            "branch": "workbench/hero-height-2026-12-04",
+            "title": "Home photos keep two thirds of the screen; services intro counts the years"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204095705-09b102"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A writer on the team no longer gets the names and addresses of the people at a customer from the deliveries relay.\n\n`GET /site/commitments` passed on what the site sends for every read to the whole team:\n- `customer.members`, with each person's name and address;\n- `brief.contact_name` and `brief.contact_email`.\n\nAn editor sends a read to the customer and needs those. A writer takes a read as far as review and never sends it, so a writer has no use for them.\n\n## The change\n\n- **`forWriter(read)`** in `routes-commitments.mjs`, applied when the caller is a writer (`client`):\n  - `customer.members` becomes empty, with a `members_count`, so the page can still say how many people there are;\n  - the brief loses `contact_name` and `contact_email`.\n- **Everything else in the read is unchanged:** owner, suggested owner, `mine`, the schedule, the brief's sector and question.\n- **Admins and editors** get the read as before.\n- **Writing a read is unchanged:** a writer still takes a read up and moves it to review.\n\nThe Observatory's Deliveries page shows the count instead of the addresses (dashboard PR \"Accounts holds the team; the members and the offer are in the Studio\"). Until that is merged, a writer's page shows an empty line where the addresses were. Nothing breaks.\n\n## Checked\n\n- **New test:** `shows an editor the people at the customer, and a writer only how many there are`. It covers:\n  - an editor and an admin get the addresses and the contact;\n  - a writer gets `members: []`, `members_count: 2` and the brief without the contact;\n  - no address of the customer appears anywhere in what a writer gets.\n- **`commitments-relay.test.mjs`:** 17 of 17.\n- **Full suite:** 1957 of 1957.\n- **`tsc`** is clean.\n",
+            "branch": "workbench/deliveries-writer-no-addresses",
+            "title": "Deliveries: a writer gets how many people a customer has, not who"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261204182509-4d39ff"
+}

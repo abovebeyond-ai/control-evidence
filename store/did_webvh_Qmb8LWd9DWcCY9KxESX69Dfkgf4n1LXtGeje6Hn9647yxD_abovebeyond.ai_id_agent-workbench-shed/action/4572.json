@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Built on #72 (equipment in the page's language): merge #72 first, and this PR then shows only its own commit.\n\n## Montserrat for titles and controls\nSource Sans 3 became the body font in #71, and everything without an explicit `font-display` class followed it: the menu, buttons, filter labels, category tiles, feature badges and the figures in the buy box.\n- A base rule in `app.css` gives these Montserrat again: headings, `nav`, buttons, `summary`, labels, legends, and any text set semibold or bold.\n- Running text at regular weight keeps Source Sans 3: descriptions, spec labels, the equipment list, paragraphs.\n- An explicit `font-sans` or `font-display` class still decides, because the rule sits in the base layer.\n\n## WhatsApp: the choice of app is back\n- **The problem:** the buttons went through `/go/whatsapp`, a redirect on this site that counted the click and then sent the browser to wa.me. After that redirect, a phone with both WhatsApp and WhatsApp Business no longer offers the choice of app. The old site linked to wa.me directly, which keeps the choice.\n- **Links:** every WhatsApp button now links straight to `https://wa.me/<number>?text=\u2026` (`App\\Site\\WhatsApp::link`), with the same message as before: the vehicle, the sell page, or the page the button is on.\n- **Counting:** the click is counted with the beacon the phone buttons already use (`data-lead=\"whatsapp\"` with `data-vehicle`; `taxatie` via `whatsapp` on the sell page). `GoController::PING_KINDS` accepts both.\n- **Consent script:** it counts `wa.me` links as WhatsApp conversions, as it did for the redirect.\n- `/go/whatsapp` stays and still counts, for links to it in old mails, ads or bookmarks.\n\n## Checked\n- 169 tests and Pint pass. The tests now cover the direct links (four on /contact, each with `data-lead` and `rel=\"nofollow\"`, the message naming /contact), the sell page link, the vehicle link, and the beacon accepting `whatsapp` and `taxatie` via `whatsapp`.\n- In headless Chromium with an Android user agent: a click on the vehicle's WhatsApp button opens `wa.me/3250813583?text=Interesse in Volvo FM 410 6x2 (ref 90346)` plus the page link, and `POST /go/ping {\"kind\":\"whatsapp\",\"vehicle\":\u2026}` records the lead with the vehicle.\n- Screenshots at 1280: menu, buy box, badges and buttons are in Montserrat; spec labels and the equipment list are in Source Sans 3.\n- The app choice itself can only be checked on a phone with both apps, after deploy.\n",
+            "branch": "workbench/fonts-whatsapp-2026-12-04",
+            "title": "Montserrat for titles and controls again; WhatsApp links straight to wa.me"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204094125-40e018"
+}

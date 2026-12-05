@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "All services were one page with tabs (`/diensten#tachograaf`). Search engines ignore the part after `#`, so the five services shared one title and description. Someone searching for one of them (\"tachograaf ijken Brugge\") landed at best on the general services page. The old site had no service pages at all (`/diensten/...` gives a 404 there and its sitemap lists only the home page), so there is no ranking to move.\n\n## A page per service\n- `/diensten/{slug}` is now the service's own page (`pages/diensten/show.blade.php`): text, before/after pairs, photos, questions and \"In het kort\". Its heading is the `h1`.\n- Each page has its own title (\"Carrosserie en ombouw \u2014 Ronny Schoutteet Trucks\"), a description from its lead, and `Service` and `FAQPage` structured data. FAQ answers marked \"to confirm\" stay out of the structured data.\n- All five languages work through the existing locale routes, and hreflang points at the same service in each language.\n\n## Overview\n- `/diensten` keeps its introduction and lists each service with its first lines and a \"Meer over \u2026\" link.\n\n## Buttons as navigation\n- The row of buttons (`pages/diensten/nav.blade.php`) stays on the overview and on every service page. Each button leads to its page.\n- On a service page the current one is marked with `aria-current=\"page\"`, in a lighter style than the old selected tab: brand-50 with a navy edge instead of solid navy.\n\n## Links and addresses\n- Menu, footer and the home list link to the pages (`Services::url`). The sitemap lists all five pages.\n- The old rental URL redirects (301) to `/diensten/overname`. An old `/diensten#slug` link from the last days opens its page.\n- `resources/js/services.js` (the tabs) is removed.\n\n## Checked\n- 169 tests and Pint pass. The services tests now cover the overview, each page's title, structured data, facts and questions (and none of another service's text), the buttons with the current one marked, hreflang, the sitemap entries and the redirects.\n- Headless Chromium: the overview, Carrosserie (with its before/after pairs) and Tachograaf on a phone load without script errors, and `/diensten#financiering` opens `/diensten/financiering`.\n",
+            "branch": "workbench/service-pages-2026-12-04",
+            "title": "Services: an overview and a page of its own per service"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204102035-c12327"
+}

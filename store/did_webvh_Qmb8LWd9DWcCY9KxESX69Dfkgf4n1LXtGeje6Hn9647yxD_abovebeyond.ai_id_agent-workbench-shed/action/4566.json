@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "two S keeps a vehicle's equipment in German. Through `webserviceLanguage` it translates the equipment for en, fr, es and it; asked for nl, it answers German. Until now every page showed the German list.\n\n## Per language\n- The importer fetches each page of vehicles once more per language in `twos.equipment_languages` (en, fr, es). Each is a search on the page's ids with fields `id` and `equipment`, so three small extra calls per 100 vehicles.\n- It stores the result line for line with the German in `vehicles.equipment_translations` (new JSON column, keyed by locale).\n- A line typed by hand comes back without text in the other languages and keeps its German.\n\n## Dutch\n- Dutch comes from `resources/data/twos-equipment-nl.json` (`App\\Inventory\\EquipmentDutch`): 167 German texts with the Dutch that two S's own vehicle widget shows for them on the old trucks-schoutteet.com.\n- The table was gathered once from that widget and lined up per vehicle by `orderNumber`, which matches the API's one to one (27 of 27 on vehicle 71606). It covers all 2,610 online vehicles, and no German text ever had two different Dutch versions.\n- The 83 texts the widget also shows in German stay German. A text that two S adds later stays German until the table is gathered again.\n- two S is asked to deliver nl through the API; once it does, the table can go.\n\n## Pages\n- `Vehicle::equipmentItems()` gives the lines for the page language, each with the language it is in.\n- The vehicle page and the print sheet show them. A line without a translation carries `lang=\"de\"`, so screen readers read it as German.\n- German pages are unchanged. When the translations are missing or out of step with the German, the German shows.\n\n## Checked\n- 169 tests and Pint pass. The new importer test covers en/fr from the API, Dutch from the table, and a hand-typed line staying German.\n- Imported 71606 from the live API: the nl page shows \"korte cabine, krachtafnemer, Werklicht achter de kabine\", en \"short cabin, auxiliary drive\", fr \"cabine courte, Prise de force\", and de stays German. Six lines stay German on the nl page, the same six the old site shows in German.\n\n## After merge\n- Run `php artisan migrate --force` for `equipment_translations`. The next import fills it, and every vehicle's content hash changes once on that run.\n",
+            "branch": "workbench/equipment-languages-2026-12-04",
+            "title": "Vehicle equipment in the page's language"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204093522-04b1be"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "174e08f44eaeb7983864b6e36ee2a41bbf4951a5",
+            "branch": "workbench/font-rows-2026-12-04",
+            "files_sha256": "bf9fe42d55b827d98a144d865973c81d56ebfd9dc15e672b6d0bf98ce35684a4",
+            "message": "One face per row of controls: vehicle actions, top bar, footer contact\n\nThe base styles set buttons and bold text in Montserrat and regular links in\nSource Sans 3, so rows mixing the two showed two faces: Mailen beside\nBewaren/Delen/Afdrukken, and the bold phone number beside the address, WhatsApp\nand mail address in the top bar and the footer. Each row now sets font-display\nas a whole, and the type rule in app.css says so.\n\nPortal: De knoppen en contactgegevens bovenaan, onderaan en bij een voertuig staan nu overal in hetzelfde lettertype."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204175237-df5447"
+}

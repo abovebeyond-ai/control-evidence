@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "830ba027b016a05fb3c71af171aa0d76e88f1c8c",
+            "branch": "workbench/equipment-languages-2026-12-04",
+            "files_sha256": "31da545e2bba163876d6df1dd703dfd472e60e8afc9711789ec6200e1e8ecdf0",
+            "message": "Vehicle equipment in the page's language\n\ntwo S keeps equipment in German and translates it for en, fr and es through\nwebserviceLanguage; asked for nl it answers German. The importer now fetches each\npage's equipment once more per configured language (twos.equipment_languages) and\nstores it line for line with the German in vehicles.equipment_translations (new\ncolumn). Dutch comes from resources/data/twos-equipment-nl.json: 167 German texts\nwith the Dutch the old site's two S widget shows for them, lined up per vehicle by\norderNumber across all 2,610 online vehicles, without a single conflicting text.\n\nThe vehicle page and the print sheet show the page language's lines; a line with\nno translation keeps its German text and carries lang=\"de\". German pages show\nthe German as before.\n\nPortal: De uitrusting van een voertuig staat nu in de taal van de pagina: Nederlands, Engels, Frans en Spaans, waar vroeger alles Duits was."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204093522-04b1be"
+}

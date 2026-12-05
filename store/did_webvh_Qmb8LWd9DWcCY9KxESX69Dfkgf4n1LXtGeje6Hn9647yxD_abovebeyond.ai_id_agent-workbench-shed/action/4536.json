@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: on a vehicle page there is no working way to mail the vehicle to someone. The old site had a mail option under \"Deel\"; the new \"Delen\" button has none.\n\nSource: Portal mail:77.\n\nThe office reports that when they open a vehicle and want to mail it, it does not work.\n\nWhat the page offers today:\n- \"Delen\" calls the browser's share sheet (`navigator.share`) and otherwise copies the link. On a Windows desktop the share sheet often has no mail program in it, and the copy only shows a short toast, so there is no mail.\n- The e-mail address in the dealer box is a plain `mailto:` to the company itself, which is for writing to the company, not for sending the vehicle on.\n\nThe old vehicle page had a \"Deel\" panel with a Mail entry: a `mailto:` with a short text and the vehicle link in the body. That is the action that is missing now.\n\nProposed fix: a \"Mailen\" action next to Bewaren, Delen and Afdrukken that opens a new mail with the vehicle title as subject and the title, reference, price and link in the body, in the page's language.\n\nIf the office meant something else (for example the price proposal form not arriving), this issue needs a short reply before it is closed.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Mail a vehicle from its page"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261204090427-8592ea"
+}
