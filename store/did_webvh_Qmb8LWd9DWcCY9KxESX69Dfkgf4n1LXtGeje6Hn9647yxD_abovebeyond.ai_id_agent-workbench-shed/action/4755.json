@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend's regions could only be set in the Studio. The gateway's `observatory.trend_edit` kind rewrote a headline or a reading, so a trend whose evidence is mostly East Asian kept a wrong region until an editor opened it.\n\n**What changes**\n\n- `field: \"regions\"` on `observatory.trend_edit`. The text names regions by label or id, comma-separated (\"East Asia, Southeast Asia\"), and goes through `canonicalRegions`, the same rule the store uses everywhere.\n- It replaces the trend's whole `region_tags` list, as the Studio's Regions row does.\n- A name that is no region refuses the whole edit (422) and lists the regions there are. Nothing is half-written.\n- The list before is kept in `record_edits`, so `POST /store/undo` puts it back in one step: still B2.\n- The gateway's schema for the kind is unchanged (`field` is a string). This server stays the second lock: only `headline`, `reading` and `regions` reach the store.\n\n**Checked:** `test/control-act.test.mjs` covers a label and an id together, the stored list, the edit trail, and a refusal that leaves the list as it was. Full suite 1983/1983.\n",
+            "branch": "workbench/trend-regions",
+            "title": "Let the trend edit kind set a trend's regions"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261205181946-58b35b"
+}

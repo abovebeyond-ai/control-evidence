@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Dutch site keeps its navigation words and buttons in English (\"about us\", \"our approach\", \"contact us\", \"all cases\", \"view case\", \"back to blog\"). Without a `lang` attribute they inherit the page's `nl-BE`, so a screen reader reads them in a Dutch voice (WCAG 3.1.2, language of parts), and anything reading the markup takes them for Dutch.\n\n## What changes\n\n- `web/src/i18n/ui.ts`: one list of the labels that stay English on every site, and `langOf(locale, key)` / `english(locale)` that return `'en'` on the Dutch site only. Words that are ordinary Dutch too (Cases, Blog, Contact, Home) are not in the list.\n- Header nav, footer links, the CTA band buttons, the Home buttons, case and sector card links, and the fixed English copy on the confidential case card get `lang=\"en\"` on Dutch pages.\n- `CtaBand` takes its secondary button as a label key instead of a ready string, so the language travels with the label; \"back to blog\" becomes a label like the others.\n- A test keeps the list honest: a label marked English must be the same string in both languages.\n\n## Checked\n\n- `vitest` 71/71, `astro check` 0 errors, build green.\n- All 84 sitemap pages built: head output (title, canonical, html lang, hreflang nl-BE/en/x-default, robots) identical to live, every NL/EN pair reciprocal.\n- Body identical to live apart from the added attributes on 82 pages; the two contact pages differ only in the form markup Netlify rewrites after deploy.\n- No CSS depends on `lang` (no `hyphens`, `:lang`, `quotes`), so nothing moves on screen.\n- English pages get no new attributes.\n\nThe hreflang, canonical and sitemap setup was checked on the live site at the same time and is correct; this change does not touch it.\n",
+            "branch": "workbench/hreflang",
+            "title": "Mark the English nav and button words on the Dutch site as English"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261205174955-31b007"
+}

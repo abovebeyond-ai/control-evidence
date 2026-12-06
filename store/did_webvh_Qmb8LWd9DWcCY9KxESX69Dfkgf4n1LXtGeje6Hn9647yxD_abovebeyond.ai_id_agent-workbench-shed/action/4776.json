@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bfe64ca5f4fe8eb50ae19478d4b2f0ea2b17fa6d",
+            "branch": "workbench/failed-monthly-mail",
+            "files_sha256": "ad497daadd5425af65bf2edcd542cda26c917fd8961b09ac51786316f889ba28",
+            "message": "Tell Afrodidact when a monthly donation fails\n\nSubscriptions were created without a webhookUrl, so Mollie never told the\nsite about the monthly charges. A failed charge only showed up when someone\nlooked at /finance or the Mollie dashboard, and a subscription Mollie stopped\nafter failed retries ended without anyone hearing of it.\n\nThe subscription now gets the site's webhook. On a failed monthly charge the\nwebhook mails info@ with the amount, the reason in words (bank or card code)\nand what happens next: on the first failure of a running donation, and when\nMollie stops the subscription because of it. A retry that fails again stays\nquiet. Paid monthly charges change nothing."
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261205183856-d40e43"
+}

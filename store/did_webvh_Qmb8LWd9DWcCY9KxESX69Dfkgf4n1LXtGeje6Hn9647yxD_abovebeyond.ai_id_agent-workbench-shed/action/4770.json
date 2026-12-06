@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`observatory.trend_edit` can now set a trend's regions as well as its headline or reading (Trendwolves/gentells-pipeline#539). This brings the kind's `Words` and `Why` up to date, so the owner reads what an admission covers: \"rewrite one trend's headline, reading or regions, undone in one step\".\n\nThe schema is unchanged: `field` was already a free string, and the pipeline checks which fields it takes. The radius stays B2, because the edit trail keeps the list before and one step undoes it.\n\nTakes effect with the next gateway release. `go test ./policy/ ./effects/` passes.\n",
+            "branch": "workbench/trend-regions",
+            "title": "observatory.trend_edit: name regions in its words"
+        },
+        "resource": "abovebeyond-ai/control"
+    },
+    "run": "workbench-20261205182028-5d5389"
+}

@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "Under \"Our solution\" on a case page, the two kinds of text should be told apart:\n\n- The main text should have the same dark colour as \"The challenge\" beside it. Today every paragraph without the Lead style is lighter and smaller, so on six cases (MAGIQ PRO among them) the whole solution reads lighter than the challenge.\n- The additional text, the closing line \"For X, we took care of ...\", should be in italics and a slightly lighter colour, at the same size.\n- Configurable in Sanity, so it applies to every case, now and later, without code changes.\n\nTriage: request, P2. From the mail intake (mail:78).\n",
+            "labels": [
+                "enhancement"
+            ],
+            "title": "Case solution: main text in ink, additional text italic and lighter, set in Sanity"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261205171234-68c28b"
+}

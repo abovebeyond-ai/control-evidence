@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a trend page, the graph of layers under a trend stood in a 480 px box as a tall shaft of lines. The trend itself is one point, yet it was the largest sphere in the picture, at the top edge, half a step above its concepts. The lines between the concept disc and the signal disc took up most of the height, and the page beside it seldom runs that tall.\n\n**What changes** (trend page only, one trend on top):\n\n- The concepts sit 0.65 of a step above the signals, instead of a full step.\n- The trend sits a quarter step above the concepts, instead of half a step.\n- The trend's sphere has radius 1.0 instead of 1.6. The strength boost still applies on top.\n- The box is 320 px instead of 480 px.\n\nThe home graph carries many trends, and its layer heights are unchanged.\n\n**Checked:** five variants were rendered with the built `insight-graph.js` on a test page, with graphs of 21 signals and 6 concepts, and of 70 signals and 14 concepts:\n\n| Variant | Result |\n|---|---|\n| Current, 480 px | The largest sphere was the trend, and a shaft of lines filled the height. |\n| 380 px | The shaft of lines remained. |\n| Flatter, 320 px (this change) | The three layers read at a glance. |\n| Side-on | The concept disc read as a line. |\n| From above | The discs overlapped. |\n\n`vite build` passes.\n",
+            "branch": "workbench/trend-graph-lower",
+            "title": "Trend page graph: flatter, smaller trend on top"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261205190108-358ad8"
+}

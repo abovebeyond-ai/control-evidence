@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An editor's approval now puts a trend on gentells.com. Until now the old rule still applied after the approval: judged evidence on the current wording, at least five observations on platforms, the last within 30 days. On 5 December nine trends were approved and none of them was listed. Each had no judged evidence left. An editor reshapes the headline and what is happening before approving, and the judge's verdicts are tied to that wording, so each edit left the trend with nothing to count until the judge read it again.\n\n## The change\n\n- **Approved is listed** (`siteTrendRows`). A trend an editor stands behind is on the site whether or not it passes the rule, as long as it is live and nobody took it off.\n  - It leaves the list when an editor declines it or takes it off, or when it lapses. It does not leave when it goes quiet.\n  - The rule now only decides what reaches the editors' queue (`checkedOnly: false`, unchanged).\n  - Its counts are still those of its evidence, whatever they are. A trend with no judged evidence lists 0 observations and no last-seen date. The ordering puts it after the dated ones.\n- **An approved trend keeps its evidence after an edit** (`currentVerdicts`). Once the trend is approved, a verdict given on an earlier wording counts until the judge reads the signal against the new one. For a trend nobody approved, a new wording still waits for the judge, as before.\n- **The team's preview** (`sitePreview`) says an approved trend is on the site, by the same reasoning.\n\nNothing changes for a trend nobody approved, for the queue, or for what Ask Gen reads.\n\n## Checked\n\n- **New tests in `site-trends-by-rule.test.mjs`:**\n  - Three approved trends that each miss the rule are listed: one seen twice, one last seen 45 days ago, one without judged evidence. An unapproved trend that misses the rule is not. The projection sends all three as listed.\n  - An approved trend comes off when it is declined, taken off or lapsed.\n  - Model verdicts on an earlier wording count for an approved trend and not for one nobody approved.\n- **Full suite:** 1960 of 1960.\n- **`tsc`** is clean.\n",
+            "branch": "workbench/approved-is-listed",
+            "title": "An approved trend is on gentells.com, and an edit before approval keeps its evidence"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261205120650-d05be4"
+}

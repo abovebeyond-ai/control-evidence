@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d3b566755b27c08529ba9645632b63e8b68717c7",
+            "branch": "workbench/seeder-government-school",
+            "files_sha256": "812ee194e502803cf946fe1aa6bf4cda7a4f8b84b0f961448836d06052de0cd2",
+            "message": "Seed an example government school instead of named schools\n\nAlbredaSeeder becomes GovernmentSchoolSeeder with an invented school,\nstaff and pupils (Example Lower Basic School). It keeps the format the\ntests need: WAEC A1-F9 key, test/exam weights, a different subject set\nper grade, and a Grade 6A with marks.\n\nBakotehSeeder and BakotehWorkshopSeeder were hand-run demo data with no\ntest using them, so they are removed, with the hooks only they used.\n\ndatabase/seeders/README.md states that seed data is invented and never\ncopied from a real school."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261205161922-836d4a"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d82f99b20366621c0d371953afa8694a6e72aa8f",
+            "branch": "workbench/hreflang",
+            "files_sha256": "7dfdaa1a07b5b7798f1126bf5e3b9956c0253b66b8e9be6304bb2e8da769838f",
+            "message": "Mark the English nav and button words on the Dutch site as English\n\nThe Dutch site keeps its navigation words and buttons in English (\"about us\",\n\"our approach\", \"contact us\", \"all cases\", \"view case\", ...). Without a lang\nattribute they inherit the page's nl-BE, so a screen reader reads them in a\nDutch voice and any reader of the markup takes them for Dutch.\n\nui.ts now lists the labels that stay English (langOf), and every place that\nrenders one adds lang=\"en\" on the Dutch site only. Words that are ordinary\nDutch too (Cases, Blog, Contact, Home) are left alone. CtaBand takes the\nsecondary button as a label key, so its language travels with it; \"back to\nblog\" becomes a label like the others. The confidential case card marks its\nfixed English copy the same way.\n\nHead output is unchanged on all 84 pages; the body differs from live only by\nthe added attributes."
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261205174955-31b007"
+}

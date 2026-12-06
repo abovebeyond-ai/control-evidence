@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe seed data in `AlbredaSeeder`, `BakotehSeeder` and `BakotehWorkshopSeeder` now uses invented names.\n\n- Grade 6A in `AlbredaSeeder`: 30 pupils renamed. Marks and genders are unchanged, so totals, positions and the class analysis come out the same.\n- The head teacher in `AlbredaSeeder` is now \"Mr Jaiteh\".\n- The pupil names in the two Bakoteh seeders are replaced the same way.\n- `DemoModeTest` and `TermResultTest` look up the new head teacher and top pupil.\n\n## Checks\n\n- Full test suite green: 543 tests, 2 skipped (both also skipped on `main`).\n- `demo:reset` seeds `DemoSeeder` only, so the public demo is not affected.\n",
+            "branch": "workbench/seeder-invented-names",
+            "title": "Use invented names in the Albreda and Bakoteh seeders"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261205160710-cd3973"
+}

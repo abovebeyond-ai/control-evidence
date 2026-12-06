@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #39\nCloses #40\n\n**Case solution (#39).** Under \"Our solution\" every paragraph without the Lead style was set in taupe at 16 px, so on six cases (MAGIQ PRO, Sen, Govadeck DUAL, Odyssey, Moa, Hospi Case) the whole solution read lighter than the challenge beside it. Now:\n\n- Normal and Lead are both the main text: ink, 17 px, the same as the challenge.\n- Secondary is the additional text, such as the closing line \"For X, we took care of ...\": italic and taupe at the same size and leading.\n- The Studio's description of the field says which style to pick; Secondary already existed (blog articles use it), so no schema migration is needed.\n\nThe six existing closing lines already carry Secondary in Sanity, in Dutch and English; that was set with a script, separately from this change. Until this deploys they look the same as before.\n\n**Footer (#40).** LinkedIn and Instagram as icons under the contact details, from the social links in the site settings, matched on the address. The Facebook link in the settings stays in the structured data and is not shown.\n\n**Sen.** The English solution of Sen had an empty block in the middle. Paragraphs pair the languages by position, so everything after it shifted: the Dutch page showed the English closing sentence under the Dutch one, and the English page an empty paragraph. Empty blocks now drop out before pairing.\n\nTests: `solutionStyle` and the empty-block pairing in `web/test/content.test.ts` (the latter fails without the fix); vitest 67 of 67. `astro build` against the production dataset builds 91 pages; the MAGIQ PRO case and the footer were checked on screenshots.\n",
+            "branch": "workbench/solution-text-socials",
+            "title": "Set the case solution in ink, show LinkedIn and Instagram in the footer"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261205171300-294544"
+}

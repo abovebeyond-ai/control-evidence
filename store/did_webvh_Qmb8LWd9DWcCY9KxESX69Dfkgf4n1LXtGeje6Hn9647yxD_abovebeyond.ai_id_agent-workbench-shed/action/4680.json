@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nSeed data no longer names real schools or copies their people.\n\n- `AlbredaSeeder` becomes `GovernmentSchoolSeeder`, with an invented school (\"Example Lower Basic School\"), invented staff and invented pupils. It keeps the format the tests need: the WAEC A1-F9 grade key, Test 25% / Exam 75%, a different subject set per grade, and a Grade 6A with marks. Marks are unchanged, so totals, positions and the class analysis come out the same.\n- `BakotehSeeder` and `BakotehWorkshopSeeder` are removed. They were hand-run demo data and no test used them. The hooks only they used (`healthModuleEnabled`, `afterSeed`) are gone too.\n- New `database/seeders/README.md`: seed data is invented, never copied from a real school. To match a school's format, copy the format and invent the people.\n- `TermResultTest` and `DemoModeTest` seed the new class and look up the new school, head teacher and top pupil.\n\nThe `albreda` term-card layout (the WAEC card in Settings) is a product option and stays as it is.\n\nReplaces #46.\n\n## Checks\n\n- Full test suite green: 541 passed, 2 skipped (both also skipped on `main`).\n- Nothing else references the removed seeders. `DatabaseSeeder` and `demo:reset` seed `DemoSeeder` only, so the public demo is not affected.\n",
+            "branch": "workbench/seeder-government-school",
+            "title": "Seed an example government school instead of named schools"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261205161922-836d4a"
+}
