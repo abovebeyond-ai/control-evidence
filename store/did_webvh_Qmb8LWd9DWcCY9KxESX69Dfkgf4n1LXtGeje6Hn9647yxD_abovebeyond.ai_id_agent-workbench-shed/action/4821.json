@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0da6bd72f5aa223e08ed3e5fdf6020beda6a0561",
+            "branch": "workbench/curriculum-guards-2",
+            "files_sha256": "8c90da00987d82f8dcad484b3d5d071a494f58d6f0c00d43918c8c21a4e7eee0",
+            "message": "Offer only clustered levels on a project, and report curriculum gaps\n\nA level reaches a report through a cluster. The project's level search\noffered every level when no filter was set, so four scores on WD3_ 07.07.04\nlanded on a second row that no cluster held and never showed on a report.\nThe search now requires an open cluster the school sees (R S1-2.5); a level\nthe project already has stays listed so it can still be taken off.\n\nnaviskore:eindterm:controle reports, read-only, what the September 2023\nimport left behind and what the manual repair of 2026-12-07 fixed by hand:\nscores on levels in no cluster, levels missing from the cluster of their\ndegree programme while their siblings are in it, and two rows with one code,\nsorted into same level, a difference that changes the result, or old and new\ncurriculum (R B2-2.1 to B2-2.4). --json gives the same for a measurement."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261207111120-ea5c62"
+}

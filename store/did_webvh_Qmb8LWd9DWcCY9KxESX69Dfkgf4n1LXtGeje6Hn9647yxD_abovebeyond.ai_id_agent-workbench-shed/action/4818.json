@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The worksheet export filtered with `whereBetween('date', [$from, $until])`. SQLite keeps a `date` cast as `Y-m-d 00:00:00`, so the string comparison against `'2026-12-07'` drops every sheet of the last day of the period. MySQL compares a `DATE` column by day, so CI and production were not affected. Locally, though, `WorksheetExportTest::test_a_week_of_worksheets_comes_out_as_a_workbook` failed every Monday: its period runs from `startOfWeek()` to today, and on a Monday both are the same day.\n\n## What changes\n\n- `WorksheetExport::worksheets()` filters with `whereDate('date', '>=', $from)` and `whereDate('date', '<=', $until)`, the same way `Worker::worksheetFor()` already looks up a day. The result is the same on every driver.\n- A new test, `test_a_period_of_one_day_holds_that_day`, exports a fixed single day, so this case is covered whatever weekday the suite runs on.\n\n## Tests\n\n- Without the fix, both export tests fail on SQLite. With it, all four pass.\n- Full suite: 422 out of 422. Pint is clean.\n\nThe same `whereBetween` on a date column still appears in `Explore\\Records::bookings()` and `Relations\\Network`. Both are left as they are here; they behave correctly on MySQL.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+            "branch": "workbench/worksheet-export-test-date",
+            "title": "Worksheet export: a period ending today holds today"
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "workbench-20261207105600-7a0681"
+}

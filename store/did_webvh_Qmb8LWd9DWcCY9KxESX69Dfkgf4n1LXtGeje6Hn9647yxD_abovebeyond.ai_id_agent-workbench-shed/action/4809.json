@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "abf5021a59de2a37fb6ac62d2320e82fdea11ed6",
+            "branch": "workbench/laravel-13-44",
+            "files_sha256": "ac2b9966586ecc24a34db7057361cb365b4f9377911c05d785b91ea554fc5832",
+            "message": "Update laravel/framework to v13.45.0 for 16 security advisories\n\ncomposer audit fails on v13.40.0 since advisories published from\n2026-12-03: one high (numeric validation can exhaust resources via an\nextreme exponent, fixed in 13.44.1) and fifteen medium or low, among them\nvalidation bypasses, Blade attribute escaping and temporary signed URL\nexpiry. Only laravel/framework moves; every other locked package stays."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261207105033-bd8c23"
+}

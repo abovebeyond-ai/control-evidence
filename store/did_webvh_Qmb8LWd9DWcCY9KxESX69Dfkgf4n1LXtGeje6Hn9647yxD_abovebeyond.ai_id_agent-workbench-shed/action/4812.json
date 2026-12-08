@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe Dependency audits job fails on every branch: `composer audit --locked` reports 16 advisories against laravel/framework v13.40.0, published from 2026-12-03, after main last went green on 2026-12-02. One is high: numeric validation can exhaust resources through an extreme exponent (GHSA-c25c-x5r7-2v5m, fixed in 13.44.1). The others are medium or low: validation bypasses (exists, file, nested sometimes, empty array keys), escaping in Blade component attributes, temporary signed URL expiry, TrustProxies host spoofing, mass-assignment normalisation, and two denial-of-service cases.\n\n## What\n\n`composer update laravel/framework` without `--with-dependencies`: v13.40.0 to v13.45.0, and nothing else in the lock moves. `composer.json` already allows `^13.0`.\n\n## Checked\n\n- `composer audit --locked`: no advisories.\n- Full test suite: 1448 passed, 1 skipped. BuildStampTest and PrintCheckTest fail only when run from a worktree on the workbench, the same as on main.\n- phpstan: no errors.\n",
+            "branch": "workbench/laravel-13-44",
+            "title": "Update laravel/framework to v13.45.0 for 16 security advisories"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261207105033-bd8c23"
+}
