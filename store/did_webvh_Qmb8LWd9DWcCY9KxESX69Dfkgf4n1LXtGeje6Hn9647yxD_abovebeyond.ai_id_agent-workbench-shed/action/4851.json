@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "04cbe0dc1d205d062c959a13ebca91c5ba6d59a3",
+            "branch": "workbench/western-searches-async",
+            "files_sha256": "9cf457e278d90b440079fc47f4c04c82919f541e80d0d44e2e7c277e8aea6a08",
+            "message": "Start slow Apify runs in one round and read them the next; cleaner YouTube search\n\nThe trial of 2026-12-08 on the box: tiktok-search and reddit-eu ran longer than 160\nseconds, past the 150 the collector gives one adapter, while the runs finished and\nwere billed at Apify. apify.mjs gains startActor and readRun (runActor is built from\nthem), and apify-later.mjs starts a run when none is in flight and reads it a round\nlater; adapter_pending holds the run and the queries it started with. A trial waits\nfor its run, up to ten minutes.\n\nyoutube-search asked by relevance and got Shorts with 0 to 50 views and songs YouTube\ngenerated itself; it now asks for the week's most watched and keeps those from a\nthousand views up, made by a person. Descriptions carried a creator's e-mail and\nhandles: makeSignal now blanks e-mail addresses, @handles, u/names and phone numbers\nin the text of social platforms (withoutContacts)."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261208102442-49f498"
+}

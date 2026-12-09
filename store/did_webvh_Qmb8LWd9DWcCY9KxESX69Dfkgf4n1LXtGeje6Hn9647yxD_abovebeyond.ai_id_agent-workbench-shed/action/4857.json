@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "04cbe0dc1d205d062c959a13ebca91c5ba6d59a3",
+            "branch": "workbench/trend-merge",
+            "files_sha256": "f6546d8fb19187c491e79818895922149add0f7d0cfa62784eeb729d205eb80f",
+            "message": "Merge two look-alike trends from the Studio, and undo it\n\nThe Studio said when a trend looks like another (evidence-shape twinsOf) but could only\nlink to it. core/insight-merge.mjs merges one into the trend that stays: the other's\nsignals and patterns join it and the other is superseded, as fold-twins does for a\ngroup; the site already follows superseded_by and shows the idea once. Each merge is\nwritten to insight_merges with what it added, so POST /insight-merges/:n/undo takes\nexactly that back and returns the other trend as it was. POST /insights/:id/merge\n{twin}, editors and admins; evidence-shape lists the merges that stand."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261208102522-5c402c"
+}

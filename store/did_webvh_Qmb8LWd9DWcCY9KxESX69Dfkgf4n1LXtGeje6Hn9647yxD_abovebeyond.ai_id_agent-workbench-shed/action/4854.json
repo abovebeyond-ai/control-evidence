@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first trial of #540 on the box turned up three problems. This fixes them.\n\n## TikTok and Reddit ran past the collector's limit\n\n`tiktok-search` and `reddit-eu` ran for more than 160 seconds. The collector gives one adapter 150, so every round would have failed, while Apify still finished and billed the runs.\n\n- `apify.mjs` gains `startActor` and `readRun`. `runActor` is now built from them, and its tests are unchanged.\n- `apify-later.mjs` handles the round-to-round flow:\n  - A round with no run in flight starts one and reports `skipped` (\"run X started, read next round\").\n  - The next round reads it and books the bill.\n  - A run still going after 90 minutes is given up and booked.\n  - A run that ended badly is forgotten, so the next round starts afresh.\n- `adapter_pending` holds the run in flight and the queries it started with.\n- A trial (`bin/source-trial.mjs`) waits for its run, up to ten minutes, and logs the run id.\n\n## YouTube search found noise\n\nAsking by relevance returned Shorts with 0 to 50 views, songs that YouTube generates itself (\"\u2026 - Topic\", \"Provided to YouTube by\"), and type beats.\n\n- It now asks for the week's most watched.\n- It keeps videos from 1,000 views up, made by a person (`worthReading`).\n\n## Contact details in the text\n\nTen Shorts carried a Gmail address and four handles in their descriptions.\n\n- `makeSignal` now blanks e-mail addresses, @handles, u/names and phone numbers (`withoutContacts` in `core/personal-meta.mjs`).\n- This applies to the text of YouTube, TikTok, Reddit, Instagram and Bluesky signals.\n- It covers new signals only.\n\n## Tests\n\n`npm test` passes 2020/2020 and `npm run typecheck` is clean. `test/western-searches.test.mjs` covers:\n- start then read\n- waiting\n- giving up\n- a refused start\n- the pending row across rounds\n- the YouTube filter\n- the blanked contacts\n\nAfter merge, on the box:\n\n```\nnode bin/source-trial.mjs youtube-search\nnode bin/source-trial.mjs tiktok-search\nnode bin/source-trial.mjs reddit-eu\n```\n",
+            "branch": "workbench/western-searches-async",
+            "title": "Western searches: read Apify runs a round later, sharper YouTube search, blank contact details"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261208102442-49f498"
+}

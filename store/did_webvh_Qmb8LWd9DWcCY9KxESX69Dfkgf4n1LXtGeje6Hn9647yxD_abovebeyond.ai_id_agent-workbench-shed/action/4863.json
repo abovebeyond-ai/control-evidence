@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5a3c55450adef0f2e1eee8f466d6dfa63452e911",
+            "branch": "workbench/trend-merge",
+            "files_sha256": "bfd39d830edcd13e7cd6205d84704e58714b29a0a1fabb0a1fa5700463101a84",
+            "message": "Merge a look-alike trend into the one on the page, with undo\n\nThe look-alikes above a trend's text could only be opened. An editor can now merge one\ninto the trend on the page: the Studio says first what happens (its signals join, it\nleaves the lists, this text stays, and what gentells.com does when the other one is\napproved), and lists each merge under the look-alikes with an undo. Calls the\npipeline's POST /insights/:id/merge and /insight-merges/:n/undo."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261208102545-b5183a"
+}

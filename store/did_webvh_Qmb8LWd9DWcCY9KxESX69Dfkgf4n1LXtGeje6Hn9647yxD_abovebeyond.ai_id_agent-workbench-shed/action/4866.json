@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a trend's page, the look-alikes above the text could only be opened. An editor can now merge one into the trend on the page.\n\n- **Merge into this one** sits beside each look-alike.\n- First it says what will happen:\n  - The other trend's signals join this one, it leaves the lists, and this headline and text stay.\n  - If the other trend is approved, it also says what gentells.com does: shows this trend in its place, or shows the idea again once this one is approved.\n- Each merge that stands is listed under the look-alikes, with what it added, who did it and when, and an **Undo**.\n- The words live in `evidence-shape.js` (`mergeAsk`, `mergedLine`) and are tested there.\n\nThis needs the pipeline's `POST /insights/:id/merge` and `/insight-merges/:n/undo` (gentells-pipeline #542). Merge that first.\n\n`npm test` passes 151/151 and `npm run build` succeeds. Not checked in a browser against the live pipeline.\n",
+            "branch": "workbench/trend-merge",
+            "title": "Merge a look-alike trend into the one on the page, with undo"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261208102545-b5183a"
+}

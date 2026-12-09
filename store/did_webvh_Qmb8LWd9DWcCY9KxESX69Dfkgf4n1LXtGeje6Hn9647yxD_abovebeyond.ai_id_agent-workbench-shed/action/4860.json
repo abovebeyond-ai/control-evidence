@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio shows when a trend looks like another: `evidence-shape` `twinsOf` finds the same evidence or the same idea in other words. But it could only link to that trend. This lets an editor merge one into the trend that stays, and undo it.\n\n## What\n\n- `core/insight-merge.mjs`\n  - `mergeInto(db, head, twin)`:\n    - The twin's signals and patterns join the head.\n    - The twin is superseded by the head, as `bin/fold-twins.mjs` does for a group.\n    - The site already follows `superseded_by` and shows the idea once.\n    - The head's text does not change, so its approval stands. The judge treats the new signals as new evidence.\n  - Every merge is written to `insight_merges` with exactly what it added and the twin's status.\n  - `undoMerge` removes only what the merge added and gives the twin back as it was. It refuses when the twin has moved on.\n  - `mergesInto` lists the merges that stand on a trend.\n- Routes, for editors and admins, each notifying the site projection:\n  - `POST /insights/:id/merge {twin}`\n  - `POST /insight-merges/:n/undo`\n- `evidence-shape` gains `merges`. A merged twin no longer shows as a look-alike.\n\nDetection is unchanged.\n\nThe Studio side is in gentells-studio: \"Merge a look-alike trend into the one on the page\". Merge this first.\n\n## Tests\n\n`npm test` passes 2017/2017 and `npm run typecheck` is clean. `test/insight-merge.test.mjs` covers:\n- merge\n- exact undo, keeping evidence gained since\n- the refusals\n- evidence-shape before and after\n",
+            "branch": "workbench/trend-merge",
+            "title": "Merge two look-alike trends from the Studio, and undo it"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261208102522-5c402c"
+}
