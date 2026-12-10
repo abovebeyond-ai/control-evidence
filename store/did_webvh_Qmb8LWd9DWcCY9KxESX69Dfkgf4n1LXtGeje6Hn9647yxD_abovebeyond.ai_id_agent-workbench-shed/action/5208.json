@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In the post grid, a title on one line put its standfirst a line higher than the card next to it, whose title took two. The row looked untidy.\n\n**Change:** the title keeps room for two lines (`sm:min-h-[2.2em]`) wherever cards stand side by side, so every standfirst in a row starts at the same height. On a phone the cards stand one under the other, so a title takes only what it needs.\n\nA forced break into two lines was the other option. It is not used: the break would fall in a different place at each screen width, and a short title would look cut off.\n\n**Checked:** in a browser against a local build, with the six posts of the current grid.\n- At 1500px every title block is 58px high, one line or two, and the standfirst starts 70px below the title in every card.\n- At 420px a one-line title stays one line high.\n\nThe change is one class and a comment in `components/post-card.blade.php`.\n",
+            "branch": "workbench/card-titles-align",
+            "title": "Post cards: the standfirst starts at the same height in a row"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261209162504-1a3e95"
+}

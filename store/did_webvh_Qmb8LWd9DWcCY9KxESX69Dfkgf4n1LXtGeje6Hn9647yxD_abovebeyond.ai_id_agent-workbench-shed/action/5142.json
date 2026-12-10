@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio's piece chat, Ask and the project setup were refused with \"Your organization has disabled Claude subscription access for Claude Code\". Meanwhile both accounts (a1, a2) answered from a shell and the engine kept working on them.\n\n**Cause:** `spawnClaudeStream` built the child's environment as `{...process.env, ...cliEnv(account)}`. `cliEnv` returns a copy without `CLAUDE_CODE_OAUTH_TOKEN` and `ANTHROPIC_API_KEY`. But a key that is missing from the second spread does not remove it from the first, so both stayed. A token in the environment outranks `CLAUDE_CONFIG_DIR`. So every conversation authenticated as the token in `.env` instead of the account chosen for it. When that token's organisation turned off subscription access, every conversation failed. The engine's calls go through `callCli`, which uses `cliEnv(account)` alone and was never affected.\n\n**Change:** the stream's environment is `cliEnv(account)` alone, as in `callCli`.\n\n**Test:** `test/stream-call.test.mjs` starts a conversation with both variables set, and checks that the CLI sees neither and gets the account's config directory. It fails on the old code. Suite 2046/2046, typecheck clean.\n\n**After deploy:** no call to the model authenticates with the `CLAUDE_CODE_OAUTH_TOKEN` in `.env` any more (`check-usage.py` names it only in its docstring). Removing that line from the box is a separate step.\n",
+            "branch": "workbench/stream-uses-accounts",
+            "title": "Conversations run as the chosen account, not as the token in .env"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209143438-057295"
+}

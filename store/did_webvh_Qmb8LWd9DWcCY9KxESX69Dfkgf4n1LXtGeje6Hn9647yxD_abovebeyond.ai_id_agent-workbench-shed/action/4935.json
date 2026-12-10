@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: Pick a kind and a wheel formula in a category, then remove one with its chip (the cross): the first removal works, after that the chips do nothing.\n\nReproduced on nieuw (/voertuigen/vrachtwagen, haaksysteem + 4x2): after the first cross the list updates but the chips do not, so the old chips stay and point at the page that is already shown. With a sort order chosen, the cross builds an address with \"?sort\" twice.\n\nSource: Portal mail:80 (point 22 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Removing a filter works once, then the chips stop"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092159-8a3306"
+}

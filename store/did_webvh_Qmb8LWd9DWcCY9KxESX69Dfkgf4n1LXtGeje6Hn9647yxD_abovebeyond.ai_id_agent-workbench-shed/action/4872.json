@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3f7838abc7dd104a6b84d85ea75efe2eb8d23936",
+            "branch": "workbench/nw11-offering-id",
+            "files_sha256": "13eda2819f283de12c482bc9a2cc9cc8d353fe1cf7ec3a4c3d74846e20d46a0d",
+            "message": "Type the cluster list filters as ?int so \"Alle\" no longer throws\n\nThe grade, stream, offering and category selects on the attainment level\ncluster list were untyped Livewire properties. A select sends its value as\na string and \"Alle\" sends \"\". PHP coerces \"12\" to an int, but not \"\", so\nchoosing \"Alle\" again after a filter passed \"\" to\nGrade::filteredBySchoolOfferingStream() and\nStream::filteredBySchoolGradeOffering(), both typed ?int, and the page\nfailed with a TypeError.\n\nThe four properties are now ?int with a null default, so Livewire turns\n\"\" into null and \"12\" into 12 before render() reaches the models. The\nprivate filter helpers take ?int to match. The model signatures stay as\nthey are. The sibling search dropdowns only pass these values to find()\nand where(), which accept strings, so they are left alone.\n\nThe new test sets each select as the browser does (id as a string, then\n\"\") and fails on the old code for the offering, stream and grade.\n\nNightwatch: 11\nNightwatch: 12"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261209084700-9e9f67"
+}

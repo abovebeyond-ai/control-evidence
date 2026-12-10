@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7b60027001476c7e4989f2a4953ec208938beba3",
+            "branch": "workbench/service-jobs",
+            "files_sha256": "e6d8f707f73f4d0e5c69f85ec6dcf266221e0c90d9669f8fea59f84251ce4b9f",
+            "message": "Make a before/after item a work with several photos a side\n\nThe office wants each job on Carrosserie en ombouw as its own section\nwith several photos before and several after, where a pair held one\nphoto each.\n\n- An item of service.beforeAfter (still _type beforeAfterPair, so the\n  four made before stay valid) is now a work: a required title (Wagen\n  en werk), Foto's voor and Foto's na, each a list of photos. At least\n  one photo a side.\n- The single before and after photo of a pair stay as hidden fields\n  that only show while they hold a photo, as service.image did.\n- scripts/service-works.mjs moves them into the lists and unsets them:\n  dry run by default, --apply with an Editor token, a backup first,\n  each patch tied to the revision it was planned on. The transform is\n  in scripts/works.mjs, tested in tests/works.test.ts.\n- CONTRACT.md describes the works; eslint knows scripts/ runs on node."
+        },
+        "resource": "ShaneDeconinck/schoutteet-sanity"
+    },
+    "run": "workbench-20261209151754-116247"
+}

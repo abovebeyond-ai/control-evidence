@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: The office says translations into the other languages do not work yet.\n\nFound on nieuw: on /de, /en, /fr and /es the vehicle kinds (filter Soort, the cards, the vehicle page) are the Dutch two S labels, and the home tile \"Totaal\" is Dutch. The home line is the Sanity issue above. Fix: our own de/en/fr/es names for the vehicle kinds (two S's own translations are often wrong, for example French \"Semitrailer tipper trucks\" for construction equipment) and the missing label.\n\nQuestion: which other pages or texts did the office see in Dutch?\n\nSource: Portal mail:80 (point 23 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Other languages: vehicle kinds and some labels stay Dutch"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092203-4bee92"
+}

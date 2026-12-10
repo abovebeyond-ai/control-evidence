@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "cd3fb40ae19dd44ba594114f45450847052f9cc1",
+            "branch": "workbench/sources-count-by-date",
+            "files_sha256": "c06507cd17cb22396e5b239c284f5c7b5c1917497d1210d7db4c1e06c6803f58",
+            "message": "Sources list counts the last 30 days by date\n\nThe Sources page shows nothing, its proposals included, until the source\nlist arrives, and that list counts each source's signals over 30 days.\nWith no table statistics SQLite chose idx_source_id to spare the GROUP BY\na sort, so it read every signal ever collected to keep the last month, on\nthe thread the engine shares. INDEXED BY idx_ingested keeps it on the date\nrange (216 ms to 20 ms on 400k synthetic rows in memory; more on disk), and\nthe count is kept a minute, so an approval's refetch does not pay again."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209104600-2c6670"
+}

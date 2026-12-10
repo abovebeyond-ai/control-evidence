@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "213b3c6435587caf9807ff35be9006c5b4f60128",
+            "branch": "workbench/mail80-2026-12-09",
+            "files_sha256": "321015679a0ad494313623e1779d96f574a7f45d07ce958e5ce3667e53ed03a6",
+            "message": "Vehicle list: filter chips, language switch and vehicle kinds in every language\n\n- Removing a filter by its chip refreshes the chips, so a second removal works; with a\n  sort order chosen, the chip address no longer gets \"?sort\" twice.\n- The language flags follow the list as it is filtered in place, so switching language\n  keeps the chosen kind and filters.\n- Vehicle kinds (two S body types) get our own names in de/en/fr/es, in the filter, the\n  chips, the cards and the vehicle page, sorted in the page language; the filter value\n  stays Dutch. Home tile \"Totaal\" translated.\n- Dutch names the office uses: haaksysteem met 2 armen (was kabelsysteem), aanhanger met\n  laadbak (was op laadbak), bouwgereedschap (was fabricaat), opbouw BDF, AWL (was German),\n  plus typos; old filter links with a renamed kind 301 to the new name.\n- A motorhome filed as a truck goes to Personenwagens en campers by its two S homepage\n  category (Wohnmobil); body type 102 (BDF swap-body frame) goes to Bovenbouwen.\n\nPortal: Voertuigenlijst: filters weghalen werkt, taalwissel behoudt de selectie, voertuigsoorten vertaald en hernoemd"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092520-8f635d"
+}

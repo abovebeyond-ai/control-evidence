@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "53dac77d94fd74ee7db21014761efa4fe1831d9b",
+            "branch": "workbench/cover-credit",
+            "files_sha256": "45a06ce7e65445309c7c3aee66242f9011aff3c66d488fe45bfd2010fb839e1f",
+            "message": "A credit under a post's cover\n\nThe Studio sets who made a cover picture (gentells-pipeline's\ncover_credit). The projection keeps it in articles.cover_credit, and\nthe post shows it as a small line under its own cover; none under the\ncollage that stands in for a missing one.\n\nTests: the credit arrives with the post, shows under its cover, goes\nwhen the Studio clears it, and stays off a post without a cover."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261209162441-defdab"
+}

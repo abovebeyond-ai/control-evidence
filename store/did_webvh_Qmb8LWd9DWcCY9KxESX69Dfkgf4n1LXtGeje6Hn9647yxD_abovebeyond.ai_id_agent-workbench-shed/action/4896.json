@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: On the old site the print button gave a sheet (a PDF) that could be saved whole; the office wants the same.\n\nThe old site's print (two S widget, drucken.php) returned a ready PDF that could be saved. The new print uses the browser's print dialog with a print-only layout (#68). Saving works there via \"Save as PDF\" as the printer, but that is not obvious, and it is unclear whether the whole sheet fits.\n\nOptions: a \"Download as PDF\" button next to Afdrukken that returns the same sheet as a PDF file (server-side render), or a short instruction. Question for the office: what goes wrong today when they save (missing part, no save option, more pages)?\n\nSource: Portal mail:80 (point 4 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Print: save the whole vehicle sheet, as the old site allowed"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092122-782d90"
+}

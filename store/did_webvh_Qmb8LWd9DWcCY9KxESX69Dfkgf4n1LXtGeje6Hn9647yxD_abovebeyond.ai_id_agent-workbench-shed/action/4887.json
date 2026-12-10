@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: The line under the home title was changed in Dutch only; the other four languages still show the old line.\n\nThe Dutch line now reads \"Aankoop en verkoop van vrachtwagens, lichte vrachtwagens en personenwagens\". On /de, /en, /fr and /es the line is still the earlier \"Lkw, Transporter und Pkw\" and its siblings. The text lives in Sanity (homePage.hero.text); the Studio edit changed the nl field only.\n\nFix: the de/en/fr/es fields of the same line, written to Sanity (a dry-run script for the owner, as with the earlier hero texts). Deeper cause, worth a separate look: a Dutch edit in the Studio never flags the other languages as stale.\n\nSource: Portal mail:80 (point 1 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Home: the line under the title stays in the old wording in de, en, fr and es"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092109-bce83d"
+}

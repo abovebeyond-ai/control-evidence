@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "db054ee1847a930da34ed31d1243c5695def7962",
+            "branch": "workbench/tone-of-voice",
+            "files_sha256": "a91bced449ee8bf5cfc2ce7b46d7739ce13408aad3604b4dd314603e35c82260",
+            "message": "Editors set the tone of voice the Studio's assistant writes in\n\nThe house style (voice.mjs) is written in code, so the editors could not\nread what the assistant is told nor change it. Editors and admins now save\ntheir own instructions (GET/POST /studio/voice, core/house-voice.mjs),\nkept as a history with who and when. Every prompt that writes for a piece\ncarries them after the house style: assist, a whole draft, the piece's\nconversation in both forms, and another version of a suggestion. Where they\ndiffer, the editors' win; facts on a source, nothing invented and no named\ncompetitor always hold. Without instructions the prompts read as before."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209131010-e84f6b"
+}

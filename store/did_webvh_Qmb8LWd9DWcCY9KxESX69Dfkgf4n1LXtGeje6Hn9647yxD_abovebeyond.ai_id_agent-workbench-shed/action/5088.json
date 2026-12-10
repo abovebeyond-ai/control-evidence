@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three changes to the vehicle page, one commit each.\n\n**The data sheet as a PDF file (#87).** A PDF link next to Afdrukken opens `/voertuig/{slug}/pdf`: the print layout as a file the office can save whole, on a phone too, as the old site's sheet was.\n- Made with Dompdf (plain PHP, nothing to install beyond `composer install`), with its own template `vehicles/pdf`, since Dompdf reads tables and simple CSS, not Tailwind.\n- Every page has the logo and address on top and a footer: disclaimer, the fuel consumption and CO2 notice in all five languages, the vehicle's link, a QR code (chillerlan/php-qrcode) and the page number.\n- Set in the site's faces (Source Sans 3, Montserrat) as TTF under `resources/fonts/pdf`, with their OFL licences.\n- Photos are fetched in parallel and embedded; Dompdf opens no URL itself. A photo that does not load is left out.\n- A sheet is cached a day per vehicle, language and import; the route is throttled at 20 a minute and answers noindex.\n- `Vehicle::specRows()` holds the spec fallback the page had inline, so page, print and PDF show the same facts.\n\nLocally a sheet takes about a second and 236 kB for ten photos; from the cache, 12 ms.\n\n**The actions above the photo (#96).** Bewaren, Delen, Mailen, WhatsApp, Afdrukken and PDF move from the foot of the sidebar (about 1150 px down on a desktop) to the line of the breadcrumb, where the old site had print. The WhatsApp link from #103 moves with them.\n\n**Features as a plain list.** The equipment tags (dark border, blue ground, orange check) become a two-column list with a small check, so they no longer draw the eye before the price.\n\nTests: `VehiclePdfTest` (new), `VehiclePrintTest`; 195 green on main after #106, with APP_LOCALE=en as in CI.\n\nReplaces #107, whose PDF tests read the default language of the environment (en in CI); they now set Dutch themselves.\n\nCloses #87\nRefs #96\n",
+            "branch": "workbench/vehicle-pdf-3",
+            "title": "Vehicle page: the data sheet as a PDF, the actions above the photo"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209132924-deb9c1"
+}

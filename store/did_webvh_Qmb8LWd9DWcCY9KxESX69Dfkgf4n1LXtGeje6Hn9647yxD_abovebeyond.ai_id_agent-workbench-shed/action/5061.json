@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "522b956c56b0cc1c428c4ea097e58856e62f51cb",
+            "branch": "workbench/one-tone-of-voice",
+            "files_sha256": "507f8ee2a661d7138432f086fc2a09f9c5fc136f4f4d32c0de282f19d95bffd4",
+            "message": "One tone of voice the editors change, and the rules that always hold\n\nThe first version showed a built-in house style with the editors'\ninstructions on top, theirs winning where the two differ: two texts and\na contest between them. Now there is one text, and it is all the\nassistant is told about tone. It starts as the house style in plain\nwords (DEFAULT_TONE); editors change it in place, and an empty save\nreturns to the default. After it the software always adds what no text\ncan turn off (ALWAYS_RULES): every fact on a source and nothing invented,\nno listed competitor named, no em dashes.\n\nThe piece prompt is built per request (piecePrompt), so a saved change\nreaches the next answer. GET /studio/voice returns {tone, default,\nalways, history, max}. Saved in tone_of_voice; the voice_notes table of\nthe first version is no longer read."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209132600-dc339a"
+}

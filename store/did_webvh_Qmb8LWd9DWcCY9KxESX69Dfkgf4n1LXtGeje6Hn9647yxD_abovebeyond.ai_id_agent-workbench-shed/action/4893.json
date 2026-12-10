@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: question  Priority: P3\nSummary: Sharing a vehicle by WhatsApp lands in the personal WhatsApp on the office phone, not in WhatsApp Business.\n\nThe site's WhatsApp buttons use wa.me links. Which app opens a wa.me link is decided by the phone: on Android with both apps installed, the system default (or the chooser) decides; on a computer it is WhatsApp Web or the desktop app that is signed in. The site cannot pick the Business app for the visitor.\n\nWhat can be done: on the office phone, clear the default for wa.me links (Settings > Apps > WhatsApp > Open by default) so Android asks each time, or set WhatsApp Business as the default. On Android a share link can name the Business app explicitly (an intent link to com.whatsapp.w4b), but that link fails for every visitor without that app, so it is not a site-wide option.\n\nQuestion: is it the office sharing a vehicle (Delen > WhatsApp on the vehicle page), or a visitor contacting the office?\n\nSource: Portal mail:80 (point 3 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "question",
+                "priority:P3"
+            ],
+            "title": "WhatsApp link opens the personal WhatsApp instead of WhatsApp Business"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092119-a32fba"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Observatory's Sources page renders nothing, proposals included, until the `sources` store query answers. That query counts each source's signals over the last 30 days, and it was slow for the wrong reason.\n\n**Why.** There are no table statistics (no `ANALYZE`), so SQLite picks `idx_source_id` for the `GROUP BY source_id` to avoid a sort. It then walks every signal ever collected and drops everything older than 30 days row by row. `idx_ingested` exists but went unused. The server answers on the thread the engine shares, so every other request waited behind that scan too.\n\n**Change.**\n- `FROM signals INDEXED BY idx_ingested` keeps the count on the 30-day range. On 400k synthetic rows in memory the query went from 216 ms to 20 ms. On disk, with full rows and a busy engine, the gap is larger.\n- The count is memoised for a minute (`memo`, as the other scans already are). Approving a proposal refetches the list, and that refetch no longer pays for the count again.\n- The SQL is exported. A test checks its query plan: it fails without the hint (the plan says `SCAN \u2026 USING INDEX idx_source_id`) and passes with it.\n\nThe other per-source counts (`reports`, report sources) count the whole table and read `idx_source_id` as a covering index, so they are left alone.\n\nFull suite 2026/2026, typecheck clean.\n",
+            "branch": "workbench/sources-count-by-date",
+            "title": "Sources list counts the last 30 days by date"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209104600-2c6670"
+}

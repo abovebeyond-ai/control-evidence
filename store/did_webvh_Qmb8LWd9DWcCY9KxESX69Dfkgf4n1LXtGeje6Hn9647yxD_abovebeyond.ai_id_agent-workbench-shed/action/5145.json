@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d2b218eddc1d4681f6a744bef8c7db2235072935",
+            "branch": "workbench/one-voice-everywhere",
+            "files_sha256": "511723085accabc27205a65c7b4d124ddf8734c8794ab6e2eea27d7cf177b252",
+            "message": "Ask and Gen speak in the editors' tone of voice\n\nThe tone of voice the editors set in the Studio reached the writing\nassistant only. Ask in the Observatory had rules of its own, one of\nwhich asked for \"semiotic thinking: denotation, connotation, myth\",\nthe words the tone of voice keeps out of every text. Gen on\ngentells.com had its own system prompt and no tone at all.\n\n- conversationVoice (core/house-voice.mjs): the editors' text for a\n  conversation. It is written for pieces, so what only a piece has\n  (a title, a coined name, a length, an opening scene, sections) waits\n  until someone asks for one. No em dashes. The rules on sources and\n  competitors stay in each conversation's own prompt.\n- Ask carries it, for the team and for a member. The semiotics rule\n  becomes a plain one (read beneath the surface, in plain words), and\n  the prompt loses its two em dashes.\n- GET /internal/gen/voice, behind the projection token, gives Gen the\n  same text with the id of the saved version, which moves on a save.\n\nTests: test/one-voice.test.mjs."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209150112-2e590a"
+}

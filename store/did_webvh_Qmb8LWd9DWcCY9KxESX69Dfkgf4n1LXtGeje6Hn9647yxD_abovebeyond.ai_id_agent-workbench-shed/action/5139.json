@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b85b222f934d1d3232537c7c1fb0f8fb3bf1d593",
+            "branch": "workbench/stream-uses-accounts",
+            "files_sha256": "d66da34310f93bc3e41f7e67ad8d4e8929c658f4f39210ddb6adcd9c27e86fdc",
+            "message": "Conversations run as the chosen account, not as the token in .env\n\nspawnClaudeStream built the child's environment as\n{...process.env, ...cliEnv(account)}. cliEnv returns a copy without\nCLAUDE_CODE_OAUTH_TOKEN and ANTHROPIC_API_KEY, but a key that is absent\nfrom the second spread does not remove it from the first: both stayed.\nA token in the environment outranks CLAUDE_CONFIG_DIR, so the Studio's\npiece chat, Ask and the project setup all authenticated as .env's token\ninstead of a1 or a2. When that login's organisation turned off\nsubscription access for Claude Code, every conversation was refused\nwhile both accounts answered from a shell and the engine kept working.\n\nThe environment is now cliEnv(account) alone, as callCli has it. A test\nstarts a conversation with both variables set and checks the CLI sees\nneither, and sees the account's config directory."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209143438-057295"
+}

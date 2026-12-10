@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "95e43b12c750d238888dfe679dd62d26e859f760",
+            "branch": "workbench/tyres-per-axle-2",
+            "files_sha256": "f0cd9d3189430ebfd9208cf0c024123b93e3d1b6c0a4bec010c3850319a2fd0e",
+            "message": "Show tyres per axle, read from the two S vehicle page\n\nThe old sheet showed, under the description, each axle with the profile\nleft in every tyre and the tyre size. The two S VehicleSearch API has no\ntyre data, but the vehicle page two S serves for the old site\n(fahrzeugsuche/detailansicht.php on fahrzeuge.trucks-schoutteet.com,\nwhich stays when www moves) draws it in plain HTML.\n\n- TyrePage reads that drawing: per axle the four places (outer and inner\n  left, inner and outer right) with their profile in %, and the size.\n  Only a size that reads as one is kept; one vehicle carried a PHP dump\n  there.\n- vehicles:tyres reads the pages hourly at quarter past, 150 at a time a\n  quarter second apart: vehicles never read first, then those whose feed\n  changed, then readings older than a day, since the tyres can change\n  without the API changing. Stored in vehicles.tyres.\n- It is a page, not an agreed interface. A page without the tyre block\n  (a sold vehicle, other markup) or without an answer leaves the vehicle\n  as it was, and is tried again next run; a run that reads no page at\n  all logs a warning. TWOS_TYRE_PAGE empty turns it off.\n- TyreDiagram draws them as the old sheet did, seen from above: the\n  drive shaft down the middle with a hub at each axle, the axle across\n  it, a treaded block per tyre in its place (a twin as two blocks) with\n  the profile inside, and the size beside the axle. One SVG: inline on the vehicle page, under the\n  technical data, and in the print layout; as an SVG image in the PDF,\n  after the description as on the old sheet. Labels in all five\n  languages.\n\nChecked against the live pages on 2026-12-09: ref 90346 reads 85/70,\n95/95/90/95 and 95/95 on 315/80R22.5, as on the old PDF sheet; trailers,\ntippers and fire engines read too. The fixtures are trimmed copies of\nthose pages.\n\nCloses #88"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209133352-429175"
+}

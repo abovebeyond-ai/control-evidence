@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P3\nSummary: Under \"Alle\" there is one vehicle of kind \"Aufbauten BDF, AWL\" (a photo with two axles) that the office says belongs with the bodies (opbouwen).\n\nIt is 8934, \"versch. BDF-Wechselrahmen\" (two S id 51617). Its body type id 102 is missing from our category map, so it falls back on its branch (trucks) and lands under Vrachtwagens. Its two S homepage category is \"Aufbauten Wechselbruecken\". Fix: body type 102 to Bovenbouwen; its label in Dutch.\n\nSource: Portal mail:80 (point 14 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P3"
+            ],
+            "title": "A BDF swap-body frame sits under Vrachtwagens instead of Bovenbouwen"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092151-58068d"
+}

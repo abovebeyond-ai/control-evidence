@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: The office tries to put new photos on the home page from the Studio and they do not show.\n\nLikely cause: the home carousel reads homePage.hero.images (PR #11, merged 2026-12-04). The Studio field \"Foto's\" for that list only exists in the Studio once it is deployed from main; in the older Studio only the single field \"Foto\" (hero.image) is there, and the site ignores that field as soon as the list holds a photo (it holds two). The same holds for the \"Voor en na\" pairs on services: the office does not appear to see them either (see the services issue).\n\nTo check: is https://schoutteet.sanity.studio deployed from 7b60027 or later? If not, a Studio deploy fixes this. If it is, we need to know what the office does when it fails (field, message).\n\nSource: Portal mail:80 (point 2 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Studio: new photos for the home page do not reach the site"
+        },
+        "resource": "ShaneDeconinck/schoutteet-sanity"
+    },
+    "run": "workbench-20261209092116-ddef61"
+}

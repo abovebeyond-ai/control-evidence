@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Some vehicles on the old site listed, under the description, each axle with its tyre tread percentage and tyre size (example: internal number 90346, the Volvo FM 410 6x2).\n\nThese \"Bandengegevens\" are not in the two S VehicleSearch API v2.1 under any field tried on 2026-12-04 (tire is a season field, empty). The old site gets them from two S's own widget. A request to two S for these fields is drafted (with Dutch equipment texts, the Aufbau text and dimensions) but not sent yet. Blocked on two S.\n\nSource: Portal mail:80 (point 5 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Vehicle: axles with tread percentage and tyre sizes, as on the old sheet"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092125-58aa5f"
+}

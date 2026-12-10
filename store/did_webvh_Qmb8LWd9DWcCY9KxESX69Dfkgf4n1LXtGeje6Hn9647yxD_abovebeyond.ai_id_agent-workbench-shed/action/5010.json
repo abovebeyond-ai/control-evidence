@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`GET /sources/trials` scores every source on trial on every visit to the Observatory's Sources page:\n- For each concept of each kept signal, it checks whether another source on the record named that concept in the window.\n- It reads which signals a current insight names (`json_each` over all current insights).\n\nThat takes seconds on the thread the engine shares. Because \"Passed their trial\" sits on top of the page, it appeared after everything else had been drawn.\n\n**Change.**\n- `packages/server/trials-desk.mjs` keeps the answer for five minutes (`memo`, as the other scans already are). A verdict over a two-week window does not move by the minute.\n- `POST /sources/:id/decide` forgets the answer, so a person's own admit or reject shows at once. A trial that starts elsewhere appears at the next scoring.\n- `test/trials-desk.test.mjs`: the answer is kept, and a decision refreshes it.\n\nThe dashboard pull request that draws the block together with the rest of the page is separate. The two do not depend on each other.\n\nFull suite 2028/2028, typecheck clean.\n",
+            "branch": "workbench/trials-kept-a-while",
+            "title": "Trials on the Sources page are scored once per five minutes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209120531-b1e06b"
+}

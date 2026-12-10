@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1b616604c93f4a3ea74e004fa3dd065c612e77e4",
+            "branch": "workbench/vehicle-pdf-3",
+            "files_sha256": "d63b81111579b665a2ce7aa652f64dd47e740d1588f0adcbebedaa2c7ce90d1e",
+            "message": "Vehicle page: the data sheet as a PDF, the actions above the photo, features as a list\n\n- A PDF link next to Afdrukken opens /voertuig/{slug}/pdf, the print\n  layout as a file made with Dompdf in the site's faces, with the old\n  sheet's header, footer, QR code and page numbers. Cached a day per\n  vehicle, language and import; throttled at 20 a minute.\n- Bewaren, Delen, Mailen, WhatsApp, Afdrukken and PDF move from the foot\n  of the sidebar to the line of the breadcrumb, above the photo.\n- The equipment tags become a plain two-column list with a small check.\n\nCloses #87\nRefs #96"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209132924-deb9c1"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "cd3fb40ae19dd44ba594114f45450847052f9cc1",
+            "branch": "workbench/test-clears-refusal",
+            "files_sha256": "fe06fbafaae05a20e7ba223996797534328665724c0f507694399a082fe8f77f",
+            "message": "Test on an account clears its refusal once it answers\n\nThe Test button on Settings proved a fresh login (the account answered) but left the\nold refusal marker in place, so the account kept reading \"Login refused\" until the\nengine's own re-test came round. probeAccount now clears the refusal on an answer, as\nevery other call already does."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209095326-7858f5"
+}

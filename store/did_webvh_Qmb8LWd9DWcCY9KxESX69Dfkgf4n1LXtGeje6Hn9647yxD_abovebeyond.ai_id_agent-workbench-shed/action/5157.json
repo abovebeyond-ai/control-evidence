@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen answered on its own rules only. With gentells-pipeline #551's `GET /internal/gen/voice`, it speaks in the tone of voice the editors set in the Studio, the one the pieces and Ask in the Observatory follow.\n\n**Change:**\n- **`PipelineClient::genVoice`:** reads the tone of voice from the pipeline, with a five-second limit because a member is waiting on the answer.\n- **Where it goes:** `AskGen::voice` puts it after the fixed system text, as a block of its own with its own cache breakpoint, because an editor can change it.\n- **When it is read:** at most every two minutes, so a save reaches Gen within two minutes.\n- **When the pipeline does not answer:** it is asked again a minute later. Gen keeps the last tone it read, and without one answers on its own rules.\n\n**Tests** (`tests/Feature/AskGenTest.php`):\n- The tone reaches every round of an answer, cached on its own, with the member's plan still last.\n- A pipeline that does not answer keeps the last tone.\n- With none read yet, Gen answers without it.\n\nFull suite 806/810 in a worktree. The four failures come from the worktree, not from this change: the BuildStamp check (404 off the deploy checkout) and three checks that need a built stylesheet. Pint clean.\n\nMerge after gentells-pipeline #551, which adds the route. Before that, Gen keeps answering as it does now.\n",
+            "branch": "workbench/gen-tone-of-voice",
+            "title": "Gen speaks in the editors' tone of voice"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261209150153-0d8501"
+}

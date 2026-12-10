@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Fixes Nightwatch 11 and 12: a TypeError on the attainment level cluster list when a filter is set back to \"Alle\".\n\n## Cause\n\n`selectedGrade`, `selectedStream`, `selectedOffering` and `selectedAttainmentLevelCategoryId` on `Curriculum\\AttainmentLevelCluster\\Index` were untyped. A select sends its value as a string and \"Alle\" sends `\"\"`. PHP coerces `\"12\"` to an int, but not `\"\"`, so after choosing \"Alle\" again the component passed `\"\"` to `Grade::filteredBySchoolOfferingStream()` (line 215, Nightwatch 11) or `Stream::filteredBySchoolGradeOffering()` (line 224, Nightwatch 12), both typed `?int`.\n\n## Fix\n\n- The four properties are `?int` with a `null` default, so Livewire hydrates `\"\"` to `null` and `\"12\"` to `12` before `render()` reaches the models.\n- The private filter helpers take `?int` to match.\n- The model signatures are unchanged. The sibling search dropdowns pass these values only to `find()` and `where()`, which accept strings.\n\n## Tests\n\n- New data-driven test sets each select the way a browser does (id as a string, then `\"\"`) and checks strictly for int, then null. On the old code it fails for offering, stream and grade with the two TypeErrors from the reports.\n- Touched test file: 15 green. Full suite: 1458 passed, 1 skipped, 1 failure in `BuildStampTest` (fails only in a worktree on a branch, unrelated). Pint and PHPStan clean.\n",
+            "branch": "workbench/nw11-offering-id",
+            "title": "Type the cluster list filters as ?int so \"Alle\" no longer throws"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261209084700-9e9f67"
+}

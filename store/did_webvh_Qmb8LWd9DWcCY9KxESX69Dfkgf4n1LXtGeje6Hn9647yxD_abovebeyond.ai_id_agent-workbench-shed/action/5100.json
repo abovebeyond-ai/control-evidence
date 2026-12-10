@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Buttons show the arrow cursor under Tailwind 4, as browsers do. On the vehicle page Bewaren, Delen and Afdrukken are buttons beside Mailen, WhatsApp and PDF, which are links, so half the row showed no hand.\n\nOne rule in the base layer of `resources/css/app.css` gives every enabled button, `[role=button]` element and `summary` toggle (the category menu on a phone, the filters) the pointer cursor.\n\nChecked in a browser on a vehicle page: every button and toggle reports `cursor: pointer`. 213 tests green with APP_LOCALE=en as in CI.\n",
+            "branch": "workbench/button-cursor",
+            "title": "Show the hand cursor on buttons, as on links"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209133924-1ab172"
+}

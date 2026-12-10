@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**An empty answer says so.** When the conversation's stream ended with no text, no line, no choices and no suggestion, nothing was drawn, so a question looked as if it had not been sent. Now the conversation says \"No answer came back. Ask again.\", in the quiet colour used for \"Stopped\". gentells-pipeline #549 sends the reason when it has one; this covers the case where none comes.\n\n**A piece with text opens on itself.** Once the first message was the writer's, the conversation always began with \"What are we writing today? Bring whatever you have\u2026\", also above a live post full of text. A piece with text now opens on \"We're on \u201c<title>\u201d. Ask for anything on it\u2026\", the same line its opening showed before the first message.\n\nTests 161/161, build clean. Checked in a browser against a mocked pipeline that returns an empty answer, on an own draft and on someone else's live post: the line appears, and the opening names the piece.\n",
+            "branch": "workbench/chat-says-why",
+            "title": "Conversation: an empty answer says so, and a piece with text opens on it"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209141711-72ea38"
+}

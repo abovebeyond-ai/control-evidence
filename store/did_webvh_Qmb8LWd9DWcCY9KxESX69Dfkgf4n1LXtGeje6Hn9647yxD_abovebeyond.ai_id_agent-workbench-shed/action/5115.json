@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "86e1ab51ad467e5d9311cf8b2d3b423f1bb38dde",
+            "branch": "workbench/image-controls",
+            "files_sha256": "5c640711dddf014ed962220918aa8305d4196e8d2bd4148c869385fabbace12a",
+            "message": "Cover and pictures in the text apart, with words to change them\n\nA picture put in a post's text showed up in the rail's Cover pane, in\none grid with the cover's candidates (This piece's images), so it seemed\nto become the cover. Changing the cover at the top of the piece took a\ncontrol that only showed on hover, and removing it sat in the window\nbehind that. A picture in the text had only a grey Remove beside its\ncaption.\n\n- The rail shows the two apart. Cover: the picture the post opens with\n  on gentells.com, with Change and Remove (or Choose a cover). Images in\n  the text: shown inside the post where they stand; a click goes to one,\n  and the one that is also the cover says so.\n- Under the cover at the top: Change the cover and Remove the cover,\n  always visible. Both open the same window as before.\n- Under a picture in the text: Replace (upload another, caption kept;\n  the cover follows if it was the cover), Make it the cover (or This is\n  the cover), and Remove."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209140028-5a94d1"
+}

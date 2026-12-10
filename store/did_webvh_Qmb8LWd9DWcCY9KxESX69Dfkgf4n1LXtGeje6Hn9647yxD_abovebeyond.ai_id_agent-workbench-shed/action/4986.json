@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Fixes from a security review of Portal. Each was a separate commit with its own tests locally; they arrive here as one commit. Every new test fails without its fix.\n\n**Passkeys change only on the strength of a passkey.** Once an address has a passkey, adding another key or removing one needs a passkey sign-in in the last fifteen minutes. A magic-link cookie or an older session is not enough. Removing matters as much as adding: a cookie that could remove every key would leave an address that may enrol a first key on that same cookie. An owner who has lost every key gets back in on the box. `php artisan portal:passkeys <email>` lists the keys, and removes them only with `--remove=<id>|all --confirm=<email>`.\n\n**A login link works once.** Its signature is burnt on use, and the session records how it signed in (`via`). A passkey sign-in regenerates the session.\n\n**The signature counter is kept.** The counter was stored only in its own column and never in the serialized credential, so the library always saw zero. It is now written back into `public_key`.\n\n**An ended working set stays ended.** `WorkingSet::keep` refuses a jti the owner already ended. It returns an existing set instead of overwriting it.\n\n**The hand does not write what steers Elixir and the gateway.** On the `hand` scope, `/report` refuses `controlGrants`, `controlPolicyDraft`, the `elixir*Request` types, `jobRequest` and `werkstatus`. Elixir's `fabric` scope keeps writing them. `hand` and `hand-read` cannot read `controlPolicyDraft`.\n\n**A passkey touch admits only the project it was asked for.** The single-project challenge did not record its project, and it shares a session key with the batch challenge. So an assertion over the options for one project could be posted to another project's admit route. The options now store the slug, and the admit route refuses any other project.\n\n**Only the owner asks for a fresh run of a fleet job.** `POST /portal/jobs/{job}/opnieuw` had no role check, unlike its sibling `gezien`.\n\n`php artisan test`: 794 of 795 pass. The one failure is `BuildStampTest`, which only fails in a git worktree (the ref lives in the common git dir).\n",
+            "branch": "workbench/security-hardening",
+            "title": "Harden passkeys, login links, working sets, ingest scopes and admissions"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261209112536-04be79"
+}

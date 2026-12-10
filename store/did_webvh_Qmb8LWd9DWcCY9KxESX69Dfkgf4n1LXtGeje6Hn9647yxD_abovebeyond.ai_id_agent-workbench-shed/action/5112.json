@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Writers and editors had no place that explains the Studio's words (signal, trend, holds, not checked yet, lead) or the steps from a first idea to gentells.com.\n\n**How it works**, a new link in the header, opens one page in five sections: Words you will see, Writing a piece, From draft to live, Curate, and Who does what.\n\n**How it stays current:**\n- **Numbers from the pipeline.** Every number it states comes from `GET /studio/guide-facts`, which reads the Standard and the engine's settings. Nothing is typed into the guide.\n- **A test per on-screen word.** Each section lists the on-screen words it explains (`shows` in `src/guide.js`). `src/guide.test.js` fails when one of them no longer appears anywhere in the Studio, so renaming or removing a button means updating its explanation in the same pull request.\n- **A README rule** for the changes no word catches: a change to what a writer or an editor sees updates the guide in the same pull request.\n\n**Also:**\n- Next to the folded leads on a new piece, **What is a lead?** opens the guide at its words, in a new tab so the piece stays as it is.\n- The Trends rule paragraph under Curate said a trend leaves the list when it goes quiet. An approved trend stays on gentells.com until someone takes it off (`siteTrendRows`, approved is listed since 5 December), so it now says that.\n\nNeeds gentells-pipeline #548 (the route). Merge that one first; until it is live, the page says it could not read the rules.\n\nTests 161/161, build clean. Checked in a browser against a mocked pipeline: the page from the header, and a deep link to a section.\n",
+            "branch": "workbench/writers-guide",
+            "title": "How it works: a guide in the Studio that keeps up with it"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209135958-25cc00"
+}

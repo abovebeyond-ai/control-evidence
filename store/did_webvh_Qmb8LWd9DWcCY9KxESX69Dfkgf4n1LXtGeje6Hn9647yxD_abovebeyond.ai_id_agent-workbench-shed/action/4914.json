@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Rename some vehicle kinds and move the camping car out of \"speciale wagens\".\n\nAsked: \"kabelsysteem\" should be \"haaksysteem met 2 armen\"; \"Aufbauten BDF\" (German in the Dutch list) translated; \"aanhanger op laadbak\" should be \"aanhanger met laadbak\"; the camping car under \"speciale wagens\" belongs with the campers.\n\nCause: the kinds are two S body-type labels, with their own Dutch (kabelsysteem is two S's Dutch for Absetzkipper, a skip loader with two arms). The camper (S100084) is filed in two S as a truck with body type Spezialfahrzeug, but its two S homepage category is Wohnmobil.\n\nFix: our own Dutch label for these body types at import, and the Wohnmobil homepage categories go to \"Personenwagens en campers\".\n\nSource: Portal mail:80 (point 10 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Vehicle kinds: the names the office uses, and the camper under campers"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092139-64b75b"
+}

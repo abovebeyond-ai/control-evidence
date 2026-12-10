@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "280caeb402d239c2f46a4d940814d132f3af415c",
+            "branch": "workbench/editorial-sheet",
+            "files_sha256": "37424b72d7308d20d8fb811032795af1da13563c1e17e81431f7102949c002ff",
+            "message": "The piece reads like a page: a measure, room between paragraphs\n\nOn a wide screen the sheet ran past 1000px, a line of a hundred\ncharacters and more, and paragraphs sat 16px apart under lines 29px\nhigh, so a piece read as one block.\n\n- The writing column keeps a long read's measure: the sheet is at most\n  760px, about 670px of text (SHEET_MAX). A deck keeps its width.\n- Paragraphs stand 26px apart.\n- The Opportunity reads as gentells.com shows it: as paragraphs, from\n  its markdown, until it is clicked to write in. Its box showed every\n  line break, and the site joins lines without an empty line between\n  them, so paragraphs looked apart in the Studio and ran together on\n  the site. Enter now starts a paragraph (an empty line); Shift+Enter\n  is a plain line break."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209142201-c27d9e"
+}

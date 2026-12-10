@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: The office does not find construction tools (\"bouwgereedschap\") in the list of all vehicles, nor ref 90018 (a generator).\n\nThey are there, under a wrong name: two S's Dutch label for body type Bauger\u00e4te is \"fabricaat\". 23 vehicles carry it (vibrating plates, rammers, compressors, generators, pressure washers), among them 90018, Pramac Generac V 20, which is under Bouwmachines with kind \"fabricaat\". Searching 90018 finds it. Fix: the label \"bouwgereedschap\".\n\nSource: Portal mail:80 (point 15, 24 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Bouwgereedschap missing from the list of vehicle kinds; ref 90018 hard to find"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092153-eb1c42"
+}

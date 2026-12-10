@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In the conversation beside a live post, an editor asked two questions and got nothing back: the questions stayed, no answer came, and nothing said why.\n\n**Cause.**\n- When a run fails (a usage limit, a prompt too long, a refused request), the CLI sends no text and ends with a result line that says why.\n- `cliEventReader` read only text deltas and lookups, so that line was dropped.\n- The piece chat then closed the stream with nothing in it. The user's question was stored; no answer and no line were.\n\n**Change.**\n- **`cliEventReader` reads the result line:**\n  - its error (`is_error`, an `error_*` subtype, or an `API Error` that came as text);\n  - an answer that came whole, without deltas, which is now passed on as text;\n  - `outcome()` returns `{said, error}`.\n- **The piece chat says when nothing came back.** If a run gives no text, no suggestion and no choices, it sends `{line: \"No answer came back: <why>. Ask again.\"}` (`noAnswerLine`). It also logs `[article-chat] no answer for <piece>: <why>`, with the exit code when there is no reason. The question is kept; no empty answer is stored.\n\nTests:\n- the reader: an error result, an answer that came whole, an API error as text, no double text;\n- the line's wording;\n- a route test with a CLI that fails with a usage limit: the line with the reason, the log entry, and only the question stored.\n\nFull suite 2045/2045, typecheck clean.\n\nWith this live, the next failure in that conversation shows its reason on screen and in the log. The cause of today's failure is not known yet. The Studio pull request that goes with it covers servers without this change.\n",
+            "branch": "workbench/chat-says-why",
+            "title": "A piece's conversation says when no answer came, and why"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209141648-d15338"
+}

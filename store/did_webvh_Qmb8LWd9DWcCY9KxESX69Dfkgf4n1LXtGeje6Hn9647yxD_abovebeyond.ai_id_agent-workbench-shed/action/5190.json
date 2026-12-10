@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A post's cover had no place for who made the picture, so writers put the credit at the end of the text.\n\n**Change:**\n- **Storage:** `articles.cover_credit` holds one line of plain text. Whitespace is folded, it takes 200 characters at most, and empty means none.\n- **Saving:** the Studio saves it with the piece as `coverCredit`.\n- **To gentells.com:** it travels with the rest of the post. The projection sends the whole row.\n\n**Tests:** `test/cover-credit.test.mjs` checks the cleaning, the empty case and that the credit reaches the projected post. Suite 2048/2048, typecheck clean.\n\ngentells-studio and gentells-site have the two other halves. Merge this one first: the Studio's save needs the column, and the site reads it from the payload.\n",
+            "branch": "workbench/cover-credit",
+            "title": "A credit for the cover"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209162359-683660"
+}

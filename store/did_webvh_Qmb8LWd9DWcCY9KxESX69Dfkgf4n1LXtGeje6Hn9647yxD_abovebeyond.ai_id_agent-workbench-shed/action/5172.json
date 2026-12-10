@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On Carrosserie en ombouw a before/after work was a pair: one photo before, one after, side by side, and every other photo in one running gallery. The office wants a section per vehicle with several photos a side.\n\n- A work in `service.beforeAfter` now reads `beforePhotos` and `afterPhotos` (lists) with its caption. A work from when it was a pair keeps its single `before` / `after` photo as the first of its side until the Studio's migration script has moved them, so the page is right before, during and after the script.\n- Each work is a section: the caption as heading, Voor and Na each with its photos stacked, whole and never cropped; side by side from `sm`, after under before on a phone.\n- A work without a photo on either side is left out; a photo in a work stays out of the gallery.\n\nChecked in a browser with the live Carrosserie photos at 1440 and 390 px.\n\nGoes with the Studio change in ShaneDeconinck/schoutteet-sanity; either can merge first.\n\nTests: `ServiceBeforeAfterTest` (works, and pairs not yet moved); 214 green with APP_LOCALE=en as in CI.\n\nCloses #90\n",
+            "branch": "workbench/service-jobs",
+            "title": "Show each before/after work as its own section, with several photos a side"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209151730-639f3d"
+}

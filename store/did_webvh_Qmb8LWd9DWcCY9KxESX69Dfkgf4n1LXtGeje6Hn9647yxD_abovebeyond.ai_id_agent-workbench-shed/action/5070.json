@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Tone of voice page from #113 showed the editors' instructions over a built-in house style, with \"yours win where they differ\". That asked people to weigh two texts against each other.\n\n**Now:**\n- **How we write:** one text box, pre-filled with what the assistant follows (the house style in plain words until someone changes it). Editors and admins change it in place; everyone else reads it.\n- **Save** and **Undo my changes** while editing. **Back to the default** once the text differs from the default.\n- **Always, whatever is written above:** the three rules the software adds, in plain words. Every fact comes from a source, no competitor is named, no em dashes.\n- **Earlier versions:** each with who and when, and a way to put one back.\n\nThis needs gentells-pipeline #547, which changes the answer of `GET /studio/voice`. Merge that one first; until it is live, this page shows an empty box.\n\nTests 157/157, build clean. Checked in a browser against a mocked pipeline: the default, a change saved, and the line under the heading.\n",
+            "branch": "workbench/one-tone-of-voice",
+            "title": "Tone of voice: one text to change, and what always holds"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209132625-ea028b"
+}

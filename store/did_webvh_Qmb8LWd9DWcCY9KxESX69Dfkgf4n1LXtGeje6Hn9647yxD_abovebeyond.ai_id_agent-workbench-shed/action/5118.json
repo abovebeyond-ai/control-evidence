@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In a post, the rail's **Cover** pane showed one grid of pictures, \"This piece's images\", which mixed the cover's candidates with the pictures in the text. A picture put in the text therefore looked as if it had become the cover. There were two more problems:\n- Changing the cover at the top of the piece took a control that only appeared on hover, and **Remove the cover** sat inside the window behind it.\n- A picture in the text had only a grey **Remove** beside its caption, and no way to replace it.\n\n**Now:**\n- **The rail shows the two apart:**\n  - **Cover:** \"The picture the post opens with on gentells.com.\", with **Change** and **Remove**, or **Choose a cover** when there is none.\n  - **Images in the text:** \"Shown inside the post, where they stand in the text.\" Clicking one goes to it in the text; the one that is also the cover is labelled **Cover**.\n- **Under the cover at the top:** **Change the cover** and **Remove the cover**, always visible. Change, from the top or from the rail, opens the same window as before: the piece's own pictures, pictures from its sources, Upload, Paste a link.\n- **Under a picture in the text:**\n  - **Replace:** upload another picture; the caption stays, and if it was the cover, the cover follows.\n  - **Make it the cover**, or \"This is the cover\" when it already is.\n  - **Remove**\n\nTests 157/157, build clean. Checked in a browser against a mocked pipeline:\n- the two rail sections, with their counts;\n- the controls under the cover;\n- the actions under each picture in the text;\n- Make it the cover, followed by the label in the rail;\n- Change in the rail opening the cover window.\n",
+            "branch": "workbench/image-controls",
+            "title": "Cover and pictures in the text apart, with words to change them"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209140028-5a94d1"
+}

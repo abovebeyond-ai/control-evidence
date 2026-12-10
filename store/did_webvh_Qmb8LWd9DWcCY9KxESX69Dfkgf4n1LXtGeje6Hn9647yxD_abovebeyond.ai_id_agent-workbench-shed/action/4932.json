@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: The old site let you narrow a category by its own sub-categories (Kippers > Getreidekipper; Trekkers > Standard-SZM, Volumen-SZM, Schwerlast, andere Sattelzugmaschinen; Andere Stapler = kooiaap; Asphalttechnik). The new site has none of those.\n\nThese are two S \"homepage categories\" (field homepageCategory, 416 in master data), not body types; the new site filters on body type only. Every vehicle carries one (camper 840 Wohnmobil, BDF frame 785, generator 752 Baugeraete).\n\ntwo S has them in German only (en repeats the German), so a Dutch, French, English and Spanish name per category is ours to write, for the ones in stock.\n\nProposal: import homepageCategory and offer it as a \"Categorie\" filter next to Soort, translated by us. Scope and naming (for example \"kooiaap\" for andere Stapler) to agree with the office.\n\nSource: Portal mail:80 (point 19, 20, 21 of the office's list of 2026-12-08 on the new site).\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Sub-categories from the old site: Getreidekipper, tractor kinds, kooiaap, Asphalttechnik"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209092156-7d86eb"
+}

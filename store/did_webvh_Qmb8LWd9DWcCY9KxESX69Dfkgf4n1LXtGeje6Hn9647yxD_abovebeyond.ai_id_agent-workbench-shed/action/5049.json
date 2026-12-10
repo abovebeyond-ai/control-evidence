@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "213b3c6435587caf9807ff35be9006c5b4f60128",
+            "branch": "workbench/category-tiles",
+            "files_sha256": "2beec2bc8cc79be21c95e2a13841ede6b75e68fd3c5fd8308f1b2d37a38ca59e",
+            "message": "Show the vehicle categories as icon tiles: one row, or a menu on a phone\n\nThe category bar above the vehicle list showed each category as a pill\nwith icon, name and count side by side. Together they were wider than\nthe screen, so the bar scrolled sideways, where the old site showed one\nrow of icons.\n\nEach category is now a tile: the icon as on the old site, the name small\nbeneath it so a new visitor knows what the icon means, and the count\nbeneath that. From 1280 pixels all of them sit in one row, in all five\nlanguages; each tile is as wide as its name, a long name wraps onto two\nlines, and the row may run wider than the page (up to 1536 pixels) so\nthe names keep some air between them.\n\nOn a narrower screen thirteen tiles would have to swipe, four in view at\na time. There a button shows the open category with its icon and count,\nand opens all of them as a grid of the same tiles, three to seven\ncolumns. Picking one switches the page in place, as the row does, and\nthe menu comes back closed. The open category is marked with\naria-current and an orange line.\n\nRefs #95"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209132020-685ebc"
+}

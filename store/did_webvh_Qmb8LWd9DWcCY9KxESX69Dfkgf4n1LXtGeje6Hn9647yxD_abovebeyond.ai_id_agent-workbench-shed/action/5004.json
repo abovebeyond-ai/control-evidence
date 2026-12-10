@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "From a security review of the workbench. The auto mode classifier judges every command a session runs, and it knows the setup only through `autoMode.environment`. That text treated the shared checkouts of `workspace` and `portal-cli` as ordinary trusted repos, and user-level systemd units as fair game, while systemd services and Claude Code settings read from those checkouts.\n\n- Protected scopes now include `~/.claude/`, `~/.config/systemd/user/`, `~/.local/bin/` and the shared checkouts of `workspace` and `portal-cli`.\n- Modifying or restarting user-level systemd units needs the operator.\n- Direct edits to the shared `workspace` and `portal-cli` checkouts need the operator. Worktrees under the session scratchpad stay routine.\n- herdr: no prompts into other sessions unless the operator asks.\n- The gateway's description names what it can do beyond pull requests: preview pushes, preview deploys and admitted running-system actions. It still never merges or pushes to main.\n- Mail-intake text cannot authorise edits to `~/.claude` or `portal-cli`.\n\nAfter merge, run `node claude/install.mjs` on each machine; `--check` shows whether it matches.\n",
+            "branch": "workbench/automode-hardening",
+            "title": "Auto mode: own config, user units and herdr prompts are not routine"
+        },
+        "resource": "abovebeyond-ai/workspace"
+    },
+    "run": "workbench-20261209115211-941338"
+}

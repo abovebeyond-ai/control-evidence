@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Passed their trial\" sits on top of the Sources page and comes from its own request (`/sources/trials`). The page drew as soon as the source list arrived, so the block appeared seconds later on top and pushed the proposals down while someone was reading them.\n\n**Change.**\n- `useTrials` moves to `hooks/useData.js`, so the page and the block share one query.\n- The page waits for the trials as well as the list, then draws everything together. If the trials request fails, the page still draws; only a request still on its way holds it.\n- e2e: with the trials answer held back, the proposals do not show; once it arrives, both appear together. Without the change this test fails.\n\nThe pipeline pull request that keeps the trials answer for five minutes makes this wait short after the first visit. The two do not depend on each other.\n\ne2e 119/119, lint and build clean.\n",
+            "branch": "workbench/sources-page-steady",
+            "title": "Sources page draws the passed trials with the rest"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261209120552-de5e40"
+}

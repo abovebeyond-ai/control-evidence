@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio gets a How it works page (gentells-studio, separate pull request). It explains what a signal, a trend, holds and a lead are, and how a trend reaches gentells.com. It should not type the numbers it states, so this adds where it reads them.\n\n**Change.**\n- **`GET /studio/guide-facts`** (signed in) returns, as they are at the moment of asking:\n  - the Standard's holds rule (`minSupporting`, `minSources`, `minFullSupports`, `minFullSupportSources`);\n  - how much a partly supporting signal counts;\n  - the line for \"not checked yet\" (`BROAD`, now exported from articles-store);\n  - the site's seen-at-least and last-seen lines (`siteMinObserved`, `siteFreshDays`).\n- **Ask's guide, trends section.** It still said a trend goes on the site \"with nobody approving it\". Since the check, an editor approves a trend before it goes up, and an approved trend stays until an editor takes it off. The section now says that, and defines signal, holds, lead and \"not checked yet\" with the same numbers from the rules, so Ask and the Studio's page say the same thing.\n\nTests: the route returns the rule values and follows the engine's settings; Ask's section states the holds and lead lines from the rules and no longer says nobody approves. Full suite 2040/2040, typecheck clean.\n\nMerge this first: the Studio page reads this route.\n",
+            "branch": "workbench/writers-guide",
+            "title": "Guide facts for the Studio, and Ask's trend section brought up to date"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209135932-555da2"
+}

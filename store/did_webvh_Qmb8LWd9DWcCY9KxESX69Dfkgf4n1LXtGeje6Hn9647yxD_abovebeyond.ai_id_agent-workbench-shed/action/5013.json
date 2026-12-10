@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "184f63ea1ab2ddaa767f93ee6fc13fa726b27d37",
+            "branch": "workbench/sources-page-steady",
+            "files_sha256": "d80f28090e9805ed7c5c10e67e77cbbe1fea88002505e2c60ebcd069c55c2a23",
+            "message": "Sources page draws the passed trials with the rest\n\n\"Passed their trial\" sits on top of the Sources page and came from its own\nrequest, so it appeared seconds after the proposals and pushed them down.\nThe page now waits for the trials as well as the list and draws them\ntogether. An error on the trials does not hold the page."
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261209120552-de5e40"
+}

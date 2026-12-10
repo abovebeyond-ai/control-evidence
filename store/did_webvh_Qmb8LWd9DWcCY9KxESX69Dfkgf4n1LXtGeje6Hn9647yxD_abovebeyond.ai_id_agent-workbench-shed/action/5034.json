@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Start button.** \"New piece\" on the Write desk and \"Write a post\" under Curate, Posts were drawn as a pencil + followed by the words, as plain text. On a desk full of text links they did not read as the way to begin. `NewLink` is now a filled pencil button: lettered in ink (yellow is too light for white letters), 6px corners like the other controls, a deeper yellow on hover, and the same focus ring. Both places share it, so the Studio has one start button.\n\n**Curate tray line.** Under \"Waiting\" on Curate's front page, the line read \"What needs someone from the team. A post or a report is placed here; a trend is approved in Trends.\" It now says what to do: \"These wait for a decision. Drag a post or report onto the page to put it live; approve trends in Trends.\"\n\n**Trends rules line.** The paragraph under Curate, Trends ran to five sentences. It now reads: \"A trend goes on gentells.com when the team approves it, as long as it was seen at least five times and in the last 30 days. If it goes quiet, it leaves the list until it is seen again. Take a trend off to keep it off. Under Signals, mark the ones that do not belong.\" The version shown before approvals started is shortened the same way.\n\nTests 151/151, build clean. Checked in a browser against a mocked pipeline: the button at rest and on hover, and the tray line.\n",
+            "branch": "workbench/new-piece-button",
+            "title": "New piece is a button; shorter lines on Curate"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209131100-aad9d7"
+}

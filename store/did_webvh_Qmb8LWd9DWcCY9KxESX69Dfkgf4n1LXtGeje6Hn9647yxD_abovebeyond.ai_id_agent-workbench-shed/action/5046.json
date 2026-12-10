@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`VEHICLE_EXTERNAL_VIDEOS` now defaults to true, so the vehicle page plays videos from the partner channel (Gassmann GmbH) again. Since #84 only our own channel played, and most vehicles in the feed have their video on the partner channel, so most showed none (S100380 among them).\n\nThe flag stays: setting it to false limits the page to our own channel again. A video YouTube will not play on other sites still never shows.\n\nTests: `tests/Feature/VehicleVideoTest.php` covers the default and the flag off; the full suite is green.\n\nCloses #89\n",
+            "branch": "workbench/partner-videos-on",
+            "title": "Play partner channel videos again by default"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209132002-a840f6"
+}

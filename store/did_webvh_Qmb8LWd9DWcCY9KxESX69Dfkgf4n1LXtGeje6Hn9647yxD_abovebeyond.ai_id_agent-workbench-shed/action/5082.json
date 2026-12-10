@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds the first filter of the old site, Categorie: the office's own categories in two S (`homepageCategory`), a layer under the vehicle type. On the tippers page that is Kiepwagen, graankipper, kipper 3-zijdig, kipper over and under 7,5 t.\n\n**Import**\n- Each vehicle's `homepageCategory` ids are stored in `vehicles.subcategories` (JSON).\n- The names go into a `subcategories` table, in the five languages of the site. The two S master data has them in German only (416 rows, the English column a copy of the German). The other languages show only on the search two S hosts for the old site; `resources/twos/homepage-categories.json` holds the 131 categories in stock there today, read per language. A real translation from the API wins over the file; an id the file does not know shows in German.\n- A failure to fetch the names keeps those of the last run.\n\n**Filter**\n- Categorie sits right under the search, listing only the categories of the vehicles that pass the other filters, each with its count. More than one ticked means any of them, as on the old site. With fewer than two categories the list does not show.\n- A ticked category also shows as a chip. Names fall back to Dutch, then German, and start with a capital.\n\n**Deploy**\n- Needs `php artisan migrate`.\n- The new field changes the content hash of every vehicle, so the first import after this marks all of them as changed once.\n\nTests: `SubcategoryFilterTest` (new) and `TwoSApiSourceTest` (normalize and names); 198 green on main after #106.\n\nRefs #99\n",
+            "branch": "workbench/subcategories-2",
+            "title": "Filter on the two S categories, as the first filter of the old site"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209132757-955327"
+}

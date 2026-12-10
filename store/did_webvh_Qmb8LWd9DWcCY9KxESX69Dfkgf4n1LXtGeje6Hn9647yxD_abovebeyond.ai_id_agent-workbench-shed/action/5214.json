@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7580d34a71a464d5921d0a6f0d8831e0107e8386",
+            "branch": "workbench/kooiaap",
+            "files_sha256": "6104b30fd03145874dd17700b5b86b652baf6fe5be1fe3d7b7f9d3a3f08c8ea0",
+            "message": "Call category 643 kooiaap in Dutch, as the office does\n\nHomepage category 643 (Andere Stapler) is a truck-mounted forklift.\ntwo S's Dutch name for it is \"andere heftrucks\", which is what the\nCategorie filter showed; the office and its customers call it a\nkooiaap.\n\nconfig twos.labels.homepageCategory holds the office's own names by\nid and language. They win over the API and over the names stored in\nresources/twos/homepage-categories.json, so the name stays when two S\nstarts sending Dutch names itself. Only Dutch changes; the other\nlanguages keep their names. The next import after the deploy writes\nthe new name.\n\nRefs #99"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209175413-d20009"
+}

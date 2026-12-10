@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "From a security review. A YubiKey signs whatever bytes it is given, so the sign screen and `OfferCheck` are the only guard against a Portal that offers more than the owner chose.\n\n**Policy versions.** The screen showed only the change prose Portal wrote, never the agents and systems being signed, and `OfferCheck` checked only the type. The screen now lists each hand's kinds and resources and the systems, taken from the payload itself. `OfferCheck` also wants a version number of at least 1 and a time.\n\n**Admissions.** An admission now shows its resources. A 2h or today admission is refused when it names another project's `portal:` or `forge:` resource, or a running system. Portal's project admission names the project's repositories plus its own `portal:<slug>` and `forge:<slug>`, so a real offer passes.\n\n`./gradlew test`: 75 tests, all green, including 6 in `OfferCheckTest`.\n",
+            "branch": "workbench/security-hardening",
+            "title": "Sign: show what a policy or admission grants, refuse foreign resources"
+        },
+        "resource": "abovebeyond-ai/portal-android"
+    },
+    "run": "workbench-20261209112638-6cc6c0"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "213b3c6435587caf9807ff35be9006c5b4f60128",
+            "branch": "workbench/whatsapp-share",
+            "files_sha256": "f5839221c082acc0495be197b44e2e7155a0bdab4f95e55d386bb1d984ee43fa",
+            "message": "Share a vehicle on WhatsApp through api.whatsapp.com, as the old site did\n\nThe vehicle page had no WhatsApp share of its own: Delen opens the phone's\nshare sheet. On the office phone, with WhatsApp and WhatsApp Business both\ninstalled, a vehicle sent that way went out from the personal account. The\nold site's \"Delen op Whatsapp\" linked to api.whatsapp.com/send, and that\nlink makes the same phone ask which WhatsApp opens it.\n\nThe row under the buying card gets a WhatsApp link next to Mailen, with the\nsame message as the mail (title, reference, price, link) and no number, so\nthe person who clicks picks who gets it. It is not counted as a lead: the\nbeacon counts wa.me links, which go to the office.\n\nCloses #86"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209131940-4a4c18"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "280caeb402d239c2f46a4d940814d132f3af415c",
+            "branch": "workbench/chat-says-why",
+            "files_sha256": "55b0a99327135dea03e8d8c2d8856da950d081d2de226b74b3f7931039d2d9a4",
+            "message": "Conversation: an empty answer says so, and a piece with text opens on it\n\nAn answer with nothing in it drew nothing, so a question looked as if it\nhad not been sent. When a stream ends with no text, no line, no choices\nand no suggestion, the conversation now says \"No answer came back. Ask\nagain.\" (the pipeline sends the reason when it has one).\n\nA conversation always began with \"What are we writing today?\" once its\nfirst message was the writer's, also over a live post full of text. A\npiece with text now opens on \"We're on <title>\", as its opening already\ndid before the first message."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209141711-72ea38"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a wide screen the sheet ran past 1000px, a line of a hundred characters and more. Paragraphs sat 16px apart under lines 29px high, so a piece read as one block.\n\n**Change:**\n- **A long read's measure.** The writing column is at most 760px, about 670px of text (`SHEET_MAX`), the measure of a long read such as Substack's editor. A deck keeps its width.\n- **Room between paragraphs:** 26px.\n- **The Opportunity reads as gentells.com shows it.** It is drawn as paragraphs from its markdown until it is clicked to write in. Its box showed every line break, but the site joins lines that have no empty line between them. So paragraphs looked separate in the Studio and ran together on the site, and in the box they had no space between them either.\n- **Enter in the Opportunity starts a paragraph** (an empty line). Shift+Enter is a plain line break.\n\nTests 161/161, build clean. Checked in a browser at 1600px and 1280px wide against a mocked pipeline: the sheet width, the paragraph spacing, the Opportunity's read view, and Enter making a new paragraph.\n",
+            "branch": "workbench/editorial-sheet",
+            "title": "The piece reads like a page: a measure, room between paragraphs"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261209142201-c27d9e"
+}

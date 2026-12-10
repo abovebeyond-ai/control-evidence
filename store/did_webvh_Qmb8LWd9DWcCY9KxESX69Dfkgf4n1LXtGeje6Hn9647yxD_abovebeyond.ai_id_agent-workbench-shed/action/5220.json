@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2ec716bebd5c5336ad3ff36358fb68fe54f956ea",
+            "branch": "workbench/print-footer",
+            "files_sha256": "3cb8690c49326d6fff8f0cbdf4a9b0205ae27a6bb9f21a648e706993d1ae3f4e",
+            "message": "Print the PDF's footer on every page of the printed sheet\n\nThe printed vehicle (vehicles/print) ended with a short footer once, at\nthe bottom of the last page: the disclaimer and the link. The PDF has\na fuller one on every page: the disclaimer, the note on official fuel\nconsumption and CO2 figures (DAT), the link and a QR code to the\nvehicle.\n\nThe printed sheet now carries the same footer, fixed, so Chrome and\nEdge print it at the bottom of every page; Safari prints it once. The\ncontent sits in a table whose empty foot repeats on every page and\nkeeps room for it, so no text runs under the footer.\n\nThe QR code is inline SVG (VehiclePdf::qrSvg): one path of horizontal\nruns, about 4 KB, cached per address, so the page loads no image for\nit. A test draws the path back into a grid and compares it with the\nlibrary's matrix. Checked in headless Chrome on a three-page vehicle."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209181318-547260"
+}

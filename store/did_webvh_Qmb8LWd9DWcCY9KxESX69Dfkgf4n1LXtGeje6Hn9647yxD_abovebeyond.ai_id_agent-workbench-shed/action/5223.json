@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The printed vehicle sheet ended with a short footer once, on the last page (disclaimer and link). The PDF has a fuller footer on every page: disclaimer, the note on official fuel consumption and CO2 figures (DAT), the link and a QR code to the vehicle. This gives the printed sheet the same footer.\n\n- `vehicles/print.blade.php`: the PDF's footer, `position: fixed`, so Chrome and Edge print it at the bottom of every page (Safari prints it once). The content sits in a table whose empty `tfoot` repeats on every page and keeps 21 mm free, so no text runs under the footer.\n- `VehiclePdf::qrSvg()`: the QR code as inline SVG, one path of horizontal runs (about 4 KB), cached per address, so the page loads no image for it.\n- Tests: the footer and its texts are on the sheet; the SVG path, drawn back into a grid, matches the library's QR matrix.\n\nChecked in headless Chrome on a three-page vehicle: the footer is at the bottom of each page and the description stops above it.\n\nTests: 218 green with APP_LOCALE=en as in CI.\n",
+            "branch": "workbench/print-footer",
+            "title": "Print the PDF's footer on every page of the printed sheet"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209181318-547260"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5d8abd6681ea7565c2ba9be1f845d9c0c20c3b12",
+            "branch": "workbench/service-jobs",
+            "files_sha256": "84a48ae35767c00fbe9c5083cdbf5ab904c8fc599f5cf798499010501b72622a",
+            "message": "Show each before/after work as its own section, with several photos a side\n\nOn Carrosserie en ombouw a work was a pair: one photo before and one\nafter, side by side, with a caption under it, and every other photo\nin one running gallery. The office wants a section per vehicle: its\ntitle, then the photos before and the photos after, labelled, each\nside stacked, the works one under the other.\n\n- A work in service.beforeAfter now reads beforePhotos and afterPhotos\n  (lists) with its caption. A work from when it was a pair keeps its\n  single before and after photo as the first of its side until the\n  Studio's migration script has moved them, so the page is right\n  before, during and after that script runs.\n- Each work is a section: the caption as heading, Voor and Na each with\n  its photos stacked, whole and never cropped; side by side from sm,\n  after under before on a phone. A work without a photo on either side\n  is left out; a photo in a work stays out of the gallery.\n\nGoes with the Studio change in schoutteet-sanity (works with several\nphotos a side).\n\nCloses #90"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209151730-639f3d"
+}

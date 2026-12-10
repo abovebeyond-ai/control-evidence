@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1b616604c93f4a3ea74e004fa3dd065c612e77e4",
+            "branch": "workbench/subcategories-2",
+            "files_sha256": "b885bb2e999c0b0ed800b07f8d17f32b2601031babfcea07d61e0f84e42d87cd",
+            "message": "Filter on the two S categories, as the first filter of the old site\n\nThe old site's search starts with a filter Categorie: the office's own\ncategories in two S, a layer under the vehicle type. On the tippers page\nthat is Kiepwagen, graankipper, kipper 3-zijdig, kipper over and under\n7,5 t; on the tractors page standaard, volume and zware last trekker.\nThe new site did not import them and filtered on the type only, so a\ngrain tipper could not be found as one.\n\n- The import asks two S for homepageCategory, a list of ids per vehicle,\n  and stores it on the vehicle, and keeps the names per language in a\n  subcategories table. A failure keeps the names of the last run.\n- The API's master data has the names in German only: 416 of them, its\n  English column a copy of the German. The office keeps the other\n  languages in two S, and they show only on the search two S hosts for\n  the old site. resources/twos/homepage-categories.json holds the 131\n  categories in stock there today in all five languages, read from that\n  search per language. A real translation from the API wins over the\n  file; a category the file does not know shows in German.\n- The panel shows Categorie right under the search: only the categories\n  of the vehicles that pass the other filters, so the tippers page lists\n  the tipper ones, each with its count. More than one ticked means any of\n  them, as on the old site. One category or none shows no list. A ticked\n  one also shows as a chip.\n- A name falls back to Dutch, then German, when two S has none in the\n  page's language, and starts with a capital (two S keeps some in lower\n  case).\n\nThe new field changes the content hash of every vehicle, so the first\nimport after this marks all of them as changed once.\n\nNeeds php artisan migrate on deploy.\n\nRefs #99"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209132757-955327"
+}

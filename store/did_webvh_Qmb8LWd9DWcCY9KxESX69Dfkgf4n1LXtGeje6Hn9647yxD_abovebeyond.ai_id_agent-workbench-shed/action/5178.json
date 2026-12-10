@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Makes an item of `service.beforeAfter` a work with several photos a side, for Carrosserie en ombouw, where a pair held one photo each.\n\n- The item keeps `_type: beforeAfterPair`, so the four pairs made before stay valid. Fields: `caption` (Wagen en werk, required), `beforePhotos` and `afterPhotos` (lists of siteImage). At least one photo a side.\n- The single `before` / `after` photo of a pair stay as hidden fields that only show while they hold a photo, as `service.image` did.\n- `scripts/service-works.mjs` moves them into the lists and unsets them: dry run by default, `--apply` with an Editor token, a backup first, each patch tied to the revision it was planned on. The transform is in `scripts/works.mjs`, tested in `tests/works.test.ts`.\n- CONTRACT.md describes the works; eslint treats `scripts/` as node code.\n\nAfter merge: deploy the Studio, then run the script (dry run first). The site reads pairs and works alike, so the order does not matter for the page.\n\nChecks: vitest 24 green, tsc and eslint clean, `sanity build` builds.\n",
+            "branch": "workbench/service-jobs",
+            "title": "Make a before/after item a work with several photos a side"
+        },
+        "resource": "ShaneDeconinck/schoutteet-sanity"
+    },
+    "run": "workbench-20261209151754-116247"
+}

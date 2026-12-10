@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7e1d5cdcc16c737ee80810765324c24a65ebec09",
+            "branch": "workbench/cluster-offering-filter-2",
+            "files_sha256": "229fa3798e15d91567bdd25fdb862d21aa309e43e8010060f8dd13597f7e716e",
+            "message": "Let the cluster list's offering filter count the offering's extra programmes\n\nThe offering filter on the attainment level cluster list had a check for\nclusters of the offering's other degree programmes, but it read\n$cluster->degreeProgrammes, which does not exist (null), and used a minus\nwhere -> was meant. The branch never ran, so a cluster of an extra\nprogramme (degree_programme_offering) disappeared when that offering was\nselected, while the cluster search dropdowns do count those programmes.\n\nThe filter now matches a cluster when its degree_programme_id is the\noffering's own or one of its extra programmes, as in the dropdowns, and\notherwise, for a base cluster, on the same grade and stream (a cluster\nwithout a stream no longer matches by null). The offering is looked up\nonce per render with its programmes instead of once per cluster, and an\noffering that is not found filters nothing instead of failing.\n\nThe PHPStan baseline drops its ignore for the undefined\n$cluster->degreeProgrammes property, which no longer occurs."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261209095250-6ca686"
+}

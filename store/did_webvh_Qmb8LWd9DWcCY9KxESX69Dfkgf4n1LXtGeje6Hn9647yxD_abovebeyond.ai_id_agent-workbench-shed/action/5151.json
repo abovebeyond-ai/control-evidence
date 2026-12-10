@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1840418fa43144e8deacd8349b5cdd4f8ffd4130",
+            "branch": "workbench/gen-tone-of-voice",
+            "files_sha256": "70b150380b18c4d572cacbdda7692a075c614cefa4fe0ec57366a7ff460e5cc2",
+            "message": "Gen speaks in the editors' tone of voice\n\nGen answered on its own rules only. The tone of voice the editors set\nin the Studio reached the pieces, and with gentells-pipeline's\nGET /internal/gen/voice it reaches Ask in the Observatory and Gen too.\n\n- PipelineClient::genVoice reads it, five seconds at most: a member is\n  waiting on the answer.\n- AskGen::voice puts it after the fixed system text, as a block of its\n  own with its own cache breakpoint, since an editor can change it.\n  Read at most every two minutes, so a save reaches Gen within two. A\n  pipeline that does not answer is asked again in a minute; Gen keeps\n  the last tone it read, and without one answers on its own rules.\n\nTests: the tone reaches every round of an answer, cached on its own;\na pipeline that does not answer keeps the last tone."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261209150138-cc07ea"
+}

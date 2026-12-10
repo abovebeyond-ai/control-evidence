@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5c6b2660e4e1a6f72a7486d12d001ec114876ebd",
+            "branch": "workbench/body-type-translations",
+            "files_sha256": "27e00ec3c3534e5b218da826799ccbd0e4d0f813ab4a002a03c04658bab0320b",
+            "message": "Name the last four vehicle kinds in every language\n\nFour kinds two S has, each with a vehicle in stock, had no name in\nlang/*.json: wisselsysteem zonder twistlock, aanhanger AWL, oplegger\n3-zijden kipper and personenauto. The German, English, French and\nSpanish pages showed them in Dutch, in the Soort filter, on the cards\nand on the vehicle page.\n\nThey now have names in the four languages, in the wording of the\nkinds next to them. A unit test checks every Dutch BodyType name two\nS has (79, read from the API on 9 December 2026, in\ntests/Fixtures/twos/body-types-nl.json) against each lang file, so a\nkind without a name shows up in the tests.\n\nRefs #101"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261209160349-faa283"
+}

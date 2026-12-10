@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4000bb0ad67431329eaca7d48aa392c4735b1a9c",
+            "branch": "workbench/cover-credit",
+            "files_sha256": "96a11b1f1f83435f4b669bdf47892f041fe926c2ce565451e27b808cfb1a5784",
+            "message": "A credit for the cover\n\nA post's cover had no place for who made the picture, so writers put\nthe credit at the end of the text. articles.cover_credit holds it: one\nline of plain text (whitespace folded, 200 characters at most, empty\nis none), saved with the piece as coverCredit and sent to gentells.com\nwith the rest of the post.\n\nTests: test/cover-credit.test.mjs."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209162359-683660"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fb2d033791f0f05e459e39aba2dcd9f7dbb404b7",
+            "branch": "workbench/chat-says-why",
+            "files_sha256": "9b537879c1af07ce278f4f0dc9eb7deb01d01a8f9c07e8c4fac31e029ebacbac",
+            "message": "A piece's conversation says when no answer came, and why\n\nAn editor asked two questions in the conversation beside a live post\nand got nothing back: the questions stayed, no answer came, nothing\nsaid why. The CLI ends a failed run (a usage limit, a prompt too long,\na refused request) with a result line that says why, and before it no\ntext. The event reader read only text and lookups, so the failure was\ndropped and the route ended the stream with nothing in it.\n\nThe reader now reads the result line: its error, and an answer that\ncame whole without deltas. When a run gives no text, no suggestion and\nno choices, the route sends one line, \"No answer came back: <why>. Ask\nagain.\", and logs it under [article-chat] with the piece and the exit\ncode. The question is kept; no empty answer is stored."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209141648-d15338"
+}

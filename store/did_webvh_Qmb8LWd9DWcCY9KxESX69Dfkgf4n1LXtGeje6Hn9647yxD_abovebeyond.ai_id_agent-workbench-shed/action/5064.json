@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "#546 put the editors' instructions on top of a built-in house style, with the instructions winning wherever the two differ. On the page that meant two texts and a contest between them. Nobody at the desk can tell what the assistant ends up following.\n\n**Change.**\n- **One text.** It is all the assistant is told about tone.\n  - It starts as `DEFAULT_TONE`, the house style (`TREND_VOICE`) rewritten in plain words under four headings: headlines and trend names, who, words, the text.\n  - Editors and admins change it in place. Saving an empty text, or the default itself, goes back to the default.\n- **Rules that always hold.** `ALWAYS_RULES` is added after the text in every writing prompt, whatever the text says:\n  - every fact on a source, and nothing invented;\n  - the competitor rule (`COMPETITOR_RULE`);\n  - no em dashes.\n\n  `ALWAYS_SHOWN` is the same list in plain words, for the page.\n- **Built per request.** The piece prompt is now built for each request (`piecePrompt(voice)` instead of the constant `PIECE_PROMPT`), so a saved change reaches the next answer. Before, the editors' part was appended after the prompt; now the tone sits where `TREND_VOICE` stood, in the VOICE section.\n- **API.** `GET /studio/voice` returns `{tone, default, always, history, max}`. `POST {text}` is unchanged.\n- **Storage.** The text is saved in `tone_of_voice`, with who and when. The `voice_notes` table from #546 is no longer read. It was live for under an hour and held nothing.\n\nTests cover the default, replacement, the rules that always hold, the history, the return to the default, refusals, a change reaching the next prompt, and all five prompt sites. Full suite 2036/2036, typecheck clean.\n\nMerge this first. The Studio page that goes with it is a separate pull request on gentells-studio, and it reads the new answer.\n",
+            "branch": "workbench/one-tone-of-voice",
+            "title": "One tone of voice the editors change, and the rules that always hold"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209132600-dc339a"
+}

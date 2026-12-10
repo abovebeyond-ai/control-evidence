@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio now sets who made a post's cover picture (gentells-pipeline's `cover_credit`, Trendwolves/gentells-pipeline#552, merge that first). Until now writers put that credit at the end of the text.\n\n**Change:**\n- **Projection:** keeps the credit in `articles.cover_credit` (new migration). It is trimmed, and empty means none.\n- **The post page:** shows it as a small line under the post's own cover. There is none under the collage that stands in for a missing cover, because that picture is Gentells' own.\n\n**Tests** (`tests/Feature/ProjectionTest.php`): the credit arrives with the post, shows under its cover, goes when the Studio clears it, and stays off a post without a cover of its own.\n\nFull suite 807/811 in a worktree. The four failures come from the worktree, not from this change: the BuildStamp check (404 off the deploy checkout) and three checks that need a built stylesheet. Pint clean.\n\nThe migration runs on deploy. A post shows its credit at the next projection of that post, which happens when it is saved in the Studio.\n",
+            "branch": "workbench/cover-credit",
+            "title": "A credit under a post's cover"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261209162441-defdab"
+}

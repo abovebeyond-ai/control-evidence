@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio's assistant writes in a house style (`core/voice.mjs`). That style is written in code, so the editors can neither read what the assistant is told nor change it without a code change.\n\n**Change.**\n- `core/house-voice.mjs` adds the editors' own instructions, kept as a history (`voice_notes`, one row per save, with who and when).\n  - Saving the same text twice is refused.\n  - An empty text is allowed and means the house style alone.\n  - At most 6000 characters.\n- `GET /studio/voice` returns the built-in house style, the current instructions and the earlier versions, for anyone at the Studio.\n- `POST /studio/voice {text}` saves new instructions. Editors and admins only.\n- Every prompt that writes for a piece now carries the instructions after the house style. Where the two differ, the editors' instructions win. Three rules always hold: every fact rests on a source, nothing is invented, and no listed competitor is named. The five places:\n  - assist (draft, rewrite, angles)\n  - a whole draft\n  - the piece's conversation, in both of its forms\n  - another version of a suggestion\n- Without instructions, every prompt reads exactly as before.\n\n`test/house-voice.test.mjs` covers saving, the history, emptying, refusals, and the five prompt sites. Full suite 2034/2034, typecheck clean.\n\nThe Studio page that reads and saves this is a separate pull request on gentells-studio. Merge this one first.\n",
+            "branch": "workbench/tone-of-voice",
+            "title": "Editors set the tone of voice the Studio's assistant writes in"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261209131010-e84f6b"
+}
