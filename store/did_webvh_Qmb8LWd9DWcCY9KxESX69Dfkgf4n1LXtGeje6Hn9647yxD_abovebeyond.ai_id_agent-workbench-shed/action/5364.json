@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The stock page opened on \"Laagste prijs\" (`DEFAULT_SORT = 'price_asc'` since the page moved to the public API in July). The first row was therefore the cheapest cars, often the oldest or those with the most kilometres, and a car that had just come in landed somewhere in the middle of the list.\n\n## What changes\n\n- `DEFAULT_SORT` is now `newest`: newest in stock first, which is the API's `sort=newest` (`created_at` descending, id last).\n- \"Nieuw binnen\" is the first option under \"Sorteer\". `form.reset()` falls back to it, and the URL leaves out `sort` for the default, as before.\n- \"Laagste prijs\", \"Hoogste prijs\", \"Nieuwste bouwjaar\" and \"Minste kilometers\" stay as options. A link with `?sort=price_asc` keeps working.\n\nThis matches what the Stocklist iframe did before 16 September: own cars first, newest first within the group (`VehicleRepository::applyWebsiteVehicleDefaultOrder`).\n\n## Checks\n\n- `npx vitest run`: 65 passed.\n- Headless Chromium against the live stock through the site proxy:\n  - The page opens on \"Nieuw binnen\", starting with 24360, 24359, 24358, 24348 and 24299, the same order the API gives for `sort=newest`.\n  - Choosing \"Laagste prijs\" sets `?sort=price_asc` and reorders the list.\n  - Opening that URL restores both the choice and the order.\n",
+            "branch": "workbench/sort-newest",
+            "title": "Sort the stock newest first by default"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210181217-0f6c82"
+}

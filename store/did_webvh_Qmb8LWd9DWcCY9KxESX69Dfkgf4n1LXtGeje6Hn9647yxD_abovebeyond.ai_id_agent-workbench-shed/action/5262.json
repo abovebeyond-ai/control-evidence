@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Govadeck case was renamed in the Studio from `dual-decking-system` to `govadeck-dual`. The old address became a 404 in every language, because nothing recorded the old slug: cases had a `legacySlugs` field that the build turns into redirects, but it was filled only by the one-off reslug script, and its description wrongly said it was managed automatically.\n\n## What changes\n\n- **Studio:** publishing a case, sector or blog post whose slug differs from the published one puts the published slug in `legacySlugs` first (`studio/actions/recordOldSlug.ts`, wrapping the built-in publish action; patch then publish, as Sanity documents for setting a field on publish). Renaming back to a former slug takes it off the list.\n- **Schema:** sectors and blog posts get the field cases already had (`schemaTypes/objects/legacySlugs.ts`, same name so the cases' Wix slugs stay). Entries must look like the last part of an address; a pasted URL or path is refused.\n- **Build:** `gen-redirects.mjs` reads the old slugs of cases, sectors and posts. Sectors redirect under `/cases/`, posts under `/blog/`, in every language, ahead of the catch-alls. An old slug that is a live page again, or that another document claimed first, is skipped rather than written, so no publish can produce a rule that the build check rejects.\n- `CLAUDE.md` describes the redirects and the check.\n\n## Checked\n\n- `npm test --workspace web`: 89 passed (the pure slug helper is tested from `web/test/old-slug.test.ts`); the skip guards fail their tests when removed.\n- `npx astro check`: 0 errors; `tsc` and `sanity schema validate` in `studio/`: 0 errors; `sanity build` succeeds.\n- `npm run build` with production content: 278 redirects checked against the build.\n\n## After the merge\n\nThe schema and the publish action reach editors only through `npm run studio:deploy`.\n",
+            "branch": "workbench/old-slugs",
+            "title": "Keep old addresses when a slug changes: old slugs on cases, sectors and posts"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261210132212-45180c"
+}

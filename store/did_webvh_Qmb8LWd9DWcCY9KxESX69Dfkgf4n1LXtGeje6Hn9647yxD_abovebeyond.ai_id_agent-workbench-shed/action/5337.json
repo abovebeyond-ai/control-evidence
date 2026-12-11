@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7c5082d267de5e72c0028ae99f616d631b788a06",
+            "branch": "workbench/public-api-lease-3",
+            "files_sha256": "a9f16e8b4e9ec3ca1800089e67b7df998d9746fbac771edb6e87887652ca77f5",
+            "message": "Offer the FlexLease lease calculator on the public API\n\nThe calculator existed only in the website iframe, so a dealer site on the\npublic API could not show it; StockCars lost it when it moved from the\niframe to the API on 16 September 2026.\n\n- `lease` on every public vehicle: the iframe's terms and defaults, or null\n  when the site has no calculator for the car (same rule as the iframe,\n  R S2-5.31).\n- POST /api/v1/public/vehicles/{id}/lease prices a term on the website\n  price; 404 without asking FlexLease for a car without a calculator, 502\n  when FlexLease gives no usable answer. Answers cached for an hour per\n  car, price and term; 60 prices a minute per calling address.\n- Rule R P3-3.13, OpenAPI document and the API guide updated.\n\nPortal: De publieke API geeft de leasecalculator van FlexLease nu ook door aan de websites van de garages."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210172401-cd4edb"
+}

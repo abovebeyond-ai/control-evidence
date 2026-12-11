@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe daily task (`stocklist:daily`, 08:00 Europe/Brussels) renews every unsold car whose last Car-Pass report of ours is six months old (R S3-6.1, decision V-5). The renewal is a new observation at Car-Pass, in the garage's own account and name, with the mileage as it stands on the sheet. Until now `Daily::doUpdateOldCarpasses` dropped the result of every renewal, and the only notice in the code (`carpass_ready`) fires for a car's **first** report. A garage therefore learned of a renewal, or of a failed one, from Car-Pass and not from the platform.\n\nAfter every automatic renewal each user of the garage now gets a notice in the bell, in their own language, linking to the sheet:\n\n- **Car-Pass automatisch vernieuwd**: the reading left, with the mileage that was registered; the body says whether the new report is on the car or still with Car-Pass (REVIEWING / WAITING_FOR_DIV).\n- **Car-Pass niet vernieuwd**: Car-Pass refused or could not be reached, with its answer.\n\nA platform refusal for \"already registered today\" (R S3-3.7) is not a renewal and stays silent.\n\nAlso: one car whose call throws (Car-Pass unreachable, no requestGuid) used to end the loop and the rest of the daily chain (FlexLease starting prices, API log pruning). It now gets its notice and the loop goes on.\n\n## Rules\n\n- New R S3-6.5 (the notice). R S3-6.2 and the S3-6 intro no longer say the dealer hears nothing.\n\n## Tests\n\n`TheGarageHearsOfItsCarpassRenewalTest` (4 tests): renewed, still with Car-Pass, refused, and a throwing car followed by a good one. All four fail on `main` and pass here. Full suite on this branch (rebased on 7c5082d2): 3444 tests, all passing (2 skipped, 1 incomplete). PHPStan: no errors. Pint: the added file passes.\n\n## Not in this change\n\n- A renewal that is still REVIEWING or WAITING_FOR_DIV the next morning is sent again as a new observation, because `getExpiredCarpasses` only looks at reports that came in. That is a separate fix.\n- The bell is the only channel; the 09:00 work-list mail does not mention renewals.\n",
+            "branch": "workbench/carpass-renewal-notice",
+            "title": "Tell the garage after every automatic Car-Pass renewal"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210170901-b4a92a"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "Two small things in the desk app.\n\n**Version 0.22.0.** Master is the first desk that signs its asks with its own screen key, but it still calls itself 0.21.0, the version that did not. The settings screen is where you check which desk you run, so the number goes up.\n\n**A missing rules version is not asked for on every refresh.** When a change of the rule book names a version our relay does not hold, `version()` threw, nothing was remembered, and the next refresh asked again: the relay log showed the same `GET /api/versions/<digest>` answered 404 every five seconds. A 404 now throws `NotHere`, and that digest is not asked for again for ten minutes, so a version that arrives later still shows. `rules()` reads through the same `version()` and so shares the cache.\n\nChecked against the running relay: five rule changes, one of them a version it lacks. Three rounds of `diffs()` and `rules()` sent one request for the missing version instead of three; the other four diffs and the 29 rules read as before. `:desktop:compileKotlin`, `:desktop:compileTestKotlin` and `:desktop:linuxJar` build.\n",
+            "branch": "workbench/desk-0.22",
+            "title": "Desk 0.22.0; ask for a missing rules version once per ten minutes"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261210175141-8cdab6"
+}

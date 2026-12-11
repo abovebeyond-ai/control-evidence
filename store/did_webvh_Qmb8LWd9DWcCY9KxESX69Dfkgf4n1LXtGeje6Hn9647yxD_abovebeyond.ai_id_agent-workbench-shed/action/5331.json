@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7c5082d267de5e72c0028ae99f616d631b788a06",
+            "branch": "workbench/audit-bump-2026-12-10",
+            "files_sha256": "e339a90d44c172438d6b65574762480cb5f020582a8da756b320c931ad59b3d9",
+            "message": "Bump guzzle, phpseclib and pdfparser past new advisories\n\ncomposer audit --locked fails CI on every pull request since advisories\npublished after the last bump (#1174):\n\n- guzzlehttp/guzzle 7.16.1 -> 7.17.5 (five advisories, low and medium)\n- phpseclib/phpseclib 4.0.3 -> 4.0.4 (three advisories, medium)\n- smalot/pdfparser v2.13.1 -> v2.15.0 (CVE-2026-134129, high: quadratic-time\n  DoS in PDFObject::formatContent)\n\nLock file only; with them guzzlehttp/promises, guzzlehttp/psr7,\nparagonie/constant_time_encoding and symfony/polyfill-mbstring move up a\npatch or minor version."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210172344-b2f5d6"
+}

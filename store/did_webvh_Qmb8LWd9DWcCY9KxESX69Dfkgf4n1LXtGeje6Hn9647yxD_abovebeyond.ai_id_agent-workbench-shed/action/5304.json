@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The home hero ignored the editor's hotspot on wide screens.\n\n## Why\n\nThe CDN cut every hero photo to 16:9 around the hotspot, then `object-cover` centred that cut in the hero box. The box is 4:3 on a phone, 16:9 on a tablet and a wide strip from `lg` (about 1440x560). On a desktop the browser kept only the middle band of the 16:9 cut, so a hotspot low in the picture fell out of view: the new showroom photo (#116) lost the lower half of the building.\n\n## What changes\n\n- The hero loads the whole photo (`w` only, no `h`/`fit=crop`) and the browser frames it: `.hero-focus` in `app.css` sets `object-position` so the hotspot sits in the middle of the box, clamped to the photo's edges. The hotspot and the photo's ratio come in as `--fx`, `--fy`, `--ar` from the new `Content::focus()`, which reads the hotspot inside the editor's crop.\n- The sizes are container units of a new photo layer (`absolute inset-0`, `container-type: size`). On the section itself, whose height comes from `flex-1` from `lg`, Chrome resolves `cqh` to 0.\n- Photos without a hotspot stay centred; the built-in `/images/hero.webp` is unchanged. A browser without container units keeps the photo centred.\n\n## Checked\n\nLocally against the live `homePage` from Sanity, at 1440x900, 1920x1080, 768x1024 and 390x844:\n\n- Showroom photo (hotspot 0.55/0.775): before, the cut ended halfway down the windows; now the whole building shows on desktop.\n- Older entrance photo (hotspot 0.5/0.77): now shows the cars in front of the building instead of sky.\n- Phone: the photo fits the height, so there is nothing to shift; it now shows nearly the whole photo instead of a zoomed 16:9 cut.\n\nWeight: the whole photo is a little heavier than the cut (showroom at 1920: 85 kB instead of 73 kB).\n\nTests: `SanityImageRenderingTest` covers the hotspot, a cropped photo, a photo without a hotspot and the built-in photo; 220 green, Pint clean.\n\nRefs #116\n",
+            "branch": "workbench/hero-focus",
+            "title": "Frame home hero photos on the editor's hotspot"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261210165334-5c55e6"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b9645aa5ddd93086ed4595358847d654be65bb48",
+            "branch": "workbench/lease-excl-only",
+            "files_sha256": "5316b4811a1ec333072726ee67d759114f85a580a05c5ef9329b7ddcee57232e",
+            "message": "Show only the lease price excl. VAT, as the iframe did\n\nFlexLease's price_incl is not the excl. amount plus 21% (559.38 against\n649.66 for T-Roc 24360 on 2026-12-10), so the line 'incl. btw' under the\nmonthly price read as a VAT sum it is not."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210174811-f16bdb"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The site's vehicle pages lacked three things the old Stocklist embed showed. The API already delivers the data for all three.\n\n## What changes\n\n- **Version in the title.** The old embed titled a car with make, model and the version the dealer typed, for example \"VW T-Roc 1.5 eTSI 85 kW Life\". The site showed only \"VW T-Roc\", although the API has carried `package` since November.\n  - New helpers `vehicleVersion` and `vehicleFullTitle` in `src/lib/stocklist.ts`. The version is shown as the dealer typed it, with whitespace tidied. It is dropped when it holds no letter or digit.\n  - Detail heading: the version follows make and model, smaller and muted.\n  - Cards, both server-rendered and loaded later: the version goes on one line under the title and is cut off with an ellipsis, so cards keep an even height.\n  - The page title, sharing text, schema.org `name` and photo alt texts use the full title.\n  - The URL slug stays make and model, so existing links and indexed pages keep working.\n- **Body style and category** come after colour in the spec list, as in the embed.\n- **Flexlease logo** next to the \"Leasen\" heading, copied into `public/img/flexlease.svg` from the platform's own copy. The file is 6 kB and has no scripts or external references.\n  - The intro sentence no longer names the partner; the logo's alt text does.\n  - The site now spells the name \"Flexlease\", as the partner does.\n\n## Checks\n\n- `npx vitest run`: 69 passed, including 4 new tests for the version.\n- `npm run build`: OK.\n- Headless Chromium against a stand-in API fed with the live stock list:\n  - 24360 has heading \"VW T-Roc 1.5 eTSI 85 kW Life\" and page title \"VW T-Roc 1.5 eTSI 85 kW Life tweedehands | StockCars Adegem\". Carrosserie shows \"Terreinwagen / SUV\" and Categorie \"Passagierswagen\".\n  - 21707 has heading \"VW T-Roc ** AS NEW **\".\n  - The overview has 39 cards, and all 39 show a version after more cards loaded. Long versions are cut off on one line.\n  - The lease block with the logo was checked at 1300 and 390 px.\n",
+            "branch": "workbench/detail-gaps",
+            "title": "Show the version, body style and category, and the Flexlease logo"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210182145-bb6b43"
+}

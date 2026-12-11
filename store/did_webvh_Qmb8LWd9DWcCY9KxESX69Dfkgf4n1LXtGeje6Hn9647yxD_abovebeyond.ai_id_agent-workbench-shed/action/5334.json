@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit --locked` (\"Dependencies carry no new advisory\") fails on every open pull request, #1176 among them. The cause is advisories published after the last lock bump (#1174), not anything in those pull requests.\n\n## What changes\n\nOnly `composer.lock` changes, via `composer update guzzlehttp/guzzle phpseclib/phpseclib smalot/pdfparser --with-dependencies`:\n\n| package | from | to | advisories |\n| --- | --- | --- | --- |\n| guzzlehttp/guzzle | 7.16.1 | 7.17.5 | 5 (low, medium) |\n| phpseclib/phpseclib | 4.0.3 | 4.0.4 | 3 (medium) |\n| smalot/pdfparser | v2.13.1 | v2.15.0 | CVE-2026-134129 (high, quadratic-time DoS) |\n| guzzlehttp/promises | 2.6.0 | 2.6.2 | dependency |\n| guzzlehttp/psr7 | 2.13.3 | 2.13.7 | dependency |\n| paragonie/constant_time_encoding | v3.1.3 | v3.1.5 | dependency |\n| symfony/polyfill-mbstring | v1.43.3 | v1.44.1 | dependency |\n\n## Checks\n\n- `composer audit --locked`: no advisories.\n- Full suite: 3440 tests, green.\n- PHPStan: no errors.\n\nOnce this is merged, the open pull requests need a rerun of the audit job, or a rebase if CI checks the merge result.\n",
+            "branch": "workbench/audit-bump-2026-12-10",
+            "title": "Bump guzzle, phpseclib and pdfparser past new advisories"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210172344-b2f5d6"
+}

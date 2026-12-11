@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: The office wants a new photo of the showroom (the TRUCKS & CARS building with the two company flags) in the photo carousel at the top of the home page. They could not get it onto the site themselves because the file is too large.\n\nSource: Portal mail:83.\n\n## What arrived\n\nOne photo, attached as `untitled.bmp`: an uncompressed Windows bitmap of 3077x2195 pixels, 20 MB. It is not one of the 20 company photos from mail:28 (#29). The office tried to make it smaller and did not manage.\n\nA BMP that size is the likely reason the upload failed: the Studio's image pipeline is built for JPEG, PNG and WebP, and 20 MB for one photo is far beyond what a web page should load. The photo itself is fine: sharp, well lit, the sign is readable.\n\n## What is needed\n\nNo code change. The carousel (`homePage.hero.images` in Sanity) already takes any number of photos, in order, every six seconds.\n\n1. A web copy of the photo: JPEG, 2400x1712, 400 kB (made on the workbench, `~/work/schoutteet-mail83/toonzaal-schoutteet.jpg`).\n2. Append it to `hero.images` with an alt text in the five languages and a hotspot on the building. Either by hand in the Studio (Startpagina, Bovenaan, Foto's), or with the prepared script `~/work/schoutteet-mail83/hero-add-showroom.mjs` (dry run by default, backup before writing, refuses if the document changed in between; needs an Editor token).\n\n## How it will look\n\n- Phone (4:3) and tablet (16:9): nearly the whole photo, flags included.\n- Desktop: the hero is much wider than the photo, so it shows a band through the middle: the clouds, the poles and the TRUCKS & CARS sign, with the lower part of the windows cut off. The navy sentence box covers the bottom left of that band (the left wing of the building), not the sign.\n\nIf the whole building should show on desktop, the site could place the photo by its hotspot instead of always centring it (`object-position` from the hotspot in `home.blade.php`). That is a separate, small site change and is not part of this request.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Home carousel: add the new showroom photo"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261210162800-28fcca"
+}

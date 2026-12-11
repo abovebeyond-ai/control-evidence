@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c105813385b3efa303d3685dd92443a392e2f0c7",
+            "branch": "workbench/sort-newest",
+            "files_sha256": "ca102f7b2a548efeaea8aba5db0d98cb5083700a2143481f37a503000a6720c0",
+            "message": "Sort the stock newest first by default\n\nThe list opened on the lowest price, so the first row was the cheapest and\noften oldest cars, and a car that just came in landed somewhere in the\nmiddle. 'Nieuw binnen' (newest in stock, the API's sort=newest) is now the\nfirst option and the default; the price sorts stay one choice away, and a\nlink with ?sort=price_asc keeps working.\n\nPortal: De voorraad op de website toont nu standaard de wagens die het laatst binnenkwamen."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210181217-0f6c82"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "34ae898e16d67a77e371986d88dc2bfa74afeb96",
+            "branch": "workbench/detail-gaps",
+            "files_sha256": "18776b19d0cdcffe3d5ddfe606c7b80077b98c482a27917473bccf80d90092eb",
+            "message": "Show the version, body style and category, and the Flexlease logo\n\nThe old embed titled a car with make, model and the version the dealer\ntyped ('VW T-Roc 1.5 eTSI 85 kW Life'); the site showed 'VW T-Roc' only,\nalthough the API has carried the version as package since November. It now\nfollows make and model in the detail heading (smaller, muted), sits under\nthe title on every card (one line, cut off with an ellipsis), and joins the\npage title, sharing text, schema.org name and photo alt texts. The address\nstays make and model, so existing links keep working.\n\nBody style and category were in the embed's spec grid and in the API, not\non the site; they are added after colour.\n\nThe lease block shows the Flexlease logo next to its heading, as the embed\ndid, and the sentence no longer names the partner; the logo's alt text\ndoes.\n\nPortal: Op de website staan nu de uitvoering van elke wagen, carrosserie en categorie, en het Flexlease-logo bij de leaseprijs."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210182145-bb6b43"
+}

@@ -1,7 +1,7 @@
 {
-    "computed_at": "2026-12-10T07:34:45+00:00",
+    "computed_at": "2026-12-11T07:34:31+00:00",
     "window": {
-        "since": "2026-12-03T07:33:02+00:00",
+        "since": "2026-12-04T07:33:02+00:00",
         "days": 7,
         "bounded_by": "the start of service mode"
     },
@@ -33,8 +33,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 4,
-                "gateway": 4
+                "github": 1,
+                "gateway": 1
             }
         },
         "Hoet-design/hoet-eyewear-mirror": {
@@ -65,8 +65,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 2,
-                "gateway": 2
+                "github": 4,
+                "gateway": 4
             }
         },
         "ShaneDeconinck/elisabethdevestele": {
@@ -137,8 +137,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 18,
-                "gateway": 18
+                "github": 17,
+                "gateway": 17
             }
         },
         "Trendwolves/gentells-site": {
@@ -158,8 +158,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 9,
-                "gateway": 9
+                "github": 8,
+                "gateway": 8
             }
         },
         "abovebeyond-ai/abovebeyond": {
@@ -219,8 +219,8 @@
                 "gateway": 1
             },
             "pulls": {
-                "github": 0,
-                "gateway": 0
+                "github": 6,
+                "gateway": 5
             }
         },
         "stocklistdealer-eu/stockcars-website": {
@@ -229,8 +229,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 1,
-                "gateway": 1
+                "github": 4,
+                "gateway": 4
             }
         },
         "Hoet-design/hoet-sanity": {
@@ -273,8 +273,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 30,
-                "gateway": 30
+                "github": 31,
+                "gateway": 31
             }
         },
         "ShaneDeconinck/schoutteet-sanity": {
@@ -339,8 +339,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 14,
-                "gateway": 14
+                "github": 11,
+                "gateway": 11
             }
         },
         "abovebeyond-ai/bextrust": {
@@ -504,8 +504,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 0,
-                "gateway": 0
+                "github": 1,
+                "gateway": 1
             }
         },
         "bextrust/control": {
@@ -808,6 +808,8 @@
             }
         }
     },
-    "unexplained": [],
+    "unexplained": [
+        "stocklistdealer-eu/platform: 6 pulls on GitHub, 5 performed by the gateway"
+    ],
     "how": "dispatches of elixir-fix.yml by workflow_dispatch and pull requests from elixir/* and workbench/* branches as GitHub lists them, against effect records the gateway wrote as performed, matched by repository and kind, counted across pages until the window closes (rows 10.3.2, 10.3.4)"
 }

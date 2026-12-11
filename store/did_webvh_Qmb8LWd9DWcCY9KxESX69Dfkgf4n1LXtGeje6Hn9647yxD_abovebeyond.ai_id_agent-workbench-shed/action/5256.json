@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe \"Dependencies carry no new advisory\" check runs `composer audit --locked`, which fails on any advisory. Advisories were published for five locked packages after the last green run on `main` (2 December), so every new pull request fails that check, whatever it changes.\n\n## What changes\n\nLock file only; `composer.json` is unchanged and no other package moves:\n\n| Package | From | To | Advisories |\n|---|---|---|---|\n| laravel/framework | v13.42.0 | v13.46.0 | 14 (validation bypasses, Blade escaping, TrustProxies host header, DoS in validation rules), fixed in 13.43.0 and 13.44.1 |\n| nesbot/carbon | 3.15.1 | 3.15.2 | 2 (quadratic time in `isoFormat`/`translatedFormat` and `CarbonInterval::fromString`) |\n| spomky-labs/cbor-php | 3.4.2 | 3.5.0 | 1 (memory exhaustion via multi-dimensional array tags) |\n| spomky-labs/pki-framework | 1.6.3 | 1.6.4 | 11 (certificate, name constraint and ASN.1 parsing) |\n| web-auth/webauthn-lib | 5.3.17 | 5.3.18 | 1 (x5c sent as a CBOR map bypasses attestation chain validation) |\n\n## Checks\n\n- `composer audit --locked`: no advisories.\n- Passkey and two-factor tests (`PasskeyRoutesTest`, `TwoFactorTest`, `ACodeByMailIsASecondFactorTest`): OK.\n- phpstan: no errors.\n- Full suite: 3434 tests, OK (2 skipped, 1 incomplete, as on `main`).\n",
+            "branch": "workbench/webauthn-advisory",
+            "title": "Lock-only bump for five packages with advisories"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210132051-dd5409"
+}

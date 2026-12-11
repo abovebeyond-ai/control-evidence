@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b28d003a14f6348e62b6f76c21f07eed23c59c5d",
+            "branch": "workbench/lease-calculator",
+            "files_sha256": "a183038bf8eaba1421a2c61c50774ebfd7cc0dbf6ca6fac43a815b493cc980bf",
+            "message": "Show the FlexLease lease calculator on the vehicle page\n\nThe site moved from the Stocklist iframe to the public API on 16 September\n2026, and the lease calculator the iframe showed was not carried over. The\npublic API now says per car whether a calculator is offered (`lease`, with\nthe terms) and prices a choice through POST /vehicles/{id}/lease.\n\n- Vehicle page: a \"Leasen\" block under \"Stel een vraag\" with term and\n  yearly mileage, the monthly price excl. and incl. VAT, and \"Prijs op\n  aanvraag\" when the leasing partner gives no price. Hidden without\n  JavaScript and for a car without lease.\n- /api/lease/ proxies the choice with the dealer key server-side and sends\n  only the car and the term, never a price.\n- Tests for the terms, the request shape and the proxy answers.\n\nNeeds the platform change that adds `lease` to the public API; until it is\nlive the block does not appear.\n\nPortal: De leasecalculator van FlexLease staat terug op de wagenpagina's van de website."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210172435-8ebbec"
+}

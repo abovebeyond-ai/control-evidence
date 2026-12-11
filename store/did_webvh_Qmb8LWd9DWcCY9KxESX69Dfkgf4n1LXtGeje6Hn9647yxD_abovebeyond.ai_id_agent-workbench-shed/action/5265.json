@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "acb367a04ca7025ff36373cd070601e0173de318",
+            "branch": "workbench/flexlease-poster-lease",
+            "files_sha256": "8af4179882550d600458d48b112d34f52871d66c83d1e1a7888a17937f2e79b3",
+            "message": "Poster gets the FlexLease page whenever the calculator offers lease\n\nA car whose version (package) is an empty string sent an empty\ndescription to FlexLease's price list endpoint: `package ?? description`\nonly skips null. FlexLease refuses that with HTTP 400 (\"Car.description\nis verplicht\"), the poster found no PDF in the answer and dropped the\nlease page silently, while the calculator showed a lease price for the\nsame car. The description is now the first filled of version and\ndescription, else brand and model.\n\nA refused or failed price list now throws with FlexLease's status and\nmessage; the poster catches it, prints without the lease page and\nreports it once an hour per vehicle. Brand, model, transmission and\ncolour are read null-safe, so a missing relation cannot take the poster\ndown.\n\nThe poster also uses the same rule as the calculator (dealer shows\nlease and the vehicle is eligible) instead of additionally requiring\nthe nightly starting price, and the price list sends the euronorm\nthrough the same mapping as the price request\n(FlexLeaseService::euronormFor). The order contract is unchanged.\n\nPortal: De showroomaffiche krijgt de Flexlease-pagina weer voor elke wagen waarvoor de leaserekenaar een prijs toont, ook als de uitvoering niet ingevuld is."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210132749-c3ff9f"
+}

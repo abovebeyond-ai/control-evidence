@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The FlexLease lease calculator existed only in the website iframe. A dealer site on the public API had no way to show it, so StockCars lost the calculator when it moved from the iframe to the API on 16 September 2026.\n\n## What changes\n\n- `lease` on every public vehicle (list and detail): the terms the iframe offers (months, yearly mileages, and its defaults of 72 months and 10,000 km), or `null` when the site has no calculator for that car. The rule is the iframe's (R S2-5.31): the dealer has the lease option on, the car is leasable (`Vehicle::flexlease_possible`), and the website shows a price.\n- `POST /api/v1/public/vehicles/{id}/lease` with `months` and `mileage` returns the monthly price excl. and incl. VAT. It always prices on the website price; a price in the body does not count. It covers own published stock and a colleague's car the site lists.\n- A car without a calculator, or one the site does not show, gets a 404 without calling FlexLease. A term that is not on offer gets a 422. When FlexLease gives no usable answer (unreachable, an error on the car, or the seal outside production), the endpoint returns a 502 `lease_unavailable`, and that answer is not cached.\n- Every FlexLease price is a paid call. An answer is cached for an hour per car, `updated_at`, price and term, and each calling address gets 60 prices a minute (its own throttle prefix, apart from the read limit).\n- `App\\Support\\PublicWebsiteLease` holds the rule in one place. `FlexLeaseService` is untouched.\n- Docs: new rule R P3-3.13, R P3-3.10 limits, the OpenAPI document (without the partner's name, which `OpenApiMatchesRoutesTest` forbids) and `docs/api/public-api.md`.\n\n## Tests\n\n- `AWebsiteOnThePublicApiOffersTheLeaseCalculatorTest` (10 tests): the terms in list and detail; no calculator without the option, for a car that is too old, has too many km, is a margin car, has no weight or is \"op aanvraag\"; the price on the website price and not the body; a colleague's car priced with the margin; unpublished, sold, incomplete or unlisted cars not priced; terms outside the lists refused; caching; the 502 path not cached; the seal; the 60/minute limit.\n- PHPStan clean. Full suite: see below.\n\nThe StockCars site uses this in stocklistdealer-eu/stockcars-website (branch `workbench/lease-calculator`). The block there stays hidden until this is live.\n",
+            "branch": "workbench/public-api-lease-3",
+            "title": "Offer the FlexLease lease calculator on the public API"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261210172401-cd4edb"
+}

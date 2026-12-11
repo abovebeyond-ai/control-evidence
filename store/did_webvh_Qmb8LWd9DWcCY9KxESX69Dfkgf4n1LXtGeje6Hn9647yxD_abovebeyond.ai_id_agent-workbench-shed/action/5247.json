@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Search Console lists 28 URLs on cides.be that answer 404. The sitemap's 84 URLs are fine: these are addresses of the previous sites that Google still knows.\n\n## What 404s today (checked live 2026-12-10)\n\n- `/project-page/<slug>`, `/en/project-page/<slug>`: the Wix project pages. `/fr/project-page/<slug>` goes via `/fr/*` to `/en/project-page/<slug>` and then 404s.\n- `/nl`, `/nl/...`: addresses of the site before Wix (Wix served Dutch at the root).\n- `/sitemap.xml`: the sitemap is `/sitemap-index.xml`.\n\n## What changes\n\n- A Wix project page goes to its own case, in each language (French to English). The Wix slugs are what the cases' `legacySlugs` already hold (`project-1` to `project-23`, `pet`, `project`, `slim-led-emergency-lighting`), so `/project-page/project-5` lands on `/cases/litter-bin/`. Three Wix slugs ended in a dash (`pet-`, `project-`, `slim-led-emergency-lighting-`); they get their own rule. Any other `/project-page/...` goes to the case overview.\n- `/nl` and `/nl/*` go to `/`. Nothing on the site lives under `/nl/`.\n- `/sitemap.xml` goes to `/sitemap-index.xml`.\n- All of it sits above `/fr/*`, so French addresses go straight to their English page.\n\nThe rules move from `gen-redirects.mjs` into a pure module, `web/scripts/redirects.mjs`, with tests. The existing rules come out unchanged; the diff of the generated file against main's is additions only (269 to 278 rules).\n\n## The build check\n\n`check-redirects.mjs` runs after the build and fails it when a rule\n\n- is never reached because an earlier catch-all takes its path (how the French Wix URLs broke),\n- sits on a page that exists (Netlify serves the page; the rule is dead and hides a mix-up), or\n- sends visitors to a page the build did not make.\n\nVerified it bites: three bad rules injected into the built `_redirects` gave 95 problems (the `/fr/*` rule placed first shadows every French rule).\n\n## Checked\n\n- `npm test --workspace web`: 81 passed\n- `npx astro check`: 0 errors\n- `npm run build` with production content: 278 redirects checked against the build\n\nGovadeck (`dual-decking-system`) needs no code: once its old slug is in the case's legacySlugs, the build makes the rules for every language. The automatic version of that is a separate PR.\n",
+            "branch": "workbench/redirects",
+            "title": "Redirect old Wix, /nl/ and /sitemap.xml URLs, and check the rules at build time"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261210131105-9248ef"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Post cards lose the black bar under the words, and the date loses its verb.\n\n- The black bar on every card cut the grid into stripes and pulled the eye from the pictures. The grey paper blocks stay.\n- The date sits under the title as a small grey line (\"8 December 2026\"). \"Seen 8 December 2026\" read as the moment the reader saw the post, not when it was published.\n- \"Read the post\" moves to the bottom of the paper block. Both the date and the call are smaller than the standfirst (13px and 12px against 15px), so a card reads title, standfirst, then the rest.\n- The lead card on the home page follows the same pattern.\n- Cards side by side keep their date and call at the same height, together with the two-line title room from #357.\n\nNot changed: the featured \"Latest\" post on /posts keeps its green bar, and trend rows keep \"Seen\" (there it means seen on platforms).\n\nTests: new `PostCardMetaTest` (date without verb, date between title and standfirst, no bar on the normal or the lead card). Post, home, archive and app read tests green (92). Checked on a local server with four posts at 1440px.\n",
+            "branch": "workbench/card-meta-filter",
+            "title": "Post cards: no black bar, the date under the title without a verb"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261210132842-a0448f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The site moved from the Stocklist iframe to the public API on 16 September 2026, and the FlexLease lease calculator the iframe showed was not carried over. This brings it back on the vehicle page.\n\n## What changes\n\n- `src/components/VehicleDetail.astro`: a \"Leasen\" block under \"Stel een vraag\" with term and yearly mileage (the iframe's lists and defaults), the monthly price excl. VAT with the amount incl. VAT under it, and \"Prijs op aanvraag. Vraag de verkoper naar een leasevoorstel.\" when no price comes back. The block stays hidden without JavaScript and for a car whose `lease` is `null`.\n- `src/pages/api/lease.ts`: proxies a choice to `POST /vehicles/{id}/lease` with the dealer key server-side. It passes on only the car, months and mileage, never a price. A 404 passes through; anything else that is not a price becomes a 502 `lease_unavailable`.\n- `src/lib/lease.ts`: reads the terms defensively (older API, empty lists, a default that is not on offer), formats the labels and the monthly amount, and checks the request.\n\n## Depends on\n\nstocklistdealer-eu/platform#1178: `lease` on the public vehicle and the lease endpoint. Until that is live, the API has no `lease` and the block does not render. This can merge in either order.\n\n## Checks\n\n- `npx vitest run`: 65 passed, 9 of them new in `test/lease.test.ts`.\n- `npm run build` passes.\n- Headless Chromium against a stand-in API with the live T-Roc 24360 plus `lease`: on desktop and phone the block shows the default price; changing to 48 months / 15,000 km fetches a new price; a 502 shows \"Prijs op aanvraag\"; T-Roc 21707 (no lease) has no block.\n",
+            "branch": "workbench/lease-calculator",
+            "title": "Show the FlexLease lease calculator on the vehicle page"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261210172435-8ebbec"
+}
