@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fd395b28e034f1bf5d7ac5ad3c37f4a1a1fa2590",
+            "branch": "workbench/invite-link",
+            "files_sha256": "e165507f147aaa197444217dde089d8637372b7a5775b480bddbacc173e33929",
+            "message": "Members can renew an open invitation\n\nPOST /site/accounts/{id}/invite, for an admin, asks gentells.com for a new\nset-password link for an invitation nobody used yet, and to mail it only when\ntold with a real true. The tester report notes it."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211131353-79e0e1"
+}

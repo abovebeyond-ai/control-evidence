@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A post got its filter tags (topics, generations, life stages, regions) only when a writer clicked them in the Studio, so posts went out that the gentells.com archive filters could not find.\n\n- `core/post-tags.mjs`: the `content-tag` model reads the post against the Standard's lists, with ids. Its answer goes through the same gates as a signal's tags (`canonicalTopics`, `splitCohorts`, `canonicalRegions`): an unknown id drops, a lone context generation drops, Tweens bring Kids. At most three topics.\n- `POST /articles/:id/tags/read` returns the read tags and `fill`: the read tags for the lists that are still empty. It saves nothing. The Studio saves `fill` through the normal update (Studio PR, merge this one first). A writer's own choice is never overwritten.\n- `bin/post-tags.mjs` does the same once for the posts already published:\n  `node bin/post-tags.mjs --limit 5` (dry run on five), `node bin/post-tags.mjs` (dry run on all), `--apply` (keeps the previous lists in `post_tags_undo`), `--undo`. The site picks the change up at its next reconcile.\n\nNot tried against the model from the workbench (the model accounts are on the box): the `--limit 5` dry run is the first real read.\n\nTests: `test/post-tags.test.mjs` (7). Full suite 2088/2088.\n\nCloses #567\n",
+            "branch": "workbench/post-tags-read",
+            "title": "Posts: read the topics, cohorts and regions from the text"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211172517-4e5e54"
+}

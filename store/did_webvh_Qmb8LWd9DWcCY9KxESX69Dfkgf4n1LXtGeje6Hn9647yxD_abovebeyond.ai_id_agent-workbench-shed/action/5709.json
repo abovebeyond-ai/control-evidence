@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "92a5c9c5368ecac8011c32914c4305bbb4da3d13",
+            "branch": "workbench/post-tags-read",
+            "files_sha256": "edfc4088205ac0292ece9a485b21df49f2c91fdd74b64e8f569565733f6a8ede",
+            "message": "Posts: read the topics, cohorts and regions from the text\n\nA post got its filter tags only when a writer clicked them, so posts went\nout that the gentells.com archive filters could not find. The content-tag\nmodel now reads the piece against the Standard's lists (core/post-tags.mjs);\nits answer passes the canonical gates. POST /articles/:id/tags/read returns\nthe read tags and what to save: only the lists that are still empty, so a\nwriter's own choice stays. bin/post-tags.mjs does the same once for the\npublished posts (dry run, --limit, --apply with undo, --undo).\n\nCloses #567"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211172517-4e5e54"
+}

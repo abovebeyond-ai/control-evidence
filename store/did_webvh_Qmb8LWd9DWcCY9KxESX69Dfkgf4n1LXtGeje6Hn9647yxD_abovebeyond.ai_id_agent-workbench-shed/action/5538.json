@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen shows **\"Reading what it found\"** as a step once its tools have answered, on the API and on the subscription alike. Until now the last search (\"Searching trends for ...\") stood there while Gen read the results and thought before its next look or its first word. That can take a while, and it looked as if the search hung.\n\n- On the API path, the step is emitted after the tool results are added to the conversation.\n- On the subscription path, `PipelineSubscription` reads the pipeline's `{read: true}` line (pipeline PR alongside) and calls `onRead`.\n\nTests: `AskGenTest` and `AskGenSubscriptionTest` assert the step, and the stream test reads the line. Suite 832/833; `BuildStampTest` fails only in a worktree.\n",
+            "branch": "workbench/gen-progress",
+            "title": "Ask Gen: show 'Reading what it found' once the tools have answered"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211144355-8c54cb"
+}

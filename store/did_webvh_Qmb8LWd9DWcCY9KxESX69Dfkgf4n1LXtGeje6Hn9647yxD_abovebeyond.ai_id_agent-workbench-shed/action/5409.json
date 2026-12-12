@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The coral Ask line from #360 stands out, but it reads as a button, not as a place to type. Most sites with an AI assistant in the header, such as documentation sites (Mintlify, Algolia, Kapa, ReadMe) and search-led shops, show it as a field with an example and a button that names who answers. This follows that pattern in Gentells' own colours.\n\n## What changes\n\n- **The line in the menu is a field and a button.** A white field with a coral frame, a blinking coral cursor and an example question (\"What is Gen Z buying now?\"), then a coral button \"Ask Gen AI \u2192\". Under xl, where the line is narrower, it reads \"Ask a question\" and \"Gen AI \u2192\". Clicking anywhere on it still opens the panel, and \"/\" still works.\n- **Hover types the next example question** (xl up): each hover types one of five short questions Gen answers, so the line shows both that you can type and what to ask. The arrow moves a little and the button darkens. A reader who asked for less motion sees the first example standing, with no blinking cursor.\n- **Where you type to Gen wears the same coral:** the field and the Ask button at the bottom of the panel, and on the Ask Gen page. The place you clicked and the place you type look like one thing. The Ask button is now as tall as the one-line field beside it (it was 14 px lower in the panel, 9 px on the Ask Gen page). On the Ask Gen page itself the menu button turns green.\n- **The kinds in the reading room's latest are told apart at a glance:** each label has a small mark and the colour that kind already wears on the site. A trend is coral with a rising line, a post green with lines of text, a report a deep sky with a page.\n\nReplaces #361, which has the first version of this (chips behind the labels, and an ESLint error on the timers).\n\n## Checked\n\n821/822 tests pass. The one failure is BuildStamp, which fails only in a worktree on a branch. The line test now checks the cursor, the example, the hints and the named button, and that the panel's field and button are coral. Pint and ESLint are clean.\n\nChecked in a browser at 1500, 1280, 1100 and 800 px:\n\n- the example question fits without cutting off at xl;\n- two hovers type two different questions;\n- the labels read on stone and on the mint lead box;\n- the Ask button and the field are the same height in the panel and on the Ask Gen page;\n- the panel opens with the coral field focused.\n",
+            "branch": "workbench/ask-line-field-2",
+            "title": "The Ask line is a field with a button; Gen's boxes in coral; kinds marked"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211130429-bef090"
+}

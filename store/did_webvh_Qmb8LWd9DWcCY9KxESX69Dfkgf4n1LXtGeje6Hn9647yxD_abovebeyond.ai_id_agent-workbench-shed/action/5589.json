@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "672e93dc5d23e55f8d60e049c26aa8307df85b41",
+            "branch": "workbench/gen-search-fast",
+            "files_sha256": "84937d7becfa91125483b2e0df2b4bece4cb3dc4afa3b002dafc230fd639e752",
+            "message": "Gen search: rank only row numbers, and leave out words that stand in most signals\n\nThe observation search took 25 of the 27 seconds of a Gen search on the box for 'What is\nmoving in travel right now': 'right' and 'moving' matched most of the 234,000 signals,\nand every match was read with its whole text and sorted before the limit, while the\nserver waited. Now a word in more than 8% of the signals is left out (the rarest stays\nwhen all are), two words or more match as pairs, and the index ranks row numbers before\nthe best few thousand are read. The trend search drops the same words."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211153009-f0b137"
+}

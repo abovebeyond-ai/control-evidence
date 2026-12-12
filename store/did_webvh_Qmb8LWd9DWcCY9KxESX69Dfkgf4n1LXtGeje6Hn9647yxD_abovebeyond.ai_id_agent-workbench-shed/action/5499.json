@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ae3ef6373d655391856e8d84fa257b6e7cd4a6ac",
+            "branch": "workbench/gen-on-subscription",
+            "files_sha256": "cc4e725f5a97450d79ba3148b32a93330e0c6b8461970a4394b0ef9097ed4b68",
+            "message": "Gen can answer on the Claude subscription through the pipeline (ASK_GEN_VIA=pipeline)\n\nWith ASK_GEN_VIA=pipeline Gen sends the question, its instructions, the earlier turns\nand its tools to the pipeline (POST /internal/gen/answer), which runs Claude on the\nsubscription and streams the answer back. Each tool call comes back to\nPOST /internal/ask-gen/tool (signed) and runs through the Toolbox as the member, only\nwhile Gen is answering them. Without the setting nothing changes: the API, as before."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211141315-2077e4"
+}

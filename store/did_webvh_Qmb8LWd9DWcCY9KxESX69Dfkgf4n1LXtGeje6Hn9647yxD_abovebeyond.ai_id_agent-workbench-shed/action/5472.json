@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The invitation from #364 had the mailing tool's subject, \"Gentells: Invitation User Testing\". The new subject is \"Invitation to test Gentells\": the same offer in plain English, and it reads well in an inbox.\n\n- `App\\Mail\\Invitation::envelope()` uses the new subject.\n- `InternalAccountsTest` checks it. `InternalAccountsTest` and `MailAssetsTest` pass, 15/15.\n\nFollows #363.\n",
+            "branch": "workbench/invite-subject",
+            "title": "Invitation subject: Invitation to test Gentells"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211135346-77fa0e"
+}

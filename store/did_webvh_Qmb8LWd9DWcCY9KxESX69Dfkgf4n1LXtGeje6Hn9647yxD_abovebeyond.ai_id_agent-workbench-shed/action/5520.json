@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The \"Ask Gen AI\" field in the menu typed an example question only on hover, so most visitors never saw it move, and the moment it did looked odd. It now types its examples by itself, calmly:\n\n- The first comes about 3.5 seconds after the page opens. Each is typed at a person's pace (55 ms a letter), held for about 5 seconds, erased quickly, and followed by the next, roughly one every nine seconds.\n- While it types, the text is in ink with a steady cursor after it, as when someone types. At rest the line looks as before: the blinking cursor in front of the muted example.\n- After two rounds of the five examples (about 75 seconds) it stops and the first example stands, so a page left open does not keep moving.\n- A hover types the next example at once, as before.\n- It waits while the tab is in the background, runs only from xl up (where the field is wide enough), and never with reduced motion: there the first example stands, also when the setting changes while the page is open.\n\nChecked in a browser with a member signed in: the timing over 20 seconds, and still under reduced motion. `AskGenTest` 28/28; ESLint clean.\n",
+            "branch": "workbench/ask-line-idle",
+            "title": "The ask line types its example questions by itself, calmly, not only on hover"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211142348-53fb26"
+}

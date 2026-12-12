@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Gen answers on gentells.com broke off with \"The connection dropped\".** This fixes it. It builds on #374 (merged).\n\n**Why it broke:** the site read the pipeline's answer stream with PHP's default socket timeout of 60 seconds. While Gen thinks or a tool runs, the stream is quiet. A quiet minute ended the read, the site closed the run, and the browser's connection (which also gives up on a long silence) dropped. Three questions on 11 December ended at about 100 seconds without an answer. None of the pipeline's runs reached the end of their stream.\n\n**What changes:**\n- **Read timeout:** `PipelineSubscription` reads with `read_timeout` equal to the run's timeout (260 s).\n- **Keep-alive:** the pipeline now writes `{wait: true}` every ten seconds (pipeline PR alongside). The site passes each one to the browser as a `wait` event. The browser ignores the event, but it keeps the connection open.\n\nTests: `AskGenSubscriptionTest` (wait lines read and passed on), `AskGenTest`. Full suite: 832/833, only `BuildStampTest`, which fails in any worktree.\n",
+            "branch": "workbench/gen-keepalive",
+            "title": "Gen on the subscription: the answer survives a quiet minute"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211145231-c178d2"
+}

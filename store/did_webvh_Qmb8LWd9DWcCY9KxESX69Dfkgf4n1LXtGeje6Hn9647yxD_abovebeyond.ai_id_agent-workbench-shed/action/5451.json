@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0362103707a298bbdefb2d108ce0e22c006b73d1",
+            "branch": "workbench/invite-link-kept",
+            "files_sha256": "429fd78033b7a2668c81795ec6fbdc6618111e4f9f8fbaaeb0d965b8e39e7ce9",
+            "message": "Keep an invitation's link until it is used, and renew it\n\n- The set-password link of an account editorial made is kept on the account,\n  encrypted, until a password is chosen, so Members can show it again; the\n  accounts list says whether it expired.\n- POST /internal/accounts/{user}/invite makes a new link for an open\n  invitation and sends the invitation again when asked; the old link stops\n  working. An account with a password set has no invitation to renew (409).\n- Invited accounts are marked as having no owner's password (password_usable)."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211132018-c929f7"
+}

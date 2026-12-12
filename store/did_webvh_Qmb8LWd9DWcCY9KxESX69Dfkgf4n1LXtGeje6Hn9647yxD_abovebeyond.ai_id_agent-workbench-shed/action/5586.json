@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Gen gets faster in two ways.** It builds on #558 (merged).\n\n**1. Ask's router picks the model.** The router that sorts the team's Ask questions now reads Gen's questions too (`routeGen`).\n- It uses the same settings: `store/ask-router.json` and `ASK_ROUTER` (off, shadow or on).\n- It uses the same triage model: the `ask-route` phase, so Jev when it is set there, at about 0.1 s.\n- A member counts as a guest, so never above Sonnet 5.5.\n- When the router is on, a **simple** question goes on the cheaper model (Haiku 5.5) at **low** effort. Other questions keep the model and effort the site sent.\n- In shadow mode, the question is read and logged but not routed.\n- Every route is logged in `ask_routes` (`conversation_id = 'gen'`, `user_id = site:<id>`), closed with its outcome, so the router's page counts Gen's questions alongside Ask's.\n\n**2. The first search runs before Gen starts.** Almost every first answer began with Gen thinking about what to search, then searching. That round was the slowest part of an answer.\n- Now the question itself is searched first, as the member, through the site's own `find_trends` tool with their plan. This runs at the same time as the route.\n- The results go in with the question, so Gen starts writing from them. It can still search again.\n- The member sees \"Searching trends for ...\" and \"Reading what it found\" as before.\n- This applies only to a conversation's first question, and only when the plan has the tool. A follow-up such as \"and for Gen Alpha?\" is not a search on its own.\n\nThe `[gen]` log line now also names the model and effort used and the route, for example `claude-haiku-5-5/low (routed simple, jev-1.14.0 90ms)`.\n\nTests: `test/gen-answer.test.mjs`, covering the route in on, shadow and off modes, the first search (follow-ups, errors, plans without the tool), and a whole run on the routed model with the results. Full suite: 2065/2065.\n",
+            "branch": "workbench/gen-faster",
+            "title": "Gen answer: Ask's router picks the model, and the first search runs before Gen"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211145822-91b8f9"
+}

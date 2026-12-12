@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An invitation's link was shown once, when the test account was made. Passed on by hand, lost in a chat, or expired before the person used it, there was no way back to it. gentells.com now keeps it until it is used (gentells-site), and the pipeline passes a new-link request through (gentells-pipeline).\n\n## What changes\n\n- Under the address of an account editorial made, Members says either \"invited, not signed in yet\" or \"invitation expired\", in red.\n- Opening the row starts with an **Invitation** line, for as long as nobody has used it:\n  - the link, with Copy;\n  - \"Works once, until 18 Dec 2026\", or when it expired;\n  - \"Send it again with a new link\" (or \"Send a new link\" once expired);\n  - \"New link, no mail\", for passing it on by hand.\n- The line is gone once a password is chosen.\n\n## Checked\n\n162/162 tests pass, including a new one for `inviteState` (open, expired by the site's word or by its date, none). The build is clean.\n\nChecked in a browser with sample members:\n\n- an open invitation shows its link and Copy;\n- an expired one says so and sends a new link with `{mail: true}`;\n- a member who was never invited has no invitation line.\n\nMerge after the site and pipeline changes.\n",
+            "branch": "workbench/invite-link",
+            "title": "Members shows an open invitation's link until it is used"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211131407-b332de"
+}

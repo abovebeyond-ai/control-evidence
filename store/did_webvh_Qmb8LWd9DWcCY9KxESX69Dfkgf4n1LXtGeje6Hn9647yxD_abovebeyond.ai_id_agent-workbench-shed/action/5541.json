@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "57e0c65c5c289ee2d74a3fc60ea45e4cf62b22b6",
+            "branch": "workbench/gen-progress",
+            "files_sha256": "a7c6fc24ba3b94a2f7430b479f423880cb7475f12c6e82f1bebc217faee34d39",
+            "message": "Gen on the subscription: a read signal after the tools, a timing line per run, a longer tool wait\n\nThe answer stream gains {read: true} when the tools of a turn have answered, so the site\ncan show that Gen is reading what it found. Each run logs one line: how it ended, when\neach tool was called and answered, and when the first word came. The MCP proxy waits 30 s\nfor the site's tool (callSite takes a timeout) instead of 15, longer than the site's own\n20 s read of the pipeline."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211144419-0ecf28"
+}

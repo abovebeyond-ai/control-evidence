@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three changes to the members' reading room, which opens on the latest posts, trends and reports since #360.\n\n**No green bar under the big box.** The lead box ended in a dark green bar with \"Open the ...\". The Latest post on /posts lost that bar in #376; the reading room now does the same: the mint box stays and ends in a small \"Open the post/trend/report\" line.\n\n**The topic back on the cards.** Before #360 every post card in the reading room showed its topic (for example Fashion). The mixed list showed only the kind and the date. Each post and trend now carries its first topic next to the kind (`Latest` gives a `topic`); reports have no topics and show only the kind.\n\n**Always a report among the latest.** A report only got in when its Studio status was a month (\"December 2026\") and when newer posts and trends left a place. With an even number of places (four, six) the half-per-kind cap let three posts and three trends fill the list, and a report without a month never got in at all. Now, when there is more than one place and no report made it, the newest dated report takes the last place; without a dated one, the first report on the shelf does, under what it is (\"Out now\"). With a single place the newest item still leads alone.\n\nTests: `ReadingRoomLatestTest` covers the report place (dated and undated), the topic and the missing bar. Full suite 840 of 841 green; the one failure is `BuildStampTest`, which only fails in a worktree on a branch.\n\nCloses #379\nCloses #380\nCloses #381\n",
+            "branch": "workbench/reading-room-cards",
+            "title": "Reading room: no green bar, the topic back on the cards, always a report among the latest"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211170157-9e8ecc"
+}

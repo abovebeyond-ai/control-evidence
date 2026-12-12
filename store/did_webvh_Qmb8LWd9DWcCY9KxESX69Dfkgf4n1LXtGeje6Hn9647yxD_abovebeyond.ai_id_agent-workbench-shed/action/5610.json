@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "60e7a2ce4022ea39d35938823b3ba9e410d4f60f",
+            "branch": "workbench/figures-need-a-source",
+            "files_sha256": "12dfbb03b1e3266cd741f1175cc9bc91db2cd4a742ec0c88f2b0384d07d3d8a6",
+            "message": "Live post: an edit with a figure or link without a source waits in the editor\n\nThe pipeline now refuses a save of a live post that adds a claim or a link to another\nsite without a source (409, held). The Studio keeps the text, stops autosaving it until\nthe text changes or a source is cited or the line is marked as our view, says so in the\nmargin, and the Save button reads \"Not saved\". Add a link sends the editor's text, so the\nunsaved sentence can be cited. A tab with unsaved text asks before it closes."
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211161342-3a25cd"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: The piece editor (Write, a post open) should split the screen about a quarter for the conversation, half for the piece and a quarter for the margin, with more white space beside the text. On a wide screen the margin with life stages, regions, elements and cover now takes more room than the piece.\n\nSource: Portal mail:85.\n\nWhat is asked:\n- The conversation about 25% of the screen, the piece about 50%, the margin (life stages, regions, elements, cover, sources) about 25%.\n- In the piece, more blank space on either side of the text while editing, so it reads more easily.\n\nWhy it looks off now: the conversation is a fixed 340 px, the sheet stops at 760 px, and the margin takes everything left over. At 1900 px wide that is roughly 18% / 40% / 42%.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Piece editor: a quarter for the conversation, half for the piece, a quarter for the margin"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211145053-6317fe"
+}

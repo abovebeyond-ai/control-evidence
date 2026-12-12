@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The account editorial makes in the Studio (Members tab) used to send \"Your Gentells account is ready\": three lines and a button. The people getting those accounts right now are pre-launch testers, and the team has a written user-testing invitation for them. This sends that invitation instead.\n\n**What the mail says**\n\nSubject \"Gentells: Invitation User Testing\". Heading \"Gentells is launching soon!\", then the team's text: what Gentells is, why you, what we want to know (trends, posts, search and filters, reports), how it works, signed by the Trendwolves team. The mailing tool's placeholders are filled from the account:\n\n- `[name]`: the first word of the account name.\n- `[link]`: the set-password link (\"Log in here: choose your password\"), which signs the reader in.\n- `[date]`: the trial end, in \"Explore as much as you like until 10 January 2027\". With no trial the sentence ends at \"like\".\n- \"one month of full access\" follows the trial length (30 days reads as one month, 14 as two weeks). With no trial it says \"full access\".\n\nThe Observatory paragraph stays for plans that open it. The link's expiry and the \"ignore it if you did not expect this\" line move to the small print under the signature. The mailing tool's footer (social links, list address, unsubscribe) is left out because this is an account mail, not a list mail. The site's own footer stays.\n\n\"Reply to this email with your feedback\" works: the mail goes out from the site's sender address, and mail to it is forwarded to the team by the inbound webhook.\n\n**Code**\n\n- `App\\Mail\\Invitation` + `mail/invitation.blade.php` replace the `invite` branch of `PasswordResetLink` and `mail/set-password.blade.php`. `PasswordResetLink` is only the reset mail again.\n- `Internal\\AccountsController::mail()` sends the invitation with the account's name and `trial_ends_at`.\n\n**Checked**\n\n- `InternalAccountsTest` 13/13, with two new tests: a 30-day account gets the name, \"one month of full access\", the end date and the link. An account with no trial gets no end date.\n- Full suite 823/824. The one failure is `BuildStampTest`, which only fails in a worktree on a branch.\n- Rendered the HTML and looked at it: the headings, the bullets and the small print read like the team's draft.\n\nCloses #363\n",
+            "branch": "workbench/invite-beta-test",
+            "title": "Send invited testers the user-testing invitation"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211130826-98b8a4"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The /posts archive filtered on sector, generation and lifestage. A writer also tags a post with topics and regions in the Studio (\"Who it is about\"), but those could not be chosen on the site.\n\nTwo new groups in the filter column (and across the top on phone and tablet):\n\n- **Topic**: the topics that have posts and no sector stands for (Gaming, Fandoms, Sport & Fitness, Music & Movies, Social & Relationships). A topic a sector already covers stays under Sector (Work & Career is \"Employer Branding\" there), so no filter shows up twice under two names. The link uses the slug, `?topic=gaming`.\n- **Region**: the regions that have posts, plus the regions they lie in, in the Standard's order. Choosing a region also finds posts tagged with a region inside it: Europe finds Benelux, Benelux finds Belgium.\n\nThe filters keep each other, and the canonical URL carries the two new ones too. A group with nothing behind it does not show, same as the others.\n\nTests: `PostsTopicRegionFilterTest` (5). Full suite 845/846; the one failure is `BuildStampTest`, which only fails in a worktree.\n\nCloses #384\n",
+            "branch": "workbench/posts-topic-region",
+            "title": "Posts: filter on topic and region as well"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211172453-6f6b65"
+}

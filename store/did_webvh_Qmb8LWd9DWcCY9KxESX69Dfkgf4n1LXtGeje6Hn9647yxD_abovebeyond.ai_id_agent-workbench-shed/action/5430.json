@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "314e1e6847bee8ad6c7444e44281c8128cfdfb7c",
+            "branch": "workbench/invite-mail",
+            "files_sha256": "65ca170e11bdd649df898131524beb1ade669ebb2ef5f42cb93acdb529dbdafc",
+            "message": "Invitations: Trendwolves' user-testing mail, and the link kept until used\n\n- The invitation of an account editorial made is the user-testing invitation\n  Trendwolves wrote, with the account's own first name, access (full access on\n  Intelligence, the plan's name below it), trial length and end date. A reply\n  goes to Trendwolves' own address, since the mail asks for feedback by reply.\n- The set-password link is kept on the account, encrypted, until a password is\n  chosen, so Members can show it again; the list says whether it expired.\n- POST /internal/accounts/{user}/invite makes a new link for an open invitation\n  and mails it when asked; the old link stops working.\n- Invited accounts are marked as having no owner's password (password_usable)."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211131327-df1ddc"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Curate is the editors' work on what gentells.com shows: trends, posts, reports, the home page. Members and the plans on offer are a different question: who reads it and what it costs. Both sat as tabs under Curate, so an editor curating the home page scrolled past member lists, and an admin looking for a plan setting had to know it lived in Curate.\n\n## What changes\n\n- **Members is a mode in the header**, beside Write and Curate, for admins only. It has two tabs: Members and Offer.\n- **Curate keeps its own five tabs**, without the member and plan tabs after them.\n- **Old addresses still land:** `?mode=site&tab=members` and `?mode=site&tab=offer` (as the Observatory and older links use them) open Members on the right tab.\n- An editor without the admin role sees no Members mode, and a members address opens Curate's overview for them.\n- The writers' guide says where an admin finds members and plans now.\n\n## Checked\n\n161/161 tests pass and the build is clean. In a browser, as admin: the header shows Write, Curate and Members; Members opens with Members and Offer; the old Curate addresses land in Members. As editor: no Members in the header.\n",
+            "branch": "workbench/members-mode",
+            "title": "Members, a mode of its own beside Write and Curate"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211125040-62904b"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: In the Studio a writer tags a post with a region (Benelux, France) and a topic (Work & Careers), but the /posts archive only filters on sector, generation and lifestage. Asked: filters for topic and region too, so the archive filters on sector, topic, generation, region and lifestage.\n\nWhat is there: `partials/posts-filters` draws Sector (the topics a commercial sector stands for), Generation and Lifestage. A topic without a sector (Work & Careers, for example) and every region tag are stored on the article (`topic_tags`, `region_tags`) but cannot be chosen.\n\nAsked: add a Topic group (the topics with posts behind them that are not already a sector) and a Region group (the regions with posts behind them; choosing a region also finds posts tagged with a region inside it, so Europe finds Benelux). Five groups may turn out to be too many; that can be looked at again once it is live.\n\nSource: Portal mail:88.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Posts archive: filter on topic and region as well"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211171935-bfdb1c"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: A post gets its topics, generations, life stages and regions only when a writer clicks them in \"Who it is about\", so new posts reach gentells.com untagged and the archive filters do not find them. Asked: let the model read the post and set the tags, and do the same once for the posts already out.\n\nWhat happens now: the Studio reads a piece's Trendwolves elements by itself (`/articles/:id/elements/suggest`), but the tags that drive the site filters (`topic_tags`, `generation_tags`, `lifestage_tags`, `region_tags`) have no such read. A writer who does not open the About pane publishes a post without them.\n\nAsked:\n- When a written piece has no tags yet, the model reads it and sets them, from the Gentells Standard's lists only, with the cohort pairs the Standard requires. The writer sees them in \"Who it is about\" and can untick any.\n- A one-off run over the posts already published that fills the tags they lack, so the archive filters find them too.\n\nSource: Portal mail:88.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Tag a post's topics, cohorts and regions by reading it, also for the posts already out"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211171942-bb43ac"
+}

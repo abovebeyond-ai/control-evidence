@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen on gentells.com runs only on Anthropic's API, with `ANTHROPIC_API_KEY`. Without credit on that key every question fails with \"Gen could not answer just now\". While Gentells starts, Gen can now answer on Trendwolves' Claude subscription through the pipeline instead (pipeline PR alongside).\n\n**`ASK_GEN_VIA=pipeline`** (default `api`, so nothing changes until it is set):\n- `AskGen::answer` sends the question, Gen's instructions (system, tone of voice, the member's plan), the earlier turns and the tool list to the pipeline: `POST /internal/gen/answer` with the projection token (`App\\AskGen\\PipelineSubscription`). The answer streams back as lines of JSON, so the member sees text and the \"Searching trends...\" steps as before.\n- Each tool call comes back to **`POST /internal/ask-gen/tool`**, signed by the pipeline like the other internal routes. It runs through the same `Toolbox` as on the API: as that member, with their plan, daily reads and archive window. It answers only while Gen is answering that member (their Ask Gen lock is taken); at any other moment it gives 409. The route is let past the pre-launch cover and the CSRF check.\n- Everything else stays the site's: threads, daily questions, credits, the monthly ceiling, and the stored answer with its tokens. The cost is kept at list price as before, so the monthly ceiling still works as a brake on use, now on the subscription's quota rather than money.\n- A run that gives no answer is stored as failed and does not count, as on the API.\n\n**To switch on after merge:** `ASK_GEN_VIA=pipeline` in the site's `.env`. `PIPELINE_URL` and `PIPELINE_TOKEN` are already set, since the site reads the pipeline with them.\n\nTests: `AskGenSubscriptionTest` covers the answer through a fake pipeline (instructions, tools, question last, stored with usage, counted), a failed run that does not count, the tool route (signature, 409 when Gen is not answering, runs as the member), and the stream read line by line, including one that stops early. Suite 829/830; `BuildStampTest` fails only in a worktree.\n",
+            "branch": "workbench/gen-on-subscription",
+            "title": "Gen can answer on the Claude subscription through the pipeline (ASK_GEN_VIA=pipeline)"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211141315-2077e4"
+}

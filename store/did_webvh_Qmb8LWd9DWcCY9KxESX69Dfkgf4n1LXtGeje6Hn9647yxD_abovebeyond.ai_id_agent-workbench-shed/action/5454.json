@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An invitation's set-password link was shown once in the Studio, at the moment the account was made. An invitation passed on by hand, or one that expired before it was used, could not be found again. This keeps the link until it is used and lets Members make a new one. The invitation mail itself is the user-testing invitation from #364; this does not change it.\n\n## What changes\n\n- **The link is kept until it is used.** It is stored on the account, encrypted (`invite_link`, `invite_expires_at`), and cleared the moment a password is chosen. While the invitation is open, the accounts list gives it per account as `invite: {link, expires_at, expired}`. An invitation counts as open while all three hold:\n  - the account editorial made has no password its owner chose;\n  - it was never seen;\n  - it is not blocked.\n- **A new link** (`POST /internal/accounts/{user}/invite`, signed like the others):\n  - it makes a fresh token, so the old link stops working;\n  - it is kept the same way, and the invitation (#364's mail) goes out again when asked;\n  - an account with a password set gets a 409.\n- Accounts editorial makes are now marked `password_usable = false`: their random password is nobody's. That is what the reset and unlink checks already read for accounts made through Google or LinkedIn.\n\nAccounts invited before this have no stored link, because the token was only ever kept hashed. They show no invitation; \"Forgot password\" still works for them.\n\nReplaces #365, which also rewrote the mail and conflicted with #364.\n\n## Checked\n\n824/825 tests pass. The one failure is BuildStamp, which fails only in a worktree on a branch. A new test walks the whole lifecycle:\n\n- the list shows the open invitation;\n- the stored link is encrypted in the table;\n- after a week it shows as expired;\n- a new link replaces the old one and the invitation goes out with it;\n- once the password is set, the invitation is gone and renewing answers 409.\n\nPint is clean. The migration runs on deploy.\n",
+            "branch": "workbench/invite-link-kept",
+            "title": "Keep an invitation's link until it is used, and renew it"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211132018-c929f7"
+}

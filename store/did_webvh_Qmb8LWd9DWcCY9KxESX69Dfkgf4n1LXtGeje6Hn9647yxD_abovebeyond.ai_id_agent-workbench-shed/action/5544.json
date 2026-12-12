@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A question through Gen on the subscription stood on \"Searching trends for ...\" for a long time. The one run in the usage log took 72 seconds. Where that time went cannot be seen yet. This adds what is needed to see it, and two fixes on the way.\n\n- **A read signal:** the answer stream gains `{read: true}` when the tools of a turn have answered (`cliEventReader` gains `onToolResult`). The site shows it as a step (site PR alongside), so the member sees Gen reading what it found instead of a search that seems to hang.\n- **A timing line per run** in the pipeline's log, for example `[gen] user 7 claude-sonnet-5-5: answered in 41.2s; find_trends@3.1 back@14.9; first text @38.0`. It shows how the run ended, when each tool was called and answered, and when the first word came. That tells a slow tool from a model that takes long before it writes.\n- **A longer tool wait:** the MCP proxy waits 30 s for the site's tool, where it waited 15. The site's own read of the pipeline (`PipelineClient::genSearch`) may take 20 s, so a slow search was cut off here before the site could answer, and Gen then searched again. `callSite` takes an optional timeout; every other call keeps 15 s.\n\nTests: the stream test covers the read line; a `cli-events` case covers `onToolResult`. Suite 2061/2061.\n",
+            "branch": "workbench/gen-progress",
+            "title": "Gen answer: read signal, timing log line, longer tool wait"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211144419-0ecf28"
+}

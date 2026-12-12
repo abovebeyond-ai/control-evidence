@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Figures from reports Gentells does not hold reached live posts.** The review gate runs once, when a piece goes from draft to published. After that every save of a live post, autosaved while the writer types, is on gentells.com at once, with no check. A sweep of ten November posts found figures with no source under them: a 74% from a mobility barometer, a 65% from a student survey, a 43% from a parents' survey, a programme's head count. Several were added or reworded after publishing.\n\n**What changes**\n- **`liveEditHold(current, body)`** (`article-review.mjs`): for a live post, the claims (core/claims.mjs) and the links to other sites (source-reads.mjs) the new body has and the old one did not.\n  - What was already open stays open, so old posts still save.\n  - A reworded figure counts as new.\n  - Claims only hold a post that anchors its sources at all, as at publishing (`claimsGate`).\n- **The save route** (`POST /articles/:id`) refuses such a save with 409, `held: true`, the reason, and the lines (`claims`, `links`). Nothing is saved. Taking a post offline in the same request is never held.\n- **Citing by link** (`POST /articles/:id/sources/link`) takes an optional `body`, the text as it stands in the editor, so a sentence whose save waits for this very source can be cited. Without it the writer would be stuck: the save waits for the source, the source waits for the saved sentence.\n\nThe Studio side, which keeps the text and says why, is a separate pull request in gentells-studio; merge this one first.\n\nTests: `article-review.test.mjs` (held with its lines; old open lines still save; reworded figure; new link; marked as view saves; offline never held; drafts never held), `source-by-link.test.mjs` (cites a sentence only in the editor). Full suite 2074/2074.\n",
+            "branch": "workbench/live-edits-need-sources",
+            "title": "Studio: an edit to a live post that adds a figure or link without a source is held"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211161316-097e43"
+}

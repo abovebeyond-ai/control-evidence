@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Waiting on Gen looked hung, and answers named sources without linking them.**\n\n**What changes**\n- **A step counts its seconds** (`resources/js/gen-steps.js`, `app.css`): after three seconds the current step shows `4 s`, `5 s`, \u2026 and the time clears when the step is done. A search of half a minute no longer leaves one still sentence on screen.\n- **Repeats fold**: \"Reading what it found\" after every search was a column of identical lines; the same step twice in a row is now one line with a count, \"Reading what it found (3)\".\n- **The first search says \"your question\"** (`AskGen::label`): the search run before Gen starts is the question itself, and its label repeated it, cut at 60 characters (\"Searching trends for What does \"Music Fans Push Cross Border Collaborations Up th...\"). Gen's own searches keep their words.\n- **Sources are linked** (Gen's instructions): a source or observation that carries a `url` (members with the Sources ability get one) is linked by its name and date. Until now Gen was told to cite them by name and date only, so an answer read \"(Zhihu Hot Rank, 8 October 2026)\" with nothing to open.\n- **Broad questions get a full answer**: \"what should brands in travel know\", \"what is moving\", \"how do two generations differ\" get four to six points, each with its evidence and what it means for a brand, and a step to take, about 400 to 600 words. Quick questions stay a few sentences.\n\nChecked in a browser: the step shows its seconds after three, three repeats read \"(3)\", the fold says \"4 steps\".\n\nTests: `AskGenTest` (label for the first search, the instructions). Full suite 838/839; the one failure is `BuildStampTest`, which only fails in a worktree on a branch.\n",
+            "branch": "workbench/gen-steps-live",
+            "title": "Gen: a step counts its seconds, the first search says \"your question\", sources are linked"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211154112-0211db"
+}

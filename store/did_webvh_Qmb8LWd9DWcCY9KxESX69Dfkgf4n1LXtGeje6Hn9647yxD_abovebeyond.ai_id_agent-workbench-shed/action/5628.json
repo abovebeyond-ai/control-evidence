@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: question  Priority: P2\nSummary: Writers cite reports that Gentells does not hold, so the review gate cannot retrace the figures in their posts. Asked: how to get these reports into the sources.\n\nThe four reports named, none of them held by the Observatory today (checked 2026-12-11 by address):\n- https://nlt.cdn.ngo/media/documents/Children_and_young_peoples_reading_in_2025_bqtGfIs.pdf (National Literacy Trust, PDF)\n- https://eric.ed.gov/?id=ED679234\n- https://nlt.hacdn.org/media/documents/Teenage_reading_Reframing_the_challenge.pdf (National Literacy Trust, PDF)\n- https://avelo.ademe.fr/2026/10/barometre-wimoov-2026/\n\nThe National Literacy Trust is known to the Observatory as a cited publisher but muted (`source-cited-literacytrust-org-uk`, `source-cited-nlt-hacdn-org`).\n\nAnswer that needs no change: in the piece, \"Add a link\" under the sources takes a web page or a PDF link (up to 40 MB). Gentells is asked first, and a page it does not have comes in under \"Cited by the author\" and is cited in that piece. Open questions for the team: should these four be read in as reports on the shelf (like #356) rather than per piece, and should the muted National Literacy Trust publisher be admitted?\n\nThe mail also says that many posts by one writer quote figures from reports outside Gentells (the ADEME/Wimoov barometer above is the example). Worth a look at which published posts carry figures without a held source.\n\nSource: Portal mail:86.\n",
+            "labels": [
+                "mail",
+                "question",
+                "priority:P2"
+            ],
+            "title": "Reports writers cite are missing from the sources (four named)"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211161435-0fd9ac"
+}

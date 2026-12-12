@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #375\n\nThe \"Latest\" post at the top of /posts follows the post cards from #358 and keeps its mint box, so it still stands apart from the archive.\n\n- No green bar under the words any more.\n- The date is a small line between the title and the standfirst (\"8 December 2026\", no verb), as on the cards.\n- \"Read the post\" closes the box as a small plain line, smaller than the standfirst, with the lock for a locked post as before.\n\nTest: `FeaturedPostCardTest` (no `bg-green` in the block, mint kept, date between title and standfirst; fails on the old markup). Full suite 836/837; the one failure is `BuildStampTest`, which only fails in a worktree.\n",
+            "branch": "workbench/latest-card-style",
+            "title": "The Latest post on /posts follows the card style and keeps its mint box"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211145140-21f4b5"
+}

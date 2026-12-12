@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: A writer pasted a gentells.com source page link (`https://gentells.com/sources/b59c798359`) into the piece chat in the Studio, and the chat said it could not read it. Gentells' own pages should be readable to its own writing assistant.\n\nWhat happens: the piece chat runs with only the Observatory tools and no web access (by design). The prompt tells it to find material a writer brings \"or its like in the signals\", but a `/sources/<key>` link carries only a hash of a signal id, so a text search finds nothing and the model gives up. The same goes for any outside link the Observatory already holds: the chat is never told it holds it.\n\nProposed fix: before the model runs, the server reads the links the writer put in the conversation. A gentells.com source page resolves to its signal (the same `pageKey` the pages are made with); any other link is looked up by address (`heldSignal`). The model gets what is held, cited by signal id. For a link Gentells does not hold, it is told so and points the writer to \"Add a link\" under the sources, which fetches the page or PDF and cites it in the piece. Nothing is fetched from the chat.\n\nSource: Portal mail:86.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Piece chat cannot read a gentells.com source link or any link a writer pastes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211161429-3eff56"
+}

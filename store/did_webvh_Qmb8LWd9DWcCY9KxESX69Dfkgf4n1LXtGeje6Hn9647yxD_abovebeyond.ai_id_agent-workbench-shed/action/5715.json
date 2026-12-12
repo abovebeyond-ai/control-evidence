@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8edaae1a798cfc8766df67b58fbc1aeff519bcda",
+            "branch": "workbench/post-tags-read",
+            "files_sha256": "f127165a74bd5195f7e4cae3c2643e746968093f71b95b44b5216087ac0e6a89",
+            "message": "Who it is about: read the tags from the text\n\nA written piece with no tags gets them read by itself, once per piece and\nsession, as the elements already are; 'Read from the text' does it on\nrequest. Only the lists that are still empty are filled (pipeline\nPOST /articles/:id/tags/read), and each tag stays a click to undo.\n\nPart of Trendwolves/gentells-pipeline#567"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211172538-95cf54"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6164fea1e5fc511f996449fa640fa5910d1cd64f",
+            "branch": "workbench/old-slug-fix",
+            "files_sha256": "cfc986a5cd6ec42eb41e14691dccf0b13ea132511b5ad716bac39b6ffe730b5c",
+            "message": "Show the kept old slug, and refuse capitals in page slugs\n\nPublishing a case with a new slug already put the previous slug in\nlegacySlugs, but the field sat on the \"Old site\" tab, so an editor who\nrenamed a case saw no trace of it. The old slugs now sit right under\nthe slug on the Case tab, and the publish action shows a toast naming\nthe slug it kept.\n\nSlugs of cases, sectors and posts must now be lower case. Netlify\nserves paths in lower case, so a slug with a capital made the\ncanonical, the hreflang links, the cards and every redirect point at an\naddress that redirects once more. The error suggests the lower-case\nform.\n\nPortal: Wijzig je een slug in de Studio, dan meldt de Studio welk oud adres bewaard blijft, en een slug met hoofdletters wordt geweigerd."
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261211124342-161b82"
+}

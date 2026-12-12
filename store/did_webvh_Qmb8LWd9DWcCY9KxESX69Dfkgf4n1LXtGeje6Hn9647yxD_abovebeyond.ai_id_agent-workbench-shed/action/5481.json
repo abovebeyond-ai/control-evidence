@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Studio gets a Usage page under Members (studio and pipeline PRs alongside). This is the site's half: one signed read route that counts how members used gentells.com.\n\n**`GET /internal/usage?days=7|30|90`** (anything else gives 30), signed by the pipeline like `/internal/accounts`, throttled 60/min, let past the pre-launch cover.\n\nIt reads only what the site already keeps:\n- `site_visits`: sign-ins, and posts, trends and reports opened (one row per piece per member per day);\n- `ask_gen_messages`: a question is a row with role `user`; the cost is summed from the answers;\n- `api_reads`: reads by an agent or script on a member's key.\n\nIt returns totals, the same figures over the same number of days just before (`previous`, to compare), one row per day (members active that day plus the breakdown), the 12 pieces opened most with their title and number of readers, members and active per plan, and a row per member.\n\nThe team is left out (`team` flag or role `team`). Only counts and names go out: what a member asked Gen AI never leaves the site.\n\nCounting of opened pieces started with `site_visits` on 2 December 2026, so a 90-day view is mostly empty before that.\n\nTests: `InternalUsageTest` (signature, the counts per day, piece and member, the team left out, question text absent, unknown period). Suite 827/828; `BuildStampTest` fails only in a worktree.\n",
+            "branch": "workbench/usage-analytics",
+            "title": "Usage figures for the Studio: who was active, what they opened and asked"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211140403-a38e26"
+}

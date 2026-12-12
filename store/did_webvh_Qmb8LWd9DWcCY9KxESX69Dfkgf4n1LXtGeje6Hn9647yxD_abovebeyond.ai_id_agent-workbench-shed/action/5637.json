@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #563\n\nThe piece chat in the Studio has only the Observatory tools and no web access. When a writer pasted a gentells.com source page (`/sources/<key>`) into it, the chat said it could not read the link: the key is a hash of a signal id, so searching the signals by text found nothing. An outside page the Observatory already held fared the same, because the chat was never told it held it.\n\nNow, before the model runs, the server reads the links in the writer's messages (the same 16-message window the prompt uses, at most six links):\n\n- a gentells.com source page resolves to its signal through `citedSourcePages` (the same `pageKey`), with its title, publisher, date and text;\n- any other link is looked up by address with `heldSignal` (http/https, www, trailing slash, tracking parameters);\n- what is held goes into the prompt under \"LINKS THE WRITER GAVE\", citable by signal id, and counts as looked up;\n- a page Gentells does not hold is named as such. The model says so and points to \"Add a link\" under the sources, which fetches the page or PDF and cites it in the piece;\n- other gentells.com pages are left to the tools, and a source page that is no longer listed is named as gone.\n\nNothing is fetched from the chat. The chat still has no web access and the only network path stays `source-by-link.mjs` behind the explicit \"Add a link\".\n\nTests: `test/chat-links.test.mjs` (6). Full suite 2073/2073.\n\nSource: Portal mail:86. Related: #564 (the reports writers cite that are missing) and studio #128 (dropping a file into the chat).\n",
+            "branch": "workbench/chat-reads-links",
+            "title": "Piece chat reads the links a writer pastes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211161612-1a74f4"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Who it is about\" now reads a piece's tags from its text (pipeline `POST /articles/:id/tags/read`, Trendwolves/gentells-pipeline#567; merge that one first).\n\n- A written piece with no tags (600+ characters, nothing in any list) gets them read by itself, once per piece and session, the way the elements already are. The toast says \"Tags read from the text: untick any that do not fit\".\n- \"Read from the text\" under the heading does it on request while any list is empty.\n- Only the lists that are still empty are filled, and every tag stays one click to undo, as before.\n\nTests 169/169, build fine. Not seen in a browser (the Studio needs a sign-in).\n\nPart of Trendwolves/gentells-pipeline#567\n",
+            "branch": "workbench/post-tags-read",
+            "title": "Who it is about: read the tags from the text"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211172538-95cf54"
+}

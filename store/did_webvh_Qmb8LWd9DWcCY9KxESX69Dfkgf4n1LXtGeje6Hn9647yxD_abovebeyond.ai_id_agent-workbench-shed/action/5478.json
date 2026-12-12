@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ae3ef6373d655391856e8d84fa257b6e7cd4a6ac",
+            "branch": "workbench/usage-analytics",
+            "files_sha256": "aa7880605179215eaca5b57c1c47b36f03b87fdb75c04019679b9d3206b1483a",
+            "message": "Usage figures for the Studio: who was active, what they opened and asked, per day, piece and member\n\nGET /internal/usage?days=7|30|90, signed by the pipeline like the accounts. Reads only\nwhat the site already keeps (site_visits, ask_gen_messages, api_reads), leaves the team\nout, and returns counts and names: never what a member asked Gen AI. Past the pre-launch\ncover like the other signed internal routes."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211140403-a38e26"
+}

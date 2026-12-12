@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f3d4eb079a3728fda461c6dd088b8511b21c9be6",
+            "branch": "workbench/gen-keepalive",
+            "files_sha256": "bf9f48bebd5b2112c1ff9690cd4acfaf600479ebd4b2a9845067a32a63dd7767",
+            "message": "Gen on the subscription: the answer survives a quiet minute\n\nThe site read the pipeline's stream with PHP's default socket timeout (60 s), so a minute\nof Gen thinking ended the answer, and the browser's connection dropped too. The read now\nwaits as long as the run may take, and the pipeline's {wait} lines are passed to the\nbrowser as a wait event."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211145231-c178d2"
+}

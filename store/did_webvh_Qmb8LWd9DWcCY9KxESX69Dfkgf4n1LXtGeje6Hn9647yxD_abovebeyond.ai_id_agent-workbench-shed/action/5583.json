@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1e23f2be99f0e23e7bb19708e97a305dfaf7eb4f",
+            "branch": "workbench/gen-faster",
+            "files_sha256": "ad468ac6c65b7e62b909e1a108c5620cc8f5c6673d2b95b551f5262941f8a49e",
+            "message": "Gen answer: Ask's router picks the model, and the first search runs before Gen\n\nThe router that sorts the team's Ask questions (Jev when the ask-route phase is set to it)\nnow reads Gen's questions too, on the same settings: a member is a guest, never above\nSonnet 5.5, and a simple question goes on the cheaper model at low effort. Routes are\nlogged in ask_routes. The first question of a conversation is searched as the member\nbefore the run starts, at the same time as the route, and the results go in with the\nquestion: the round where Gen decides what to search is gone."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211145822-91b8f9"
+}

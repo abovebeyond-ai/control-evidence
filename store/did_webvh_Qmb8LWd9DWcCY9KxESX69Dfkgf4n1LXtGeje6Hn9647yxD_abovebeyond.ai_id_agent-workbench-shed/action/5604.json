@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "704c9358afa45f782417a2871a3a18f9c9b88e5a",
+            "branch": "workbench/live-edits-need-sources",
+            "files_sha256": "a532605bc1d9834ace8f61af0522224606fa580c01f395a53ef88e9156036ce0",
+            "message": "Studio: an edit to a live post that adds a figure or link without a source is held\n\nThe review gate ran once, when a piece went from draft to published. After that every\nsave, autosaved while the writer typed, went straight to gentells.com unchecked, and\nfigures from reports Gentells does not hold reached live posts that way. A save of a live\npost is now refused (409, held) when its body has a claim or a link to another site that\nthe body before it did not have. What was already open stays open, so old posts still\nsave; a reworded figure counts as new. Taking a post offline is never held.\n\nCiting by link may send the editor's text, so a sentence that is not saved yet, because\nits save waits for this very source, can be cited."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211161316-097e43"
+}

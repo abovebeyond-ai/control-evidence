@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The questions to start from on an empty Gen conversation were three times \"What is behind\" a trend's full headline, plus fixed ones: long, alike, and shown at heading size, so the list took the screen.\n\n**Four angles now** (`AskGenController::starters`):\n- **Your sector:** what is moving in a sector the member chose at sign-up. Members who chose none get a sector of the day.\n- **A trend of the moment:** asked as \"What does it mean for brands?\", with its headline small above the question, clamped to one line.\n- **A generation:** one question from a short list.\n- **What brands in the sector should know** about Gen Z this month.\n\nThey change by the day and per member, and stay the same within a day. Sector names read as in a sentence (\"food & FMCG\").\n\n**Smaller:** body-size rows in two columns on the Ask Gen page, instead of display-size headings. The side panel shows the first three, same shape.\n\nChecked in a browser at 1440 and 390 wide and in the side panel. Tests: `AskGenTest`, 29 pass. Pint and ESLint are clean.\n\n**Also on this page:** the line for buying a pack names no price. It now reads \"Need more? Buy 50 questions. ...\". The price shows at checkout. `AskGenOfferTest` checks it.\n",
+            "branch": "workbench/gen-starters",
+            "title": "Ask Gen: starter questions from four angles, smaller; pack line without price"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211144317-800532"
+}

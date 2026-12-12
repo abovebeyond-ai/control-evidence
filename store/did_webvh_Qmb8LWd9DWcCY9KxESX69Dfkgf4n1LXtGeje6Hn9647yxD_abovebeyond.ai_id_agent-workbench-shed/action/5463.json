@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The facts sit in the right half of the case header (`.facts` in `web/src/sections/CaseDetail.astro`).\nWith `minmax(150px, 1fr)` only three columns fit there on a desktop (about 570 px), so \"What we did\"\ndropped under the client.\n\nFrom 1100 px the four facts flow into one row of auto-sized columns (`grid-auto-flow: column`), each as\nwide as its content allows; the services list wraps in its own column. Below 1100 px the grid stays as\nit was (two by two).\n\nChecked with a headless browser on all 27 published cases at 1100 and 1440 px: one row, no overflow.\nLong names wrap in their own column (carcube: \"Trimble Transport & Logistics\"). `vitest` 92 green,\n`astro check` 0 errors.\n",
+            "branch": "workbench/case-facts-row",
+            "title": "Case page: client, product, year and what we did on one row"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261211133835-44f4c0"
+}

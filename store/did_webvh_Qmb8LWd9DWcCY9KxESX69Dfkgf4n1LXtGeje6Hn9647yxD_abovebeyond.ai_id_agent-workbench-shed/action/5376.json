@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Publishing a case with a new slug already records the previous slug in `legacySlugs` (#44). On the\nfirst real rename (Bruges litter bin, `litter-bin` to `Bruge-litter-bin`, 2026-12-11 11:17) the\npublished revision carries `litter-bin` in `legacySlugs`, and `/cases/litter-bin/` redirects. The\neditor still saw no trace of it: on a case the field sat on the \"Old site\" tab.\n\n**Visible.** `legacySlugs` on a case moves to the Case tab, right under the slug. The publish action\npushes a toast naming the slug it kept (`useToast` from `@sanity/ui/toast`: the root export of\n`@sanity/ui` 4 is a deprecated `never`).\n\n**Lower case.** Slugs of cases, sectors, posts and post categories must match `SLUG_SHAPE`\n(`addressSlug` in `studio/lib/oldSlug.ts`), with a lower-case suggestion in the error. Netlify serves\npaths in lower case, so `Bruge-litter-bin` made the canonical, the hreflang links, the cards and the\nredirect from the old slug point at `/cases/Bruge-litter-bin/`, which 301s to\n`/cases/bruge-litter-bin/`. It is the only slug in the dataset with a capital; a one-off script fixes\nthat document.\n\nChecked: `vitest` 92 green (3 new), `tsc --noEmit` on the Studio clean, `sanity build` bundles the\ntoast and the validation.\n\nAfter merge: `npm run studio:deploy`.\n",
+            "branch": "workbench/old-slug-fix",
+            "title": "Show the kept old slug, and refuse capitals in page slugs"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261211124342-161b82"
+}

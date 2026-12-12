@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "704c9358afa45f782417a2871a3a18f9c9b88e5a",
+            "branch": "workbench/own-source-page-link",
+            "files_sha256": "7cb06e88b61fd24f6482a3523969fbcd8900a9f6fd952c28c8fdd8ea51dd2a28",
+            "message": "Sources: a gentells.com source page stands for the source behind it\n\nA writer pasted a gentells.com/sources link back into Add a link. Gentells fetched its own\npage and filed it as a new source named \"Gentells\", citing itself. heldSignal now resolves\nsuch a link to the signal the page is about (kept, in a report's list, or cited in a post),\nso Add a link, the assistant's kept sources and report source lists cite the real source.\nAny other page of gentells.com is refused as no source, before a fetch."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211161401-553ef1"
+}

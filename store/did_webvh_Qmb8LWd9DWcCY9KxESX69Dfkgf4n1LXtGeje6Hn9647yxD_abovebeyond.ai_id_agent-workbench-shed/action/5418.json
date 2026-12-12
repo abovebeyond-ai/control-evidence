@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: The mail an invited tester gets when editorial makes their account should be the team's user-testing invitation, not the short \"Your Gentells account is ready\" notice. The pre-launch testers are being invited now, so this is the mail they read first.\n\nThe account the Studio's Members tab makes sends a set-password mail that only says an account exists. The team wrote a user-testing invitation for these same people (in a mailing tool, with placeholders for the name, the login link and the end date). It says what Gentells is, why the reader was picked, what the team wants to know (trends, posts, search and filters, reports), how it works, and to reply with feedback.\n\nWanted: the invitation carries that text, with the placeholders filled from the account (first name, the set-password link, the trial end). The mailing tool's own footer (social links, list address, unsubscribe) does not belong in an account mail.\n\nSource: Portal mail:84.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Account invitation reads as the user-testing invitation"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261211130752-a7f6e1"
+}

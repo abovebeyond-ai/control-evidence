@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Trendwolves set out how Gentells positions itself: on meaning, not on detection or prediction. That is a strategy choice, not a matter of style, so it should not live in the tone of voice the editors edit in the Studio, where a save could drop it.\n\n## What changes\n\n`packages/core/house-voice.mjs` gets a fixed block, `POSITIONING`, that every prompt carries whatever the tone of voice says:\n\n- Gentells gives signals meaning and does not predict; it gives early signals that are useful today.\n- It is hybrid research, human, machine, human, and never \"an AI trend tool\".\n- It catches the signals that matter; it never claims to scan everything in real time.\n- Signals, their meaning and reports in one subscription, not \"no trend report\".\n- It describes only what Gentells does today.\n\nThe block goes into `ALWAYS_RULES` (every piece the Studio writes) and into `conversationVoice` (Ask in the Observatory, and Gen on gentells.com through `/internal/gen/voice`, so the site needs no change). `ALWAYS_SHOWN` gets a fourth line, so the Studio's Tone of voice page lists it with the other rules that always hold.\n\nThe hybrid line says \"Trendwolves' researchers\" rather than \"semioticians\": the tone of voice keeps that jargon out of texts, and Ask's test holds it out of the prompt.\n\n## Checked\n\nFull suite 2052/2052. New assertions: the rules carry the block, the page shows four lines without an em dash, and a conversation keeps the block after an editor saves their own tone.\n",
+            "branch": "workbench/voice-positioning",
+            "title": "One way Gentells describes itself, under every tone of voice"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211125056-c1686d"
+}

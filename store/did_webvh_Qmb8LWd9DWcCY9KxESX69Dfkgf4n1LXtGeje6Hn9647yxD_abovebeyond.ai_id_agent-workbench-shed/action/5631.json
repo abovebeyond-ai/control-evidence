@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P3\nSummary: A writer wants to drop a report file (a PDF) straight into the piece chat in the Studio, so the chat can read it and the piece can cite it. Today the chat takes only text.\n\nNow: a report reaches a piece only by its link, through \"Add a link\" under the sources, which fetches the page or PDF on the server and cites it. A file on the writer's own disk (a report behind a login, a PDF sent by mail) has no way in.\n\nTo decide before building: where an uploaded file lives (the uploads store, kept with the piece), whether it becomes a signal under \"Cited by the author\" like a link does (it would then need a public address to show on gentells.com as a source page, which a private file does not have), and the size and type limits. The link path already has a PDF reader (`source-by-link.mjs`, pdftotext) that an upload could reuse.\n\nSource: Portal mail:86.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P3"
+            ],
+            "title": "Drop a report file into the piece chat"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211161438-0f0b66"
+}

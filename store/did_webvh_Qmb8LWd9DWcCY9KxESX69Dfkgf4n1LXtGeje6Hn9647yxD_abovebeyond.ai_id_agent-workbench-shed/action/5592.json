@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Gen's search took 27 seconds on the server.** Timed there for \"What is moving in travel right now\":\n\n| | before |\n|---|---|\n| `genSearch` | 27,130 ms |\n| trends only | 2,155 ms |\n| observations only | 25,244 ms |\n| reading one trend | 292 ms |\n\nThe search is synchronous, so the whole pipeline server waited for those seconds: other searches, Gen's wait lines, the status page. Tools that Gen called side by side came back one after another, about 40 seconds later, and the answer was stopped before its first word.\n\n**Why the observation search was slow.**\n- \"right\" and \"moving\" stand in most of the 234,000 signals, so the full-text query (all words joined by OR) matched almost the whole corpus.\n- Every match was joined to its signal, with its whole text, and sorted before the `LIMIT`.\n\n**What changes** (`packages/core/gen-read.mjs`):\n- **Telling words only:** a word that stands in more than 8% of the signals says nothing about the question, so it is left out (`tellingTerms`). For this question only \"travel\" remains. If every word is that common, the rarest one stays.\n  - The counts come from the index and are kept for an hour.\n  - Below 1,000 signals nothing is left out, because every word looks common in a small corpus.\n- **Pairs:** with two words or more, the query asks for signals with at least two of them (`signalMatch`). The filter after the query already asked for that, so now the index ranks only those signals.\n- **Row numbers first:** the index ranks row numbers in a materialised CTE, and only the best 3,000 are read in full (6,000 when cohort, sector or region filters will thin them out).\n- **Trends:** the trend search drops the same common words, which makes its scan shorter and its order better.\n\n**Measured on a test database the size of the box** (234,000 signals, a quarter of them long texts; the box itself is slower). In this database every word is common, the worst case:\n- this question: 471 \u2192 153 ms;\n- \"airport\": 285 \u2192 76 ms.\n\nOn the real corpus \"travel\" is far rarer, so the gain is larger there.\n\nTests: `test/gen-read.test.mjs` (word filter with a 1,100-signal corpus, pair query, search still finds by words). Full suite: 2067/2067.\n",
+            "branch": "workbench/gen-search-fast",
+            "title": "Gen search: rank only row numbers, and leave out words that stand in most signals"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211153009-f0b137"
+}

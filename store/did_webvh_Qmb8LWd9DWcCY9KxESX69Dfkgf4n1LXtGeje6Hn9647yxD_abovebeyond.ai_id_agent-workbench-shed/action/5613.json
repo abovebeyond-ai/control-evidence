@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**A live post's edit with a figure or link without a source now waits in the editor** instead of going to gentells.com. The pipeline refuses that save (Trendwolves/gentells-pipeline#561); merge that one first.\n\n**What changes** (`src/Studio.jsx`, `src/hooks.js`)\n- **The text stays.** A held save keeps everything in the editor; autosave waits until the text changes, a source is cited or the line is marked as our view, then saves on its own.\n- **It says why**, at the top of the margin above the lines without a source: \"This edit is not on gentells.com yet\", the reason (for example \"a new figure has no source\"), and what to do: add its source with Add a link, mark the line as our view, or take it out. The Save button reads \"Not saved\".\n- **Add a link sends the editor's text**, so the sentence that is not saved yet can be cited.\n- **A tab with unsaved text asks before it closes.**\n- `articlesFetch` keeps the error's status and body on the error, so the save sees `held`.\n\nTests 169/169, build passes. Not clicked through against a running pipeline.\n",
+            "branch": "workbench/figures-need-a-source",
+            "title": "Live post: an edit with a figure or link without a source waits in the editor"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261211161342-3a25cd"
+}

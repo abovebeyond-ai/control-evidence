@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "760c3c74c16f43b3a4e82937b03541ff60d723ec",
+            "branch": "workbench/gen-on-subscription",
+            "files_sha256": "2f052e0c6d005e3c8103174672f8795c255b5a5c6fbcd2700dce3629be37296f",
+            "message": "Gen on gentells.com can answer on the subscription: POST /internal/gen/answer\n\nThe site sends the question with Gen's instructions, earlier turns and tool list; this\nruns claude -p with Gen's own system prompt, no built-in tools and one MCP server\n(bin/site-gen-mcp.mjs) whose tools call back to the site, signed, to run as the member.\nThe answer streams back as lines of JSON: text, tools, and how it ended with its usage.\ncliEventReader gains onTool and onResult; its steps are unchanged."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211141350-640330"
+}

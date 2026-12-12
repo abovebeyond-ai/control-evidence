@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen on gentells.com can answer on the Claude subscription while Gentells starts, instead of Anthropic's API (site PR alongside; the site switches with `ASK_GEN_VIA=pipeline`).\n\n**`POST /internal/gen/answer`**, behind the projection token like the rest of `/internal/`:\n- The site sends `{user, model, effort, system, messages, tools}`. This runs `claude -p` through `spawnClaudeStream` (an account picked as for the other conversations, a usage row as phase `gen`), with:\n  - `--system-prompt`: Gen's own instructions in place of the CLI's;\n  - `--tools \"\"`: no built-in tool, so no files, no shell and no web;\n  - `--strict-mcp-config` with one server, `bin/site-gen-mcp.mjs`. Its tools are the site's own list; each call goes back to the site (`POST /internal/ask-gen/tool`, signed with `GENTELLS_WEBHOOK_SECRET` via `callSite`) and runs there as the member;\n  - an empty working directory of its own, removed after the run.\n- The answer streams back as lines of JSON: `{text}`, `{tool: {name, input}}` with the `mcp__gentells__` prefix taken off, and one `{done: {ok, error, usage}}`. A run without text, or one the CLI ends with an error (a usage limit, a refused login), ends `ok: false` with the reason. If the site goes away, the run is stopped. Timeout 240 s.\n- `cliEventReader` gains `onTool` (every tool, any server) and `onResult` (the closing line, for the usage). Its steps stay the Observatory's only, so the Studio and Ask are unchanged.\n\nChecked end to end on the workbench with a real `claude -p` (Sonnet 5.5) and a stand-in site: the tool was called through the MCP server, the call reached the site signed and for the right member, the answer streamed, and the usage was read.\n\nTests: `gen-answer.test.mjs` covers the request check, the prompt, the run's flags and MCP config and their cleanup, the usage, the stream from a fake CLI, and a failed run. There is also a `cli-events` case for `onTool` and `onResult`. Suite 2060/2060.\n",
+            "branch": "workbench/gen-on-subscription",
+            "title": "Gen on gentells.com can answer on the subscription: POST /internal/gen/answer"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261211141350-640330"
+}
