@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nSome government schools test every month and analyse each test, but only the exam reaches the term report. On their report book page the Ass column stays empty, the exam mark is the subject's mark, and the subject marks add up to the page total; the percentage is that total divided by the number of subjects.\n\nKUBO always combined tests and exam by weight (25/75). For such a school that prints marks the school never writes, and a term with only an exam gives every subject an empty total, so every pupil comes out first. Setting the Test weight to 0 is no workaround: a zero-weight type is term-less (like the NAT), so the monthly tests would leave the term and their per-test analysis.\n\n## What\n\n- A school setting **Term mark** (Settings, Grading): \"Tests and exam, by their weights\" (default, unchanged behaviour) or \"The exam alone\" (`SchoolConfig::TERM_MARK`, `weighted` | `exam`).\n- `School::termMarkIsExamOnly()` and `School::termMarkTypes()`: the types a term mark is made of (all weighted types, or only the exam: the type named Exam, else the heaviest).\n- `NewTermReportRepository`: with the exam alone, a subject's mark is the exam's own mark out of 100; tests are still read but count for nothing. Total, average, positions and the term analysis follow, since they all come from this repository.\n- `ReportReadiness`: a subject without tests is no longer flagged as incomplete when the term mark is the exam alone.\n- Albreda card: with the exam alone, Ass and Total stay blank, the exam mark sits under Exam and the page total at the foot of the Exam column, as on the paper page.\n\n## Tests\n\n`tests/Feature/ExamOnlyTermMarkTest.php` (invented marks): the exam is the subject mark and tests do not move it; an exam without tests still gives a term mark; the weighted mark is unchanged; positions and the term analysis follow the exam (a pupil with better tests but a weaker exam ranks lower); readiness; the Albreda card layout; the setting route and its validation.\n\nFull suite: 548 passed, 2 skipped (both also skipped on main).\n\n## After merge\n\nOn a school that needs it: deploy, then set Term mark to \"The exam alone\" in Settings.\n",
+            "branch": "workbench/exam-only-term",
+            "title": "Term mark setting: tests and exam by weight, or the exam alone"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212112517-35de85"
+}

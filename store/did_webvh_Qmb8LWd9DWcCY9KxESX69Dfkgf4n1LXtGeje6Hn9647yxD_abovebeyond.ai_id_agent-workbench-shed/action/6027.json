@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nWhen a school's server is off or has no internet (power, or a data bundle that ran out), Ziti on the user's computer still resolves its name and answers \"Connection refused\". kubo retried four times and then said to check Ziti on this computer, which was the one part that worked.\n\n## What\n\n- After the last try, a refusal or a timeout gets its own message: the server does not answer over Ziti, Ziti here found it, so it is most likely off or offline at the school; nothing to fix from here. Restart Ziti only if other schools do not answer either.\n- \"Cannot resolve\" and \"Permission denied\" keep their messages.\n- No 5 s wait after the last try. Version 0.5.1.\n\n## Checks\n\n`bash -n`; `kubo status` against an ssh that always refuses: four tries, the new message, exit code 1, 15 s instead of 20.\n",
+            "branch": "workbench/kubo-offline",
+            "title": "kubo: say a school's server is offline when it keeps refusing"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212193028-7ce019"
+}

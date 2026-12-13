@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2f71e99171939f8764c112788ce05f9b2630a4a4",
+            "branch": "workbench/faster-tests",
+            "files_sha256": "230b193a72eb41489808658b8c6e6fb5aaf62a16be7ba48a47054b9c6a8a42ae",
+            "message": "Seed roles and permissions once per test process\n\nMost tests seeded the four roles and their permissions again in their\nown setup (SchoolTesting::setupGeneralApplicationData, the report\nscenario and six test classes): about a hundred queries, some 40 ms a\ntest, inside the transaction that is then rolled back.\n\nTestCase now sets RefreshDatabase's $seed and $seeder, so the roles and\npermissions are seeded once, with the migrations at the start of each\ntest process (each parallel process included), and every test starts\nfrom them. The per-test seeding is gone, and so are the roles\nMicrosoftLoginControllerTest created itself.\n\nFull suite locally, sequential: 119.6 s before, 83.7 s after, same\nresults (1475 passed, 1 skipped)."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212155630-73ce68"
+}

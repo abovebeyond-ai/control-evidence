@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Seven forms for administrators still had the old hand-written markup: a shadow on the card, a divider under every row, the forms plugin's border on every field, and a hand-styled primary button. This is step 2 of the outdated-UI sweep (step 1 was #302).\n\n## Change\n\n- **`components/card/form`**: the card a form sits in. It is white with a ring and nothing else, and the fields draw their own outline (`docs/design-system.md`, Space and depth).\n- **The seven forms use it**, with `x-form.form`, `x-form.row` and the shared input, select, textarea and buttons: adding an offering, a specific course, a staff member or a pupil, adding or editing an attainment level, and editing a term. The manual form from #298 now uses the card component as well. Field names and submitted values are unchanged.\n- **`x-button.button` takes `href`**, so \"Annuleren\" is a link that looks like a secondary button, not a `<button>` inside an `<a>`.\n- **Attainment level form:** every validation error was listed twice, once at the top of the page and once more by the form. Now each error appears once.\n- **Staff form** keeps ticked boxes (teacher, administrator, schools) after a validation error. The **term form** keeps its name and number.\n- The forms that have an overview page get a back link to it.\n- The design system describes the form card and the secondary link button.\n\n## Tests\n\n- `AdminFormsTest` renders all seven forms as an administrator. It fails when any of the old classes come back. It also checks the cancel link and the single primary action, that an attainment level error is listed once (this check fails on the old partial), and that the staff form keeps what was ticked.\n- Full suite: 1479 passed, 1 skipped, 1 failure in `BuildStampTest`, which fails only in a worktree on a branch and is unrelated. Full PHPStan and Pint are clean. The pupil, attainment level and term forms were checked rendered with the built CSS.\n\nNot included: the superadmin screens (schools, schoolyears, Smartschool connections, philosophy of life course), step 3.\n",
+            "branch": "workbench/admin-forms",
+            "title": "Put the admin forms on one form card"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212154733-8b2edc"
+}

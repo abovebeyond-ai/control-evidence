@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The suite spends about a third of its time seeding the same four roles and their permissions over and over.\n\n## Why\n\nMost tests seed the roles and permissions in their own setup: `SchoolTesting::setupGeneralApplicationData`, the report scenario, and six test classes. That is about a hundred queries and 40 ms per test, run inside the test's transaction and then rolled back. A test with nothing in it takes 9 ms; a school scenario took 63 ms, 38 ms of it this seeder.\n\n## Change\n\n- `TestCase` sets RefreshDatabase's `$seed` and `$seeder`. The roles and permissions are now seeded once, together with the migrations at the start of each test process (each parallel process in CI as well), and every test starts from them.\n- The per-test seeding is removed. `setupGeneralApplicationData` now only says where the roles come from. `MicrosoftLoginControllerTest` no longer creates its own roles.\n\n## Result\n\nFull suite locally, sequential: 119.6 s before, 83.7 s after. The results are the same: 1475 passed, 1 skipped, and 1 failure in `BuildStampTest`, which fails only in a worktree on a branch. PHPStan and Pint are clean. CI runs in parallel with coverage, so its gain will be smaller in seconds; the run on this PR shows how much.\n\nNot in this PR: `SmartschoolMigrationTest` still takes 19 s of the 84, because it rolls migrations back and forward for every test.\n",
+            "branch": "workbench/faster-tests",
+            "title": "Seed roles and permissions once per test process"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212155630-73ce68"
+}

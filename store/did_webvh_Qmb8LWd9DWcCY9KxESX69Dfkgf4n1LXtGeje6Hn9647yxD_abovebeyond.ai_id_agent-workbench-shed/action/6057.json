@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "The screens already say \"key holders\". The reasons a change does not hold, and the checks on a receipt, still said \"council\". They now say key holders too. These texts are shared with the desk app.\n\n- **Messages.** The texts in `Council.kt`, `Export.kt` and `Sealed.kt` follow control's word for word.\n- **Test vectors.** `council-vectors.json` is regenerated from control with the same change, as `tools/councilvec` does (bextrust/control#7). The signatures in it are ECDSA, so every value is new; only the error texts change in meaning. Best merged after control#7.\n- **Unchanged.** The protocol's names: the `Council` class, the `council` source set, the JSON and the stored preferences.\n- **README.** The steps now use `phone-sim.sh key-holders` and the button as the app names it, **Pin these key holders**.\n\nTested: `:app:testSimDebugUnitTest` (59) and `:app:testAcmeDebugUnitTest` (113) pass, and `:desktop:compileKotlin` builds (JDK 17).\n",
+            "branch": "workbench/keyholders",
+            "title": "Key holders in what the phone and the desk say"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261212200259-c5879c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nLoading a class list needs the import screen in a browser, one class at a time. A school with six Grade 1 classes means six uploads by hand, and the import leaves no record of who loaded what.\n\n## What\n\nThe import logic moves out of the `StudentImport` Livewire component into `App\\Operations\\ClassImport` (parse, check, preview, apply, add). The screen and a new command use it, so both follow one rule.\n\n`php artisan kubo:import`:\n\n- without a file it lists the classes of the current year with their pupil counts;\n- `kubo:import list.csv --grade=\"Grade 1\" --class=A` previews the import: pupils to add (boys and girls), already in the class, errors by line number, and a sha256 digest; it writes nothing;\n- `--apply --digest=<digest> [--by=<who>]` imports only if the file and the class still give that digest; any error line blocks the whole import, as on the screen.\n\nOutput, effect and receipt carry counts and line numbers only, never a pupil's name, so the command is safe to drive from tools whose output leaves the machine.\n\nThe import screen now writes the same `class.import` receipt, naming the user. Its behaviour and messages are unchanged.\n\n## Tests\n\n`ClassImportCommandTest`, 7 tests: the preview shows counts and no names and writes nothing, apply imports and leaves a receipt without names, a second run skips pupils already in the class, a stale digest is refused, error lines are named and block the import, an unknown class lists the classes, and the class list. `StudentImportTest` (4 tests) passes unchanged, plus a check that the screen leaves the receipt.\n",
+            "branch": "workbench/kubo-import",
+            "title": "Add kubo:import: load a class list from the machine, counts only, with a receipt"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212151537-936107"
+}

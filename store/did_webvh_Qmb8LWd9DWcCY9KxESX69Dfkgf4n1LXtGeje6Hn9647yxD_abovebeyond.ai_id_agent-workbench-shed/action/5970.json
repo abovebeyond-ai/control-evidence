@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a774c3eb0c8003dab3da86bf051fb2f042361cb0",
+            "branch": "workbench/faster-migration-test",
+            "files_sha256": "e408d991f5194a5271ebdd099ab471f660f4e6932ac4b87bd13dc294d928a8d4",
+            "message": "Run the Smartschool migration once per test process, not per test\n\nSmartschoolMigrationTest rolled back 22 migrations and ran them again in\neach of its nine tests, about two seconds each: 19 of the suite's 84\nseconds. Every one of those tests only reads what that run produced.\n\nThe real run (roll back to before the migration, set the production-like\nschools and config, migrate) now happens once per process. The rows it\nwrites to schools and smartschool_connections are kept, removed again\n(the DDL committed them, so they would otherwise stay for the tests that\nfollow), and inserted per test inside that test's transaction. The tests\nstill assert on what the migration itself produced.\n\nThe empty-environment test rolled back only the newest migration\n(`--step => 1`, the mistake the class already warned about), so the\nSmartschool migration never ran again and the count of 0 held whatever\nit did. It now rolls back to before the migration, checks the table is\ngone, and checks the migration leaves it empty.\n\nFull suite locally: 83 s before, 65 s after, same results."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212172018-89b5d3"
+}

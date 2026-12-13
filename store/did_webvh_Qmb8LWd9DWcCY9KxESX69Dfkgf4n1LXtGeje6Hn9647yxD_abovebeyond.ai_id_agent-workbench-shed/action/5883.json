@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Step 3, the last of the outdated-UI sweep (step 1 #302, step 2 #303). The superadmin screens still had the old hand-written markup: a shadow on every card, the forms plugin's border on every field, and hand-styled buttons.\n\nBuilds on #303 (its form card and link button), which is merged.\n\n## Change\n\n- **Schools** (new, edit, show), **schoolyears** (new, edit, show), **Smartschool connections** and the **philosophy of life course** forms now use `x-card.form`, `x-form.*` and the shared buttons.\n- **`components/card/card-simple`** now uses the ring the design system asks of a card instead of a shadow. Five other screens use it and get the ring too.\n\n## Bugs fixed along the way\n\n- **Editing a schoolyear showed both date fields empty.** The dates are cast to a datetime and were rendered as `2025-09-01 00:00:00`, which a date field does not accept, so saving without retyping them failed. They now go in as `Y-m-d`, and the schoolyear page shows them as `d/m/Y`.\n- **The \"Naam\" label on the school edit page** pointed at a field `smartschool_code` that does not exist.\n- **New school, the value rule form and the Smartschool connections** each listed every validation error twice: once at the top of the page and once more on the form.\n- The philosophy of life course edit button said \"Bewerken\" instead of \"Opslaan\". \"Koppeling toevoegen\" is now a secondary button next to the per-connection saves.\n\n## Tests\n\n- `SuperadminScreensTest` renders the nine screens as a superadmin and fails when the old classes come back. It also checks the schoolyear dates, the name label, and that a school error is listed once.\n- Full suite: 1483 passed, 1 skipped, 1 failure in `BuildStampTest`, which fails only in a worktree on a branch and is unrelated. Full PHPStan and Pint are clean. School edit, Smartschool connections and schoolyear edit were checked rendered with the built CSS.\n",
+            "branch": "workbench/superadmin-screens",
+            "title": "Put the superadmin screens on the shared cards and fields"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212160734-a495b6"
+}

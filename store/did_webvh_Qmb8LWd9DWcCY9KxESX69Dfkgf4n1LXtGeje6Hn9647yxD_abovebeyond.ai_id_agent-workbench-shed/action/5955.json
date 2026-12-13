@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn a bare `kubo` the banner played every time, and its 15 lines stayed on screen above whatever the chosen command printed. The menu also ended after one command, so checking a school and then deploying it meant starting again, banner included.\n\n## What\n\n- The banner plays on the first menu of the day (a date in `~/.cache/kubo/banner-day`), and only when the window is tall enough for the banner and both picks. Otherwise the menu opens with one line: KEEP SCHOOLS RUNNING and the version.\n- Once a school and an action are chosen, the banner and the picks fold into that line and one line naming the choice, so the command's output starts near the top.\n- After the command the menu comes back without the banner: the same actions, \"another school\" and \"leave\", with \"leave\" on enter. A command runs in a subshell, so one that stops with an error returns to the menu instead of ending kubo.\n- Commands with arguments are unchanged and never show the banner. Version 0.5.0.\n\n## Checks\n\n`bash -n`; driven in a pseudo-terminal against a fake ssh: first run of the day (banner, then folded), second run (one line, no banner), a 24-row window (no banner, no day stamp written), an action followed by another, \"another school\" then \"leave\".\n",
+            "branch": "workbench/kubo-menu",
+            "title": "kubo: the banner once a day, folded after the choice, and the menu comes back"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212171628-2481f8"
+}

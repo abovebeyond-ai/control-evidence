@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The reusable workflow checks out its own scripts from `ShaneDeconinck/elixir-fix@v1`, and the adoption snippet in the README names the same path. The repository lives at `abovebeyond-ai/elixir-fix`. All 16 adopters already call `abovebeyond-ai/elixir-fix/.github/workflows/fix.yml@v1`, but the second checkout inside the workflow only resolves through GitHub's rename redirect.\n\nA redirect stops working, and points at whatever then holds that name, as soon as a repository named `elixir-fix` exists under the old owner again. Every fleet run would then check out and run that code with `contents: write` on the project it fixes.\n\n## Change\n\n- `.github/workflows/fix.yml`: the step that checks out the runner's scripts now uses `repository: abovebeyond-ai/elixir-fix`.\n- `README.md`: the adoption snippet uses the same owner.\n\nThere is no behaviour change today: both names resolve to the same repository. `tag.yml` moves `v1` to this commit once the tests are green, so every adopter picks it up on its next run.\n\n## Checks\n\n- `node --test \"test/*.test.mjs\"` passes (5 of 5).\n",
+            "branch": "workbench/runner-own-checkout",
+            "title": "Check the runner out from abovebeyond-ai, not through the rename redirect"
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261212163714-52718a"
+}

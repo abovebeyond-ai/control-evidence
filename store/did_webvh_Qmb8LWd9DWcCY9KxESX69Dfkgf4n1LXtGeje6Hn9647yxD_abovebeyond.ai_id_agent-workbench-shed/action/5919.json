@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nUsers, Reset password set the account's password to the literal `secret` and showed that word in the success message. Every reset account had the same, publicly known password until its owner signed in and changed it, and the code is open source.\n\n## What\n\n- `App\\Operations\\PasswordReset` makes a random temporary password: three groups of four characters, without look-alikes (0/o, 1/l/i), since it is read off a screen and typed by hand. It sets `must_change_password`, clears `failed_logins` and `locked_at`, and writes a `user.password-reset` receipt with the actor. The password itself is not in the receipt.\n- The controller shows it once in the success message, to the headmaster who reset it, to hand over in person. Pupils get a 404: they sign in from the class list.\n- On Users, a locked password account now shows Reset password (highlighted) instead of Set a new PIN, so a lock no longer turns a password account into a PIN account. PIN accounts still get Set a new PIN.\n\n## Tests\n\n`UserManagementTest`: the reset gives a password that works and is not `secret`, forces a change, unlocks, and keeps the password out of the receipt; two resets differ; a pupil cannot be reset here. Full suite: 603 passed, 2 skipped.\n",
+            "branch": "workbench/reset-password",
+            "title": "Reset a staff password to a one-off temporary password"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212163953-fc28de"
+}

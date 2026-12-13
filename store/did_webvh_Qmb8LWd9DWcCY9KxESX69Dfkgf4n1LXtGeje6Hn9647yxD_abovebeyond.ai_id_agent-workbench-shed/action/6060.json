@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ecd7339269dd729ec515858ba39f52ddc646b1d2",
+            "branch": "workbench/untested-tools",
+            "files_sha256": "6b9c51438503cd5a305cbaf7347595df1f176967a8372aadd314283b968c0329",
+            "message": "Test the alias screen and the campus transfer command, fix two alias bugs\n\nBoth had no test at all. The campus transfer command copies scores that\ncannot be copied back, and an alias decides which Smartschool account\nSmartschoolSync skips.\n\nThe alias tests found two bugs on a pupil's page:\n- The pupil's own username could be added as an alias. SmartschoolSync\n  skips every account whose username is an alias, so the pupil would\n  drop out of every sync after it.\n- After editing a row and cancelling, the row kept the typed text, and\n  deleting it then looked for that text, deleted nothing, and still said\n  the alias was deleted.\n\nThe stored aliases are now the truth for every row: cancel puts them\nback and delete uses them. New and renamed aliases go through one check\n(not the own username, not twice); a rename is trimmed like a new one."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261213071845-29564f"
+}

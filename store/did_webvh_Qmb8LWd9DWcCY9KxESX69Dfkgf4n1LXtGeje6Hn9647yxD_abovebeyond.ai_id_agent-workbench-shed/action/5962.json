@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0dd1968b556c8ecf69233f91a89e338ba86dbb5b",
+            "branch": "workbench/cli",
+            "files_sha256": "5c6c88295e8ab3bc536f87e9503c2840c0da89ada51abd90dc7e12316e2493eb",
+            "message": "bextrust: one command for a machine on Bextrust, the stack behind it, and a company to build against\n\nA machine links, gets its phone's yes and asks its Principal AI, signed by\nits own key, through the relay as the desk app does. The stack commands\ncheck, start, back up, read logs and state, and preview every change with a\ndigest. bextrust dev up starts the whole of Bextrust on this machine with\ntest keys only, beside a real stack. Every command answers in JSON with\nfixed exit codes; nothing approves or signs a yes.\n\nphone-sim.sh moves its ports by SIM_PORT_OFFSET, builds its own checkout,\ntakes the person from SIM_PERSON_ID and gains a dev stage. The sim's\nsoftware phone can trust a screen."
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261212171633-cee6cc"
+}

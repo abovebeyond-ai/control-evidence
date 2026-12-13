@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ce3445dd59b905facfb053e6a6e15bd5905cbace",
+            "branch": "workbench/manuals-edit-layout",
+            "files_sha256": "48c3d86f50ab83eaa5360104a31f8849602ac0f06ad8f46b33a44af1a46b8fc0",
+            "message": "Put managing the manuals on the shared header and table\n\nThe manage page still had the old layout: a hand-made card with its own\nshadow, a duplicated title row with green and blue buttons, and a red\nbutton per row that deleted at once, without asking.\n\nIt now uses x-layout.page (title, a link back to all manuals, \"Handleiding\ntoevoegen\" as the one primary action) and the shared x-table, with the\nname, who the manual is for and, for a manual for parents, its link.\nDeleting asks first in the app's modal, as docs/design-system.md asks;\nfor a manual for parents it says the link parents got stops working. An\nempty list says there is no manual yet. The name opens the manual in the\napp instead of the raw link."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212143051-b9f6a7"
+}

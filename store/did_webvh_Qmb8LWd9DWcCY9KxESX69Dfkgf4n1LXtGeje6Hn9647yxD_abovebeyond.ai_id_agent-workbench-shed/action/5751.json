@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe example government school (`GovernmentSchoolSeeder`) is invented, but two of its staff surnames are those of real staff at pilot schools: the head teacher \"Jaiteh\" and a class teacher \"Sanneh\". Seed data ships in a public repo and runs on the demo, so it must not read as a real school's staff (see `database/seeders/README.md`).\n\n## What\n\n- Head teacher: Jaiteh \u2192 Faal.\n- Class teacher: Sanneh \u2192 Manneh.\n- The two tests that look up the head by name (`DemoModeTest`, `TermResultTest`) follow.\n\nNeither name occurs at a pilot school as far as recorded. The surname pool in `database/seeders/data/gambian_names.php` is a generic list for random pupils and stays as it is.\n\n## Tests\n\nFull suite: 541 passed, 2 skipped (both also skipped on main).\n",
+            "branch": "workbench/seeder-head-name",
+            "title": "Rename the example school's head and teacher to names not used at a pilot school"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212113134-29b87a"
+}

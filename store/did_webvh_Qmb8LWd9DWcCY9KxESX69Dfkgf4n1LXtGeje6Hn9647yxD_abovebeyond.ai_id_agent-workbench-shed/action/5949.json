@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`kubo` is the command for looking after the school servers: status, backups, deploy with a preview, settings, a fresh install from a school file, class lists, class teachers and what a school still lacks. It works through the `kubo:*` artisan commands (`kubo:setting`, `kubo:install`, `kubo:import`, `kubo:teachers`, `kubo:readiness`) and depends on their options and output. Kept here, a change to such a command and the matching change to kubo land in one pull request, and the people who look after the servers get it from the same place as the platform.\n\n## What\n\n- `tools/kubo/kubo`, the CLI. One bash script, runs on macOS's bash 3.2 and on Linux, needs Ziti and the user's own ssh key, holds no secrets.\n- `tools/kubo/README.md`: install (a symlink from a checkout, so `git pull` updates it), the commands, how changes are previewed and receipted, and how pupil and teacher lists are handled.\n- `tools/kubo/examples/`: the shape of the school list, a school file for `kubo setup` and a class teacher list, with made-up values.\n- `tools/kubo/.gitignore` keeps a real `schools` list, a `schools.d/` folder and CSV lists next to kubo out of git. They hold hostnames and the names of real people, and this repo is public.\n- The main README points to it under Development.\n- One fix on the way in: without a school list, kubo printed the error but went on with an empty list (the `die` ran in a pipe's subshell). It now stops with exit code 1.\n\n## Checks\n\n`bash -n`; from an empty home: usage without a terminal, `kubo list` and `kubo status` stop with the error, and with the example list `kubo list` and `kubo version` work. The commands were used against the Bakoteh server for setup, import and status.\n",
+            "branch": "workbench/kubo-cli",
+            "title": "Add the kubo CLI under tools/kubo"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212170737-5dc10f"
+}

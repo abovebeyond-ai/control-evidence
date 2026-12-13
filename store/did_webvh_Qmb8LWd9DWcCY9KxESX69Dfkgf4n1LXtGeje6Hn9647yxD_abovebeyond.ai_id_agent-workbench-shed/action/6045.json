@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`tokens()` in `concept-match.mjs` now drops source words from a name before the Standard's stop words and stems are applied:\n- hot-rank and hot-search, with their forms;\n- Wikipedia and page views;\n- the platform names douyin, bilibili, toutiao, zhihu, weibo and shazam.\n\nSo \"parenting burnout hot-rank discourse\" reads as \"parenting burnout discourse\" for:\n- match-before-mint in enrich;\n- the fold rules;\n- the duplicate measurement;\n- review.\n\nWhat stays the same:\n- \"chart\" is not dropped, because racing a song up a chart is a behaviour.\n- \"hot pot\" stays \"hot pot\".\n- The 0.75 line does not move.\n- Concept ids are formed elsewhere and do not change.\n\n## Why\n\nEnrich put the source into hundreds of names. On 12 December, 751 live concept names carried one of these words. Those words keep a name from matching the same idea minted elsewhere, and #577 asks the model to leave them out from now on. This catches what the model still writes, and what is already there.\n\nMeasured on the live desk, read-only, with the current matcher and with this change:\n- Today the matcher folds 0 pairs.\n- Reading past source words, it would fold 39, carrying 108 mentions.\n- Examples: \"esports roster transfer spectacle\" into \"esports roster transfer hot-rank spectacle\", and \"ai exam cheating scandal hot-rank discourse\" into \"ai exam cheating scandal\".\n\nThe gain is modest: most of the 751 are not hidden duplicates. After merge, `concepts fold` previews the 39, and they are applied with the usual digest and receipt.\n\n## Tests\n\n- `test/concept-source-words.test.mjs` checks three things:\n  - the dropped words;\n  - that the same idea now matches while the line itself stays put;\n  - that a chart, a hot pot and a bare \"wikipedia\" behave as intended.\n- Full suite 2126/2126.\n",
+            "branch": "workbench/source-words",
+            "title": "concept matcher reads past the place a signal was found"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261212194943-cd4cda"
+}

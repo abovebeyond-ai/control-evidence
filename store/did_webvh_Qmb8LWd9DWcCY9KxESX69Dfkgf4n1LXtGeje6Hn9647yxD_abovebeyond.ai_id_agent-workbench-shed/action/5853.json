@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #300, which was red on the dependency audit (laravel/pint), fixed on main by #301. Same change, rebased on main.\n\nEleven screens still asked with the browser's `confirm()` (or `wire:confirm`) before deleting or unlinking. `docs/design-system.md` (Asking before deleting) listed them as known debt.\n\n## Why it matters beyond the look\n\nThe question was written into an `onclick`, with the name in it. A name with an apostrophe, such as D'Hondt, ends the JavaScript string: the script fails, nothing is asked, and the action goes ahead. Removing a pupil called D'Hondt from a student group, for example, happened without a question.\n\n## Change\n\n- **`components/modal/ask`**: a trigger plus a modal whose title is the question, with the red action and \"Annuleren\" (stacked below `sm`). It posts a form (`action`, `method`) or calls Livewire (`wire`); an optional line goes under the question. The question is text in the page, not script.\n- **The eleven screens use it**: removing an attainment level from a cluster or from a philosophy of life course, the attainment level edit screen, unlinking a specific or complementary course from a curriculum, deleting an offering, its class coach or one of its teachers, a pupil from a student group, a schoolyear, a school rule, and an alias on the duplicate accounts screen.\n- **The page-header delete button** (`components/layout/page`, seven screens) and the manage-manuals page from #299 use the same component, so the modal markup lives in one place.\n- **The manuals list** (`/documentatie`) moves to the shared table (it still had the old hand-written one); \"Handleidingen beheren\" becomes a secondary button, so the page has one primary action.\n- `docs/design-system.md` describes the component instead of the debt.\n\nNot included: the Vue feedback line on the report preparation screen still uses `confirm()`. It is not a Blade view; the design system notes it.\n\n## Tests\n\n- `DeleteConfirmationTest`: fails when any Blade view asks with `confirm()` or `wire:confirm` (Blade comments excluded); checks both forms of the component; removes a pupil named D'Hondt from a student group and sees the question in the page.\n- Full suite: 1475 passed, 1 skipped, 1 failure in `BuildStampTest` (fails only in a worktree on a branch, unrelated). Full PHPStan and Pint clean. The open modal and the manuals list were checked rendered with the built CSS.\n",
+            "branch": "workbench/ask-in-modal-2",
+            "title": "Ask in the app's modal everywhere, never with the browser's confirm()"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212152747-19579f"
+}

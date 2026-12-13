@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b57659895f95c8748ab7ad96d973e9fa90471cab",
+            "branch": "workbench/pint-audit",
+            "files_sha256": "bee5ffd78a66d5e3e20e2bccb9c9a5a84eb7dd3dec8ccd73d29bc6018784494a",
+            "message": "Update laravel/pint for the composer audit\n\ncomposer audit fails on every branch since an advisory on laravel/pint\n(below 1.32.2, arbitrary file write outside the project, medium). Pint\nis a development dependency only.\n\nLock-only update of laravel/pint v1.30.5 -> v1.32.3; nothing else moves\nand composer.json is unchanged. The new Pint passes the codebase as it\nis, and composer audit reports nothing after it."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212151847-d86b20"
+}

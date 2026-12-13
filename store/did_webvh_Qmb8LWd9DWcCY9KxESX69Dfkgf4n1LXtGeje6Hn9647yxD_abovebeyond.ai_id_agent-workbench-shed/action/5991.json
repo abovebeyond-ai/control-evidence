@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #306, rebased onto main after #307 so the dependency audit passes. The change itself is the same.\n\n`SmartschoolMigrationTest` took 19 of the suite's 84 seconds: each of its nine tests rolled back 22 migrations and ran them again, about two seconds each, and every one of them only reads what that run produced.\n\n## Change\n\n- **The real run happens once per test process.** It rolls back to before the migration, sets up the production-like schools and config, and migrates. The rows it writes to `schools` and `smartschool_connections` are saved, removed again, and inserted per test inside that test's transaction. They have to be removed because the DDL committed them and they would otherwise remain for the tests that follow (checked: without the removal, the next test class finds 5 schools and 5 connections). The assertions are unchanged and still check what the migration itself produced.\n- **The empty-environment test tested nothing.** It rolled back only the newest migration (`--step => 1`, the exact mistake the class already warns about), so the Smartschool migration never ran again and a count of 0 held regardless of what it did. It now rolls back to before the migration, checks that the table is gone, migrates with empty config, and checks that the table is empty.\n\n## Result\n\n- The class runs in 3 s instead of 19. The full suite runs locally in 65 s instead of 83, with the same results: 1483 passed, 1 skipped, and 1 failure in `BuildStampTest`, which fails only in a worktree on a branch.\n- A throwaway test that runs after the class finds 0 schools and 0 connections.\n- PHPStan and Pint are clean.\n",
+            "branch": "workbench/faster-migration-test-2",
+            "title": "Run the Smartschool migration once per test process, not per test"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212184849-590bea"
+}

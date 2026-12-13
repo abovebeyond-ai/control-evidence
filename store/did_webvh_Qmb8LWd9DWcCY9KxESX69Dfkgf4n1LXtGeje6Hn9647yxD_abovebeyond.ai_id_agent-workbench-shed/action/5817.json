@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Handleidingen beheren\" (`/documentatie/edit`) still had the old layout: a hand-made card with its own shadow, a duplicated title row with a green and a blue button, and a red button per row that deleted the manual at once, without asking.\n\n## Change\n\n- `x-layout.page`: title \"Handleidingen beheren\", a link back to all manuals, and \"Handleiding toevoegen\" as the one primary action.\n- The shared `x-table`: name, who the manual is for, and for a manual for parents its link (hidden columns collapse on small screens, the audience moves under the name on a phone).\n- Deleting asks first, in the app's modal (docs/design-system.md, Asking before deleting), with the same buttons as the shared delete button. For a manual for parents it adds that the link parents got stops working.\n- An empty list says there is no manual yet; the name opens the manual in the app instead of the raw link.\n\n## Tests\n\n- `AddingAManualTest`: the page uses the shared table, asks in a modal (no `confirm(`), shows the parents' link and the warning, and says so when there is no manual.\n- Full suite: 1472 passed, 1 skipped, 1 failure in `BuildStampTest` (fails only in a worktree on a branch, unrelated). Pint clean. The page was checked rendered with the built CSS.\n",
+            "branch": "workbench/manuals-edit-layout",
+            "title": "Put managing the manuals on the shared header and table"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212143051-b9f6a7"
+}

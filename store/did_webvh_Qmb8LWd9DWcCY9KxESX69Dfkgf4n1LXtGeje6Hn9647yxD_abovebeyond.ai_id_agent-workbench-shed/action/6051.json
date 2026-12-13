@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The errors that the relay, the gate and the registry return now call the people who approve changes of rights **key holders**. This matches what the phone app's screens and the `bextrust` command already say.\n\nThe protocol keeps its own name for the set those people form: `registry.Council`, the `councils` configuration, `/v1/councils`, `in_council`, `/api/council` and the change kind. No configuration, stored state or signed data changes.\n\nChanged:\n- The messages in `registry`, `cmd/relay`, `cmd/gateway`, `gateway`, `effects` and `policy`.\n- The tests that check those messages.\n- One line in the README that says how the two names relate.\n\nThe phone app mirrors the registry's messages word for word through its test vectors. bextrust-android regenerates those vectors from this branch in its own PR, so it is best merged after this one.\n\nTested: `go vet ./...` and `go test ./...` pass.\n",
+            "branch": "workbench/keyholders",
+            "title": "Key holders in what people read"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261212200214-3b9b51"
+}

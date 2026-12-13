@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two changes that belong together: the people who sign get a plain name, and renewing the agent's reads becomes one command those people's engineer can run.\n\n## Key holders\n\nThe people whose security keys approve a change of rights are now called key holders wherever a person reads it: the output and help of `bextrust`, the sim, `tools/phone-sim.sh` and the READMEs. The phone app already says \"Two of the three key holders are enough\".\n\nThe protocol keeps its name for the set they form: `registry.Council`, `council.json`, `/api/council`, `in_council` and the change kind. Nothing on a running stack moves. `sim key-holders` and `phone-sim.sh key-holders` are the new names, and `council` still works for both.\n\nLeft as they are on purpose:\n- **The rule texts** (`rulebook/`, the frozen rules versions and the handover copies of them). Changing a rule text makes a new rules version for the key holders to sign.\n- **The knowledge graph.** Its ids stay put by its own rules, and its statements describe the protocol object.\n\n## `bextrust stack grant` and `stack grant renew`\n\nRenewing the agent's standing grant used to take two sim commands and a change id carried between them.\n\n- **`stack grant`** shows what the agent may read on its own, on which systems, and until when. A renewal that is waiting shows too.\n- **`stack grant renew`** asks the key holders for the grant the agent holds now, with new dates, and nothing more: the same agent, reads, resources and gate. It runs for 30 days by default (`--days` up to the registry's 90). While it waits, it says who has approved and exits 3. Once it holds, the same command takes it into use and keeps the old one beside it.\n- It previews like every other change, with a digest, `--dry-run`, `--yes` and `--apply`. The time in the backup's file name is left out of the digest, so a preview still applies a minute later.\n- `stack doctor` names it as the next step when the grant ends within a week or has ended.\n\n## Tested\n\n- `go vet ./cmd/...` and `go test ./cmd/bextrust` pass. The new tests cover proposing the same reads, a second run proposing nothing while the first renewal waits, taking it into use with the old one kept aside, and refusing more than 90 days.\n- On the dev company, end to end: proposed, approved by the software phone and a test key, taken into use, and an ask answered under the new grant.\n- `tools/phone-sim.sh rehearse` on shifted ports holds: 7 changes approved, the unasked mail refused, and the record verified.\n- `stack grant` read-only against the live phone simulation.\n",
+            "branch": "workbench/keyholders",
+            "title": "Key holders, and bextrust stack grant renew"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261212191302-c1db12"
+}

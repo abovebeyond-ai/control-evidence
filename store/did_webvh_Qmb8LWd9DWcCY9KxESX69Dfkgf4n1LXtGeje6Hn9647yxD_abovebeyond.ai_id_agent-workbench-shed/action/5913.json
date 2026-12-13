@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n**CI runs the test suite once instead of twice.** A CI build took 174 s (run 48997584303):\n\n| Step | Time |\n|---|---|\n| Run tests | 74 s |\n| Coverage: the same 271 files run again | 79 s |\n| Everything else | about 20 s |\n\nThe repository is private, so the runner has two cores. Node runs one test file fewer than the number of cores, so the suite ran almost one file at a time.\n\n`Run tests` now gates and measures coverage in a single run, writing `coverage/lcov.info` for the quality report, with `--test-concurrency=$(nproc)`. Every test file opens its own database (`db-path.mjs`), so files run side by side safely: the workbench runs 15 at once.\n\nThe coverage step was kept separate and allowed to fail because its flags depend on the Node version. Node is pinned to 22 in this workflow, and the coverage run passed in each of the last six builds.\n\n**Two tests stop waiting on clocks with nothing to do.**\n- `under-cap.test.mjs` checked that a slow job is cut off after 50 ms, using a 5-second sleep. The check passed at once, but the pending timer kept the file open for five seconds. It now uses a promise that never settles: 5.1 s to 0.4 s.\n- `ask-router.test.mjs` used stand-in answers that arrived after 3.0 s, 1.5 s and 1.2 s. They now arrive after 1.5 s, 1.1 s and 0.9 s, still well past the 400 to 800 ms timeouts the tests set: 7.7 s to 5.3 s. What remains are the late answers these tests are about.\n\n## Measured on the workbench\n\n- The CI command with 2 files at a time and coverage: 32 s, 2111/2111 pass, `lcov.info` covering 274 files.\n- Five copies of `ask-router.test.mjs` at once: all green, 5.4 to 5.5 s each.\n\nThe CI build on this PR shows the real number. I expect about 55 s, down from about 174 s.\n",
+            "branch": "workbench/faster-tests",
+            "title": "CI runs the suite once, on every core, and two tests stop waiting on idle clocks"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261212163933-bc40f4"
+}

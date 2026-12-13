@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn a school machine, a setting can only change through the Settings page or a raw `php artisan tinker` line. The tinker line has no preview, no check on which keys or values are allowed, and leaves no record of who changed what. Setting a term mark on a school Pi over ssh currently means exactly that.\n\n## What\n\n`php artisan kubo:setting` turns a setting change into a named operation in the app:\n\n- `kubo:setting` lists the settings with their current and allowed values.\n- `kubo:setting term_mark exam` previews the effect (`term_mark: weighted -> exam`) with a sha256 digest of it, and writes nothing.\n- `kubo:setting term_mark exam --apply --digest=<digest> [--by=<who>]` recomputes the effect against the current state and applies only when the digest matches. A stale preview (the setting changed in between) or a digest from another request is refused.\n- Every apply writes a row to the new `operation_receipts` table: operation, digest, effect, actor.\n- `--json` prints the same as one JSON object, for tools that drive the command.\n\nThe catalog holds the five settings the Settings page offers with fixed values (report type, term card layout, scorebook period mode, term mark, topic gating), each with its allowed values. JSON-valued settings (hours, modules) are not in it.\n\nThe logic lives in `App\\Operations\\SchoolSettings`, so the Settings page can later go through the same preview and receipt.\n\n## Migration\n\nOne new table, `operation_receipts`. Nothing existing changes.\n\n## Tests\n\n`SchoolSettingCommandTest`, 9 tests: listing, preview writes nothing, apply with the digest, refusal on a changed setting, on another request's digest and without a digest, unknown keys and values, the on/off setting, and applying the current value. Full suite: 557 passed, 2 skipped (both also skipped on main).\n",
+            "branch": "workbench/kubo-setting",
+            "title": "Add kubo:setting: preview a school setting, apply it by digest, keep a receipt"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212124826-d8f008"
+}

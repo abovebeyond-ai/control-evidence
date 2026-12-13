@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a774c3eb0c8003dab3da86bf051fb2f042361cb0",
+            "branch": "workbench/json5-audit",
+            "files_sha256": "11b7dbb546dfc545d61d0952c615973931a38f1fde607779c50f5df351a0d494",
+            "message": "Update colinodell/json5 for the composer audit\n\ncomposer audit fails on every branch since an advisory on\ncolinodell/json5 up to 3.0.0 (quadratic-time parsing, a denial of\nservice, low). It is a development dependency only: infection/infection\nreads its config with it.\n\nLock-only update of colinodell/json5 v3.0.0 -> v3.1.0; nothing else\nmoves and composer.json is unchanged. composer audit reports nothing\nafter it, and the infection config still parses."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212184203-d28438"
+}

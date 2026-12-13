@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "457d9bd6613dd6e8136b9ad732c382ca82075f85",
+            "branch": "workbench/superadmin-screens",
+            "files_sha256": "e4c8bcd83962e1c88c4ae5bc5c9d70bce54389f16c51da760d461875b41f09d3",
+            "message": "Put the superadmin screens on the shared cards and fields\n\nThe superadmin screens were the last with the old hand-written markup:\na shadow on every card, the forms plugin's border on every field and\nhand-styled buttons. They are the school pages (new, edit, show), the\nschoolyear pages (new, edit, show), the Smartschool connections and the\nphilosophy of life course forms.\n\nThey now use the form card and x-form fields from the admin forms, and\ncomponents/card/card-simple, which trades its shadow for the ring the\ndesign system asks of a card (five other screens use it and follow).\n\nFixed along the way:\n- Editing a schoolyear showed both date fields empty: the dates are\n  cast to a datetime and went in as \"2025-09-01 00:00:00\", which a date\n  field does not take, so saving without typing them again failed. They\n  go in as Y-m-d now; the schoolyear page shows them as d/m/Y.\n- The \"Naam\" label on the school edit page pointed at a field\n  (smartschool_code) that does not exist.\n- The new school form, the rule form on the school page and the\n  Smartschool connections listed each validation error a second time\n  under the list the page already shows.\n- The philosophy of life course edit page said \"Bewerken\" on its save\n  button, and the add-connection button is secondary next to the\n  per-connection saves.\n\nSuperadminScreensTest renders the nine screens and fails when the old\nclasses come back, checks the schoolyear dates, the name label and that\na school error is listed once."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212160734-a495b6"
+}

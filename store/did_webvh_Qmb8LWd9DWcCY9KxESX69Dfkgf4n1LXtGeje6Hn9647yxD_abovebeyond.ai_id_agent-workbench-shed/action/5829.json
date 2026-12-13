@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA fresh install can only be set up through the `/install` wizard in a browser. That needs the website to be reachable, is hard to repeat the same way on the next school, and leaves a window in which anyone who reaches the site can run the wizard and claim the first account.\n\n## What\n\n`php artisan kubo:install <school file>` commits the same `InstallerService` as the wizard, from a JSON school file, on the machine:\n\n- without `--apply` it checks the file and prints what will be created (school, year and terms, classes per grade, subjects, modules, settings, the first account's name) with a sha256 digest, and writes nothing;\n- `--apply --digest=<digest> [--by=<who>]` sets the school up only if the file still gives that digest, applies the listed settings through `SchoolSettings` (each with its own receipt), and writes a `school.install` receipt;\n- the first account's password is never in the file: a file with one is refused, and a password is generated on apply and printed once;\n- it refuses once the install is set up, using the wizard's own `InstallerService::isInstalled()`.\n\nExample school file:\n\n```json\n{\n  \"school\": { \"name\": \"Example Lower Basic School\", \"country\": \"GM\" },\n  \"year\": { \"name\": \"2026-2027\", \"start\": \"2026-09-14\", \"end\": \"2027-07-16\" },\n  \"classes\": { \"Grade 1\": 3 },\n  \"subjects\": [\"English language\", \"Mathematics\", \"Integrated studies\"],\n  \"settings\": { \"report_type\": \"book\" },\n  \"admin\": { \"first_name\": \"KUBO\", \"last_name\": \"Admin\" }\n}\n```\n\nGrades are checked against the country preset; one class per grade takes the year as its name and several become A, B, C, as in the wizard.\n\n## Tests\n\n`SchoolInstallCommandTest`, 7 tests: the preview writes nothing, apply creates school, classes, subjects, settings and an admin with receipts (no password in the receipt), the printed password signs in, a changed file and an installed school are refused, bad files are refused, and one class takes the year as its name. Full suite: 564 passed, 2 skipped (both also skipped on main).\n",
+            "branch": "workbench/kubo-install",
+            "title": "Add kubo:install: set up a fresh install from a school file, preview first"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212150442-9cb9e3"
+}

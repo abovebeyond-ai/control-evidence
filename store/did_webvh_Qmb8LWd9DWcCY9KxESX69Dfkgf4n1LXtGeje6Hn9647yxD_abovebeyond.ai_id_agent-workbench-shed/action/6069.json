@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four places in Portal still read reports that the Node fabric wrote and that nothing has written since it was removed on 11 August (elixir 4e18d06). Each one showed an old row as if it were current:\n\n- **The client's weekly heartbeat** on the project page (`ClientCalm`, `elixirRun`): \"checked weekly\" with one dot per week, the last dot from August. This was the one a client sees.\n- **Evolution and commit trailers** on the Elixir dashboard (`elixirEvolution`, `commitReport`): \"N commits in the last period\", the `Portal:` lines and, on the Nightwatch card, \"addressed in <sha>\" with its count. Neither source moves.\n- **The track record's report count** (`elixirRun`): \"13 reports, no verdict contradicted\" stood still while it read as a record still being kept. The contradictions themselves come from `elixirTrack`, which the Nightwatch webhook writes, so those stay. The line now appears only when there is one, as \"N verdicts did not hold up\".\n- **The server line on Systems** (`systemHealth`): disk, memory and load from months ago. The system-health job in the list below it carries the same reading and is current.\n\nThe `evolution` field in the read-API brief went too. Its one client, `portal-cli/onboard.mjs`, already skips it when absent.\n\nWhat did not change: the \"copy trailers\" action on the Nightwatch card stays, and now offers every open issue, since nothing reads the trailers back yet. The `Cadence` fallback table and the Sanity importer still name old jobs and types; both are history and do not render a reading.\n\n`NoLegacyReportsTest` now also guards `commitReport`, `elixirRun`, `elixirEvolution` and `systemHealth`. Its commitReport exception is gone with the reader. The test also had a bug: it joined two `glob()` lists with `+`, which keeps keys, so it scanned 86 of the 125 files under `app/`. It now uses `array_merge` over three depths and scans all 125.\n\nThe architecture doc says the same. Unused Dutch strings are removed and the new track-record string is added.\n\nChecks: 793 of 794 tests pass. The one failure is `BuildStampTest`, which fails only in a git worktree (no build stamp there) and passes in CI. pint passes on the changed PHP, PHPStan reports 0 errors, and a throwaway render test confirmed that Systems, the Elixir dashboard (with and without a contradiction) and the client project page render.\n",
+            "branch": "workbench/old-report-readers",
+            "title": "Stop reading reports nothing has written since 11 August"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261213071921-d12303"
+}

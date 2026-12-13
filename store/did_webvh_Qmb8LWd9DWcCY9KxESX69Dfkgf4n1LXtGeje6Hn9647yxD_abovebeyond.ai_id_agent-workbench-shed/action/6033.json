@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nEnrich now shows the platform at the start of every signal line (`platform=apple-music`). The prompt also gets one rule: a concept names what people do, think, make or want, never where the signal was found.\n- No concept for the source itself: a chart, a ranking, a hot-search list, an app store position or a Wikipedia page-view spike.\n- No source in a concept's name (\"science curiosity\", not \"hot-rank science curiosity\").\n- One exception: ranking is culture when ranking is what people do, such as fans pushing a song up a chart.\n\n## Why\n\nChart and ranking sources wrap every entry in the same frame: \"[Most played on Apple Music, FR] #22: \u2026\". Enrich never showed the model the platform, so the model read that frame as the culture.\n\nA read on the live desk found 751 live concepts with a source word in their name.\n- **About 50 name only the source.** Examples: \"apple music chart placement discovery\" (114 signals), \"shazam chart audio-recognition discovery\" (105), \"bilibili-hot-rank-entertainment-discovery\" (530), \"opaque hot-rank meme virality\" (709), and some thirty \"wikipedia \u2026 spike signal\" variants. A source concept sits on every signal from its source, so concept review offered it beside whatever the charts carried.\n- **Most of the rest are real ideas with the source attached**, such as \"parenting burnout hot-rank discourse\" and \"work-life balance hot-rank discourse\". The words added by the source keep these names from matching the same idea found on other platforms.\n\nThis change stops new ones. Handling the existing ones is separate work.\n\n## Tests\n\n- `test/enrich-prompt.test.mjs`: the signal line carries the platform, and the enrich prompt carries the rule.\n- Full suite 2125/2125.\n- Not yet tried against the model: a short enrich run on chart signals would show whether the rule holds, and that costs model calls.\n",
+            "branch": "workbench/source-concepts",
+            "title": "enrich: name what people do, not where the signal was found"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261212193728-5085fb"
+}

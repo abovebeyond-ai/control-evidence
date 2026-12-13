@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Manuals were for teachers only. This lets a manual say who it is for (teachers, pupils or parents), so manuals for pupils and parents can be added from the existing \"Handleiding toevoegen\" form.\n\n## What changes\n\n- **Audience per manual.** `documentations.audience` (`teachers`, `students`, `parents`, default `teachers`, so every existing manual stays a teachers' manual) and `public_token`. The add form gets a \"Voor\" select and validation through `DocumentationRequest` (name, https link, audience).\n- **Pupils** can open the manuals page and see only the manuals for pupils; any other manual is a 404 for them. The menu shows Handleidingen to a pupil only once a manual for pupils exists. \"Probleem melden\" stays staff-only.\n- **Parents** have no account, so a manual for parents gets `/handleiding/{token}` (random 40 characters, set on save, throttled). It opens without login on a bare page (no menu), with `noindex` as header and meta tag; `robots.txt` already disallows it. The token survives a re-save, so a link a school sent keeps working, and stops working once the manual is no longer for parents. Teachers and admins see the link next to the manual on the manuals page and on \"Handleiding beheren\".\n- **Staff** see every manual, ordered teachers, pupils, parents, with who it is for.\n\nManuals are still not tied to a school: what an admin adds, every school sees, as before.\n\n## Rules\n\nNew chapter `docs/bedrijfsregels/40-b10-handleidingen.md` (B10-1.1 to B10-2.2), every testable rule tagged in `ManualsPerAudienceTest`.\n\n`bin/rules-sources.php` and `bin/rules-coverage` matched only one-digit chapters (`[A-Z]\\d-`), so B10's rules and tags were silently skipped. They now take `\\d+`; `RulesSourcesTest::a_chapter_with_two_digits_is_read` fails on the old patterns. Coverage now lists B10 with 5 rules, 4 testable, 4 covered.\n\n## Tests\n\n- `ManualsPerAudienceTest` (10 tests): default audience, adding per audience, validation, what a teacher and a pupil see, a pupil cannot add or remove, the pupil menu, the parents' link without login (noindex, no app menu), only parent manuals have a link, a changed audience kills the link, a re-save keeps it.\n- `AddingAManualTest` posts an audience now.\n- Full suite: 1470 passed, 1 skipped, 1 failure in `BuildStampTest` (fails only in a worktree on a branch, unrelated). Full PHPStan and Pint clean. The parents' page was checked in a browser against a local server.\n",
+            "branch": "workbench/manuals-per-audience",
+            "title": "Let a manual say who it is for: teachers, pupils or parents"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212131404-42840c"
+}

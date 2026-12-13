@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`Term::current()` asked for `start <= now` and `end <= now`. That is the first term that has already ended, never the term in progress, and `null` until the first term of the database has ended. The scorebook noticed and worked around it with its own lookup; `Offering::subjects()` still relied on it when no term is passed.\n\n## What\n\n`Term::current()` is now:\n\n1. the term whose dates contain today;\n2. in a holiday between terms, the term that ended last, so a page shows the term just finished;\n3. before any term has started, the first term;\n4. `null` only when there are no terms.\n\n`Offering::subjects()` with no term no longer fails on a null term (`$term?->id`). The comment in `ScorebookController::resolveTerm` now says why it keeps its own lookup: it stays within the class's own school year.\n\n## Effect\n\nNo page or command calls `Term::current()` or `Offering::subjects()` without a term today, so nothing on screen changes. This removes the trap for the next caller.\n\n## Tests\n\n`TermCurrentTest`: running term (including its last day), holiday, before the first term, no terms, and a class listing the subjects of the running term. Four of the five fail on the old code. Full suite: 601 passed, 2 skipped.\n",
+            "branch": "workbench/term-current",
+            "title": "Term::current() returns the term running today"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212162937-2555cf"
+}

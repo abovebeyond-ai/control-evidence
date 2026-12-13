@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA setup went through as if everything in the school file were certain, and nothing said afterwards what was still missing before KUBO could do its work at a school. A guessed term date or a class without a class teacher only showed up when something failed later.\n\n## What\n\n`App\\Operations\\SchoolReadiness` and `php artisan kubo:readiness` list, from the data, what a school still lacks:\n\n- a school year that runs today, and its terms;\n- classes, and per class a class teacher, pupils and subjects;\n- teacher accounts;\n- admin or head teacher accounts still on their first password (`must_change_password`);\n- pupils without sex or birth date.\n\nOutput is counts and class names only, never a pupil's name. `--json` gives the same list for tools.\n\nGaps someone wrote down stay on the list until confirmed:\n\n- the school file for `kubo:install` takes an `unknown` map (key to note), shown in the preview and kept on the install receipt;\n- `kubo:readiness --open=<key> --note=\"...\"` writes one down for a school that is already set up;\n- `kubo:readiness --confirm=<key>` settles one. Both leave an operation receipt.\n\n`kubo:install` now sets `must_change_password` on the admin account it creates, since its generated password is seen once on a terminal.\n\n## Tests\n\n`SchoolReadinessCommandTest`, 7 tests: a fresh install lists what is missing, the command prints done and to do without pupil names, a complete class reads as ready, a gap is opened and confirmed with receipts, confirming an unknown key is refused, the install asks for a new password, and no school says to run the setup. `SchoolInstallCommandTest` gains a test for the `unknown` map in the preview. Full suite: 583 passed, 2 skipped.\n",
+            "branch": "workbench/readiness",
+            "title": "Add kubo:readiness: what a school still lacks, and gaps kept until confirmed"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212154252-2cb589"
+}

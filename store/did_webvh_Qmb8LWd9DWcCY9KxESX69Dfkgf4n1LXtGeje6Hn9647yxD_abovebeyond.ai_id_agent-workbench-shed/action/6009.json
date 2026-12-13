@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The agent's standing grant for CRM reads runs 30 days. When it ends, the Principal AI can no longer read the CRM, and until now the only way to renew it was `sim propose`. That command also proposes the gate's key and the agent's policy again, so the council would sign three changes to get one.\n\n## What changes\n\n- `sim propose-reads` proposes one change: a new standing grant for the agent's CRM reads, for 30 days, capped by the registry's 90-day limit. It prints the change id and the next step.\n- `sim standing <change>` takes that change once two of the council have approved it, and writes it to `standing.rc1`, where the agent reads it on every request. The old file stays next to it as `standing.rc1.before-<time>`. The gate needs no config change and no restart.\n- `bextrust stack doctor` now names these commands as the next step, both when the grant has expired and in the week before.\n\n## Tested\n\n- On the live sim, after the grant had expired: `propose-reads`, then two council approvals (one on the phone with a YubiKey), then `standing`. A read of `find_organisations` through the gate returned 200 afterwards. Doctor reports the grant as valid until 11 Jan.\n- `go vet` and `go test` pass for `cmd/bextrust` and `cmd/sim`.\n",
+            "branch": "workbench/propose-reads",
+            "title": "sim: renew the agent's standing grant for reads, and nothing else"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261212185548-f16301"
+}

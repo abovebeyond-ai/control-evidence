@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b854712a5a2e03a293b87234e2b84cc447fa2f4c",
+            "branch": "workbench/ask-in-modal-2",
+            "files_sha256": "649d9a3e0a16992448bb8a05c97de1027f5663b3d459848e959f4bbd44f67d00",
+            "message": "Ask in the app's modal everywhere, never with the browser's confirm()\n\nEleven screens still asked with confirm() or wire:confirm before deleting\nor unlinking, which docs/design-system.md listed as known debt: the\nbrowser's dialog ignores the house style, is a bare system sheet on a\nphone, and a stray Enter dismisses it. The question was also written\ninto an onclick with the name in it, so a name with an apostrophe\n(D'Hondt) broke the script: nothing was asked and the action went ahead.\n\nA new component, components/modal/ask, is the button that asks: a\ntrigger, and a modal whose title is the question, with the red action\nand \"Annuleren\". It posts a form (action, method) or calls Livewire\n(wire). The eleven screens use it, and so do the delete button of\ncomponents/layout/page and the manage-manuals page, so the modal markup\nlives in one place.\n\nThe manuals list (/documentatie) moves to the shared table as well, with\n\"Handleidingen beheren\" as a secondary button next to the one primary\naction.\n\nDeleteConfirmationTest now fails when a Blade view asks with confirm()\nor wire:confirm again, checks both forms of the component, and removes a\npupil named D'Hondt from a student group. The Vue feedback line on the\nreport preparation screen still uses confirm(); it is noted in the\ndesign system."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212152747-19579f"
+}

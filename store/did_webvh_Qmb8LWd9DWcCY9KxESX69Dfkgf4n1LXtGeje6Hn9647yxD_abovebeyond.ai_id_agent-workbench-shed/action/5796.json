@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f0a8d5f37f828a6323e46513335780dd3c00dc79",
+            "branch": "workbench/audit-2026-12-12",
+            "files_sha256": "c257b16231dd39baf00b2b59f59eb4bff75b275b30d525980edb73582e5c5525",
+            "message": "Update the locked packages composer audit flags\n\ncomposer audit failed on every branch: 21 advisories in 7 packages, among\nthem six on laravel/framework published 2026-12-09 (fixed in 13.46.0),\nplus guzzle, psr7, commonmark, carbon, and the dev-only boost and mcp.\n\nLock-only update of exactly those packages, plus guzzlehttp/promises,\nwhich guzzle 7.18 needs:\n\n- laravel/framework v13.45.0 -> v13.46.0\n- guzzlehttp/guzzle 7.15.3 -> 7.18.0, promises 2.5.2 -> 2.6.2,\n  psr7 2.13.0 -> 2.13.7\n- league/commonmark 2.10.3 -> 2.10.12\n- nesbot/carbon 3.13.2 -> 3.15.2 (brings symfony/polyfill-time)\n- laravel/boost v2.5.3 -> v2.10.4, laravel/mcp v0.9.3 -> v1.4.0 (dev)\n\ncomposer.json is unchanged. composer audit reports nothing after it."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212132401-e0698b"
+}

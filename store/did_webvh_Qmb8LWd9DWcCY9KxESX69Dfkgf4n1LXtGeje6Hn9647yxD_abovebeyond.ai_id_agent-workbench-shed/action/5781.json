@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe matcher calls two names one concept when their content words overlap by 0.75 or more, and `bin/concept-fold.mjs` folds older twins by the same line. The trend graphs drawn since #569 still put near-identical concepts side by side:\n\n- \"detection tool literacy\" and \"ai-authenticity-detection-literacy\" (0.40 by words)\n- \"spotify wrapped data ritual\" and \"wrapped-style data recap ritual\" (0.50)\n- \"konpa diaspora devotion\" and \"konpa diaspora pride\" (0.50)\n\nTwo of the rising patterns on the status page, \"multi platform agency navigation deliberation\" and \"strategic-multi-platform-navigation-agency\", carry the same 33 signals.\n\nA split like this halves the count that decides whether a concept is confirmed, splits the editors' standing over two names, and shows the reader the same idea twice. Before the matcher changes, this measures how often it happens.\n\n## What\n\n`bin/concept-duplicates.mjs` reads every pair of live concepts on two counts:\n\n- **by name**: the matcher's own token overlap, with its stop words and stems\n- **by signals**: how many signals mention both, against the smaller of the two\n\nThe pairs are counted in bands: twins by the matcher's line, close names (0.5 or more), different names. Each band is split into said together, one inside the other (the smaller has under a fifth of the other's signals) and rarely together. Every band shows its strongest pairs and a fixed sample of the rest, so the examples are not only the obvious ones.\n\nThen it shows what merging the likely pairs would change:\n\n- how many groups they form and how large the largest get, to see chaining\n- how many emerging concepts would meet the confirm rule as part of their group\n- how many trend graphs shown now (`graph_concepts_shown`) carry a likely pair side by side\n- how many likely pairs are both live patterns\n\nIt opens the database read-only and imports nothing that migrates or writes, so it needs no copy.\n\n```\nnode bin/concept-duplicates.mjs\nnode bin/concept-duplicates.mjs --examples 20\nnode bin/concept-duplicates.mjs --json\n```\n\n## Checks\n\n- `test/concept-duplicates.test.mjs`: one pair in each band, an archived concept left out, the confirm count, the graph and pattern pairs, the text output, and nothing written.\n- Typecheck clean, full suite 2097/2097.\n",
+            "branch": "workbench/concept-duplicates-measure",
+            "title": "Measure concepts under two names, by words and by the signals that mention both"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261212131414-35f1fe"
+}

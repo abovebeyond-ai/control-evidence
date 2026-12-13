@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three places where the app held or passed on more about people than a handover tool needs.\n\n**Mood per worker, removed.** Each worksheet had a sentiment score, label and note that a model read into the worker's day. The live conversation stopped writing it, but Insights still drew a mood line per day and a mood dot per site, and the worksheet detail showed \"Verliep moeizaam (-0,40)\". The display, the model methods, the schema property, the writer branch, the demo values and the columns themselves are gone. The migration drops `sentiment`, `sentiment_label` and `sentiment_note` from `worksheets`, so the old values are deleted on deploy; `down()` brings back empty columns, not the values.\n\n**First name to the model.** The conversation prompt opened with the worker's full name. It now uses `Worker::firstName()`, which the greeting already did inline. The model needs nothing more to talk to him.\n\n**No client through Control.** The `sites` read on the Control door returned each site's client, often a private person. Checking a site against Bouwsoft needs the code, name and municipality, so the client is left out. The sync preview already returned codes only.\n\nTests: `NoMoodTest` (no columns, no schema property, nothing on Insights or the worksheet), `PromptNoClientTest` (first name only), `ControlReadTest` (no client key or name). All three fail against the old code. `ConversationTest` now expects the first name in the Flemish provider's prompt. Full suite 446/446.\n\nDeploy: one migration, which runs on deploy.\n",
+            "branch": "workbench/less-about-people",
+            "title": "No mood per worker, first name to the model, no client through Control"
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "workbench-20261212103546-c2c83a"
+}

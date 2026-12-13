@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2f71e99171939f8764c112788ce05f9b2630a4a4",
+            "branch": "workbench/admin-forms",
+            "files_sha256": "ddabad7f8e326bcbd293d574f09800a09fe7c2d585b2303c8623d6c0e64e8fd2",
+            "message": "Put the admin forms on one form card\n\nSeven forms for administrators still had the old hand-written markup:\na shadow on the card, a divider under every row, the forms plugin's\nborder on every field and a hand-styled primary button. They are adding\nan offering, a specific course, a staff member and a pupil, adding and\nediting an attainment level, and editing a term.\n\nA new components/card/form is the card a form sits in: white, a ring\nand nothing else, the fields drawing their own outline, as the design\nsystem asks. The seven forms now use it with x-form.form, x-form.row\nand the shared field components; the manual form uses it too. Field\nnames and values are unchanged.\n\nAlong the way:\n- x-button.button takes an href, so \"Annuleren\" is a link that looks\n  like a secondary button instead of a button inside a link.\n- The attainment level form listed each validation error a second time\n  under the one the page already shows; it shows them once now.\n- The staff form keeps ticked boxes, and the term form its name and\n  number, when it comes back with an error.\n- The forms with an overview page get a back link to it.\n\nAdminFormsTest renders the seven forms and fails when the old classes\ncome back, checks the cancel link and the single primary action, that\nan attainment level error is listed once, and that the staff form keeps\nwhat was ticked."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212154733-8b2edc"
+}

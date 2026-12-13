@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` fails on every branch (it is why #306 is red): a new advisory on `colinodell/json5` up to 3.0.0 (quadratic-time parsing, a denial of service, severity low). It is a development dependency only: `infection/infection`, the mutation testing tool, uses it to read its config.\n\n## Change\n\nLock-only update of `colinodell/json5` v3.0.0 \u2192 v3.1.0. Nothing else moves; `composer.json` is unchanged.\n\n## Checks\n\n- `composer audit --locked`: no advisories.\n- The infection config still parses with the new version, and `infection --version` runs.\n",
+            "branch": "workbench/json5-audit",
+            "title": "Update colinodell/json5 for the composer audit"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212184203-d28438"
+}

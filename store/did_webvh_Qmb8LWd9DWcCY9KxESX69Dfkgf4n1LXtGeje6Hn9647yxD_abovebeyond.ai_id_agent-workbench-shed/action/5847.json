@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` fails on every branch (it is why #300 is red): one advisory on `laravel/pint` below 1.32.2 (arbitrary file write outside the project, medium). Pint is a development dependency only.\n\n## Change\n\nLock-only update of `laravel/pint` v1.30.5 \u2192 v1.32.3. Nothing else moves; `composer.json` is unchanged.\n\n## Checks\n\n- `composer audit --locked`: no advisories.\n- `vendor/bin/pint --test` with the new version: passes, no file to reformat.\n- Full suite: 1472 passed, 1 skipped, 1 failure in `BuildStampTest` (fails only in a worktree on a branch, unrelated).\n",
+            "branch": "workbench/pint-audit",
+            "title": "Update laravel/pint for the composer audit"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212151847-d86b20"
+}

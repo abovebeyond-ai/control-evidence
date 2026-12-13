@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f79caadd19ef33d695765b6b75f42f5c6e19f207",
+            "branch": "workbench/manuals-per-audience-3",
+            "files_sha256": "85c7ad4f335e61801d77d901103f7fb1f81cef4de6093ac4537bd78204fe33d2",
+            "message": "Let a manual say who it is for: teachers, pupils or parents\n\nEvery manual was for teachers: only teachers and administrators could\nopen the manuals page. A manual now carries an audience.\n\n- Teachers, administrators and the superadmin see every manual, with\n  who it is for.\n- A pupil sees only the manuals for pupils; any other manual is a 404\n  for them. Pupils find Handleidingen in the menu once a manual for\n  pupils exists, so there is no link to an empty page.\n- Parents have no account. A manual for parents gets a link with a\n  random 40-character token when it is saved, which opens it without\n  logging in, outside the app chrome and marked noindex. The link stays\n  the same while the manual is for parents, so a link a school already\n  sent keeps working; it stops working once the manual is no longer for\n  parents. Staff see the link next to the manual.\n\nExisting manuals become manuals for teachers (column default). Adding a\nmanual now goes through a form request: name, an https link and one of\nthe three audiences.\n\nThe rules go in a new chapter, B10. The rules tooling read only\none-digit chapter numbers, so B10's rules and @rule tags were skipped\nwithout a word; the patterns now take two digits, with a test that\nfails on the old ones. The PHPStan baseline drops its ignore for the\nold index() docblock, which is gone."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261212140234-8a9d3b"
+}

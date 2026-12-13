@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two parts of the app that move pupil data had no test at all: the `clw:transfer-base-course-scores` command (0% coverage) and the aliases on a pupil's page (`StudentDuplicateAccounts`, 0%). Writing tests for the alias screen turned up two bugs, fixed here.\n\n## The bugs\n\n- **The pupil's own username could be added as an alias.** `SmartschoolSync::processStudent` skips every Smartschool account whose username is in `student_alias_smartschool_accounts`. An alias equal to the pupil's own username therefore took the pupil out of every sync after it, without any message. Adding or renaming to it is now refused.\n- **Delete after a cancelled edit deleted nothing.** Cancelling an edit left the typed text in the row. Deleting that row looked for the typed text, found nothing, and still reported \"Alias '\u2026' verwijderd\". Cancel now restores the stored aliases, and delete uses the stored alias for that row, never the text in the input.\n\nAlso: a renamed alias is trimmed like a new one, and a rename to an alias the pupil already has is refused, as adding one already was. Both checks live in one `acceptable()` method.\n\n## The tests\n\n- `tests/Feature/SchoolManagement/Livewire/StudentDuplicateAccountsTest.php` (9 tests): listing, add (trimmed), no double, no own username, rename, rename refused, delete, cancel, delete after cancel. The two bug tests failed before the fix.\n- `tests/Feature/Console/TransferBaseCourseScoresToClwTest.php` (6 tests): the shell around `CampusScoreTransferService`, whose copying is already covered by `CampusScoreTransferServiceTest`. Without `--execute` nothing is written; with it the parsed arguments reach the service (`--categories \"1, 3,1\"` becomes `[1, 3]`); nothing to copy writes nothing even with `--execute`; warnings are shown; an unknown pupil and a missing or non-admin `--creator` are refused before anything runs.\n\n## Checks\n\n- Full suite locally: 1498 passed, 1 skipped; only `BuildStampTest` fails, which it does in any worktree on a branch.\n- Pint and full PHPStan clean.\n\nNot checked: whether production already has an alias equal to a pupil's own username. Such a pupil would be missing from the sync tally as `alias`. A read-only query finds them:\n\n```sql\nSELECT a.student_id, a.alias_smartschool_account\nFROM student_alias_smartschool_accounts a\nJOIN users u ON u.id = a.student_id\nWHERE a.alias_smartschool_account = u.username;\n```\n",
+            "branch": "workbench/untested-tools",
+            "title": "Test the alias screen and the campus transfer command, fix two alias bugs"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261213071845-29564f"
+}

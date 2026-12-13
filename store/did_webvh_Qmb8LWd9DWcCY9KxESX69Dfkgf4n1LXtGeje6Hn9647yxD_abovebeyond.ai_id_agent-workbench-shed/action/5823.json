@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`kubo:setting` (#50) changes a school setting as a named operation with a preview, a digest check and a receipt. The Settings page still wrote the same five settings straight into `school_configs`, so a change from the browser left no record, and two people with the page open could overwrite each other without noticing.\n\n## What\n\nThe five fixed-value settings on the Settings page (report type, term card layout, score entry periods, term mark, curriculum gating) now go through `App\\Operations\\SchoolSettings`, like `kubo:setting`:\n\n- one catalog of keys and values for the page and the command;\n- every change writes an `operation_receipts` row naming the user (`user:<id> <name>`);\n- each form sends `seen`, the value it showed; if the setting changed after the page was opened, nothing is saved and the page says so.\n\nThe page's own validation, permissions and success messages are unchanged. `seen` is optional on the request, so an older open page still saves as before.\n\n## Tests\n\n`SettingsPageReceiptTest`, 4 tests: a change leaves a receipt naming the user, a stale page is refused and writes nothing, all five forms go through the operation, and the page renders the value it shows as `seen`. Full suite: 561 passed, 2 skipped (both also skipped on main).\n",
+            "branch": "workbench/settings-page-receipts",
+            "title": "Settings page: change settings through the same operation as kubo:setting"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261212150421-9d30b6"
+}

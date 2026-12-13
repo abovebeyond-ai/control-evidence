@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**What it rests on: the concepts on the trend's graph, each with Does not fit.**\n\nThe panel under a trend lists its patterns, sectors and regions, each with a way to say it does not fit. It now lists the concepts the trend's graph on gentells.com draws as well, under the patterns, with the same button and reasons: not what it is about, too general to say anything, or something else in words. The message after it has Undo, as for a pattern.\n\nThe pipeline keeps the word (gentells-pipeline, the pull request \"Trend graph: concepts that belong to the trend, weighed by the editors\"): the concept never comes back on that trend's graph, and a concept the editors keep taking off weighs less on every other trend. Until that change is live the pipeline sends no concepts, and the group says none.\n\nConcept names in the graph are often written with hyphens (\"cross-platform-trend-migration\"); `conceptLabel` shows them as words.\n\nTests: `trend-check.test.js` (a concept's name without hyphens, from the name or the id). Full suite 170/170; `vite build` passes. Not seen in a browser: the group uses the patterns list's markup, now drawn for both.\n",
+            "branch": "workbench/graph-concepts-feedback",
+            "title": "Trend page: say a concept on the trend's graph does not fit"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261212123054-ddd83b"
+}
