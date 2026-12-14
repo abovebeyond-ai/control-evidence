@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A deploy printed everything git, composer and artisan said, a page of output for one answer. Now:\n\n```\n\u25c6  KUBO deploy  main, /var/www/kubo-app\n\u2502\n\u25cf  Code          751398d to a26e6e5, 3 commits          0s\n\u25cf  PHP packages  nothing to install                     1s\n\u25cf  Database      1 migration run                        0s\n\u25cf  Caches        rebuilt                                1s\n\u25cf  Services      php8.4-fpm and nginx reloaded          0s\n\u2502\n\u25c6  Live on a26e6e5  Backups: show the school its copy on the server and i  2s\n```\n\n- One line per step, with what changed and how long it took. While a step runs, its line shows as pending.\n- The last line names the newest change by a person, not a merge or the CI asset build that ends main.\n- What the commands print goes to `storage/logs/deploy.log`, which is new on every deploy.\n- When a step fails, the last 20 non-empty lines show under it, followed by the path to the log, and the script exits with the step's code. Maintenance mode is still lifted on any exit, as before.\n- Before `sudo` asks for its password, a line says that it is for reloading php-fpm.\n- The script now runs from one function called on its last line, so bash has read all of it before `git reset` replaces the file on disk.\n- Colours appear only on a terminal, in the same blue and greys as `kubo`. Without a terminal, the same lines are printed plain.\n\nChecked on a throwaway checkout set back to before #71, with its own database and stubbed `sudo`/`systemctl`. A deploy over 3 commits ran the new migration. A rerun showed \"already on\" and \"nothing new\". A migration that throws showed its error under \"Database\", exited 1 and left the site up. Without a terminal, the output had no colour codes.\n\nThe first deploy after this merge still runs the old script, because bash already has it open. The new output shows from the deploy after that.\n",
+            "branch": "workbench/deploy-output",
+            "title": "deploy.sh: one line per step, the details in a log"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213151811-6dc7c4"
+}

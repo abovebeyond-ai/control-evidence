@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"cross-spawn\",\"to\":\"7.1.1\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"zod\",\"to\":\"4.6.6\",\"lock\":\"package-lock.json\"},{\"pkg\":\"brace-expansion\",\"to\":\"2.1.7\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"nanoid\",\"to\":\"5.1.16\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"brace-expansion\",\"to\":\"5.0.12\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"dompurify\",\"to\":\"3.5.0\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"7.30.1\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"6.29.1\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"ws\",\"to\":\"8.23.0\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"vite\",\"to\":\"6.4.5\",\"lock\":\"studio\\/package-lock.json\"}]"
+            },
+            "packages": 10,
+            "plan_sha256": "c845fd50af9b26bf7c8dfb4c0b8ec38e978f0a81168fadef375ffcd81dc725f1",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "01M9QYERAQW6XWVEFN24H1SQYH"
+}

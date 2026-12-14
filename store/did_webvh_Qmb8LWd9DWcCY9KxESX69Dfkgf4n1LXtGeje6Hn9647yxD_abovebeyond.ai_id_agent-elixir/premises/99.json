@@ -1,0 +1,52 @@
+{
+    "certificate": "@[package:minimatch]{minimatch} moves from %[from]{10.2.6} to %[to]{11.0.8}, a major version, closing %[advisories]{2} advisories; the calls were moved by a model named in the bill of materials, in %[filesChanged]{1} file(s), attempt %[attempt]{1} of at most two, ?[bounded: MAJOR_PROPOSED]{within the bound}.",
+    "errors": null,
+    "provenance": {
+        "package:minimatch.advisories": "inferred",
+        "package:minimatch.attempt": "gateway",
+        "package:minimatch.filesChanged": "inferred",
+        "package:minimatch.from": "inferred",
+        "package:minimatch.model": "inferred",
+        "package:minimatch.name": "inferred",
+        "package:minimatch.to": "inferred"
+    },
+    "registry": {
+        "MAJOR_PROPOSED": {
+            "field": "attempt",
+            "label": "a bounded attempt at crossing a major version, at most two",
+            "op": "lte",
+            "value": 2
+        }
+    },
+    "requiredControls": [
+        "MAJOR_PROPOSED"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:minimatch.advisories": 2,
+        "package:minimatch.attempt": 1,
+        "package:minimatch.filesChanged": 1,
+        "package:minimatch.from": "10.2.6",
+        "package:minimatch.model": "claude-opus-5",
+        "package:minimatch.name": "minimatch",
+        "package:minimatch.to": "11.0.8"
+    },
+    "verified": true
+}

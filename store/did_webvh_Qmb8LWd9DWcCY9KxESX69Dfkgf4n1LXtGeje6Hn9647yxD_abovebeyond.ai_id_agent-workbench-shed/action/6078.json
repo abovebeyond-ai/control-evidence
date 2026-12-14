@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ff61fb868f94b5a282723fba85ac275bbf5704c1",
+            "branch": "workbench/term-current",
+            "files_sha256": "3c6a421571a9fa50319225754387b17ac8c884cb532c0aa9afaff514777f75f7",
+            "message": "Look up the running term without catching every exception\n\nTerm::current() throws when no term is running, and that is a normal\nstate between two periods. The report preparation and deliberation\nscreens caught it as `catch (Exception)`, so any other error on the way\nwas taken for \"no term\" too: a programme without a grade, for one,\nmade `grade->number` fail and the class showed no running period.\n\nTerm::currentOrNull() returns null for no term; current() now wraps it\nand still throws, so its other callers do not change. The screens use\ncurrentOrNull, read the grade with `?->` (without a grade the general\nterms apply), and the exam-then-daily-work fallback is one `??` instead\nof a try inside a try. ReportService drops its own try for the same\ncall."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261213075654-95fda1"
+}

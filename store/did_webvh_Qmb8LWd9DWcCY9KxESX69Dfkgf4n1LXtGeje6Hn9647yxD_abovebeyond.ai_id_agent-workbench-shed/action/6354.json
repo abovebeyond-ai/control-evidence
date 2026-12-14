@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two small text fixes from today's deploys:\n\n- `deploy.sh` cut the title of the live change at 60 characters, mid-word (\"...so a long result keep\"). It now cuts at the last whole word that fits and adds an ellipsis: \"deploy.sh: the time before the result, so a long result\u2026\". Titles of 60 characters or fewer are unchanged.\n- kubo's deploy preview and `kubo status` said \"Changes (1 commits)\" and \"(1 commits behind)\". With one commit they now say \"1 commit\". kubo 0.8.1.\n\nChecked: the cut on a short title and on two long ones, and the plural for 0, 1 and 3 commits. kubo's two server-side scripts still parse.\n",
+            "branch": "workbench/kubo-words",
+            "title": "Cut deploy.sh's last line at a word, and say 1 commit, not 1 commits"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213153941-f07b02"
+}

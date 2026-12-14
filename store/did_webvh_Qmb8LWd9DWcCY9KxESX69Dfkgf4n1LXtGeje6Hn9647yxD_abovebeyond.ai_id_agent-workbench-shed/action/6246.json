@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Computing the fleet brief judges every project's dashboard twice: once in the worklist and once for its measurements. On the box a dashboard takes 0.3 to 2.4 s per project, even though every report is small (259 rows, 1.5 MB in all, the largest 0.07 MB). With 22 projects the brief took longer than the web server's one-minute limit. Since the morning of 13 December every read of `/fleet` and `/fleet/changes` has ended in a 504, so every agent that reads the fleet through them got nothing back.\n\n## What changes\n\n- `portal:fleet-brief` computes the brief every minute in the background (`withoutOverlapping`, `runInBackground`) and keeps it in the cache. The quarter-hourly `portal:fleet-snapshot` also keeps the brief it computes.\n- `/fleet` and `/fleet/changes` answer with the kept brief. Before the first one is kept, they compute it as they did until now. `generatedAt` says how old the brief is, and `?fresh=1` computes one for the request.\n- For a token reader, `/fleet/changes` computed the brief twice: once to compare and once for the snapshot it leaves behind. It now uses one brief for both, and the snapshot is dated by that brief rather than by the clock.\n- `docs/fleet-brief.md` explains the kept brief and `?fresh=1`.\n\nThis makes a read cheap. It does not make the computation faster: why one dashboard of a 70 KB report takes seconds is still open, and is a separate change. Until that is fixed, the minutely job keeps about one core busy.\n\n## Checked\n\n- Two new tests in `FleetBriefTest`:\n  - A read gets the kept brief, and `?fresh=1` sees a project added after it.\n  - `/fleet/changes` compares and snapshots one kept brief, dated by that brief.\n- Full suite: 795 of 796 pass. `BuildStampTest` fails only in a worktree, as on main.\n- Pint and PHPStan are clean.\n",
+            "branch": "workbench/fleet-brief-stored",
+            "title": "Serve the fleet brief the scheduler keeps instead of computing it per read"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261213140252-039b51"
+}

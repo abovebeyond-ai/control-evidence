@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The KUBO Support link from `php artisan kubo:support` was signed with the server's `APP_URL` in it. A school is reached under more than one address (its LAN, and Ziti's `<school>.kubo.global`), and a link opened under another address than the one it was signed for gives \"Invalid signature\". Changing the address by hand breaks it the same way.\n\n**Server**\n- The `support.login` route checks a relative signature (`signed:relative`): path, expiry and user, signed with the school's `APP_KEY`, without the host. Anything changed after the address is still refused.\n- `kubo:support --path` prints only the signed path.\n- `kubo:support --remove` deletes the KUBO Support account. When records still point to it, the account is closed instead: archived, no roles, a new random password. Without `system_admin` no signed link signs it in.\n\n**kubo 0.7.0**\n- `kubo support <school>` gets the path over ssh and prints it behind the school's web address. That address is an optional fourth column in the school list, or `https://<school>...` derived from an `rpi.<school>...` ssh host.\n- `kubo support <school> done` removes the account.\n- Both are in the menu.\n- The help text now lists `kubo ssh` too. The old line range cut it off.\n\nTests: `SupportAccessTest` 12 (path only, another host signs in, a changed path is refused, remove, closed when records point to it, nothing to remove). Full suite 622, 2 skipped.\n\nChecked end to end with a fake ssh that runs the server part on a local copy of the app: the printed link (`https://albreda.kubo.global/...`) opened under `albreda.kubo.global` and under `127.0.0.1` both sign in, a changed signature gives 403, after `done` the link gives 404. In the menu, at 30 and 45 rows, support and support done run and come back to the menu.\n",
+            "branch": "workbench/kubo-support-https",
+            "title": "kubo support: a sign-in link with the school's own web address, and done to remove it"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213112924-afdb5b"
+}

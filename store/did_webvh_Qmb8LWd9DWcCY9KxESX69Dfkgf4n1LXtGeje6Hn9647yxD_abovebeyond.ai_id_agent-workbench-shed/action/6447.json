@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "635deb9fc1aabb17ad0e61f3439dc81f29ff70d0",
+            "branch": "workbench/kubo-agent-contract",
+            "files_sha256": "fd6e24d03a8638305f52d063f21b2302d1da0a0e773741bd2f7c2d3fda1efd6b",
+            "message": "kubo: the agent contract, so a change can be approved elsewhere\n\nkubo asked [y/N] on the terminal, so only a person at a keyboard could carry\nout a change. It now keeps the same contract as the bextrust CLI:\n\n- --json gives one JSON answer on stdout; the lines go to stderr.\n- kubo commands --json lists every command, whether it changes something\n  and how it asks.\n- Exit codes 0 done, 1 failed, 2 usage, 3 waits for a yes, 4 needs a hand.\n- Without a terminal nothing is asked: a change previews and stops with\n  exit 3, giving the digest and the exact command to run after a yes.\n- --apply <digest> carries out exactly that preview; kubo previews again and\n  refuses if the digest differs. --yes is for a person who has read it.\n- --approval <ref> is kept on the server's receipt (a new approval column),\n  through kubo:setting, kubo:install, kubo:import and kubo:teachers.\n\nset, setup, import and teachers go by a digest (import's covers all its lists).\ndeploy and support have none yet and need --yes. kubo 0.9.0."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213163722-73a574"
+}

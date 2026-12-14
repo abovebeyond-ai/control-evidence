@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1f4ccc3de77e9f8c15e262ab6aadcd78b526669f",
+            "branch": "workbench/agy-security-critical",
+            "files_sha256": "ddeddf33a37a4288c8458eb2bf01382cbe9c65c70c7fe9d66b08f2d69b276c3f",
+            "message": "Close four critical holes from the external review (S1-S4)\n\n- S1: list filters keep to the fields their form sends; between/sum bind their values.\n- S2: PUT settings/update removed; deleting a background looks only at background rows.\n- S3: the user form and the garage sheet write only the fields they show; a garage gives\n  only garage roles.\n- S4: the WhatsApp webhook reads only what Meta signed (X-Hub-Signature-256).\n\nRules R P1-5.10, R P1-5.13, R P2-1.13 and R P2-2.6."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213082916-52283f"
+}

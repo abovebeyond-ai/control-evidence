@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "417d27aea1821d0015000badb880d5b2cc66ba2d",
+            "branch": "workbench/setup-home",
+            "files_sha256": "5a0d615356aedb4cd0ab364e780b9e0ab62acc90dfd93717929db912e5e7d5a1",
+            "message": "bextrust: stack setup gets a folder of its own and stops before taking over a served address\n\nA company's stack went into ~/.bextrust-sim, the test company's folder. It now goes into\n~/.bextrust-company unless --home names another, and once it is there every stack command reads\nit without --home. The finished setup prints its next commands without --home when they need none.\n\nPublishing points the relay's port and /.well-known/assetlinks.json on the private network at the\nnew relay. When the private network already serves either for something else, setup stops and\nsays what answers there, instead of breaking the stack behind it.\n\nWithout a checkout, the hint gives the commands that clone bextrust, control and crm side by\nside, crm on master: its default branch is another one, which setup was not rehearsed against."
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261213151440-37c257"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5021dc590f9c754fb74ead778dc2794e4c621b5e",
+            "branch": "workbench/carpass-characterization",
+            "files_sha256": "94e26b78f8b9587ffc23121f980658ae350d4c15c7e26f87c2f5bac98d541856",
+            "message": "Pin the Car-Pass flow before it moves into a module\n\nTwelve characterization tests for the paths the move to app/Domain/CarPass cuts\nthrough and no test held: whose account and user a registration carries, the\nstored steps and their clean-up, the first-report notice, dialog values before\nthe call, the guid a correction and a confirmation use, the resume command, a\nrenewal that ends without a report, forceUpdateCarpass, a copy, \"km stand OK\",\nthe flow log switch and the partner API. Each goes through a door that stays\nafter the move (Tests\\CarpassScene).\n\nRule R S3-2.14 said the PDF and \"km stand OK\" did not check the garage;\nCarpassController::ownVehicle does, and the rule now says so."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213120124-6526dc"
+}

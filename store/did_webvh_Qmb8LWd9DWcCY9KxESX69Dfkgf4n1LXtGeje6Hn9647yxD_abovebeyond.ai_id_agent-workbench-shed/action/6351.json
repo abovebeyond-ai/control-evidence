@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4e78044cf8cba2b593d34c81057695e9e3ed7273",
+            "branch": "workbench/kubo-words",
+            "files_sha256": "96a351a4fe0f563434f2a8e968b4bf7f7a19b16a8eb5124706d25de76a9750aa",
+            "message": "Cut deploy.sh's last line at a word, and say 1 commit, not 1 commits\n\ndeploy.sh cut the title of the live change at 60 characters, mid-word. It now\ncuts at the last word that fits and ends with an ellipsis. kubo's deploy preview\nand status said '1 commits'; they say '1 commit' now. kubo 0.8.1."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213153941-f07b02"
+}

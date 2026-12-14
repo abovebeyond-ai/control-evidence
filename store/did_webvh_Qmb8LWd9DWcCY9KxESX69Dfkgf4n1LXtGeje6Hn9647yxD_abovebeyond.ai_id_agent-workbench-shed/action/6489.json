@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5febc374c509374316ac607d9cb9a1562c79d276",
+            "branch": "workbench/passport-keys-once-v2",
+            "files_sha256": "d375e9a1eaf1cdec1eda1d64208ddd7261fccb6cadc221232f4036f8a62303cf",
+            "message": "Parallel tests copy the Passport keys instead of each making a pair\n\nEvery parallel process has its own storage directory, so each one generated its own\nPassport key pair on its first test. On the CI runner that generation failed now and\nthen inside phpseclib (\"Unable to read key\" while loading the key OpenSSL had just\nmade), and the first test of that process failed for nothing it tested: #1189 failed\non BluritServiceTest that way, with 3,588 other tests green.\n\nThe workflow already makes one pair in the shared storage before the run. A process\nnow copies that pair and gives the copies the modes passport:keys gives (0660 public,\n0600 private), because Passport refuses a key file anyone may read. Only without a\nshared pair (a local serial run) does it generate, and it retries that generation up\nto three times."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213170533-369e58"
+}

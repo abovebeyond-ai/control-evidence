@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe Albreda term card has a Position and a No. of Students field, as on the school's printed report book, but KUBO left both empty. KUBO already ranks each class (`PositionService`: ties share a place, pupils who did not sit are not ranked or counted, and the ranking uses the school's term mark, so with \"the exam alone\" a monthly test does not move it). Only The Swallow's card received that ranking.\n\n## What\n\n- `ReportController`: the extras (position, class size, remarks) go to every card in `CARDS_WITH_POSITION`, now The Swallow's and Albreda's, for a single card and for a class bundle. `swallowExtras` is renamed `cardExtras`.\n- `print/termReport-albreda`: Position and No. of Students are filled in.\n\n## Tests\n\n`ExamOnlyTermMarkTest`: three invented pupils with \"the exam alone\"; the one whose high monthly test would have lifted her under a weighted mark still ranks by the exam; two tied pupils both print Position 2 and No. of Students 3. The Albreda card also prints through the print route. The position test fails without the view change. Full suite: 605 passed, 2 skipped.\n",
+            "branch": "workbench/card-check",
+            "title": "Albreda card: print the position and the number of pupils"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213080455-3a901d"
+}

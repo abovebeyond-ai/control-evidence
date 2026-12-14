@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "cfbb99f9c259ff7bc1b9becb3bc187a029b93a59",
+            "branch": "workbench/kubo-touch",
+            "files_sha256": "20c37b3f387fb81db8b022782f979258e89a72eb08e2d0e591adbb5346e74571",
+            "message": "kubo 0.7.1: show a security key's touch request while connecting\n\nThe connection check captured ssh's stderr to read its errors. ssh only shows\n'Confirm user presence for key ...' when stderr is a terminal, so with a\nsecurity key (ed25519-sk) kubo sat silent after the passphrase while ssh waited\nfor a touch. ssh now writes its errors to a file (-E), which kubo reads as\nbefore, and its stderr stays the terminal."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213113859-f1c5dd"
+}

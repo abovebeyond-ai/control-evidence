@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b4bf11b13aac30787cd2c1b0bb5c349ceee7d3b9",
+            "branch": "workbench/carpass-client",
+            "files_sha256": "76d8239b8fbec6342722e996818956a26bbbe207948f96a1dc7e953d4aa3f869",
+            "message": "Gather the Car-Pass connection and its five calls in app/Domain/CarPass\n\nThe first pieces of the Car-Pass module, with no change in behaviour:\n\n- CarPassConnection is App\\Support\\CarpassHttp moved: address, environment,\n  account and the authenticated request.\n- CarPassClient holds the five calls (register, correct, confirm, status,\n  report) that CarpassController::executeRESTCall built by hand; the\n  controller still stores every answer.\n- ObservationStatus and ObservationType replace the status and type strings.\n  CarpassPending and CarpassHistory read the enum instead of a constant on\n  the controller, so App\\Support no longer reaches into App\\Http for it.\n\nThe characterization tests of #1184 and the existing Car-Pass tests pass\nunchanged; one phpstan baseline entry is gone with the string comparison."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213121715-a974f3"
+}

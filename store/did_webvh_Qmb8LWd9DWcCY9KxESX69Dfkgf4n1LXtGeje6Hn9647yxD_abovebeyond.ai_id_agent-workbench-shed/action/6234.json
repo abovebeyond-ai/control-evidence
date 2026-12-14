@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\n**X trends are read again.** `twitter-trends` moves to `xquik~x-trends-scraper`, at $0.00015 a trend instead of the $1.00 a run that switched it off in June. It reads the lists for Belgium and the Netherlands every six hours. Each trend becomes one signal at its first sighting; every row is a snapshot of its rank.\n\n**Twitch games, new.** `twitch-games` reads Twitch's top 30 categories by viewers once a day through `automation-lab~twitch-scraper` (about $0.07 a run). A game becomes a signal when it enters the top 30; the daily snapshots follow its rank, viewers and channels. `twitch-trends` stays off until there is a Twitch app.\n\nBoth adapters book the settled bill after the run with `settledCostUsd`, failed runs included, as `test/apify-bill.test.mjs` requires.\n\n**Backfill: `gentells sources backfill twitter-trends [from] [every]`.** It reads X's lists back from the actor's history, which starts 2026-10-13.\n\n- A backfilled signal goes in with `ingested_at` set to the moment X showed it. A new column, `signals.backfilled_at`, records when it really arrived; all signals of one backfill share that stamp, which is also the receipt's run id.\n- Every window that counts by `ingested_at` places the signal in its own week, so two months loaded today make no spike this week. Flow times (`getFlowMetrics`, engine, evals, monitor) count from `COALESCE(backfilled_at, ingested_at)`.\n- Snapshots carry X's capture time as `observed_at` and the stamp in `metrics.backfill`.\n- The preview gives the number of steps, the most rows and the most dollars before Apify is asked anything. From 2026-10-13 at 6h that is 246 steps, at most 14,760 rows and $2.26.\n- Undo removes the signals and snapshots of that stamp while the engine has not read them; after that it is blocked.\n\n**Apify trial.** A run that outlasts its wait prints its run id, and `--read=<run-id>` reads it later. The Twitch stream trial asks languages in capitals, as the actor requires.\n\n## Checks\n\n- `test/x-twitch.test.mjs`, new: rows to signals live and from history, backfill sizing, Twitch games, register order, and the backfill plan, apply, undo and block path against a stubbed fetch.\n- `declared-adapters` and `coverage` used X as their example of an adapter that is off; they now use Pinterest and check that X is read.\n- Full suite 2169/2169, typecheck clean.\n- The actor's history mode has not been run live yet. First run after merge: `gentells sources backfill twitter-trends 2026-12-06 1d` (about $0.10), then the full range.\n",
+            "branch": "workbench/x-twitch",
+            "title": "X trends and Twitch games through Apify, plus an X history backfill"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213134611-c2fe70"
+}

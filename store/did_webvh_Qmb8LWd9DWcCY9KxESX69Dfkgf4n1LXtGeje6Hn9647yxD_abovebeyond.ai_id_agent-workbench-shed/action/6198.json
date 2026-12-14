@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three things for the command line: reports to read, `gentells` as a command, and a desk that opens on the G.\n\n## Reports to read\n\n- `reports load <file>` keeps a research report under `store/reports` and queues its source; the worker reads it when it has room, as it reads a report uploaded in the Observatory. The command line starts no reading beside the engine.\n- `reports retry <source-id>` queues a report the engine could not read again, with the file it was read from. Refused when it was read, is queued, or the engine is on it.\n- `reports reading` shows the research reports newest first: queued, being read, read or failed, and the signals each gave.\n- Undo takes a load (the row and the file) or a retry back while the report is still queued.\n\nThe Observatory's upload and retry routes and the command line share `packages/core/report-intake.mjs`: the extensions, the content hash, keeping the file and queueing the source, and finding the file again (the queued path, else the worker's rule).\n\nThe reports directory follows `TW_REPORTS_DIR`. The test helper points it at a temporary directory, so a test run on the box never writes among the live report files.\n\n## `gentells` as a command\n\n`package.json` declares `bin/gentells.mjs` as `gentells`, so `npm link` in the checkout puts it on the PATH. It loads the checkout's `.env` from wherever it is started.\n\n## The desk opens on the G\n\nThe banner draws the G of the wordmark in braille dots, mint going to the logo's green, in a field of faint dots, the way the elixir and kubo commands draw their marks. Beside it: the name, the line of the site, the counts and the ticker. On opening, the dots fly in from the right as coral signals and settle into the letter; after that a signal now and then crosses the field and the G takes it in with a short coral glint. The G is rasterized once from the site's favicon into `packages/cli/mark.mjs`, with how much of each dot it covers, so the edge is dithered. The three-line wordmark it replaces is removed.\n\n## Checks\n\n- `npm run typecheck`: strict, clean.\n- Full suite: 2156 of 2156 pass.\n- `test/cli-ops.test.mjs` covers load, retry and their undo; `test/desk-screen.test.mjs` the new banner.\n",
+            "branch": "workbench/report-writes",
+            "title": "Reports to read on the command line, gentells as a command, the desk opens on the G"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213115508-cc2763"
+}

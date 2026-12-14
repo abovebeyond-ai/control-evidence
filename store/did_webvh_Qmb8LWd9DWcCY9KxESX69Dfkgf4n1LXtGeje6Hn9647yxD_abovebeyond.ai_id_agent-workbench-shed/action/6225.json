@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "cc05c987305a5828d880b85a133a956231ed89ac",
+            "branch": "workbench/kubo-backup-log",
+            "files_sha256": "78793595d61044d3546f0b065850c95eb5b5139013a19210b555db22a0cb757f",
+            "message": "kubo 0.7.2: write kubo backup into KUBO's own backup list\n\nThe dashboard counts only the backups in backup_logs, so a school backed up\nwith kubo (or by a job that does not report) still read 'No backups yet'.\nkubo backup, and the backup before a deploy, now record the result there over\nthe same ssh: success with the dump's size and file name once it is copied off\nthe server, or a failure when the dump or the copy fails. It goes through\nBackupLog::recordSuccess/recordFailure in tinker, which every KUBO version on\nthe schools has, so no deploy is needed first. When the list cannot be\nwritten, kubo says so and the backup still counts as done."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213123745-5d1449"
+}

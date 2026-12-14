@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "cd170b2c4e649393644e392bbb1a5cf4fec5b795",
+            "branch": "workbench/first-run",
+            "files_sha256": "c2a4e0fbf4a77b6f0ed57c1c7e2c7ad86b019ebeb391c4a2a1981d9fedc8b525",
+            "message": "bextrust: a first run that starts with the dev company and says what stands in the way\n\nA new engineer's first minutes, walked from an empty home folder, ran into five things:\n\n- Bare bextrust on an unlinked machine pointed only at bextrust login <link>, which a newcomer\n  does not have. It now also offers bextrust dev up, or bextrust --dev status once there is one.\n- bextrust help listed the dev company last and stack setup under \"this machine\". Help now reads\n  in the order an engineer meets it: the dev company, this machine on a company's relay, a\n  company's own stack, running the stack.\n- dev up without a checkout stopped and left the three clones to be done by hand. It now shows\n  the plan and clones bextrust, control and crm (on master) into ~/bextrust-src, behind the usual\n  preview, digest and --apply; every command that builds finds them there after.\n- dev up said \"up\" while Claude Code was not signed in, and the first ask answered \"Something\n  went wrong on my side. Ask me again.\" dev up and stack setup now check claude auth status and\n  say what to do, and the Principal AI answers that Claude Code is not signed in when the model\n  call fails for that reason.\n- When the script behind dev up failed or ended early, dev up reported a relay that does not\n  answer. It now shows the script's last line, checks that the relay answers before linking, and\n  phone-sim.sh exits 2 on a stage it does not know instead of printing its usage with exit 0."
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261213160519-03b487"
+}

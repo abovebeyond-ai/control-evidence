@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Elixir's fixer refused this site with \"no tests: nothing could contradict the change\". Three critical advisories in the packages the site runs stayed open. This adds what the fixer needs to take them on.\n\n## What changes\n\n- **Tests (vitest) for `src/lib`, the logic the site owns:**\n  - Whether the caf\u00e9 is open now: in Brussels time, past midnight after a late evening, and the next opening (later today, tomorrow, or a named weekday).\n  - How event dates and times read in Flemish (\"17 uur\", \"20.30 uur\"), on the Belgian day even when UTC is still on the day before.\n  - How what the owner types is cleaned, how a repeated line is noticed, and how an event gets its path.\n\n  19 tests cover 96% of `src/lib`. The Sanity client and the queries are left out.\n- **`.github/workflows/test.yml`** runs the tests and the build on every push and pull request, and hands coverage to `abovebeyond-ai/elixir-quality`. The build needs no Sanity keys: without them the pages build from nothing.\n- **`.github/workflows/elixir-fix.yml`** joins the shared fixer (`abovebeyond-ai/elixir-fix` v1) on node 24, judged by `npm test` and the build.\n\n## Checked\n\n- `npx vitest run`: 19 of 19 pass.\n- `npm run build` without Sanity keys builds 6 pages.\n- Both workflow files parse.\n- `package-lock.json` gains the test packages; no package the site runs changes version.\n",
+            "branch": "workbench/tests",
+            "title": "Tests for the site's own logic, a test workflow, and the Elixir fixer"
+        },
+        "resource": "ShaneDeconinck/cafe-t-hoekske"
+    },
+    "run": "workbench-20261213154815-1c0426"
+}

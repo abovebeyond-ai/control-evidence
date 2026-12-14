@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5ccb7472de04d598a4abac55c80387ddc6e6c56c",
+            "branch": "workbench/backups-for-headmaster",
+            "files_sha256": "9f2c838deb8d8ef52c0318f5698b6338b61a51177dc14e9ce5f64d125a0a5a83",
+            "message": "Backups page: the headmaster sees the two copies, not the technical list\n\nThe page showed everyone the list of recent backups (method, copy, destination\npath, status, size) under the two copies. That list, the download and the IT\nnotes are for whoever looks after the server; the headmaster now sees the two\ncopies, whom to call when one is late, and that contact. Whoever manages\nbackups sees the page as before.\n\nkubo 0.8.3: the size after a backup no longer has a leading space on a Mac\n('( 24K)')."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213161434-452e9d"
+}

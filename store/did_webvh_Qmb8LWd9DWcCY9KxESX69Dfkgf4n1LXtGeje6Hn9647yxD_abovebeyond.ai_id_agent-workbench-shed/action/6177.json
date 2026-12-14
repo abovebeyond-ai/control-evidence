@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "edbf43bdb5720662216cd35d48865caaf4453268",
+            "branch": "workbench/agy-security-high",
+            "files_sha256": "ec5a840f80d3b4159bb7e8eac948b3d430ff231f03546a10ed2cd17ded398934",
+            "message": "Close six high holes from the external review (S5-S10)\n\n- S5: the trader export holds the own garage's traders.\n- S6: records found by id stay with their own garage; buy-over is a POST for a car on the\n  shared stock.\n- S7: partner photos come only from the public internet (pinned address, checked redirects,\n  timeout and size cap).\n- S8: chat answers keep to basic HTML; the user's words are shown as text.\n- S9: an invitation signs in with the password login's checks.\n- S10: writes the access check does not see ask their own right.\n- The user screens decode a user id in one place (App\\Support\\OwnGarageUser), so the\n  branch stays inside the quality ratchet.\n\nRules R S5-3.5, R P3-2.7, R P1-5.14 and R P2-2.13."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213113032-17446a"
+}

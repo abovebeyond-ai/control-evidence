@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The refactor gives each foundation of the package one home under `app/Domain/<Name>`: its actions, policies, enums and events. This pull request puts the checks in place before the first module lands, so the shape is held by CI from the first commit and not by memory.\n\n## A domain module does not know the screens\nPHPat 0.12.5 (dev dependency) runs as a PHPStan extension. `tests/Architecture/DomainLayerTest` says that `app/Domain` does not depend on `App\\Http`, `App\\Livewire` or Livewire. The CI job \"Static analysis\" runs it with the rest of PHPStan, and a violation is an error that names the class and the rule. A module that reads the request can only be used from one screen; a job, a console command or the partner API would each grow their own copy of the rule.\n\n`app/Domain` is still empty, so the rule has nothing to judge yet. It was checked by hand with a throwaway class in `app/Domain` that used a controller and a Livewire component: PHPStan reported two errors naming the rule. A class that only used a model passed.\n\n`ArchitectureRulesAreRegisteredTest` (PHPUnit) checks that PHPStan loads PHPat and that every class in `tests/Architecture` is registered in `phpstan.neon` with the tag `phpat.test`. An unregistered rule is a rule that silently stops holding.\n\n## The ratchet also holds @php, base64_decode and long files\n`QualityRatchetTest` already holds counts that may only fall to a budget in `tests/quality-ratchet.json`. Three counts from the refactor plan join it, measured on main 1f4ccc3d:\n\n| Count | Budget |\n|---|---|\n| `@php` in `resources/views` | 421 |\n| `base64_decode()` calls in `app/`, read with the tokenizer | 299 |\n| PHP files in `app/` over 500 lines | 30 |\n\nWhen a foundation removes some, the test asks to lower the budget in that pull request, so the improvement stays. The `dd()`/`dump()` counter becomes a general counter of global function calls.\n\n`docs/architecture-practices.md` (practice 7) and `CLAUDE.md` describe both.\n\n## Tests\n- Full suite on this branch (serial, MySQL): 3,455 tests green (2 skipped, 1 incomplete, 9 PHPUnit notices), including `ArchitectureRulesAreRegisteredTest` and the three new ratchet counts.\n- phpstan with the baseline and PHPat: no errors. Pint passes on the new PHP files.\n",
+            "branch": "workbench/architecture-ratchet",
+            "title": "PHPat layer rule for app/Domain and three more ratchet counts"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213081926-247a82"
+}

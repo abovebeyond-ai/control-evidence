@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a Pi with two PHP versions, the Services result (\"php8.4-fpm, php8.5-fpm and nginx reloaded\") was longer than its column and pushed the time out of line. The time now sits in a fixed column right after the step's name, and the result follows:\n\n```\n\u25cf  Code            0s  already on 8e840e83\n\u25cf  Services        2s  php8.4-fpm, php8.5-fpm and nginx reloaded\n\u25cf  Database       11s  1 migration run\n\u2717  Caches          0s  failed\n```\n\nOnly the three `printf` lines in `step()` change. Checked in a terminal with steps of 0, 2 and 11 seconds, a long result and a failing step.\n",
+            "branch": "workbench/deploy-columns",
+            "title": "deploy.sh: the time before the result, so a long result keeps its line"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213153217-74344e"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "These fixes come from the second trial runs of `youtube-search` and `tiktok-search` on the box, 2026-12-13, after #587.\n\n## tiktok-search\n\n- **Comments under their own video.** The same three Indonesian comments stood under every French video. The actor's `commentsDatasetUrl` was one dataset for the whole run, and each video read its first three rows. Now each dataset is read once, and a comment goes to the video it names itself (`videoWebUrl`, or its video id). A comment that names no video is left out rather than guessed.\n- **A stricter local rule.** A Lithuanian recipe posted in Britain passed for \"vie \u00e9tudiante\", because a core country was enough. A video in another language than the query's is now left out wherever it was posted. A core country decides only where TikTok read no language, and for English queries.\n- **No AI-made videos.** A video the actor marks `isAiGenerated` (\"Partie 3/ payer pour vivre chez sa m\u00e8re #aistory\") is left out.\n- **The query of a video.** It is looked up in the whole youth list when the run's own queries do not hold it.\n\nThe adapter stays off until a third trial.\n\n## youtube-search on\n\nIts second trial kept nothing. The English Roblox Shorts are left out by the language rule of #587, and \"eerste job\" found nothing. It now adds no noise, it is free within the quota, and the Sources screen shows what it delivers once the French, German and English queries come round.\n\n## Checks\n\n- `test/west-backfill.test.mjs` has new tests:\n  - a shared comments dataset is read once and split by video;\n  - a comment without a video is left out;\n  - AI-made videos are left out;\n  - the local rule: another language from a core country, and a core country without a language.\n- `test/western-searches.test.mjs` unchanged; its trial fixture now finds its query in the whole list.\n- Full suite passes, typecheck clean.\n",
+            "branch": "workbench/tiktok-comments",
+            "title": "TikTok comments under their own video, a stricter local rule; youtube-search on"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213153812-d33044"
+}

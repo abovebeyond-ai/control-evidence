@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "32f5ebeda597b9400082ba56d0835e85552329d1",
+            "branch": "workbench/dev-to-ceremony",
+            "files_sha256": "5b7fdf84aaec6ae96d150b65b0b4b98481e166c1c344e6df604a7b45ad1b6d9a",
+            "message": "bextrust: from the dev company to the ceremony, with what the machine needs checked first\n\nThe dev company had no way on: nothing named the step after it. dev up and dev status now end\nwith it: when the company's people are ready to hold its keys, stack setup on a machine of its\nown, with a placeholder for the people that does not pass as two.\n\nstack setup's first stage checks what a company's machine needs before it starts. It stops when\ncontrol or crm is not beside the checkout, or when HTTPS certificates are not switched on for the\nprivate network, either of which would stop it halfway. It notes, under the plan and outside its\ndigest, when Claude Code is not signed in, when the stack would stop at logout (no linger), when\nthe machine is a Mac (stack boot writes a systemd service), and when crm is not on master or at\norigin/master's commit.\n\nA stopped dev company was told to run bextrust stack start, which without --dev starts the test\ncompany in ~/.bextrust-sim. Status and doctor now name bextrust dev up for the dev company, and\nstack start with --home for a stack in a folder that is not read by default.\n\nHelp said bare bextrust is bextrust status, while the banner line said it opens a menu. It now\nsays both: a menu in a terminal, status elsewhere and with --json."
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261213162422-c0b06a"
+}

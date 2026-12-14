@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "16dd754c5ebd5f5d46193fe50030d46463b0ca9d",
+            "branch": "workbench/setting-backup-contact",
+            "files_sha256": "e4df09b5139ff22012b1bdf4bf593fb3b5502fc94ba562009994b856c0494c39",
+            "message": "kubo set: the backup contact, and text settings in general\n\nWhom the school calls when a backup is late could only be set on the Backups\npage. kubo:setting now takes text settings next to choices, and backup_contact\nis the first: kubo set <school> backup_contact \"Name, phone\" previews it,\napplies that digest and leaves a receipt; none removes it. The Backups page\nsaves through the same operation, so it leaves a receipt too."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213162520-83e7c0"
+}

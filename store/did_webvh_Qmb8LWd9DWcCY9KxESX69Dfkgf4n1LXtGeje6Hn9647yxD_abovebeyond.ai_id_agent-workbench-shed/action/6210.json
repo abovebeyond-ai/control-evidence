@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "New Apify trial candidates for Instagram, Twitch, X and Threads, as a second round of `bin/apify-trial.mjs`. Nothing runs until someone runs the trial on the box; each actor then runs once under its ceiling, before an adapter is built on it.\n\n## Candidates\n\n| Name | Actor | What | Ceiling |\n|---|---|---|---|\n| instagram-reels | `agentx~instagram-trending-scraper` | the public trending Reels feed for the Netherlands (Belgium is not among its 35 locales) | $0.20 |\n| twitch-games | `automation-lab~twitch-scraper` | the games and categories Twitch is watched for now, without a Twitch app | $0.10 |\n| twitch-streams | `automation-lab~twitch-scraper` | live streams in Dutch and French | $0.10 |\n| x-trends-a | `automation-lab~twitter-trends-scraper` | X trends for Belgium and the Netherlands, $0.0002 a trend | $0.05 |\n| x-trends-b | `xquik~x-trends-scraper` | the same countries, to hold against the first | $0.05 |\n| threads-search | `automation-lab~threads-scraper` | recent Threads posts on \"gen z\" and \"gen alpha\" | $0.10 |\n\nPrices are the store's own, read 2026-12-13. `twitter-trends` was switched off at $1.00 a run; these two X actors cost a fraction of that. Instagram's trending sounds (`s_actors~instagram-trending-audio`) are left out: one country sample costs $0.30, over a trial run's ceiling.\n\n## Rounds\n\nThe candidates now come in rounds. `--run` runs the newest round ($0.60 for this one), `--round=N` an earlier one, `--only=<name|platform>` one candidate or platform. The test keeps each run under $0.25 and each round under $1.50, and checks that the two X actors are asked the same countries.\n\n## Checks\n\nFull suite: 2156 of 2156 pass.\n",
+            "branch": "workbench/apify-more",
+            "title": "Apify trial candidates for Instagram, Twitch, X and Threads"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213121517-6a8dd2"
+}

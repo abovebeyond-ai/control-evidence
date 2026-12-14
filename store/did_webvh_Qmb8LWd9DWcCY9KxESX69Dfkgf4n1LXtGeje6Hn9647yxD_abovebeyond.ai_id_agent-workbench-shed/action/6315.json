@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a26e6e5f5d43e94f847bd04bb655181249f1adb3",
+            "branch": "workbench/deploy-output",
+            "files_sha256": "953e25b07a736003af4dc579cc4f12aea5b309c750dfd6e5e27ae84a25852968",
+            "message": "deploy.sh: one line per step, the details in a log\n\ndeploy.sh printed everything git, composer and artisan said, so a deploy was a\npage of output to read for one answer. It now prints one line per step with what\nchanged and how long it took (the commits it moved over, packages changed,\nmigrations run, services reloaded), and ends with the commit that is live. What\nthe commands print goes to storage/logs/deploy.log; when a step fails, its last\nlines show under it with the path to the log, and the exit code is kept.\n\nThe script runs from one function called on its last line, so bash has read all\nof it before the reset replaces the file on disk. Colours only on a terminal;\nbefore sudo asks for its password, a line says why."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213151811-6dc7c4"
+}

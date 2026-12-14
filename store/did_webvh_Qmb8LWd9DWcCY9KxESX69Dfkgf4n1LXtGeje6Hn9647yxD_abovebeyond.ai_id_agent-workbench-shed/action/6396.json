@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Backups page listed dumps made with `kubo backup` as \"Kubo backup, copied off the server\". kubo wrote the name in lower case, and the page capitalises the first letter of each destination. The name is KUBO.\n\n- kubo now records \"KUBO backup, copied off the server\" (kubo 0.8.2).\n- A migration renames the entries already recorded with the old spelling.\n\nTests: one more in `BackupStatusTest` (an old entry reads KUBO after the migration). Full suite: 632 tests, 2 skipped.\n",
+            "branch": "workbench/kubo-caps",
+            "title": "Backups list: KUBO backup, in capitals"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213160209-d13f38"
+}

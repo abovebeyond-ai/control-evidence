@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The CI test step used the spec reporter. It printed every test name, every log line the code under test writes (`[db]` migrations, `[models]` fallbacks) and the coverage table, so a failure was hard to find in the log.\n\nIt now uses the dot reporter: a dot per passing test, an X per failing one, and every failure in full at the end, with its assertion and stack. The lcov file still goes to `coverage/lcov.info` for the quality report.\n\nWhat the log no longer shows: the coverage table, and the log lines of a failing test. Running that one file locally with `node --test test/<file>` gives both.\n",
+            "branch": "workbench/quiet-ci",
+            "title": "CI: dot reporter for the test step"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213135327-8b6ca0"
+}

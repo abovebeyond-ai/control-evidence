@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When both copies were in time, the dashboard line listed each one with its day: \"Backed up on the school's server today, away from the school today\". That reads awkwardly for an answer that is simply yes.\n\n- Nothing late: \"Backups up to date\". The line's tooltip gives each copy and its day: \"On the school's server: today. Away from the school: today.\"\n- A copy late: unchanged, for example \"No backup away from the school for 9 days\".\n- The Backups page still shows both copies.\n\n**Colours.** The line and the box on the Backups page used Tailwind's default amber: a yellow border with brown text. That colour is not in KUBO's palette and stood apart from the slate blue, green and gold around it. Both are now white with grey text, and the colour is a dot in front: KUBO gold (`brand-gold`) when a copy is late, KUBO green when all is well. A late copy's sentence is set in dark, bold text instead of brown.\n\nTests: `BackupStatusTest` updated (the line and the tooltip). Full suite: 631 tests, 2 skipped. Rendered locally in both states, late and up to date, on the dashboard and on the Backups page.\n",
+            "branch": "workbench/backups-up-to-date",
+            "title": "Backups: say Backups up to date when nothing is late, in KUBO's own colours"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213154833-d6bd6d"
+}

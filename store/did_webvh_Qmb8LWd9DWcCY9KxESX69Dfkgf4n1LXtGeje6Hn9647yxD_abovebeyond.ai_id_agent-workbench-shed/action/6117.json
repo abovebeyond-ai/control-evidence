@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1f4ccc3de77e9f8c15e262ab6aadcd78b526669f",
+            "branch": "workbench/architecture-ratchet",
+            "files_sha256": "d9a61eba40b301f7937dac9dc4894e3579a4816168c8b874bce82cfc8728d899",
+            "message": "PHPat layer rule for app/Domain and three more ratchet counts\n\n- phpat/phpat 0.12.5 (dev) in PHPStan: app/Domain does not depend on App\\Http,\n  App\\Livewire or Livewire; ArchitectureRulesAreRegisteredTest keeps it registered.\n- QualityRatchetTest holds @php in views (421), base64_decode() in app/ (299) and\n  files in app/ over 500 lines (30)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213081926-247a82"
+}

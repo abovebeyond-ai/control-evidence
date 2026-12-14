@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fe84067f15cea27a3e24752cd27127847d146f02",
+            "branch": "workbench/carpass-outside-production-beta-only",
+            "files_sha256": "703a1948b188f64c42ecc9e5e91b7ccb15688125a06a3eaf5dee9a0e1fdedba8",
+            "message": "Outside production, Car-Pass only talks to beta; a shared test environment does not renew\n\nAn environment that is not production can really register at Car-Pass once\n'carpass' is in OUTBOUND_IMPACT. An empty CARPASS_URL means the production\nservice, and the garages' own credentials ride along in a copy of production,\nso one emptied or mistyped line would register real cars, billed. On the\npreview a mistyped address was simply tried.\n\n- CarPassConnection::endpointIsSafe: production talks to the production\n  service only (as before), every other environment to a beta host only.\n  An empty address, the production service or an address without a readable\n  host is refused, with its own reason (unsafeEndpointReason). The smoke\n  fails on it while the seal is open and only remarks it while shut.\n- Daily: preview and staging skip the Car-Pass renewal. They hold a copy of\n  production and would send the same cars to the Car-Pass test environment\n  every morning. A request by hand still works there.\n\nRules R S3-1.10 and R S3-6.5. Two tests that sent an empty address to the\nproduction service now run as production."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213153229-248f03"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## tiktok-search on\n\nIts third trial on the box (2026-12-13), after #591, kept only French videos posted in France, with the comments under the video they were written under. One of ten passed the local rule in that trial, so the yield per run is low. Live it costs at most $40 a month (`cost.perMonthUsd`), and the Sources screen shows over a week what it keeps.\n\nThe backfill preview now states the local rule as it is since #591: in the query's language (English from a core country), and from a core country only where TikTok read no language.\n\n## reddit-eu backfill: the month's and the year's top\n\nThe backfill of 2026-12-13 asked forty posts per subreddit, with `postDateLimit` on the year's top, and got 38 in all. On a top list the actor stops at the first post older than the limit, and a top list is ordered by score, not by date.\n\nThe backfill now reads the top of the month and of the year without a limit and keeps the dates itself:\n- at most 640 items, $1.21;\n- posts from before the start are paid for and left out;\n- the run waits up to four hours.\n\nA new Reddit backfill over the same range is refused while receipt 21 (the 38 posts) stands. Undoing that receipt first lets the new run read them again.\n\n## Checks\n\n- `test/apify-bill.test.mjs`: seven adapters pay Apify, `tiktok-search` included.\n- `test/west-backfill.test.mjs`: the Reddit backfill asks both lists, with no date limit and the right item ceiling.\n- Full suite passes, typecheck clean.\n",
+            "branch": "workbench/tiktok-on",
+            "title": "tiktok-search on; Reddit backfill reads the month's and the year's top"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213155515-f5e7be"
+}

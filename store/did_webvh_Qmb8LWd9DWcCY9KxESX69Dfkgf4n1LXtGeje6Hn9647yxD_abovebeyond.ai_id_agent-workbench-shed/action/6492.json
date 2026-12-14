@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The CI of #1189 failed on one test that has nothing to do with that change: `BluritServiceTest`, with `phpseclib4\\Exception\\NoKeyLoadedException: Unable to read key` thrown from `passport:keys` inside `Tests\\TestCase::setUp`. The other 3,588 tests were green.\n\n## Why it happened\n\n`php artisan test --parallel` gives every process its own storage directory (`tests/CreatesApplication.php`). So each process found no Passport keys and generated its own pair on its first test. On the runner that generation fails now and then: phpseclib cannot load the key OpenSSL has just made. Whichever test ran first in that process failed, for nothing it tested. Locally, 300 generations in a row all succeeded, so this is the runner's OpenSSL and phpseclib 4.0.4 together, and it is rare.\n\n## The change\n\nThe workflow already generates one key pair in the shared `storage/` before the tests (\"Generate Passport keys\"). `Tests\\TestCase` now copies that pair into the process's own storage and gives the copies the modes `passport:keys` gives them: 0660 for the public key and 0600 for the private key. A plain copy gets the umask (644), and Passport refuses a key file anyone may read. That is what #1190, the first version of this change, ran into: 424 errors with \"permissions are not correct\". It only generates when there is no shared pair, which is a local serial run, and it retries that generation up to three times before failing.\n\n## Checked\n\n- Locally, `php artisan test --parallel --processes=2 tests/Unit`: both process directories hold a copy of the shared pair. The 18 errors in that run are the local database user not being allowed to create the per-process databases; main gives the same 18.\n- The copy path run on its own: the copies get 660 and 600, and both load in `League\\OAuth2\\Server\\CryptKey` with the permission check on. A 644 public key reproduces the CI error in `PartnerApiTest`.\n- Without any keys present, a serial run of `BluritServiceTest` generates the pair and passes.\n- Pint passes. Only `tests/TestCase.php` changes.\n",
+            "branch": "workbench/passport-keys-once-v2",
+            "title": "Parallel tests copy the Passport keys instead of each making a pair"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213170533-369e58"
+}

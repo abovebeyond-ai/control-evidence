@@ -1,7 +1,7 @@
 {
-    "computed_at": "2026-12-13T07:34:32+00:00",
+    "computed_at": "2026-12-14T07:34:34+00:00",
     "window": {
-        "since": "2026-12-06T07:33:02+00:00",
+        "since": "2026-12-07T07:33:03+00:00",
         "days": 7,
         "bounded_by": "the start of service mode"
     },
@@ -50,23 +50,22 @@
         },
         "ShaneDeconinck/cafe-t-hoekske": {
             "dispatches": {
-                "github": 0,
-                "gateway": 0,
-                "workflow": "absent"
+                "github": 1,
+                "gateway": 1
             },
             "pulls": {
-                "github": 0,
-                "gateway": 0
+                "github": 3,
+                "gateway": 3
             }
         },
         "ShaneDeconinck/cides": {
             "dispatches": {
-                "github": 0,
-                "gateway": 0
+                "github": 1,
+                "gateway": 1
             },
             "pulls": {
-                "github": 4,
-                "gateway": 4
+                "github": 5,
+                "gateway": 5
             }
         },
         "ShaneDeconinck/elisabethdevestele": {
@@ -96,8 +95,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 21,
-                "gateway": 21
+                "github": 22,
+                "gateway": 22
             }
         },
         "ShaneDeconinck/rechiclettes": {
@@ -133,12 +132,12 @@
         },
         "Trendwolves/gentells-pipeline": {
             "dispatches": {
-                "github": 0,
-                "gateway": 0
+                "github": 2,
+                "gateway": 2
             },
             "pulls": {
-                "github": 36,
-                "gateway": 36
+                "github": 53,
+                "gateway": 53
             }
         },
         "Trendwolves/gentells-site": {
@@ -178,8 +177,8 @@
                 "gateway": 0
             },
             "pulls": {
-                "github": 3,
-                "gateway": 3
+                "github": 5,
+                "gateway": 5
             }
         },
         "abovebeyond-ai/trustedagentic.ai": {
@@ -219,18 +218,18 @@
                 "gateway": 1
             },
             "pulls": {
-                "github": 6,
-                "gateway": 5
+                "github": 19,
+                "gateway": 18
             }
         },
         "stocklistdealer-eu/stockcars-website": {
             "dispatches": {
-                "github": 0,
-                "gateway": 0
+                "github": 1,
+                "gateway": 1
             },
             "pulls": {
-                "github": 4,
-                "gateway": 4
+                "github": 5,
+                "gateway": 5
             }
         },
         "Hoet-design/hoet-sanity": {
@@ -317,8 +316,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 1,
-                "gateway": 1
+                "github": 2,
+                "gateway": 2
             }
         },
         "Trendwolves/gentells-standard": {
@@ -328,8 +327,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 0,
-                "gateway": 0
+                "github": 1,
+                "gateway": 1
             }
         },
         "Trendwolves/gentells-studio": {
@@ -416,8 +415,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 1,
-                "gateway": 1
+                "github": 3,
+                "gateway": 3
             }
         },
         "abovebeyond-ai/proof-of-control": {
@@ -493,8 +492,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 3,
-                "gateway": 3
+                "github": 8,
+                "gateway": 8
             }
         },
         "bextrust/bextrust-android": {
@@ -667,8 +666,8 @@
                 "workflow": "absent"
             },
             "pulls": {
-                "github": 14,
-                "gateway": 14
+                "github": 35,
+                "gateway": 35
             }
         },
         "kubo-global/swallow-method": {
@@ -809,7 +808,7 @@
         }
     },
     "unexplained": [
-        "stocklistdealer-eu/platform: 6 pulls on GitHub, 5 performed by the gateway"
+        "stocklistdealer-eu/platform: 19 pulls on GitHub, 18 performed by the gateway"
     ],
     "how": "dispatches of elixir-fix.yml by workflow_dispatch and pull requests from elixir/* and workbench/* branches as GitHub lists them, against effect records the gateway wrote as performed, matched by repository and kind, counted across pages until the window closes (rows 10.3.2, 10.3.4)"
 }

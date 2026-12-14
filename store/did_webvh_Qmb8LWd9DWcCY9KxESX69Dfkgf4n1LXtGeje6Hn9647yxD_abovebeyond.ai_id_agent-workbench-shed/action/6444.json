@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An engine may admit a source, once it has earned that. Until now only a person admitted, and every trial with a ready verdict waited for one. In the thirty days to 13 December 2026 there were 102 admissions, all by hand; in the same days the engine started 143 trials and ended 61. To read many more sources, more admissions are needed than a person can give.\n\n## What changes\n\n- **rules/source.json#admit.earned.** Every source an engine admits is a claim. So is every source it only recommends while it has not earned admitting.\n  - A claim is **refuted** when a person mutes, retires or rejects the source. It is also refuted when the source no longer passes the trial `judgeAfterDays` (14) after the claim.\n  - A claim is **confirmed** when the source still passes then and nobody stopped it.\n  - The engine admits once its last `earnAt` (10) judged claims were all confirmed. The first refutation sends it back to recommending.\n  - It admits at most `maxPerDay` (20) a day.\n- **rules/source.json#admit.** A source is admitted only on a ready trial, by a person or by an engine under `#earned`.\n- **ontology/states.json, Source.** `byEarned` lists the moves an engine may also make. Each must be a person's move first and must cite the rule that earns it. The only one is trial > admitted, under `rules/source.json#admit.earned`.\n- **Source.admittedBy.** A person, or the engine and its claim.\n- **tools/rules.mjs.** `sourceClaimJudged` and `sourceEarned`, with conformance cases.\n- **tools/check.mjs** refuses:\n  - an earned move that no person may make;\n  - an earned move that cites another rule;\n  - `admit.earned` without its numbers.\n\n## Why judged this way\n\nThe judge is never the engine. A claim is settled by what a person does with the source, or by the same trial bars every source passes. A recommendation is judged like an admission, so the record that earns the hands grows while the engine is still only recommending. This is the rule two pipeline playbooks already follow in the ledger, consolidate and trust calibration: ten confirmed to act, one refutation back to proposing.\n\n## Compatibility\n\nVersion 0.22.0, before 1.0. An engine that refused every admission not made by a person may now make them under this rule. A person's admission is unchanged. Every earlier release still reads (tools/compat.mjs).\n\nChecked with `node tools/check.mjs` and `npm test` (109 pass).\n",
+            "branch": "workbench/earned-admit",
+            "title": "An engine may admit a source once it has earned that (0.22.0)"
+        },
+        "resource": "Trendwolves/gentells-standard"
+    },
+    "run": "workbench-20261213163458-371504"
+}

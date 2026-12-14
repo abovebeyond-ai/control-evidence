@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5febc374c509374316ac607d9cb9a1562c79d276",
+            "branch": "workbench/carpass-paid-document",
+            "files_sha256": "ea62a39a0f57b839d36ce59c48cf497ae0e1d16461624785cb04c6f004c7854f",
+            "message": "Request the paid Car-Pass document for the buyer from the order list\n\nFrom 1 January 2027 the inspection in Flanders no longer delivers the Car-Pass for\na used car; the garage requests it from Car-Pass itself, paid from its Car-Pass\nbalance (CAR_PASS_DOCUMENT). The garage now does that from a row of the order list.\n\n- App\\Domain\\CarPass\\PaidDocumentFlow: register with CAR_PASS_DOCUMENT and today's\n  mileage, wait the way Car-Pass asks, then keep the pdf, public link and expiry, or\n  Car-Pass's reason why there is none. Looking again or fetching after paying on the\n  Car-Pass website never registers again. An issue is answered on the day itself; a\n  day later the platform refuses and asks for a new request.\n- Its own table carpass_documents: the paid document never touches\n  vehicles.carpass_id, the sheet mileage or carpass_requests, which every reading of\n  the listing report uses.\n- Actions RequestCarPassDocument, FetchCarPassDocument, AnswerCarPassDocumentIssue,\n  ShowCarPassDocument; CarPassPolicy::mayRequestDocument: own car, Flanders by\n  postal code, Car-Pass linked, from CARPASS_DOCUMENT_FROM (default 2027-01-01, so a\n  test environment can try it on the Car-Pass beta earlier).\n- The window names the price (CARPASS_DOCUMENT_PRICE, 11,10) and asks once more; the\n  row button tints when a valid document exists; the printed order form carries\n  \"Car-Pass geldig tot\" with the link.\n- Registration::body is now shared by the listing report and the paid document, and\n  takes the date from the application clock.\n- Rules S3-9.1 to S3-9.8, the decision, and open point O-20 closed."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213164820-5ccc40"
+}

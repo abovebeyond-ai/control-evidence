@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"cross-spawn\",\"to\":\"7.1.1\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 1,
+            "plan_sha256": "18099e5a42b264d73133e7b75038a627bfaf196b1c3f9bf6e6c60a7ad633b7ee",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "01M9QYJGG1PW7JRVA61W081M5D"
+}

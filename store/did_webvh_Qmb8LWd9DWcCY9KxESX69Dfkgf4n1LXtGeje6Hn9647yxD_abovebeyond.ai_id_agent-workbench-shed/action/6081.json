@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`Term::current()` throws `NoCurrentTermException` when no term is running. Between two periods that is a normal state, and the report preparation and deliberation screens handled it with `catch (Exception)`. That catch also took every other error on the way for \"no term\" and hid it.\n\nOne such error was real: a degree programme may have no grade (`degree_programmes.grade_id` is nullable). The controllers read `grade->number` inside the try, so the error was swallowed. The class screen then showed no running period, and the student screen sent the teacher back with \"No term found\".\n\n## Change\n\n- **`Term::currentOrNull()`** takes the same arguments as `current()` and returns null when no term matches. `current()` now wraps it and still throws, so its other callers (`EvaluationService`, `Evaluation`) do not change.\n- **The screens use it:**\n  - `ReportPreparationClassController`: the nested try is now `$find(true) ?? $find(false)`, in one `termFor()` for both actions;\n  - `ReportPreparationStudentController`;\n  - `DeliberationOfferingController`;\n  - the same call in `ReportService::runningExamTerm()`.\n  \n  No `catch (Exception)` is left around a term lookup.\n- **The grade is read with `?->`:** a programme without a grade gets the general terms, which is what `current()` does with a null grade.\n\n## Tests\n\n- `ReportPreparationTest`: a class whose programme has no grade gets the running term on both screens (failed before: no term, then a 500 on the student screen once the catch was gone), and a running exam term goes before a running term of daily work.\n- `TermTest`: `currentOrNull` gives null where `current` throws, and the same term when there is one.\n- Full suite locally: 1501 passed, 1 skipped; only `BuildStampTest` fails, which it does in any worktree on a branch. Pint and full PHPStan clean.\n",
+            "branch": "workbench/term-current",
+            "title": "Look up the running term without catching every exception"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261213075654-95fda1"
+}

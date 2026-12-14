@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`stack setup` (#12) made a company's stack in `~/.bextrust-sim`, the folder the test company already uses. This gives the company's stack a folder of its own and adds a check before setup publishes anything on the private network.\n\n## What changes\n\n- **A folder of its own.** Without `--home` or `BEXTRUST_HOME`, setup makes the stack in `~/.bextrust-company`. Once `setup.json` exists there, every stack command reads that folder by default, and otherwise falls back to `~/.bextrust-sim` as before. The next commands that setup prints when it finishes leave out `--home` unless they need it.\n- **No takeover of a served address.** Publishing points two addresses on the private network at the new relay: the relay's port (8443 plus the offset) and `/.well-known/assetlinks.json` on 443, which the app's passkeys are checked against. If `tailscale serve status` shows either one already going somewhere else, setup stops and names what answers there. Until now, only the shared default folder kept a setup on a machine that already runs a stack (such as the workbench, with the test company) from taking these over, and that protection was accidental. Now setup refuses on purpose, even in a new folder.\n- **Without a checkout**, the hint prints the commands that clone bextrust, control and crm side by side, with crm on `master`. crm's default branch is a different one, and setup has only been rehearsed against `master`.\n\n## Tested\n\n- `go vet ./cmd/...` and `go test ./cmd/bextrust` pass. There are new tests for the default folder (including that setup never starts in the test company's folder and keeps a named `--home`), for the takeover check (our own addresses, other paths on 443, another relay's assetlinks, another service on the relay's port), and for the clone hint.\n- `bextrust stack setup --rehearse` holds against control and crm on main. It goes through all three stages with Ann and Ben as key holders, the test key is refused, the agent reads under the grant, and the agent's write waits for Ann's word. Its services are stopped afterwards.\n- Dry runs on a machine that already serves the test company:\n  - with publishing, setup refuses and names `http://127.0.0.1:8470/.well-known/assetlinks.json`;\n  - with `--no-publish`, it plans in `~/.bextrust-company` and creates nothing;\n  - outside a checkout, it prints the clone commands.\n\nPublishing over Tailscale on a clean box is still not run here.\n",
+            "branch": "workbench/setup-home",
+            "title": "stack setup: a folder of its own, and no takeover of a served address"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261213151440-37c257"
+}

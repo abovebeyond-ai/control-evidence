@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8e840e832186eb71980a5151d701dc790193faa5",
+            "branch": "workbench/deploy-columns",
+            "files_sha256": "be6d2b01e580fdf4cba385438d019c2e8599481deb5882abe3c66f0ad69357f0",
+            "message": "deploy.sh: the time before the result, so a long result keeps its line\n\nA result longer than its column (three services reloaded) pushed the time out\nof line. The time now sits in a fixed column right after the step's name, and\nthe result follows with as much room as it needs."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213153217-74344e"
+}

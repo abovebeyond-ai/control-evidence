@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Five readers built on round 3 of `bin/apify-trial.mjs` (13 December 2026). Each one is shaped to the rows its trial actually returned. The Weibo and Xiaohongshu lists share one adapter, `china-lists`, so this adds six sources through five adapters.\n\n| adapter | what | rhythm | cost |\n|---|---|---|---|\n| `china-lists` | the Weibo hot search top 30 and the Xiaohongshu hot list; china-hotrank carries neither | 12 h | ~$0.25 a round |\n| `xhs-search` | the week's most liked Xiaohongshu notes for 00\u540e, 05\u540e, \u5927\u5b66\u751f and \u5f53\u4ee3\u5e74\u8f7b\u4eba, with tags, likes and province; no author | 48 h | ~$0.38 a run |\n| `tiktok-music` | TikTok Top 50 and Viral 50 for Belgium and the Netherlands, one signal per sound, chart and country | 24 h | ~$0.30 a round |\n| `pinterest-trends` | back on, on the free `yumitori~pinterest-trends-scraper`, for DE, FR and GB, with week, month and year change | 24 h | ~$0 |\n| `roblox-charts` | Top Trending and Up-and-Coming in the Netherlands, with players and genre; no studio | 24 h | ~$0.05 a run |\n\nTogether they cost about $35 a month.\n\n## Sources and trial\n\n- The six new rows (`src-weibo-hot`, `src-xhs-hot`, `src-xhs-search`, `src-tiktok-music`, `src-pinterest-trends`, `src-roblox-charts`) are seeded on trial, each once its adapter is on. They come with region hints.\n- Pinterest writes to a new row, so it comes in on trial. `src-pinterest` keeps the history of the old rental adapter and now has no reader.\n- After the trial, sources are admitted by a person, or by the engine once it has earned that (#593).\n\n## Chinese sources in one list\n\n`core/chinese-sources.mjs` holds the ids. The China worker and `suggest.mjs` each kept their own copy before; both now read this list, which includes the three new sources.\n\n## Also\n\n- `APIFY_ADAPTERS` in `routes-elixir.mjs` names the four new paid adapters.\n- The tests that listed Apify adapters and adapters that are off now use snapchat-trends as the example of an adapter that is off, since Pinterest is on again.\n\n## Checks\n\n- The new `test/round3-readers.test.mjs` uses rows from the trial and no Apify. It covers:\n  - rank and heat;\n  - the platform's own search URL;\n  - leaving out rows of another country;\n  - no authors or studios;\n  - the note's address without its token;\n  - the register order;\n  - the cadence of each adapter.\n- The full suite passes (exit 0).\n- The typecheck passes in strict mode.\n",
+            "branch": "workbench/six-readers",
+            "title": "Five readers from the Apify trial: Weibo and Xiaohongshu, TikTok music charts, Pinterest, Roblox"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213174642-017947"
+}

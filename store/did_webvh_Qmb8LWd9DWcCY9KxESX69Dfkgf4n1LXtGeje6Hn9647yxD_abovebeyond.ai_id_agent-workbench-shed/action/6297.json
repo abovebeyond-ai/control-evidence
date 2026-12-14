@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "751398d94d407d5f44c3f693da3fcfc72b7100aa",
+            "branch": "workbench/backup-status",
+            "files_sha256": "a0f76e3c7180839dd433f2bfd8a5a5cdba6c8a270b8201e5132fc1ed9a12ff11",
+            "message": "Backups: show the school its copy on the server and its copy away from it\n\nThe dashboard counted any reported backup as one, so a school with only a\nnightly dump on its own server looked backed up, though that dump is lost with\nthe server. And the status was a link every user saw, to a page only a system\nadmin could open.\n\n- backup_logs gets copy: local (on the server) or offsite (it left it). The\n  report API takes it (default local), a download from Backups and kubo backup\n  are offsite. Existing downloads and kubo backups are marked offsite.\n- BackupStatus: per copy the newest success and whether it is late (2 days on\n  the server, 7 away), in plain sentences, and whom to call.\n- Dashboard: one line for the headmaster and admins only, amber when a copy is\n  late. Backups page: the two copies, whom to call, and the recent backups with\n  their copy, for the headmaster and admins; Download and the IT section stay\n  with whoever manages backups.\n- Who looks after the server: name and phone, set on Backups, shown with the\n  warning.\n- The KUBO Support account no longer counts as the school's system admin, so it\n  does not take backups and rollover from the headmaster while it exists.\n- kubo 0.8.0: kubo status shows both copies; kubo backup records an offsite copy\n  (older KUBO versions ignore the extra argument)."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213150522-b2c4a1"
+}

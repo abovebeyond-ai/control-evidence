@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "baa5961006295b9f33930f59df90540ba97693ba",
+            "branch": "workbench/carpass-document-endpoint-v2",
+            "files_sha256": "c98a8183c842b886655d08d15ef4b966924725b9763c6a3da0b5e5bff914e2d7",
+            "message": "Fetch the Car-Pass report from /document, read documentStatus, stop repeating a 4xx\n\nCar-Pass changed its inflow specification (page version 160) ahead of the\npaid Car-Pass document of 1 January 2027. Three changes apply to the Vehicle\nHistory Report flow the platform runs today:\n\n- The report comes from GET observation/{guid}/document; status/vhr is\n  deprecated. CarPassClient::document replaces report; the language is NL,\n  FR, DE or EN (any other locale sends EN).\n- A PROCESSED status with documentStatus NOT_AVAILABLE is not fetched; the\n  dealer reads Car-Pass's reason in their language (App\\Domain\\CarPass\\\n  DocumentStatus). An answer without the field counts as available.\n- A 4xx answer is read as \"field: message\" (App\\Domain\\CarPass\\Refusal), every\n  stored step keeps its HTTP status, a registration or correction keeps what it\n  sent, and the daily renewal skips a car whose last registration was refused\n  with the same chassis number and mileage.\n\nBuilt again on the module from the closed #1086. Rules R S3-2.26, R S3-2.27,\nR S3-6.4, R S3-8.10 and R S3-8.11; open point O-21 resolved."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213123241-6b2c56"
+}

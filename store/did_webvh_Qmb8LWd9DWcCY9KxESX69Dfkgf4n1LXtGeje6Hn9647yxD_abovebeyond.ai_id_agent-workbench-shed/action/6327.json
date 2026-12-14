@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Elixir's fixer could not propose a fix for this repository. On 1 and 13 December 2026 the run ended as failure in \"Tests vooraf\", the project's tests before any update. The cause was the PDF tests (report-render, stamping a report, on the shelf, source by link: a PDF): they need poppler (`pdftoppm`, `pdfinfo`). `ci.yml` installs poppler; the fixer's workflow did not.\n\nThis sets the shared workflow's `prepare` input to the same install. `prepare` runs after `install` and before the tests.\n\nWith this in place, the critical `cross-spawn` advisory (7.0.6 to 7.1.1, within semver) can come back as a pull request on the next fixer run.\n\n## Checked\n\n- The YAML parses. `abovebeyond-ai/elixir-fix` v1 runs `prepare` in its \"Klaarzetten\" step, before \"Tests vooraf\".\n- The failing tests and the missing tool were read from run 49124681265.\n",
+            "branch": "workbench/elixir-fix-poppler",
+            "title": "Elixir fix: install poppler before the tests, as CI does"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213152425-884fcf"
+}

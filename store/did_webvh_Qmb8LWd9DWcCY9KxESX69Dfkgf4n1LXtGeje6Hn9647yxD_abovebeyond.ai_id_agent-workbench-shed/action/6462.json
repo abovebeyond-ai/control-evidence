@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Setting the same backup contact on The Swallow and on Albreda gave the same digest on both, `5a9969d9\u2026`. A setting's digest covered the operation, the school's id, the key and the old and new value. Every school is its own install whose ids start at 1, so the same change gave the same digest everywhere. With `--apply <digest>` and approvals on a phone, a yes given for one school would have been accepted on another.\n\n- Every preview names the server it runs on, by hostname (`server: rpi-kubo-albreda`), and the digest covers it. That covers settings, install, import and class teachers.\n- Another school's server computes another digest and refuses the one approved elsewhere.\n- The server line is part of the preview, so whoever approves sees which school it is for. kubo passes it on in `--json` previews as it is.\n- `App\\Support\\Server` gives the hostname, with `Server::fake()` for tests.\n\nPreviews made before this deploy are refused after it, because their digest no longer matches. Preview again.\n\nTests: a new one in `SchoolSettingCommandTest`, where the same change on two servers gives two digests and the second server refuses the first's. Full suite: 636 tests, 2 skipped.\n",
+            "branch": "workbench/digest-per-school",
+            "title": "Previews: a digest holds on its own school's server only"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213164439-336621"
+}

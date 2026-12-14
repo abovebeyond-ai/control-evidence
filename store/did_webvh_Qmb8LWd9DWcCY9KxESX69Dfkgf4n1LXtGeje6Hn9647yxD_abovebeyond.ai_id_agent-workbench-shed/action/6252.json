@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The project picker in bare `elixir` read the whole fleet brief just to list project names. That brief is computed for the entire fleet and currently runs into Portal's one-minute limit (504). So every flow that asks for a project stalled before its first question: brief, vulnerabilities, measure and playbook.\n\n- The picker now reads `/projects`, which answers in about a second. Watched projects come first.\n- `elixir brief` takes where a project runs and its open work from the fleet brief. It now waits at most 20 seconds for that read. After that it answers with the rest and says what it left out. In JSON the reason is under `fleet_error`.\n- One read's wait (`patience`) is now a context deadline, so a shorter budget applies to one read only. The slow note names the actual wait.\n\n## Checked\n\n- `go test ./...`: two new tests.\n  - The picker asks only `/projects` and orders watched projects first.\n  - A brief against a fleet route that does not answer comes back within a second, says what it left out, and restores the default wait.\n- Live from the workbench: the picker opened in 1 s while `/fleet` timed out. `brief cides-portfolio` answered in 20 s with its updates and the left-out line.\n",
+            "branch": "workbench/elixir-picker",
+            "title": "elixir: pick projects from /projects, and let a brief do without a slow fleet"
+        },
+        "resource": "abovebeyond-ai/portal-cli"
+    },
+    "run": "workbench-20261213140325-f5401f"
+}

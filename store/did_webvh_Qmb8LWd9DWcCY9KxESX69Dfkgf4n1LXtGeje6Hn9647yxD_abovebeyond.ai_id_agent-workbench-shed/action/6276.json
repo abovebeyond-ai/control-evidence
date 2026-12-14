@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the box, one project's dashboard (sportbusinessgame) took 1.4 s: 19 queries and 1.34 s in SQL. Almost all of that went to two queries in `Uptime::history`, 1014 ms and 252 ms:\n\n```sql\nselect date(checked_at) as day, count(*) as checks, sum(down) as misses\nfrom uptime_ticks where slug = ? and env = ? and checked_at >= ? group by date(checked_at)\n```\n\nThe site card asks for 30 days and for a year. The year reads all ninety days of ticks the table keeps, about 130,000 minutes per address. The index `(slug, env, checked_at)` finds those rows, but `down` is only in the row, so every tick costs a lookup in the table. The fleet brief computes every dashboard twice, and that is what took it past the web server's minute this morning (#430 now serves a kept brief, so readers no longer wait for it).\n\n## What changes\n\n- **Migration:** the index becomes `(slug, env, checked_at, down)`, so the daily counts are read from the index alone. It starts with the old index's columns and replaces it, so every other query on the table keeps its index. On MySQL the index is built in place, and writes to the table go on meanwhile.\n- **Worklist:** it asked for a task's last attempt under its playbook's section. A manual playbook (incident, DNS records) has no section. Indexing by null is deprecated in PHP 8.5, which the box runs, so this warned once per such task on every computation of the list.\n\n## Checked\n\n- New test: a site that answers 503 opens an incident task without a deprecation. It fails without the change.\n- Full suite: 796 of 797 pass. `BuildStampTest` fails only in a worktree, as on main.\n- Pint and PHPStan are clean.\n- The tests run on SQLite, so the gain on MySQL can only be measured on the box after the deploy. The dashboard timing that found this is the check: the two queries should drop from about 1.3 s to tens of milliseconds.\n",
+            "branch": "workbench/worklist-null-section",
+            "title": "Let the uptime history count from its index, and stop a deprecation per manual task"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261213144104-b75674"
+}

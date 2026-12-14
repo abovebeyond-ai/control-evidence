@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The second step of moving Car-Pass into `app/Domain/CarPass`: the connection, the five calls and the two enums move in. Nothing changes in what the platform does; the characterization tests of #1184 hold that.\n\n## What moves\n- **`CarPassConnection`** is `App\\Support\\CarpassHttp`, moved and renamed: the address, the environment, the account and the authenticated request. Every caller (the controller, `CarpassSmoke`, `forceUpdateCarpass`, `VehicleApiService`, `IntegrationChecks`, `Outbound`, the Koppelingen screen) and the rule references point at it now.\n- **`CarPassClient`** holds the five calls of an observation: `register`, `correct`, `confirm`, `status`, `report`. `CarpassController::executeRESTCall` built each request by hand; it calls the client now and still stores every answer, as before. The endpoint guard stays where it was in that method, so an unsafe endpoint is still refused before a guid is looked up.\n- **`Enums\\ObservationStatus`** (PROCESSED, ISSUE, ERROR, ONGOING, REVIEWING, WAITING_FOR_DIV, AUTHENTICATION_ERROR) replaces the status strings in the poll, the resume and the report handling. An unknown status stays \"no report\", as the string comparisons had it. `CarpassPending` and `CarpassHistory` read the enum instead of `CarpassController::PENDING_STATUSES`, so `App\\Support` no longer reaches into `App\\Http` for it.\n- **`Enums\\ObservationType`** holds `VEHICLE_HISTORY_DOCUMENT`. The paid document becomes its second case later.\n\n## What does not move yet\nThe controller still stores the steps, polls and handles the report; the actions, the event and the policy come in a later step. The PHPat rule of #1180 (`App\\Domain` does not use `App\\Http` or Livewire) holds for the new files.\n\n## Tests\n- The 12 characterization tests of #1184 pass unchanged, and so do the 15 existing Car-Pass test files, apart from the rename in `CarpassEndpointTest` and a comment in `CarpassWireShapeTest`. `RulesSourcesTest`, `IntegrationSmokeTest` and the ratchet pass too.\n- New: `CarPassObservationStatusTest` (which statuses mean \"come back later\", which are the dealer's to answer, an unknown status is neither).\n- One phpstan baseline entry is gone: the `!== 'ONGOING'` comparison it covered no longer exists.\n- Full suite (serial, MySQL): 3,560 tests green (2 skipped, 1 incomplete, 9 PHPUnit notices).\n- phpstan with the baseline: no errors; pint passes on the new files.\n",
+            "branch": "workbench/carpass-client",
+            "title": "Gather the Car-Pass connection and its five calls in app/Domain/CarPass"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213121715-a974f3"
+}

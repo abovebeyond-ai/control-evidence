@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`kubo support` handed out a sign-in link with access to all of a school's data, without a preview. An agent could only get it with `--yes`, so nobody could approve exactly that access, and nothing on the server kept a record of who got in.\n\n**On the server** (`kubo:support`, and a new `App\\Operations\\SupportAccess`):\n- `--preview` shows the access with a digest that covers this server. It gives nothing:\n  ```\n  A new KUBO Support account (system admin and admin), with a sign-in link valid 15 minutes.\n  It can see and change everything in KUBO for this school until it is removed.\n  server: rpi-kubo-albreda\n  digest: 463f\u2026\n  ```\n- `--apply --digest=\u2026` gives exactly that, with `--by` and `--approval` on a receipt (`support.access`).\n- **One yes gives one link.** The digest also covers how many times access was given before. Once a link is given, the next preview has another digest, and the same approval is refused.\n- Access given on the server itself (`php artisan kubo:support`) leaves a receipt too.\n\n**In kubo** (0.9.1):\n- `kubo support` previews, asks a person at a terminal, and for an agent stops with exit 3 and the exact `--apply <digest>` to run after a yes.\n- On a KUBO without the preview it works as before.\n- The catalog lists support as `asks: digest`.\n\n**Tests**\n- PHP: four new tests in `SupportAccessTest`:\n  - a preview gives nothing;\n  - the previewed access is given once, with a receipt, and the same digest is refused a second time;\n  - a digest from another server, or a made-up one, gives nothing;\n  - access given on the server leaves a receipt.\n\n  Full suite: 640 tests.\n- kubo end to end, against a local KUBO:\n  - an agent gets exit 3 with the preview;\n  - `next` with an approval gives the link, and the receipt carries the approval;\n  - the same command again is refused with exit 1;\n  - a person at a terminal answers `y` and gets the link;\n  - `done` removes the account.\n",
+            "branch": "workbench/support-digest",
+            "title": "kubo support: a preview and a digest, one yes for one link"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213165225-87164c"
+}

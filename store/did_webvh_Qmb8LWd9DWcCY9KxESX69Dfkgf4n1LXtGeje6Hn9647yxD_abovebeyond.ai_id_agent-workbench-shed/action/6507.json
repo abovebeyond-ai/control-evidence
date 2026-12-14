@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f1378c965b14c1b559c11570b27f9e856409af1f",
+            "branch": "workbench/deploy-digest",
+            "files_sha256": "1312443b35bb623e8e6b93d7556e264a59ed5698c61c921e84cd4ee7870b93ea",
+            "message": "kubo deploy: a digest, and exactly the previewed commit goes live\n\nkubo deploy showed the commits, then deploy.sh put origin/main live as it was\nat that moment: a merge in between went live unseen, and was only noticed by\nthe check afterwards. An agent could only deploy with --yes.\n\n- The preview names the server and gives a digest over it, the commit it is\n  on, the commit to deploy and what deploy.sh would discard.\n- --apply <digest> is refused once any of that moved, as for the other\n  commands.\n- deploy.sh takes the commit as a second argument and puts exactly that\n  live, after checking it is on the branch.\n- kubo:deployed leaves a receipt (from, to, server, digest, who, approval).\n\nEvery command that changes something now goes by a digest. kubo 0.9.2."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213174119-b039bc"
+}

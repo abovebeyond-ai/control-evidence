@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "KUBO's dashboard reads \"No backups yet\" unless a backup is in its own list (`backup_logs`). Dumps made with `kubo backup`, or by `kubo deploy` before it deploys, were never written there, so a school with fresh backups still saw the warning.\n\n- After a dump is copied off the server, kubo writes it into that list over the same ssh: method `external`, \"kubo backup, copied off the server\", size and file name. The dashboard then shows \"Backed up ... ago\".\n- A dump that fails, or a copy that fails, is written as a failure with the reason.\n- It goes through `BackupLog::recordSuccess` / `recordFailure` in tinker. Every KUBO version on the schools has these (checked on the July version The Swallow runs), so it works without a deploy first.\n- If the list cannot be written, kubo says so under the paths and the backup still counts as done.\n- kubo 0.7.2.\n\nThe network's own backup job does not report either. That is one call at the end of its script (`POST /api/backup/report` from the Pi itself, see `docs/operations.md`), outside this repo.\n\nChecked end to end with a fake ssh, scp and mysqldump against a local copy of the app: a backup shows on the dashboard as \"Backed up 1 second ago\" with its size and file name; a failed dump and a failed copy are each written as a failure with their reason; a server where the list cannot be written still finishes the backup with a note.\n",
+            "branch": "workbench/kubo-backup-log",
+            "title": "kubo 0.7.2: write kubo backup into KUBO's own backup list"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213123745-5d1449"
+}

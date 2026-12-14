@@ -1,0 +1,52 @@
+{
+    "certificate": "@[package:minimatch]{minimatch} moves from %[from]{10.2.6} to %[to]{11.0.8}, a major version; tests on main before %[testsBefore]{1}, tests on the branch after %[testsAfter]{1} in run %[ciRun]{49133983691}, ?[under: MAJOR_UNDER_TESTS]{green on both sides}.",
+    "errors": null,
+    "provenance": {
+        "package:minimatch.ciRun": "inferred",
+        "package:minimatch.from": "inferred",
+        "package:minimatch.name": "inferred",
+        "package:minimatch.testsAfter": "inferred",
+        "package:minimatch.testsBefore": "inferred",
+        "package:minimatch.to": "inferred",
+        "package:minimatch.underTests": "gateway"
+    },
+    "registry": {
+        "MAJOR_UNDER_TESTS": {
+            "field": "underTests",
+            "label": "the tests were green on main before and on the branch after the change",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "MAJOR_UNDER_TESTS"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:minimatch.ciRun": 49133983691,
+        "package:minimatch.from": "10.2.6",
+        "package:minimatch.name": "minimatch",
+        "package:minimatch.testsAfter": 1,
+        "package:minimatch.testsBefore": 1,
+        "package:minimatch.to": "11.0.8",
+        "package:minimatch.underTests": 1
+    },
+    "verified": true
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bca8f55104dccaad15cfe9c45414d3e04c195c8c",
+            "branch": "workbench/backups-up-to-date",
+            "files_sha256": "4797aa2ec9eae257a675deb632fc19fc73389d93507f254dd44667f792256816",
+            "message": "Backups: say Backups up to date when nothing is late, in KUBO's own colours\n\nWith both copies in time, the dashboard line listed each with its day ('Backed\nup on the school's server today, away from the school today'), which read\nawkwardly for an answer that is simply yes. It now says 'Backups up to date';\neach copy and its day is in the tooltip and on the Backups page. A late copy is\nstill named on the line.\n\nThe line and the Backups box used Tailwind's default amber, a yellow border\nwith brown text that is not in KUBO's palette. Both are white with grey text\nnow, and the colour is a dot in front: KUBO gold when a copy is late, KUBO\ngreen when all is well."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213154833-d6bd6d"
+}

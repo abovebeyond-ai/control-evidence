@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Printing all term cards for a class went by grade. The link carried the year, the term and the grade, and the controller took the first class of that grade. In a grade with several classes (Grade 1A to 1F, 6A and 6B), every class's \"Report cards (PDF)\" button printed the cards of the first class. Single cards were not affected.\n\n- The route takes the class: `/print/termreports/class/{offering}/{term}`. A term from another school year gives a 404.\n- The class pages (term overview, prepare reports) link to their own class.\n- The report form (Generate reports, Prepare reports) lists classes (\"Grade 1 - C\") instead of grades. Grade names repeated once per class there, all with the same value. Changing the year starts on that year's first class.\n- The PDF is named after the class, e.g. `Grade 1 - C-results.pdf`.\n- `Offering::enrolledFor`, which only served the old route, is gone.\n\nTests: `ClassTermCardsTest`, with a grade of two classes. Class B's bundle holds B's pupil and not A's. A term from another year gives a 404. The form lists both classes and prints the chosen one. The prepare page links to its own bundle. On the old code, class B's link printed class A's pupil and none of its own. Full suite on top of #62: 611 tests, 2 skipped.\n\nBuilds on #62: `ReportController.php` here already holds its `cardExtras` change, so merge #62 first; this one then shows only the class fix.\n",
+            "branch": "workbench/class-cards-by-class",
+            "title": "Print a class's term cards by class, not by grade"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213080548-5be9f8"
+}

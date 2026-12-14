@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1f4ccc3de77e9f8c15e262ab6aadcd78b526669f",
+            "branch": "workbench/ws-smoke-failed-jobs",
+            "files_sha256": "6b2941cb66468bdc1976abcbd4c4557283cc2435512adde36bfbb28579f4f678",
+            "message": "ws 8.23.2, a smoke test that judges what is used, failed jobs pruned\n\n- ws 8.21.3 to 8.23.2 under ably (GHSA-37g9-w4hg-h9qr, HIGH); npm audit ceiling 6 to 2.\n- stocklist:smoke reads remove.bg only when BACKGROUND_REMOVAL=removebg (R P3-13.11).\n- queue:prune-failed --hours=720 daily at 06:45 (R P3-14.13)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213081857-1496f6"
+}

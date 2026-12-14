@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "With a security key (`ed25519-sk`), `kubo deploy` and every other command seemed to hang after the passphrase. The connection check (`reach`) captured ssh's stderr to read the errors. ssh only shows \"Confirm user presence for key ...\" when stderr is a terminal, so it waited for the touch without a word.\n\n- ssh writes its errors to a temporary file (`-E`), and `reach` reads them there as before: name not resolved, login refused, no answer and retries.\n- Its stderr stays the terminal, so the passphrase, the touch request and \"User presence confirmed\" show, in the menu and outside it.\n- kubo 0.7.1.\n\nChecked with real ssh on Linux: an unresolvable name, a refused login and a host that does not answer give the same messages as before, and the temporary file is removed. In the menu (tmux, 30 rows), with a fake ssh that shows the touch request only when stderr is a terminal (as ssh does), 0.7.0 shows nothing while it waits and 0.7.1 shows the request.\n",
+            "branch": "workbench/kubo-touch",
+            "title": "kubo 0.7.1: show a security key's touch request while connecting"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213113859-f1c5dd"
+}

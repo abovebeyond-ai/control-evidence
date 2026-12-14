@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Astro 6.3.1 carried a critical advisory, [GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2): remote code execution through AVIF image optimisation, fixed in 7.2.8. It also carried ten other advisories (XSS, SSRF and an authorization bypass) fixed along the 7.x line. Elixir's fixer left astro alone, because only a major version fixes it.\n\n## What changes\n\n- `astro` 6.3.1 to 7.5.1, `@astrojs/react` to 7.1.10, `@astrojs/sitemap` to 3.7.8, `@sanity/astro` to 4.1.2.\n- Astro 7 builds on vite 8:\n  - The `vite: ^7` override goes.\n  - `vite ^8.4.2` becomes a direct dependency, so `@tailwindcss/vite` (now 4.3.5, which accepts vite 8) builds on the same vite as Astro.\n  - The vite 7 advisory leaves the site's build.\n  - The fixer's other 17 overrides stay as they are.\n- `src/pages/404.astro`: one explicit space. Astro 7 trims the whitespace around text inside an element, and a link followed by text on the next line lost its space (\"homepaginaof kijk\").\n\n## Checked\n\n- `npx vitest run`: 19 of 19 pass. `npm run build` builds the 6 pages.\n- Every page built by main and by this branch, without Sanity content, compared:\n  - With whitespace removed, the only difference is the inline scripts. Vite 8's minifier writes them differently, with the same logic.\n  - The one place where the trimming changed what a reader sees is fixed. No other template has an inline element next to text across a line break.\n- `npm audit --omit=dev`: astro and vite are gone from critical and high, 26 left (was 30).\n- Still open: the other critical, `tar` (below 8), comes in through `@sanity/cli` and needs Sanity 7, a larger step for the Studio. That will be its own pull request.\n",
+            "branch": "workbench/majors",
+            "title": "Astro 7: close the critical image-optimisation advisory"
+        },
+        "resource": "ShaneDeconinck/cafe-t-hoekske"
+    },
+    "run": "workbench-20261213160753-bc756e"
+}

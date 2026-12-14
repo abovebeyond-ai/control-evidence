@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Backups page showed everyone the list of recent backups under the two copies: method, copy, a destination such as `/var/backups/kubo on the Pi`, status and size. That's for whoever looks after the server, not for a headmaster.\n\n- **The headmaster** (and admins) see the two copies, each with its sentence, whom to call when one is late, and the field for that contact.\n- **Whoever manages backups** (the school's system admin, the KUBO Support account, or a headmaster standing in when there is none) sees the page as before: the list, Download and the IT notes.\n- The list is not loaded at all for those who don't see it.\n- kubo 0.8.3: after a backup, the size on a Mac read \"( 24K)\", because macOS's `du` pads small sizes. The space is gone.\n\nTests: `BackupStatusTest` checks that the headmaster sees neither the list, a destination path, Download nor the IT notes, and that the system admin sees all four. Full suite: 632 tests, 2 skipped. The headmaster's page was rendered locally.\n",
+            "branch": "workbench/backups-for-headmaster",
+            "title": "Backups page: the headmaster sees the two copies, not the technical list"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213161434-452e9d"
+}

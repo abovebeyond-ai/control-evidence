@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1f4ccc3de77e9f8c15e262ab6aadcd78b526669f",
+            "branch": "workbench/composer-advisories",
+            "files_sha256": "189f7bf12cdd9e3e47461f869be2f4bbdd229958e9ce0c288529e3173d7506e8",
+            "message": "Clear the composer advisories; a PDF prints no stored text as HTML\n\n- json5 3.1.1, pint 1.32.3, lcobucci/jwt 5.7.0, commonmark 2.10.12 (inside their constraints).\n- openai-php/client and tecnickcom/tcpdf ignored in composer.json, each with its reason.\n- The order and export agreement PDFs escape the three fields a garage types that reached\n  TCPDF's HTML unescaped; APdfPrintsNoStoredTextAsHtmlTest holds every PDF template to that."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213083914-5b9a52"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1c7543ef08d5b5035e1751da31368464d7a9fdee",
+            "branch": "workbench/support-digest",
+            "files_sha256": "f9dfff182ac73fb08e65a77d0f49ecb764ac09a101766b2fa1526fae4bfb354e",
+            "message": "kubo support: a preview and a digest, one yes for one link\n\nkubo support handed out a sign-in link with access to all of a school's data\nwithout a preview, so an agent could only get it on --yes, and nothing kept\na record of it. kubo:support now has --preview (the access, this server, and\na digest) and --apply --digest, with --by and --approval on a receipt. The\ndigest covers how many times access was given before, so a yes gives one\nlink: once used, the next preview has another digest. Access given on the\nserver itself leaves a receipt too.\n\nkubo support previews, asks a person at a terminal, and goes by the digest for\nan agent; on a KUBO without the preview it works as before. kubo 0.9.1."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213165225-87164c"
+}

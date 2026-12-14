@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Round 3 of `bin/apify-trial.mjs` adds nine actors. Each run has its own ceiling, and together they cost at most $1.50. Each one is a trial run: nothing is written to the store, and an adapter is built only on what a trial returns.\n\nChina: china-hotrank reads six lists, but not Weibo, Xiaohongshu or Kuaishou.\n\n| name | actor | what | ceiling |\n|---|---|---|---|\n| weibo-hot | socialdatax~socialdatax-weibo-data-api | Weibo hot search list | $0.25 |\n| xhs-hot | socialdatax~socialdatax-xhs-data-api | Xiaohongshu hot search list | $0.20 |\n| xhs-search | zen-studio~rednote-search-scraper | the week's most liked notes for 00\u540e and \u5927\u5b66\u751f, set beside the hot list | $0.20 |\n| kuaishou-hot | socialdatax~socialdatax-kuaishou-data-api | Kuaishou hot list | $0.10 |\n\nWest, in the core countries where the actor offers them:\n\n| name | actor | what | ceiling |\n|---|---|---|---|\n| instagram-audio | s_actors~instagram-trending-audio | Reels sounds marked trending in BE and NL, read from a local IP | $0.25 |\n| tiktok-music | memo23~tiktok-music-scraper | TikTok Top 50 and Viral 50 charts for BE | $0.15 |\n| pinterest-free | yumitori~pinterest-trends-scraper | Pinterest trending searches for DE (the actor has no BE or NL); free, and the one the registry names for pinterest-trends | $0.05 |\n| roblox-charts | s_actors~roblox-game-stats-tracker | trending and up-and-coming Roblox games, NL | $0.10 |\n| amazon-movers | santamaria-automations~amazon-bestsellers-scraper | movers and shakers in beauty and toys, amazon.de and amazon.nl | $0.20 |\n\nIn the test, the rule that two actors of one platform are asked the same country is now checked per round. Without that, the third Pinterest actor, which is in another round, would break the existing pair.\n\nChecks: the full suite passes (exit 0), and the typecheck passes in strict mode.\n\nAfter the merge, on the box: `node --env-file=.env bin/apify-trial.mjs --run`\n",
+            "branch": "workbench/apify-round3",
+            "title": "Apify trial round 3: Weibo, Xiaohongshu, Kuaishou, Instagram sounds, TikTok charts, Pinterest, Roblox, Amazon"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213173326-b8e353"
+}

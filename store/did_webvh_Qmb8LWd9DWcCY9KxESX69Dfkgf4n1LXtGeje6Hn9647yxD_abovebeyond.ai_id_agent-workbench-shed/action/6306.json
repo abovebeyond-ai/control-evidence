@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Since 4 December the `rss` adapter has been overdue on every run with \"rss cut off after 150s\", so RSS delivered nothing for nine days while the feeds themselves were fine.\n\nThe adapter read every active feed one after another, each up to its 10 s timeout. Collect gives one adapter 150 s (`COLLECT_ADAPTER_CAP_MS`), and `underCap` drops everything an adapter gathered when it cuts it off. Once the list took longer than 150 s, each run lost its whole harvest.\n\n## What changes\n\n- Feeds are read eight at a time (`RSS_CONCURRENCY`).\n- The feeds that waited longest are read first (`longestWaiting`, the same ordering web-browse uses). A run that stops early leaves out the feeds read most recently, never the same tail every time.\n- No feed is started within 15 s of the cut-off that collect already announces (`ctx.cutOffAt`). The adapter returns what it read, and the feeds it did not reach come first next run. The log says how many it read and how many it left.\n- An article that two feeds carry in the same run is kept once.\n\n## Checked\n\n- Three new tests in `test/adapters.test.mjs`:\n  - Feeds are read concurrently, and a shared article is kept once.\n  - Near the cut-off it stops starting feeds and keeps what it read.\n  - The longest-waiting feeds come first.\n- `npm test`: 2183 of 2183 pass. `npm run typecheck` is clean.\n- The proof is on the box: after the deploy, the next collect rounds should show `rss` delivering again instead of being cut off at 150 s.\n",
+            "branch": "workbench/rss-concurrent",
+            "title": "RSS: read feeds side by side and stop before the cut-off, keeping the harvest"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261213150659-347c33"
+}

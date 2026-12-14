@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b61353fecedc8394f506db5df0fe26c3478401f0",
+            "branch": "workbench/carpass-actions",
+            "files_sha256": "9dcc832543082aa6e0053aa329e5ccb8c247c794d357d87368451df1d4eb7290",
+            "message": "Move the Car-Pass request flow out of the controller into actions\n\nCarpassController was the Car-Pass service: the daily renewal, forceUpdateCarpass,\nthe resume task, the partner API and the Livewire list all called its\ncarpassRequest() or resumeObservation() with a $by_cron flag, and it held the HTTP\ncalls, the polling, the storing of every step and the report handling.\n\n- App\\Domain\\CarPass\\ObservationFlow holds that flow, moved with the method names\n  the rules refer to. Who registers is an Actions\\Actor (a person, or the clock in\n  the car's garage's name as user 1) instead of $by_cron.\n- Actions: RequestCarPass (register, correct, confirm), ResumeObservation,\n  MarkMileageChecked, RenewExpiredCarPasses (the daily renewal). Every caller uses\n  them; the controller keeps its three routes, reads the request and asks the policy.\n- Policies\\CarPassPolicy: the own-garage check the controller and the list each had.\n- Events\\ReportArrived with the listener RingTheBellOnTheFirstReport: the bell rings\n  on the first report only, as before.\n- A second PHPat rule (CarPassModuleBoundaryTest): App\\Http, App\\Livewire and\n  App\\Console reach the module only through Actions, Enums, Events, Policies and\n  ReadModels; the smoke, the Koppelingen screen and forceUpdateCarpass are named\n  exceptions because they read the connection itself.\n\nNo behaviour change. Tests that stubbed or reflected into the controller now do so\non RequestCarPass or ObservationFlow; rule references follow the moved methods."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261213160553-8a8fae"
+}

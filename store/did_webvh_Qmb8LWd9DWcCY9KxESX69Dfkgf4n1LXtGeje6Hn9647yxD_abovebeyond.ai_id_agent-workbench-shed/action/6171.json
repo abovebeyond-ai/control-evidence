@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "980f66bebe61ad28451a1ac123038959e23d2adc",
+            "branch": "workbench/kubo-support-https",
+            "files_sha256": "ef06e50df8418646ae668796c03cb96f4f867e35d28e4711ac7d3a50e71fc650",
+            "message": "kubo support: a sign-in link with the school's own web address, and done to remove it\n\nThe KUBO Support link was signed with the server's APP_URL in it, so a link\nprinted on a school's machine only worked under that address. Opened over\nZiti under the school's web address, it gives an invalid signature. The route\nnow checks a relative signature (path, expiry and user, not the host), and\nkubo:support --path prints only that part.\n\nkubo support <school> runs it over ssh and puts the school's web address in\nfront: a fourth column in the school list, or https://<school>... derived from\nan rpi.<school>... ssh host. kubo support <school> done runs the new\nkubo:support --remove, which deletes the account, or closes it (archived, no\nroles, new random password) when records still point to it. Both are in the\nmenu. The help text now also lists kubo ssh, which the old line range cut off.\n\nkubo 0.7.0."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213112924-afdb5b"
+}

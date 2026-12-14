@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c13c225f497ad0e87c95f5a4666943d0eb716fd3",
+            "branch": "workbench/digest-per-school",
+            "files_sha256": "96945fbdbf11beea6027febcc9e938469697fab480e86014cf09f6c6513296e8",
+            "message": "Previews: a digest holds on its own school's server only\n\nThe same setting change gave the same digest on every school: the digest\ncovered the change and the school's id, and every school is its own install\nwhose ids start at 1. A digest approved for one school would have been\naccepted on another. Every preview (settings, install, import, class\nteachers) now names the server it runs on, by hostname, and its digest\ncovers it, so another school's server refuses it."
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213164439-336621"
+}

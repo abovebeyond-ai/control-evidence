@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Whom the school calls when a backup is late could only be set on the Backups page. Every other school setting can also be set with `kubo set`: a preview with a digest, an apply of exactly that digest, and a receipt. That lets a person or an agent do it without the browser, and lets an approver say yes to exactly what will change.\n\n- `kubo:setting` now takes **text settings** next to choices. A text is trimmed and holds up to its length; `none` removes it.\n- `backup_contact` is the first text setting:\n  ```\n  kubo set albreda backup_contact \"Alpha, +220 ...\"\n  kubo set albreda backup_contact none\n  ```\n- `kubo settings` lists it, with \"any text up to 200 characters, or none\".\n- **The Backups page** saves the contact through the same operation, so a change made there leaves a receipt too, with the user who made it.\n- A school file for `kubo setup` can carry `backup_contact` like any other setting.\n\nTests: two more in `SchoolSettingCommandTest` (set, list, remove, and refusing an empty or too long text). Full suite: 634 tests, 2 skipped.\n",
+            "branch": "workbench/setting-backup-contact",
+            "title": "kubo set: the backup contact, and text settings in general"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213162520-83e7c0"
+}

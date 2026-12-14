@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Since Standard 0.22.0 the pipeline admits sources itself once it has earned that (gentells-pipeline#593). Until now the Sources page did not show who admitted a source, so an admission by the Observatory looked like any other.\n\n- **The tile** of a source the Observatory admitted reads \"admitted by the Observatory\". The pipeline sends `admittedBy: 'engine'` for these.\n- **The panel** of an admitted source says who admitted it and when:\n  - for a person: \"Admitted by Maarten on 8 Dec, 10:39.\"\n  - for the Observatory: \"Admitted by the Observatory on 14 Dec, 05:10, after its last recommendations held up (claim 42). Muting it undoes that and counts against the Observatory.\" The claim number comes from the note the pipeline writes.\n\n`admittedByEngine` and `admittedLine` are in `src/sources.js`.\n\nChecks:\n- `e2e/admitted-by.spec.js` is new.\n- The full Playwright suite passes: 120 tests.\n- `vite build` passes.\n- eslint is clean on the changed files. The 42 problems eslint reports are already on main.\n",
+            "branch": "workbench/admitted-by",
+            "title": "Sources page says who admitted a source, and when the Observatory did"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261213165052-a78312"
+}

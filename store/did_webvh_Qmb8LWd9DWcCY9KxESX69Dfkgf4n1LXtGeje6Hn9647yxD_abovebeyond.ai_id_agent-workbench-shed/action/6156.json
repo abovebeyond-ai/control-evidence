@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A wrong password on the sign-in screen showed up twice. The page frame put a light \"Error\" banner across the top of the dark page, and the screen's own box above the form said \"These credentials do not match our records.\" The name also had to be found again for the next try.\n\n- `x-page` gets a `flash` prop (default on). The sign-in screen turns it off and shows its own message.\n- The message sits under the password field, in the gold this screen already uses, and the field is marked invalid for screen readers.\n- Plain words: \"That password is not right. Try again.\" or \"That PIN is not right.\" for staff on a PIN. In the last three tries before the lock (ten wrong tries) it counts down: \"After 3 more wrong tries the account locks.\"\n- A try without a name chosen asks \"Type your name and choose it from the list.\" instead of \"The id field is required.\"\n- After a wrong try the chosen name stays filled in and the cursor is in the password field.\n- The locked and not-set-up messages are unchanged.\n\nTests: `LoginMessagesTest` (5). Full suite: 616 tests, 2 skipped. Rendered locally in Chromium: one gold line under the field, no banner, name kept, cursor in the password field.\n",
+            "branch": "workbench/login-error",
+            "title": "Sign-in: say what went wrong under the password, in plain words"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261213111600-63455f"
+}
