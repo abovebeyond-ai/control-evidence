@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The frame's \"Omschrijving\" field had no help text. The site never showed it, so nobody could tell what it was for. With the companion change in hoet-eyewear, the frame page shows it under the name, in each language separately.\n\nThe help text says where the field appears and that each language stands on its own (no Dutch text on the English page). It asks for two to four sentences about this model. It also says why the field matters: without text of its own, frames look alike to Google and only one of them gets shown.\n\nOnly a description string changes, no schema or data. After the merge, run `npm run deploy` to put it in the hosted Studio.\n",
+            "branch": "workbench/frame-description",
+            "title": "Explain the frame description field"
+        },
+        "resource": "Hoet-design/hoet-sanity"
+    },
+    "run": "workbench-20261214083218-f5af7a"
+}

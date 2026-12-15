@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "crm, mail and accounts move from the wrapper contract to the Bextrust Action Protocol (`bextrust/0`).\n\n## What changes\n\n- **Effects**\n  - carry `protocol`, `kind` and `says`, one sentence a person reads before saying yes;\n  - each change names `what` it changes;\n  - the digest is the protocol's; a test compares it with `protocol.Digest` from the bextrust repo.\n- **Describe** gives:\n  - the protocol and the state call;\n  - for each kind, its class (`read`, `internal`, `outward` for sending mail, `commitment` for opening and deciding accounts, `rights` for keeping a rules version), what a yes binds (`effect`) and an example input.\n- **Apply**\n  - takes `{effect, approval, agent}`;\n  - keeps the approval id in `core_log` (migration `00005_approval`, the same in each system);\n  - an effect with members the system did not send is refused as tampered.\n- **`GET /state`** returns a fingerprint of the records.\n- **Problems** are named `refused`, `tampered`, `changed`, `invalid-input` and `unknown-kind`, with the rule.\n- **`ExampleRecords`** (crm, accounts) gives a test instance the records the examples name, so every example previews.\n- **Sentences** name only what the call itself carries. A rename of an organisation between preview and apply must not refuse a note about it (E1), so a note's sentence does not look the name up.\n- `accounts.keep-version` keeps its name: the log replays operations by name. The protocol change that allows dashes in operation names is in a separate pull request in the bextrust repo.\n\n## Checks\n\n- `go test ./...` passes, except `TestAVersionNeedsTwoFoundersWithTheirSecurityKeys`. That test already fails on master: it expects the old \"council\" wording.\n- Bextrust's verifier passes crm, mail and accounts, applies included (`TestTheProtocolVerifierPasses*`).\n- `TestTheGateAppliesExactlyWhatItShowed` runs the gate's own adapter against this CRM. It previews, displays the sentence and class, applies with the approval, and checks the approval in `core_log`. A second apply writes nothing, and an effect whose sentence was changed is refused.\n\nThe tests build against `../control` and `../bextrust`. Merge after the gate's `bextrust/0` change in control, and after or with the dashes change in bextrust; until then `accounts` fails the verifier on its kind name.\n",
+            "branch": "workbench/bextrust-0",
+            "title": "Speak the Bextrust Action Protocol (bextrust/0)"
+        },
+        "resource": "bextrust/crm"
+    },
+    "run": "workbench-20261214202552-692879"
+}

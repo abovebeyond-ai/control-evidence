@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An effect travels to the gate, to the phone and into the gate's sealed records, which are kept a long time. This lets a system keep personal data out of it (names, e-mail addresses, dates of birth) when the person asked does not need them to judge the act, and do so in the open.\n\n## The protocol\n\nA new section, \"Holding personal data back\":\n\n- **Declared in advance.** A kind lists the fields its effects may hold back in `withholds` (optional in `describe`).\n- **Shown as held back.** An effect that holds fields back says so in a new optional member, `withheld`: `{\"fields\": [...], \"source\": \"sha-256:...\", \"where\": \"...\"}`. No change shows those fields. The phone says they are held back and where they stay.\n- **Still bound.** `source` is the digest of the data held back, so a yes binds it: different data gives a different effect, and apply refuses with `changed`. A digest per value is ruled out, because a name is easy to guess and so is its digest.\n- **Never the consequence.** `says` and the measures are never held back.\n\n`withheld` is part of the effect and of its digest. `ADAPTING.md` points coding agents at it, and \"Not yet\" notes that the phone shows `withheld` once the gate speaks `bextrust/0`.\n\n## The verifier\n\n- **D5:** `withholds` names each field once, and no measure (records, counterparty, recipients, amount_*).\n- **P7:** an effect holds back only declared fields, says so with a `source` digest and a `where`, and no change shows them.\n- **P1** now allows the optional `withheld` member.\n- A system that holds nothing back gets D5 and P7 as skipped.\n\n## Checks\n\n- The reference system in the tests has a holding-back mode that passes every rule, D5 and P7 included.\n- Three new faults are each caught by their rule: undeclared fields (P7), a held-back field still shown in a change (P7), and a measure declared as held back (D5).\n- The Node example still passes `verify --writes` (21 passed, D5 and P7 skipped).\n- `go vet ./...` and `go test ./...` pass.\n",
+            "branch": "workbench/withholds",
+            "title": "Hold personal data back in the open: withholds, withheld, rules D5 and P7"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261214194304-4cd4a8"
+}

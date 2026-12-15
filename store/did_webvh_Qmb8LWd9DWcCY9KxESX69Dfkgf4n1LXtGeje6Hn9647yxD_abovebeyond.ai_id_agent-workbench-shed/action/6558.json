@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Reverts #101. The frame page no longer shows the Studio's \"Omschrijving\" field.\n\nShowing that text changes what visitors see on Hoet's frame pages. That is a content decision for Hoet, and it should be taken with them before anything changes on the site. #101 went live with the description it found, so the O1 page now shows the Dutch keyword chain \"Hoet Couture - Rond model - 3D-geprint in titanium - honingraatstructuur\".\n\nThe Search Console report behind #101 (\"Duplicate, Google chose different canonical than user\" on frame pages) probably costs little traffic. Opticians order behind the dealer login, and consumers search on the brand and collections, whose pages are indexed. Before any text is added, the search figures for the frame pages will show whether it matters.\n\nThe files are identical to main before #101 (8c4b344).\n",
+            "branch": "workbench/revert-frame-description",
+            "title": "Revert #101: frame description on the frame page"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261214084601-2a575a"
+}

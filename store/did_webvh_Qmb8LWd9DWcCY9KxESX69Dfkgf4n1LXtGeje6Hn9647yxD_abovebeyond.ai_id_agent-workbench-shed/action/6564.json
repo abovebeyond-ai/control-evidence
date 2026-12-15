@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Reverts #23. Its help text says the frame description is shown on the frame page. That stops being true with the site revert of hoet-eyewear #101, so the text goes back as well.\n\nThe file is identical to main before #23 (cdf84de). If the Studio was deployed after #23, run `npm run deploy` again after this merge.\n",
+            "branch": "workbench/revert-frame-description",
+            "title": "Revert #23: frame description help text"
+        },
+        "resource": "Hoet-design/hoet-sanity"
+    },
+    "run": "workbench-20261214084619-31d4bb"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Elixir's security fix no longer works on Elixir's own machine (abovebeyond-ai/elixir#264): it hands the work to a runner in the project's CI, and without `elixir-fix.yml` it proposes nothing. This repo had no runner, while the latest scan lists two high-severity vulnerabilities in packages the site runs.\n\n`.github/workflows/elixir-fix.yml` calls the shared runner (`abovebeyond-ai/elixir-fix`, `@v1`) with this repo's own setup, taken from `test.yml`:\n\n- PHP 8.5, Node 22;\n- install: `composer install` and `npm ci || npm install` (the lock may lack Tailwind's Linux binaries, as test.yml notes);\n- prepare: `.env` from the example, an app key, Passport keys, and `npm run build` (the tests render views that need the Vite manifest);\n- test: `php artisan test`; no separate build.\n\nThe runner only runs when Elixir dispatches it through the control gateway with a signed plan; it checks that evidence before any work and pushes a branch, never main. `permissions: contents: write` is needed for that push.\n\nNot run here: the workflow only runs on a dispatch. The first security-fix request after merge is its test.\n",
+            "branch": "workbench/elixir-fix-runner",
+            "title": "Add the Elixir fix runner"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261214200143-1878e9"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nA visitor who clicked \"Choose Decode\" on /pricing or /services landed on a sign-up form that showed the four plan blocks again, as if the choice had not arrived.\n\n- **A chosen paid plan is confirmed, not asked again.** The form shows one line, for example \"Decode, EUR 299 per month, 12 months, billed monthly\", with a Change link to /pricing, and says what follows: billing details, then payment. The plan travels as a hidden field. The button reads \"Create account and continue to payment\".\n- **Without a plan, the form makes a free Explore account.** There are no blocks, and one line links to the plans. An unknown or unlisted plan in the address is treated as Explore.\n- **Google and the other providers keep the plan.** Before, they always made an Explore account and landed on the home page. With a paid plan chosen, the provider buttons now carry the plan's checkout as `next`, so the new account goes on to payment. \"Sign in\" for someone who already has an account carries it too. The plan itself is still granted only by billing.\n\n`partials/social-sign-in` takes an optional `$next` and falls back to `request('next')` as before, so /login is unchanged.\n\n## Tests\n\n- `RegisterInterestsTest`: a chosen plan is confirmed (hidden field, Change, no radio blocks, the sign-in link carries the checkout); no plan gives a free account; an unknown plan falls back to Explore; posting a paid plan redirects to its checkout and grants nothing.\n- `SocialLoginTest`: the Google button on `/register?plan=decode` carries `next=/billing/checkout/decode`, and the callback for a new account redirects there with the plan still `free`.\n- The full suite passes: 854 of 855. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n- Checked by eye at 1280 and 390 px, with and without a plan.\n",
+            "branch": "workbench/register-plan",
+            "title": "Sign-up: confirm the chosen plan, and keep it through Google"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261214185715-27028d"
+}

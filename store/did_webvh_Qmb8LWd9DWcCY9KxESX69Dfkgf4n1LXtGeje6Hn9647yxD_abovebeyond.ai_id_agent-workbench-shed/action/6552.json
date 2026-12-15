@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`kubo ping` asks every school's server at once whether it answers, and nothing more. Until now that took one `kubo status` per school, and each status does much more than that: it fetches from GitHub, runs tinker and counts pupils.\n\n## What it does\n\n- Every school in the list is asked in parallel, at most 16 at a time.\n- ssh runs with `PreferredAuthentications=none` and `BatchMode=yes`, so no key is offered and no password is asked. Nothing waits for a passphrase or a security key touch, and an agent can run it too. A server that answers \"Permission denied\" has answered.\n- It uses its own connection (`ControlPath=none`), never the shared login, so an old login cannot make an offline server look up.\n- Each school gets a second try after 3 seconds, because a fresh Ziti circuit often refuses the first connection.\n- It names the schools that need a hand with a \u2715, then \"N of M up.\", or just \"All N up.\" `kubo ping --all` names every school, with \u25cf for the ones that answer. The marks are coloured in a terminal and plain when piped.\n- The states are `up`, `down`, `noname` (Ziti does not find it), `newkey` (this computer does not know its host key yet; it answered, so it counts as up) and `changed` (another host key than the one known here; it does not count as up).\n- It exits 0 when every school answers and 4 when one does not. `--json` gives each school's state and a sentence for it.\n- In the menu it is the last choice under \"Which school?\".\n\n## Checked\n\n- A fake ssh gave four schools, one in each state. The text output, `--all`, `--json`, the exit codes 0, 2 and 4, and the output without colour when piped all came out as expected.\n- With fifty pretend schools, the four that do not answer are named and the count reads \"46 of 50 up.\".\n- The menu was driven in tmux to \"every school: up or not\": the answer shows under the title, and the menu comes back afterwards.\n- Only `tools/kubo` changed, so the PHP suite was not run.\n",
+            "branch": "workbench/kubo-ping",
+            "title": "kubo ping: is every school up, in one view"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261214084246-a975f4"
+}

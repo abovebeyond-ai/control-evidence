@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When every school answered, `kubo ping` said only \"All 3 up.\" and named none, so the answer did not show which schools it had asked. It now always lists every school, \u25cf when it answers and \u2715 when it does not, then the count:\n\n```\n  \u25cf albreda      up\n  \u25cf theswallow   up\n  \u2715 bakoteh      does not answer\n\n2 of 3 up.\n```\n\n`--all` goes, as it is now what ping does. `kubo ping --all` is a usage error (exit 2). `--json` was already complete and has not changed. kubo 0.9.4.\n\nChecked with a fake ssh. With one school that answers, ping lists it and exits 0. With four schools in four states, it lists all four and exits 4. `--all` exits 2. The menu's \"every school: up or not\" lists every school too.\n",
+            "branch": "workbench/kubo-ping-list",
+            "title": "kubo ping: list every school"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261214090909-9c4cc4"
+}

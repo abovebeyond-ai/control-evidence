@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was too busy\n\nThe Car-Pass window for the buyer (order list, \"Car-Pass voor de koper\") was tried against Car-Pass beta on the preview, with a request that got the no-balance answer. Under that answer, the window also showed the whole form for a new paid request:\n- the introduction;\n- a grey price box;\n- two fields;\n- a second primary button.\n\nAll of that was longer than the answer it belonged to. Car-Pass's no-balance reason sat in a red error box, although nothing on the platform had gone wrong.\n\n## The change\n\n- **Context first.** \"Requested on ... with ... km\" sits under the car, as context, instead of between the answer and the form.\n- **No balance is amber.** Car-Pass's reason uses the default amber callout, the one that asks to look. Red stays for an issue that has to be answered today.\n- **One primary button.** \"Fetch the Car-Pass\" is the primary button in the no-balance state.\n- **A new request is folded.** With a request on screen, the new request folds behind one line (`<details class=\"ui-fold\">`). Without a request, the window is unchanged: introduction, fields, button.\n- **The price is a sentence.** It is a plain sentence under the request button, not a callout. The confirmation question before every request still names it.\n- **A new `.ui-fold` rule in `resources/css/ui.css`.** It gives the summary a 44 px target in the link colour.\n\n## Checks\n\n- Car-Pass, quality ratchet and rules tests: 247 passed. No new `@php` and no new `base64_decode`.\n- The texts the window tests look for are all still in the page; the folded form is still in the HTML.\n",
+            "branch": "workbench/carpass-document-calmer",
+            "title": "The Car-Pass window shows one next step, not two"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214085611-da731c"
+}

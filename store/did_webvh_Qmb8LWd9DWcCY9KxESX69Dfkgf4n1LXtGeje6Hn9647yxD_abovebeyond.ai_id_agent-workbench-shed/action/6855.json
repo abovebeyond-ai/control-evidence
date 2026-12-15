@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nBeside the checkout form, the order summary held only a price, in a column that was mostly empty. Checkouts usually use that column to show what you buy and how the payment is handled.\n\n- `x-order-summary` now shows:\n  - a strip of the home page's collage (`img/hero-band`, lazy, decorative);\n  - the plan's blurb from the offer;\n  - what the plan opens, with checks.\n\n  Below the box, one quiet line says the payment runs through Mollie and Trendwolves NV invoices every payment. Both are true today.\n- The list is the pricing table's \"On the site\" rows, moved verbatim from `pages/pricing` to `App\\Plans\\Features::onTheSite()`. `Features::of($plan)` turns them into lines for one plan, and a figure goes into its label (\"Ask Gen, 20 questions a day\"). The table and the checkout read one source, so the checkout cannot promise what the table does not show.\n- On a phone the strip is hidden and the list folds behind \"What you get\", so the form is not pushed down.\n\n## Checks\n\n- New test in `CheckoutStepsTest`:\n  - `Features::of` for Decode, Intelligence and Explore;\n  - the summary on `/register?plan=decode` shows the blurb, the list and the Mollie line;\n  - `/pricing` still shows the rows.\n- Pint passes. The full suite passes: 864 of 865. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n- Checked in a browser at 1470 and 390 px, on sign-up and on the billing details with Belgium chosen (total EUR 361.79). `scrollWidth` is 390 on the phone.\n",
+            "branch": "workbench/checkout-aside",
+            "title": "Checkout: the order summary says what the plan opens"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261214200350-97bd0a"
+}

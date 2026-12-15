@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Bextrust Action Protocol now lets a system hold personal data back in the open: a kind declares the fields in `withholds`, and each effect says what it holds back in `withheld`, with a digest of the data and where it stays. KUBO's class import already kept names out of its effects; this makes that explicit.\n\n- `kubo.class_import` declares `withholds: [\"first_name\", \"last_name\", \"birth_date\"]`.\n- Each preview carries `withheld`: those three fields, `source` (the SHA-256 of the class list) and `where` (\"the class list <file> on <server>\"). The list's digest moves from `result.list` to `withheld.source`. A changed list still gives a different effect, so it is refused at apply.\n- `App\\Bextrust\\Protocol::EFFECT_MEMBERS` includes `withheld`. The test and `docs/operations.md` follow.\n\n## Checks\n\n- `BextrustProtocolTest`: 9 tests OK. Full suite: 676 tests OK.\n- The served `bextrust protocol verify --writes -- php artisan bextrust` on a test instance gives 23 passed, 0 failed, 1 skipped (A4). D5 and P7, the new rules for holding back, pass.\n\nNothing to migrate.\n",
+            "branch": "workbench/bextrust-withholds",
+            "title": "Bextrust: declare the pupil fields the class import holds back"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261214195239-59260d"
+}

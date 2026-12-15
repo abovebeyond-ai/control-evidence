@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0fcf184ef4bdf8451bd59955d0d359d75b5bec82",
+            "branch": "workbench/carpass-document-fold",
+            "files_sha256": "2ce8e4de37b7681a6b6cc55fc95494f66a242369c6c66e25cd7c353a06141bf2",
+            "message": "Without Car-Pass balance, ask whether the request was paid before a new one\n\nThe no-balance window put \"Car-Pass ophalen\" first, so a garage just told\nit has no balance was pushed to fetch the same refused request again.\nTopping up does not pay that request; only paying it on its own on the\nCar-Pass site does. And a garage that did pay it there and then requested\nagain would pay twice.\n\nThe window now asks first: \"Heb je deze aanvraag intussen apart betaald\nop de site van Car-Pass?\" Yes fetches it without a new registration. No\nopens the request form, with the line to top up the balance first.\n\nThe flow guards the same: a new request after no balance first looks at\nthe refused one (a free status call) and hands over its document if it\nwas paid meanwhile, instead of registering a second one.\n\nWith a request on screen the new request was also folded in every other\nstate, so an expired Car-Pass, an error or a remark whose day passed said\n\"start a new request\" and hid the form. The fold is gone: wherever a new\nrequest is possible the form stands open, without the general intro the\ncar's own state already replaces."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214172903-37dcc3"
+}

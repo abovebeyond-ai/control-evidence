@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The gate now speaks the Bextrust Action Protocol (`bextrust/0`) as well as the wrapper contract. It reads both while systems move one at a time.\n\n## What changes\n\n- `effects.WrapperEffect` holds both shapes. An effect names either `command` (old) or `protocol`, `kind` and `says`, plus `withheld` where the kind declares it (new). Empty members are left out, so effects in the old shape keep their digests.\n- A system whose describe names `\"protocol\": \"bextrust/0\"` gets the apply body `{effect, approval, agent}`. The approval id is `wa1:` plus the first 16 hex digits of the SHA-256 of the capability. The system can keep which word it carried out without holding the word itself.\n- Problems in the new shape (`problem`, `rule`, `detail`) are read next to the old RFC 9457 `errors[].location`.\n- `policy.WrapperKind` carries `class`, `binds` and `withholds` from describe.\n- The phone's view (`wrapperView`):\n  - opens with the system's own sentence (`says`) as its title;\n  - then shows the kind of act, what the effect holds back and where those fields stay, and what a yes binds;\n  - shows the digest and measures after those. A compact card shows only the first three fields.\n  - Changes name their record by `what` (new) or `table` (old).\n- `docs/wrapper-contract.md` points to `bextrust/0` as the contract that supersedes it.\n\n## Checks\n\n- `go vet` and `go test ./...` pass.\n- New tests:\n  - `TestTheAdapterSpeaksTheActionProtocol` runs a fake `bextrust/0` system through preview, display, apply with the approval, and a second apply that gets `already`.\n  - `TestTheViewOfAnActionProtocolEffect` checks the view.\n- The CRM's own pull request runs this adapter against the real CRM end to end.\n\nMerge this before the CRM's move to `bextrust/0`, which builds against it.\n",
+            "branch": "workbench/bextrust-0",
+            "title": "Speak the Bextrust Action Protocol (bextrust/0) at the gate"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261214202524-f87929"
+}

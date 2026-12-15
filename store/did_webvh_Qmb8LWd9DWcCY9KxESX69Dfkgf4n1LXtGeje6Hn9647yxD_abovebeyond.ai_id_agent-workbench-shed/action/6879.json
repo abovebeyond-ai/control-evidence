@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Operation names may now hold dashes. A kind is still `<system>.<operation>`, lower case, and the operation part may now also contain `-`.\n\nA system that replays its log by operation name cannot rename an operation without breaking the replay of what it already recorded. Allowing a dash lets such a system speak the protocol with the names it has.\n\n## What changes\n\n- `protocol/PROTOCOL.md`: the kind rule says digits, underscores and dashes.\n- `protocol/protocol.go`: `opRe` allows `-` after the first character. The verifier's D2 follows.\n\n## Checks\n\n`go test ./protocol` passes. Nothing that passed before fails now: the rule only widens.\n",
+            "branch": "workbench/operation-dashes",
+            "title": "Allow dashes in operation names"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261214202645-3b5f41"
+}

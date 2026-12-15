@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "astro 4.16.19 carried a critical advisory, [GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2): remote code execution through AVIF image optimisation, fixed in the 7.x line. This site renders the stock pages, the sitemap and the form endpoints per request on Netlify Functions, so astro runs there. Elixir's fixer left it alone, because only a major version fixes it.\n\n## What changes\n\n- `astro` 4.16.19 to 7.5.1, `@astrojs/netlify` 5 to 8.2.15, `@astrojs/check` 0.9.12, `vitest` 2 to 4.1.12.\n- `vite ^8.4.3` becomes a direct dependency, so no vite 5 stays behind in the tree (it carried its own high advisory).\n- `output: 'hybrid'` goes: it no longer exists since Astro 5. The default static output with the adapter does the same: pages with `prerender = false` render per request. The config comment is now in English.\n- `compressHTML: true`. Astro 7's default (`'jsx'`) drops all whitespace between tags, which glued words together across inline elements (footer legal line, form labels, button text next to its icon). `true` keeps one space.\n- Node 24 for Netlify, the test workflow and the Elixir fixer: Astro 7 needs Node 22.23 or later.\n- `vitest.config.ts`: the `vitest/config` type reference, so `test` type-checks again with `getViteConfig`.\n\n## Checked\n\n- `npx vitest run`: 69 of 69 pass. `npm run build` builds.\n- Static pages, main against this branch, screenshotted at 1280 and 390 px wide and compared pixel by pixel: 8 of 10 pages identical. On `/services/` and `/stijl/` one photo band differs by at most 3 of 255 in one colour channel (gradient rounding, not visible).\n- `/aanbod/` with live stock (dev server through the public stock proxy), main against this branch, at both widths: identical.\n- The built Netlify function, main against this branch, on the same requests (trailing-slash redirects on the stock pages, `form-token`, `form-gate`, `lead`, `lease`, an unknown stock endpoint, an unknown page): same status, redirects and bodies.\n- `astro check`: 25 errors, the same 25 as on main; none new.\n- Elixir's vulnerability scan run locally on this branch: no critical left. What remains at high is `tar` 7.5.24, which comes in through `@vercel/nft` and the Netlify dev tools at build time; it is not in the function bundle.\n\n## After merge\n\nNetlify builds with Node 24. Check one vehicle detail page and the contact form on the deploy preview before merging; a detail page cannot be rendered locally without the Stocklist key (on main neither).\n",
+            "branch": "workbench/astro-7",
+            "title": "Astro 7: close the critical image-optimisation advisory"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261214192242-5e5864"
+}

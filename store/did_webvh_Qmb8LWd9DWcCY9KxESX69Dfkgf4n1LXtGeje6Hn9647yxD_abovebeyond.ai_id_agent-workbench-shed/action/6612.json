@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A pupil's details (name, sex, birth date, tribe, phone, address and comment) are the office's records. A teacher could still change them with \"Edit details\" on the pupil page, because the component let every staff role edit any profile.\n\n## What changes\n\n- On a pupil's page, only the headmaster and admin see \"Edit details\" and can save. A teacher still sees the details but no button. Calling `makeProfileEditable` or `updateProfile` directly is refused (403), so the rule holds on the server too, not only in the page.\n- A pupil is an account enrolled in a class or with the student role. The role is checked through `User`, because the role pivot stores the User class and a Student-typed model would miss its own role.\n- Other accounts keep the staff role set, so a teacher still edits their own details on `/profile`.\n- Adding a pupil (`enrollStudent`) is refused for a teacher here too. Its page was already limited to the headmaster and admin.\n- Pupil contacts (the Contacts tab) are not changed: teachers can still add a caregiver's number.\n\n## Checked\n\n`LivewireUserAuthTest` has 5 new tests:\n- a teacher sees a pupil's details without \"Edit details\", and both actions are refused, with the name unchanged;\n- the admin and the headmaster each see the button and save a sex and a birth date;\n- a pupil with the student role but no class counts as a pupil;\n- a teacher still changes their own details;\n- a teacher cannot add a pupil.\n\nFull suite: 646 tests pass, 2 skipped.\n",
+            "branch": "workbench/pupil-details-office",
+            "title": "Pupil details: only the headmaster and admin change them"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261214094008-75c151"
+}

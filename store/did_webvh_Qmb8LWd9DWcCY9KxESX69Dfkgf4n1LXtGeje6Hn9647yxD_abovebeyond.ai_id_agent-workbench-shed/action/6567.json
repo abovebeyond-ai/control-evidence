@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "cfd513b9e4ddddf88df9dc51f7f9a307f0c58d89",
+            "branch": "workbench/carpass-document-calmer",
+            "files_sha256": "6c2150f7407f05e2839ce2f90c69885de3a99cbfb7af12f52c0418a5fc7fe26d",
+            "message": "The Car-Pass window shows one next step, not two\n\nWith a request on screen, the window also showed the whole form for a new paid\nrequest under it: the introduction, a grey price box, two fields and a second\nprimary button, longer than the answer it was about. Car-Pass's no-balance\nreason sat in a red error box although nothing on the platform went wrong.\n\nNow the request line sits under the car as context, the reason is the amber\ncallout that asks to look, \"fetch the Car-Pass\" is the one primary button,\nand a new request is folded behind one line. The price is a plain sentence\nunder the request button; the confirmation question still names it."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214085611-da731c"
+}

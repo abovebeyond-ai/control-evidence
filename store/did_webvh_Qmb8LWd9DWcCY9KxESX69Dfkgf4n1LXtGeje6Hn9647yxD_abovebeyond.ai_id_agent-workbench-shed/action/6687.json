@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0fcf184ef4bdf8451bd59955d0d359d75b5bec82",
+            "branch": "workbench/livewire-4.4.13",
+            "files_sha256": "d7e508f7fb90824202b96bf40e8323d18e094c11338b011cea11a8be341e85d8",
+            "message": "Move Livewire to 4.4.13: Host header advisory on 4.4.8\n\ncomposer audit in CI now fails on every branch, main included: advisory\nPKSA-bgcc-gf18-7tnb (GHSA-vw9g-2c4c-g767, medium) lets a changed Host\nheader bypass Livewire's persistent middleware on 4.0.0 to 4.4.8. The\nlock moves livewire/livewire to 4.4.13, a patch release within the ^4.4\nconstraint; nothing else changes."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214190046-48dae1"
+}

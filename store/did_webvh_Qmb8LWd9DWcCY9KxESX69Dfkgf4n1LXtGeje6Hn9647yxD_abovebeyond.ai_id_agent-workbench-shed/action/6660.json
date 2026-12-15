@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe Car-Pass window on the order form, for a car that already has a request.\n\n**Without balance: ask first.** Under Car-Pass's reason the window asks \"Heb je deze aanvraag intussen apart betaald op de site van Car-Pass?\", with two answers:\n- **Ja, Car-Pass ophalen** fetches the document of that request. No new registration, no new cost.\n- **Nee, opnieuw aanvragen** opens the request form, with \"Verhoog dan eerst het saldo van je garage op de site van Car-Pass, en vraag hier een nieuwe Car-Pass aan.\"\n\n**Never paid twice.** `PaidDocumentFlow::request` now first looks at a refused no-balance request (a status call, which costs nothing). If it was paid on the Car-Pass site meanwhile, the garage gets that document and no second request is registered. This holds whatever the garage clicks.\n\n**Other states.** With an expired Car-Pass, an error, or a remark whose day passed, the request form stands open again. Before, the window said to start a new request and hid the form behind a fold. The fold and its `.ui-fold` styles go. The general intro (\"De offici\u00eble Car-Pass die je bij de verkoop...\") only shows for a car without any request.\n\n## Why\n\nThe no-balance window put \"Car-Pass ophalen\" first. A garage that had just read \"no balance\" was pushed to fetch the same refused request, which keeps answering \"no balance\": topping up does not pay a request Car-Pass already refused. The opposite mistake costs money: a garage that paid that one document on the Car-Pass site and then made a new request would pay twice.\n\n## Checks\n\n- `ThePaidCarPassDocumentTest`, 15 tests:\n  - the window test also covers an expired Car-Pass and a login error, and checks that only the no-balance window keeps the form behind the question;\n  - two new tests: a paid request is fetched instead of registered again, and an unpaid one is looked at first and then registered;\n  - with the look-first guard taken out, both new tests fail.\n- Car-Pass, rules, lang and ratchet tests: 342 passed, 1 incomplete (as on main).\n- Pint on the changed PHP files and PHPStan on `app/Domain/CarPass`: passed.\n- Rendered the no-balance window before and after \"Nee\" and the expired window with the app's stylesheets; \"Nee\" puts the cursor in the mileage field.\n- Rule R S3-9.6 in `docs/bedrijfsregels/13-s3-car-pass.md` describes the question and the guard.\n",
+            "branch": "workbench/carpass-document-fold",
+            "title": "Without Car-Pass balance, ask whether the request was paid before a new one"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214172903-37dcc3"
+}

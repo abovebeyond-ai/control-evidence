@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Curate (gentells-studio) is changing to draw a member's home the way the site builds it since 11 December 2026: the reading room's latest, posts, trends and reports mixed by date (gentells-site `App\\Services\\Latest`). For that it needs two things per live trend that `GET /site/trends` did not send.\n\n**Change**\n- `siteTrendsOverview().live` now carries `observed_at` (`insights.date`), which is the day the site gives a listed trend in the mix.\n- It also carries `lane`, read from `site_shown.lane`. A trend in a lane is never on a front page.\n- The lane is worked out from the trend's signals in the `projection-trends` job, and that is too heavy to repeat on every Studio read. The job now keeps the lane with `recordSiteLanes` in a new `site_shown.lane` column, next to the existing `recordSiteShown`. The column is added on start, like the table itself.\n\n**Order:** merge this before the Studio PR. Until the site has pulled its trends once after the deploy, every lane is null, and Curate treats every trend as being on the main list.\n\n**Checks**\n- New test in `test/front-page-order.test.mjs`: the overview sends the observed day and the lane, and a lane set back to null puts a trend back on the main list.\n- Full suite exit 0. `npm run typecheck` strict passes.\n",
+            "branch": "workbench/curate-mix",
+            "title": "Studio overview sends each trend's observed day and lane"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261214090912-a89b22"
+}

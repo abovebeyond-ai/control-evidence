@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Search Console reports frame pages as \"Duplicate, Google chose different canonical than user\".\n\nThe technical side is clean. All 248 sitemap URLs answer 200, each has a canonical pointing to itself, and hreflang is complete and reciprocal. The pages themselves are the cause. Leave out the header, footer and cookie banner, and a frame page has 130 to 330 characters of its own text. U1 and U2 differ only in the name and three sizes. The four language versions of a frame differ only in a few interface words, because codes and sizes read the same in every language. Google folds look-alikes like these into one page.\n\nEvery frame in the Studio has had an \"Omschrijving\" field per language, but the frame page never read it. It is filled for the F1 (four languages) and the O1 (Dutch only).\n\n## What changes\n\n- The frame page shows the description under the name, in the page's language only. There is no Dutch fallback, because the same Dutch paragraph on all four language versions would make them more alike.\n- If the frame's SEO description is empty, the description becomes the meta description: whole sentences up to about 160 characters, or cut at a word with an ellipsis. Before, it was the generic \"HOET COUTURE F8: Titanium montuur...\" line. It also fills `description` in the ProductModel JSON-LD.\n- A blank description shows nothing. The SEO field still wins.\n\n## Before merging\n\nThe O1's Dutch description is a keyword chain (\"Hoet Couture - Rond model - 3D-geprint in titanium - honingraatstructuur\"), and it will appear on the page as written. Rewrite it in the Studio or empty it first. The F1 text reads well.\n\nThe pages only become distinct once Hoet writes two to four sentences per frame per language, starting with U1 to U12. After that, use \"Validate fix\" for this reason in Search Console.\n\n## Checks\n\n- `FrameDescriptionTest`: 4 tests (paragraphs shown, meta description from the text, no Dutch on /en, SEO field wins).\n- Full suite: 494 of 495 pass. The one failure is `BuildStampTest`, which fails in any git worktree and on main too.\n- Pint clean. The layout has not been checked in a browser, because the local database has no frame data. Look at /nl/montuur/f1 after the deploy.\n\nCompanion Studio change: help text on the field, in hoet-sanity.\n",
+            "branch": "workbench/frame-description",
+            "title": "Show the frame's own description on the frame page"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "workbench-20261214083155-cf663a"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8d7b0b9746daea1cb5d5eb972855adef6c176ddd",
+            "branch": "workbench/carpass-document-answered",
+            "files_sha256": "c294ebf5634160714bcc7240718c42ebd0ffeb061f27be896994cef48db90987",
+            "message": "Show Car-Pass's no-balance reason as its answer at the time\n\nThe no-balance window showed Car-Pass's reason (\"Er is geen saldo\nbeschikbaar...\") as an amber warning in the present tense. A garage that\nhad since topped up read it as its balance now, while it is only what\nCar-Pass answered when the request came in.\n\nThe reason now stands under \"Car-Pass antwoordde toen op deze aanvraag:\",\nin a plain grey box without a warning icon, above the question whether\nthe request was paid on the Car-Pass site."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214194501-e2a426"
+}

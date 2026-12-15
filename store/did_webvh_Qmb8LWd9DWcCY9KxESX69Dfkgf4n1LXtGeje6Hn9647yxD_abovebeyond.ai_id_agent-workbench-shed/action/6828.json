@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8d7b0b9746daea1cb5d5eb972855adef6c176ddd",
+            "branch": "workbench/showroom-manifest-order",
+            "files_sha256": "39bcbec04386be9c1faa53e86aebf3ec320952f3bc19b8307c50f75cfbecd323",
+            "message": "Showroom manifest test: compare the vehicles it names, not their order\n\nThe manifest is a map {vehicle_id: fingerprint}; its order follows the\nshowroom query (newest change first). The seed leaves that order to\nchance: its vehicles share a second, and cloneVehicle gives a copy a\nrandom updated_at. Two assertions compared array_keys() in a fixed order,\nso CI failed now and then with the same two ids swapped.\n\nBoth now use assertEqualsCanonicalizing, as the zip contents test already\nsorts its expected names."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214195538-c2f859"
+}

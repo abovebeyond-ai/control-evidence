@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Static sites stood on \"a critical vulnerability in a package the site runs\" (VULN_RUNTIME_CRITICAL, this week) for build tools. Astro keeps its toolchain in `dependencies`, so the lockfile's dev flag called cross-spawn, tar and astro itself running, while the host only serves the built files.\n\n`StaticOutput::lockfile()` decides per npm lockfile, and only positively:\n- it, or one of its npm workspaces, has an Astro config or a Sanity Studio config;\n- no `adapter` and no `output: 'server' | 'hybrid'` in the Astro config;\n- no server framework among the dependencies (Astro adapters, next, nuxt, SvelteKit, Remix, express, fastify, koa, hono, Nest, `@netlify/functions`);\n- no `netlify/functions` or `netlify/edge-functions`, and no functions in `netlify.toml`, next to it or at the repository root.\n\nAnything else keeps the old reading: not recognising a stack is no reason to call it harmless. A static lockfile counts as build-only whole. VULN_FOUND (the whole lockfile, background) still shows every finding, including JavaScript that reaches visitors' browsers, which this does not separate.\n\nDry run against main of the fleet's checkouts:\n\n| Lockfile | Static |\n|---|---|\n| cides, cafe-t-hoekske, abovebeyond, kubo-website, rechiclettes, elisabethdevestele (root) | yes |\n| stockcars-website `studio/`, afrodidact-website `sanity/` | yes |\n| stockcars-website root (`output: 'hybrid'`, Netlify adapter) | no |\n| vlamingdam-frituur (`output: 'server'`) | no |\n| afrodidact-website root (Node adapter) | no |\n| abovebeyond `print/klantmap`, shanedeconinck.be, Laravel apps | no (not recognised) |\n\nExpected after deploy: cides-portfolio and cafe-t-hoekske-website leave VULN_RUNTIME_CRITICAL; garage-de-backer-website keeps it for astro 4.16.19 in the root lockfile (runs on Netlify Functions), and menukaart-webapp keeps it.\n\n785 tests green, pint and phpstan clean.\n",
+            "branch": "workbench/static-site-runtime",
+            "title": "Count a static site's packages as build-only"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261214190316-b3787f"
+}

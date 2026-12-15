@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "370bd159f6f05a58f5b10182a7bc016b3f27c00c",
+            "branch": "workbench/carpass-document-busy",
+            "files_sha256": "de92ff7c1e6d6819355c690b24d27d64696ab90e871e9e15535e0ecff72f9b84",
+            "message": "Waiting on Car-Pass moves instead of only changing a word\n\nA request to Car-Pass takes seconds to half a minute (the server waits up to\nPaidDocumentFlow::POLL_WINDOW_SECONDS). All the window showed meanwhile was the\nbutton's word turning into \"Asking Car-Pass...\" on a faded, disabled button,\nwhich reads as a click that did nothing.\n\nNow the waiting button keeps its colour and gets a spinner, and under it a\ngroove fills over the usual half minute with the seconds counting and one line\non what is happening. Past the usual time the groove sweeps and the line says\nCar-Pass takes longer than usual; the window then opens on where the request\nstands, as before. Reduced motion gets no sweep."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214094521-8e4da4"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The readiness list counts the pupils without a sex or a birth date (on one school: 1 and 17 of 247) and says to fill them in on the pupil pages. The pupil list, though, could not show which pupils those were, so finding them meant opening every pupil.\n\n## What changes\n\n- **A filter on the Pupils page.** The headmaster and admin get a \"Details missing (n)\" button next to the search. It shows only the pupils without a sex or a birth date, with one line on how to fill them in, and \"Show all pupils\" goes back to the whole list. The filter is also in the address (`/students?missing=1`), so a link can open the page on it. The button does not show when every pupil has both.\n- **Not for teachers.** Filling in pupil details is office work, so a teacher's list stays as it was. `?missing=1` from a teacher shows their normal list.\n- **\"not recorded\".** A sex or age that is not recorded reads \"not recorded\" in the list. Before, the cell was blank.\n- **The same count everywhere.** Readiness counts an empty sex (`''`, which the pupil page saves when the field is left open) as none, as the filter does, so the two numbers agree.\n- **Readiness wording.** It now writes \"1 has\" and \"Of 1 pupil\" instead of \"1 have\" and \"Of 1 pupils\", leaves out a part that is zero, and points to the filter.\n\nNames stay on the school's own server. The filter is part of the page the headmaster already uses, and readiness still prints only counts.\n\n## Checked\n\n- `PupilDetailsMissingTest` has 6 tests:\n  - the filter lists exactly the pupils with no sex, an empty sex, no birth date or no profile;\n  - the button is absent when nothing is missing;\n  - `?missing=1` opens the page on the filter;\n  - a teacher has no filter and their list stays whole;\n  - the admin has the filter too;\n  - \"not recorded\" shows in the list.\n- The readiness test is updated for the new wording.\n- Full suite: 647 tests pass, 2 skipped.\n- Screenshots on the demo data, signed in as the headmaster with 18 pupils' details cleared, show the list with the button and the filtered list.\n",
+            "branch": "workbench/pupils-missing-details",
+            "title": "Pupils: a filter for missing sex or birth date"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261214092831-993245"
+}

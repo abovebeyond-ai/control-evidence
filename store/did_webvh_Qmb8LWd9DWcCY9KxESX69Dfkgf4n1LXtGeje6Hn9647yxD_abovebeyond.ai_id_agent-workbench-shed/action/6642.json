@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe services page showed \"Talk to the team\" under Intelligence, with a link to the contact form. Pricing has sold Intelligence at the checkout since 29 October 2026. The two pages now agree.\n\n- The tier buttons on /services follow the offer's contact flag (`Plan::byContact()`, the \"By conversation\" setting in the Studio's Offer tab), like /pricing does. Intelligence is not sold by conversation, so it gets \"Choose Intelligence\". If an admin ticks the flag, both pages say \"Talk to the team\".\n- A visitor's \"Choose\" now goes to sign-up with the plan already chosen (`/register?plan=\u2026`), as on pricing. Before, the choice was lost on the way to sign-up.\n- The tiers carry their `Plan` case. The checkout key no longer comes from the lowercased label, which the Observatory's offer can rename.\n\n## Tests\n\n- `test_services_offers_the_same_doors_as_pricing`: a visitor sees the sign-up link with the plan for Signal, Decode and Intelligence, and no \"Talk to the team\". A signed-in reader sees the Intelligence checkout link.\n- `test_services_follows_a_plan_sold_by_conversation`: with the contact flag on, /services shows \"Talk to the team\" and no Intelligence sign-up link.\n- The full suite passes: 850 of 851. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n",
+            "branch": "workbench/services-buy",
+            "title": "Services: buy Intelligence like on pricing"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261214162757-f868f5"
+}

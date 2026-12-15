@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The repository describes the protocol and the tools, for any system, so its examples should not point to any one company or system.\n\n- `protocol/PROTOCOL.md` and `protocol/ADAPTING.md`: the running example is now a CRM that imports contacts into a list (`crm.contact_import`, the list Suppliers), not a school importing pupils into a class. The deletion row, the `changed` detail and the problem example follow it.\n- `protocol/vectors/effects.json`: the third vector renames a contact in `crm` instead of a pupil in `school`. It still has keys out of order, accents, a line break, an empty list and a large whole number. The canonical form and digest are recomputed, and Python's json and hashlib give the same.\n- `cmd/bextrust/README.md`: the fleet example uses Acme, Globex and an orders system instead of real company names.\n- `cmd/bextrust/banner.go` and `cmd/bextrust/menu_test.go`: a comment and a test no longer name a product or companies.\n\n`go vet ./...` and `go test ./...` pass. The Node example still passes `bextrust protocol verify --writes`: 21 passed, 0 failed, 1 skipped (A4).\n",
+            "branch": "workbench/neutral-examples",
+            "title": "Neutral examples in the protocol, the vectors and the CLI readme"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261214193050-94d8b1"
+}

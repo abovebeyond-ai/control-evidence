@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`elixir:major` built its context by hand from `vuln` and `ci` and never ran `deps`. MajorUpgrade reads three measurements (`dependsOn`: vuln, deps, ci), so its second candidate source, a direct dependency a major version behind (docs/major-upgrade.md, step 1), was always empty in production. The playbook tests pass a context built by hand, so they did not see it.\n\n- `Major`: run `Registry::inOrder(Registry::withDependencies($playbook->dependsOn()))` instead of a hand-kept list, so the command follows the playbook if it ever reads more.\n- `MajorCommandTest`: goes through the command, with a lockfile where lodash is a major behind and no advisory; fails on main (no candidate), passes here.\n\nEffect: the next major-upgrade request also considers direct dependencies a major behind, after the ones that close an advisory, as the docs describe. It still runs only on request. The deps scan costs one registry call per direct dependency on such a run.\n\n786 tests green, pint and phpstan clean.\n",
+            "branch": "workbench/major-deps",
+            "title": "Run every measurement major-upgrade reads, deps included"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261214193707-1227e2"
+}

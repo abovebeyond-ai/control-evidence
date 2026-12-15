@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9676b5755ff4d80ea8446e6561a282136322a6f5",
+            "branch": "workbench/mail-89-case-page",
+            "files_sha256": "449720e9eab148757b2489562e7d2a58599198b597feda91f16c1a28d1b6a265",
+            "message": "Case page: challenge as rich text, facts at equal distances\n\nThe challenge becomes a localeBlock like the solution, so a new paragraph in the\nStudio is a new paragraph on the page. The site reads both shapes: plain text\nsplits on its line breaks, the rule the one-off migration applies, so the page\ndoes not change when the migration runs. Ellipse, Sirux and Prolicht already had\nblank lines in their challenge; they now show two paragraphs instead of one block.\n\nFrom 1100px the four facts (client, product, year, what we did) are as wide as\ntheir text and never wrap, with the same space between every two. A wrapped\nvalue left its column wider than its text, so the space after it looked larger.\nWhen the facts need more than half the header, they take it from the title.\n\nWhat we did is set like the other values (16px, medium).\n\nPortal: Case pages: the challenge now takes paragraphs like the solution, and the four facts at the top sit at equal distances in the same weight."
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "workbench-20261214163708-1d2a87"
+}

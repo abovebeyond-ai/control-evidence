@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An engineer building agents for a company needs them to read the company's real systems and show what they would write, before anyone at the company has said yes to any write. Dry mode judges and records but drops the system's preview, and it holds the whole gate. Rehearsal goes further: every write is judged, previewed by the system and recorded as what would have been done. Nobody is asked and nothing is performed.\n\n## What changes\n\n- **Two ways in.**\n  - `\"rehearsal\": true` in the gate's config rehearses every write.\n  - `\"rehearse\": true` on one submission rehearses that act alone.\n- **A rehearsed write still passes every check.** Precheck judges it and the submitter's signature is checked. The gate works out who would be asked (`holderFor`, split out of `asksWord` so both paths use it) and takes the system's preview through the wrapper.\n- **Recorded like any act.** A rehearsed write is the usual three records: request, effect and result. Its request is declined with a reason that starts with `rehearsal: `, either `would wait for the word of <holder>` or `would be performed without a word`. The every-action-has-three-records check holds.\n- **The answer carries what would have happened:** `rehearsed: true`, `would`, `holder` and `preview` (the effect the system described). `effect` is null.\n- **Unchanged:** an act the rules refuse is refused as before, and reads are never rehearsed.\n- **Documented** in `docs/the-gate.md` under \"Rehearsal\".\n\n## Tested\n\n- `go vet ./...` and `go test ./...` pass.\n- The wrapper test now also covers:\n  - a rehearsed write: code 200, `rehearsed`, holder, a preview, no effect, the exact reason, the CRM unwritten, three more records;\n  - a rehearsal asked for on one submission;\n  - an act the rules refuse, still DENY with no effect.\n- A walk on a whole test company with the gate in rehearsal (from the bextrust change that switches it on with `SIM_REHEARSAL=1`):\n  - capturing a conversation came back with its full preview and no effect;\n  - sending mail came back rehearsed, waiting for the key holder's word, and the mailbox stayed empty;\n  - reads answered, and the software phone had nothing to approve;\n  - `verify` reported 15 records, 5 actions, each with request, effect and result.\n",
+            "branch": "workbench/rehearsal",
+            "title": "Gate rehearsal: every write previewed and recorded, nobody asked, nothing performed"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261214101244-1f8599"
+}

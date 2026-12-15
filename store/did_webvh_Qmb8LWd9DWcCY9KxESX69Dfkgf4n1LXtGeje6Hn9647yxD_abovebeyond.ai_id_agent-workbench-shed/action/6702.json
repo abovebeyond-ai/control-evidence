@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nOn the sign-up form a chosen sector turned black (`bg-ink`, white text), next to the green button and the green plan line above it. Black appeared nowhere else on the form.\n\nA chosen sector now uses the form's green, like the chosen plan: `bg-mint-light`, `border-green`, ink text. The chips appear only on this form, so nothing else changes.\n\n## Checks\n\n- `RegisterInterestsTest` passes (8 tests).\n- Checked by eye at 1280 px with two sectors chosen; the class is in the built CSS.\n",
+            "branch": "workbench/sector-chips",
+            "title": "Sign-up: chosen sectors in green, not black"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261214190717-0d750d"
+}

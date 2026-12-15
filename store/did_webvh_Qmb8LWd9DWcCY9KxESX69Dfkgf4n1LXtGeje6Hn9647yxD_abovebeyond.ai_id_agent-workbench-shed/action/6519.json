@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "629c88f0157932feccd5f82cc852e62ea5295e1a",
+            "branch": "workbench/carpass-document-not-yet",
+            "files_sha256": "354f8127acee0aa5f1426b3bba5aa10a6abd5d3bd72bb0b469667744c2d8ae36",
+            "message": "A paid Car-Pass document is only unavailable once Car-Pass processed it\n\nCar-Pass beta already answers documentStatus NOT_AVAILABLE, with the reason\n\"the registration is not processed yet, resolve any issues\", while the\nregistration is still ONGOING or has an ISSUE. The specification says to show\nthat reason when the main status is PROCESSED. The window took the early\nNOT_AVAILABLE as final: it showed the not-yet-processed sentence with the\nno-balance tip, and hid both the pending state and an issue the garage could\nstill confirm or correct that day.\n\nPaidDocument::isNotAvailable now needs a PROCESSED registration as well, so a\nbusy request shows as pending and an issue as an issue."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261214081302-33f5c9"
+}

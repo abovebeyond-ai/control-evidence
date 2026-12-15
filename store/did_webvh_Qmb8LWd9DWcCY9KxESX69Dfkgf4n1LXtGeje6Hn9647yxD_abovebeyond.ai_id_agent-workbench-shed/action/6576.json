@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The testers' invitation (App\\Mail\\Invitation) had two gaps against the team's Mailchimp version of \"Invitation User Testing\":\n\n- It had no banner. The Mailchimp version opens on the team's banner (GENTELLS, Decoding youth culture, a collage). Ours opened on the standard logo.\n- The way in was hard to find: a link on the words \"choose your password\" inside a list item. Nothing on the page reads as the thing to click.\n\n**Change**\n- `public/brand/mail/invitation-header.jpg`: the team's banner, 1140 px wide (twice the 570 px body), 70 KB, metadata stripped.\n- `vendor/mail/html/header.blade.php`: takes an optional `banner`. A mail that sets one shows it full width in place of the logo, because the banner carries the wordmark and its baseline. `message.blade.php` passes it through. Every other mail keeps the logo.\n- `mail/invitation.blade.php`:\n  - sets the banner;\n  - How it works now says \"Choose your password with the button below, and you are signed in\";\n  - a \"Choose your password\" button, in the site's mail button style, follows the list;\n  - the subcopy gives the address for clients where the button does not work.\n\n**Checks**\n- `InternalAccountsTest`: the invitation shows the banner and not the logo, and its link is a button labelled \"Choose your password\".\n- `MailAssetsTest`: the banner file exists (the existing asset check), and a mail without a banner keeps the logo (new test).\n- Full suite: everything passes except `BuildStampTest`, which fails only in a worktree on a branch.\n- Rendered and looked at, at 800 px and 390 px.\n\nInvitations already sent keep the old text. Sending a new link by mail from Studio Members sends this version.\n",
+            "branch": "workbench/invite-banner",
+            "title": "Invitation mail: the team's banner on top and a button to choose a password"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261214090845-de2caa"
+}

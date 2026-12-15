@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Without `elixir-fix.yml` in a repo, SecurityFix fell back to working Elixir's checkout on the box: `npm ci` / `composer install` and the project's own test suite, on the machine that holds the fleet's keys (`WorksTheCheckout::apply`, gated by `blockedBy`). That runs code someone else wrote where our secrets live, which is exactly why the runner in the project's own CI exists. In service mode the local path could not push anyway, and its last pull request was in August 2026 (cleanup audit 2026-12-12, H1). Maintenance and Headers already refuse without the runner, and MajorUpgrade never executes anything.\n\n- `SecurityFix::run`: without the workflow, the outcome is measured with the note \"the repo does not carry the elixir-fix workflow, so there is nothing to hand the work to\", the same as Maintenance. The check reads `$project->path` in the file itself, as Maintenance does, so the checkout stamp stays earned (`CheckoutStempelTest`).\n- `blockedBy()` goes: it only gated the local path.\n- `Maintenance`: its comment no longer says the fixer keeps a local path.\n- `SecurityFixTest::test_a_finished_proposal_frees_the_way`: the next gate after a finished proposal is now the runner check.\n\nNot in this pull request: the local `apply()` and its helpers in `WorksTheCheckout` are now unreachable. Removing them, with the tests that exercise them directly, is a separate cleanup so this change stays small.\n\nEffect on the fleet, read from `origin/main` of each linked repo: six projects under Elixir carry no `elixir-fix.yml` and will now get that note instead of a local attempt: cabrio-eyewear-mirror, hoet-eyewear-mirror, gentells, trustedagentic, elisabethdevestele-website, rechiclettes-website. Adding the runner there is one workflow file per repo.\n\n788 tests green, pint and phpstan clean.\n",
+            "branch": "workbench/security-fix-runner-only",
+            "title": "Security fix only through the runner, like Maintenance and Headers"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261214195759-48afc7"
+}

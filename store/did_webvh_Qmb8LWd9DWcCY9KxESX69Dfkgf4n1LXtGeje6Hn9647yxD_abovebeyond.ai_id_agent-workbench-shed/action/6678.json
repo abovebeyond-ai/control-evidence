@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The vulnerability measure for gentells failed on 2026-12-14 with a TypeError in `Vulnerabilities::firstFixed()`: the OSV detail lookup for one advisory returned something `json()` turns into null (a 404 or a non-JSON body), and `firstFixed()` takes an array.\n\nOne missing detail now no longer fails the whole measure. The batch answer already named the advisory, so it still counts, as UNKNOWN severity, without a summary or fixed version until a later run fetches them.\n\n- `Vulnerabilities::describe()`: treat a non-array detail as empty\n- test: a 404 on the detail lookup counts the package as vulnerable with `UNKNOWN`, no `fixed`; this test fails on main with the TypeError\n\n775 tests green, pint and phpstan clean.\n\nAfter merge: the next `measure:gentells` run in the fleet jobs should be ok.\n",
+            "branch": "workbench/osv-null-advisory",
+            "title": "Count an advisory whose OSV details are missing instead of failing the measure"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261214185656-ccae68"
+}
