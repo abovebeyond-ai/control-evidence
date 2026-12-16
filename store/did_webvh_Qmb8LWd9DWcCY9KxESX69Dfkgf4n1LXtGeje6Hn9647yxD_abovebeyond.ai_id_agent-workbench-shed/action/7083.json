@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P2\nSummary: On at least one trend, a tester counted four distinct sources filling ten rows of the evidence list. If those rows are the same article more than once, the evidence looks padded and that weakens trust in the trend.\n\nSource: Portal mail:93 (feedback from one of the invited testers).\n\nReported example: on \"A Polished Application Is No Longer Enough\", four unique sources appear ten times in \"The signals behind this trend\". The tester saw the same thing on other trends.\n\nWhat the code does today:\n- The pipeline's `trendSignalsForSite` (`packages/core/trend-signals.mjs` in gentells-pipeline) returns up to `SIGNALS_PER_TREND` signals of the trend. It does not deduplicate by URL, so one article that came in through two feeds, or was read twice, shows up as two signals.\n- The site (`resources/views/pages/trend-detail.blade.php`, `partials/signal-group.blade.php`) groups the signals by source name and shows \"N signals\" next to each source. Several different posts from one publisher are therefore expected, but the reader cannot tell them apart from a repeated article.\n\nTo check first (needs a member view or a read on the box, which this session did not have): on that trend, do the repeated rows share one URL (a real duplicate, fix in the pipeline: one row per URL, keep the strongest), or are they different pieces from the same publisher (works as built; then this belongs with the issue about counting independent sources)?\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P2"
+            ],
+            "title": "Evidence of a trend repeats the same few sources"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216034431-eea047"
+}

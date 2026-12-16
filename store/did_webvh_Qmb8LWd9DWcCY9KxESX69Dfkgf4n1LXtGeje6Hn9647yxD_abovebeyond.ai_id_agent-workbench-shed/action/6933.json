@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things the first runner-only security fix showed (Trendwolves/gentells-site#399).\n\n**The manifest keeps its own shape.** For a transitive npm package the runner adds an override and wrote `package.json` back with two spaces, whatever the file had. On a project that indents with four, a one-line override showed the whole file as changed. `writeJsonLike` now writes it with the file's own indent and keeps or leaves out the final newline as it was. Both writes go through it: adding an override, and taking back one that proved nothing.\n\n**The result says what moved.** `uitslag.json` gets a `moved` list: every package whose version changed, came or went in each lockfile of the plan, read before the commands and after any revert. A package that crosses a semver line is marked `breaking` (a different major, or below 1.0 a different minor, the rule Elixir already judges by). On gentells, `composer require -W laravel/framework:^13.44.1` moved 58 packages for a plan of five, `brick/math` 0.18.0 to 1.0.0 among them, and the pull request named only the five. Elixir's side, which lists them, is a separate pull request on abovebeyond-ai/elixir; until it lands the field is ignored.\n\nThe lockfile readings live in `scripts/lockfile.mjs`, so they are tested without npm or composer (`test/lockfile.test.mjs`, 6 tests): composer and npm versions, npm copies at several depths and workspace links, the semver rule, and the indent with four spaces, tabs, and no final newline. The old local comparer `vergelijk` is replaced by the module's `compare`.\n\nChecked beyond the tests:\n- the npm path end to end on a copy of gentells-site's `package.json` and `package-lock.json` from before #399, plan `cross-spawn` to 7.1.1, install scripts off: `package.json` changes by the three override lines only, and `moved` lists cross-spawn 7.0.6 to 7.1.1;\n- `moved` on #399's own composer locks: 58 moved, 2 added, 1 removed, `brick/math` the one breaking line, the same as a count by hand.\n\nMerging moves `v1`, so every project's next run uses this.\n",
+            "branch": "workbench/runner-indent-and-moved",
+            "title": "Keep the manifest's indent and report what moved in the lockfiles"
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261215093241-c1c695"
+}

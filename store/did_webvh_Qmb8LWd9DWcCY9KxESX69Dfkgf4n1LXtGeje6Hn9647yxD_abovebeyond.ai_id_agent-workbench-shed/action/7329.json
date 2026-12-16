@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nA Visitors tab under Members, between Usage and Offer, for an admin: everyone who opens a page on gentells.com, signed in or not, the team left out. Usage stays what members do.\n\n- Tiles: visitors (with the share signed in and the change on the period before), pages opened (per visitor), accounts made (as a share of visitors), newsletter sign-ups, and the share on a phone (tablet and computer under it). Each with its line per day.\n- Visitors per day as bars, with the day under the pointer or focus and a table view.\n- Pages with the most visitors, linked to the page; the front page by name.\n- Came from: one row per channel, a tagged campaign and a visit from the same site on one row (`linkedin` and `linkedin.com` are LinkedIn), with the accounts and sign-ups each brought.\n- Campaigns: source, medium and campaign of tagged links, such as each edition of Gentells This Week.\n- Period: 7, 30 or 90 days. The lead says how a visitor is counted (one browser a day, no cookie) and since when.\n\nReads `/site/visitors` on the pipeline, which forwards to the site. Merge the site and the pipeline first.\n\n## Tests\n\n- New `visitors.test.js` (5): the tiles and their notes and changes, an empty period, a day in a line, channel names, merging channels, the front page's name.\n- `npm test`: 183 of 183 pass; `npm run build` builds.\n- In a browser with sample data, at 1440 wide and on a phone at 390: no errors, nothing scrolls sideways.\n",
+            "branch": "workbench/visitors",
+            "title": "Members gets a Visitors tab: everyone who visits gentells.com"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261216065558-4b9f41"
+}

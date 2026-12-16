@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nFixes from a scan of every page at 390 px wide, signed in and out. No page scrolls sideways; these three things did not work well on a phone.\n\n### Trends and Posts: filters behind one button\n\nOn a phone the filter groups stood across the top with the label beside the chips, and the chips wrapped back under the label. With live data (Shift, Sector, Generation, Lifestage, Region) that is a screen or more of 28px chips before the first card.\n\n- New `components/phone-filters`: one Filters button with the number of filters chosen, the chosen filters as chips next to it (each a link that takes it off, `aria-label=\"Remove the filter \u2026\"`), and the groups in a panel it opens (`aria-controls`, `aria-expanded`).\n- The groups move to `partials/trends-filter-groups` and `partials/posts-filter-groups`, drawn by the same definition in the desktop column and in the phone panel. The label now stands above its chips in both, and on a phone the chips are at least 44px high (47 measured).\n- On Trends the search comes first on a phone, then the filters.\n- Every chip stays a link, so a filtered view is still a URL. From `lg` up nothing changes.\n- Icons come from the site's subset (`fa-plus`, `fa-minus`, `fa-xmark`).\n\n### Pricing: one plan at a time on a phone\n\nThe comparison table showed Explore and Signal and hid Decode and Intelligence behind a sideways scroll with no hint. Below `md` four plan names now sit above the table (`aria-pressed`), the popular plan chosen first, and the table shows the feature names next to that one plan. From `md` up all four columns stand as before. The table no longer widens the page's layout viewport on a phone (document width 502 before, 390 now).\n\n### Links big enough to tap\n\nThe section links on Settings and Billing, Change plan and Cancel plan on the account and billing pages, Change billing details, and the back links on a trend and a post get vertical padding for a 44px tap height.\n\n## Not in this\n\nThe evidence rows on a trend page are #417.\n\n## Tests\n\n- New `PhoneLayoutTest`: the trend filters fold behind one button with the chosen filter kept in view and a link that removes it, the search comes before the filters, no remove chip without a filter, and the pricing switcher has four plans and hides the other columns below `md`.\n- Full suite: 926 of 926 pass. Pint is clean.\n- In a browser at 390 x 844: Trends with Gen Z chosen (closed and open), Posts open, Pricing on Decode and on Intelligence, Billing. Tap heights measured.\n",
+            "branch": "workbench/mobile-fixes",
+            "title": "Phone: filters behind one button, pricing one plan at a time, 44px links"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216050947-574e17"
+}

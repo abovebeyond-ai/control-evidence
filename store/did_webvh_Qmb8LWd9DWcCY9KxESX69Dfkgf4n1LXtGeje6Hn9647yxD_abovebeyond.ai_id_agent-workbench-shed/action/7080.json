@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: A tester saw the same image on many trends, and images that do not match the trend they sit on. Trends need pictures that tell them apart.\n\nSource: Portal mail:93 (feedback from one of the invited testers).\n\nWhat the tester saw: several duplicate images in the trends section. Some were not very engaging, and some did not reflect the content of the trend.\n\nWhy it happens: this is how the code is built, not a broken upload. `resources/views/components/trend-card.blade.php` takes `Taxonomy::sectorImage()` of the trend's first topic, and only falls back to `$card->image` when that sector has no picture. There are 12 sector pictures in `public/img/sectors/`, so every trend in a sector shows the same one. Media & Platforms (topic-10) is the first topic on about a third of the trends on the site, so that one picture repeats most. The picture shows the sector, not the trend, which explains \"does not reflect the content\".\n\nWhat has to be decided before building:\n- Where a trend's own picture comes from: chosen or made in the Studio by the editors, generated per trend, or taken from the trend's signals (rights).\n- Whether the sector picture stays as the fallback, or whether a trend with no picture of its own shows none.\n\nRelated: the sector/topic split being planned for mail:91 changes which sector a trend falls under, and so which fallback picture it gets.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Trends share one picture per sector; give each trend a picture of its own"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216034428-e15b89"
+}

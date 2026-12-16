@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The office's list of changes before launch: wider filter ranges, its own category names, a search that finds body types, and no partner videos.\n\n- **Categories**: Kipwagen becomes Kipper and Bovenbouwen becomes Opbouwen (tile, heading, path). /voertuigen/kipwagen and /voertuigen/bovenbouwen answer 301 and keep the brand segment. A migration renames the stored rows.\n- **Filter ranges**: years 1940 to the current year and km from 0 on every page; the year slider has equally wide bars, one per decade before 1990 and one a year after, so the stock is not squeezed into its last two fifths; price steps to at least 800.000; power from 60 hp. Euro norm (none, Euro 1 to 6), wheel formula (4x2 to 8x8) and axles (1 to 5, more than 5) always list their options, greyed out when nothing in view has them. two S's \"geen\" Euro norm is stored so it can be filtered on.\n- **Tractors**: body types 148 (4 axles) and 149 (with crane) map to Trekker; they sat under Vrachtwagen.\n- **Vehicle page**: the body type row reads Opbouw (was Lichaamsvorm, and Carrosserie in the summary).\n- **two S categories**: Kiepwagen reads achterwaartse kipper, diepkoel busje reads koelwagen, the semi-trailer and trailer categories carry \"oplegger\" or \"aanhangwagen\" in Dutch, and kipper 3-zijdig is no longer offered.\n- **Search**: also matches body type and two S category names, so \"BDF\" finds the BDF bodies and chassis (2 results before, about a hundred in stock).\n- **Videos**: partner channels (Gassmann) are off by default again; the player cannot hide the channel name.\n\nAfter deploy: migrate (2026_12_15_000001). The next hourly import moves the tractors and stores \"Geen\". Check that the production .env does not set `VEHICLE_EXTERNAL_VIDEOS=true`.\n\nOpen with the client, not touched here:\n- **11b**: the Soort filter still lists \"3-zijden kipper 2/3/4 assen\" (159 vehicles). Whether those should be renamed too is asked.\n- **16**: asked where they looked for BDF (search field or elsewhere), so a remaining gap can be traced if the search change is not enough.\n\n233 tests pass (`APP_LOCALE=en`, as CI).\n",
+            "branch": "workbench/launch-list",
+            "title": "Apply the office's launch list: filter ranges, category names, BDF search"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261215143904-6e2c71"
+}

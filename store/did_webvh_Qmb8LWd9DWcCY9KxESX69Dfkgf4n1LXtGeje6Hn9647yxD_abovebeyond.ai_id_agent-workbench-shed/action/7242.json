@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "40e4943e350aaf4a91b394ce4aa2d1dd4f4bf4af",
+            "branch": "workbench/carpass-read-models-v2",
+            "files_sha256": "173ae1774f99c2984d70a578e2ac0a8748ff937c629777e097add3ce5da6980f",
+            "message": "Car-Pass read models move into the module\n\nThe five page queries (pending, open issue, requested today, report\nexpiry, request history) move from App\\Support into\nApp\\Domain\\CarPass\\ReadModels as PendingRequests, OpenIssue,\nRequestedToday, ReportExpiry and RequestHistory. Same queries, same\nbehaviour; every caller follows and the old classes go. Ten PHPStan\nbaseline entries for them go too: the nullsafe operators before ?? are\ndropped instead (refactor plan, phase 1 step 5)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216053342-0d445c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The checkout function (`netlify/functions/create-checkout-session.js`) runs `stripe` on Netlify, but the repo had no lockfile. Each build resolved `^17.0.0` anew, nothing recorded which version went live, and Elixir could not measure the site at all: its vulnerability scan reported \"no lockfiles found\".\n\nThis adds `package-lock.json`, made with `npm install --package-lock-only --ignore-scripts`: `stripe` 17.7.0 (the latest 17.x, which a build resolves today anyway) and its 21 dependencies. `package.json` is unchanged.\n\nWhat changes on Netlify: with a lockfile present it installs with `npm ci` instead of `npm install`, so a build gets exactly these versions.\n\nChecked:\n- `npm ci` from the lockfile installs the 22 packages, and the function loads (`handler` is a function);\n- the 22 package versions against OSV: no known vulnerabilities.\n\nNot in this pull request: `stripe` 23 is out; moving across those majors touches the checkout call and wants a test of the payment flow. No runner either, since the repo has no tests for it to judge by.\n",
+            "branch": "workbench/package-lock",
+            "title": "Add package-lock.json"
+        },
+        "resource": "abovebeyond-ai/trustedagentic.ai"
+    },
+    "run": "workbench-20261215164244-4ea68f"
+}

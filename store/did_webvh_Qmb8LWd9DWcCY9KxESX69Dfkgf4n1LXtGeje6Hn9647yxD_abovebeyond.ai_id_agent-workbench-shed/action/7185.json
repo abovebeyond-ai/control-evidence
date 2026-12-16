@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1193d0e88ca22c9ea7cca8d60c264936f4827f21",
+            "branch": "workbench/carpass-document-switch",
+            "files_sha256": "7b266305ec8ab7af2ce403c35fdf64abb682db7b9010141463664780064a5b23",
+            "message": "Car-Pass for the buyer: one switch instead of three choices\n\nThe section read as confusing: a long sentence, the title twice and three\nchoices that did not say what is shown. Now one switch, \"Toon de knop bij\nde bestelbonnen\", with one line on the default and the garage's region.\nOnly a flipped switch changes the choice, so a save of another tab or a\nmoved address never stores the old state (R S3-9.2)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216045249-5e2de3"
+}

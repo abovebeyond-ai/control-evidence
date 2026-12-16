@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b70f93296779e98f2416c41f840eed7b93551bc7",
+            "branch": "workbench/trend-regions-fill",
+            "files_sha256": "fc6c174193acc51515e53f9eb840a51128026eddeb364388b8408e1207b4212c",
+            "message": "Trends without a region get the one their signals give\n\nThe writer's prompt asks the model for \"global\" when no region dominates,\nand suggest.mjs then dropped that word, so such a trend was stored with no\nregion at all: 1,214 of 9,249 live trends, 66 of the 176 on gentells.com.\n\"global\" now resolves to region-global like any other spelling.\n\nNew change 'trends regions' (preview, digest, apply, receipt, undo) applies\nthe same rule without the model to the trends stored without a region: two\nregions above 25% are both, else one above 40%, else Global; fewer than three\nplaced signals say nothing. Only empty lists are filled. By default the\ntrends on gentells.com; --all for every live trend."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216040852-e147c6"
+}

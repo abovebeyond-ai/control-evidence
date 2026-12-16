@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe section \"Car-Pass voor de koper\" on the Car-Pass tab (#1209) read as confusing on the live screen:\n- a long sentence about the inspection;\n- the title a second time;\n- three choices, \"Volgens het adres / Altijd tonen / Nooit tonen\", which do not say what is shown.\n\n## What\n\nThe section becomes one switch with one line under it:\n\n> **Car-Pass voor de koper**\n> [switch] Toon de knop bij de bestelbonnen\n> Standaard aan in Vlaanderen, waar de keuring bij een verkoop geen Car-Pass meer aflevert, en uit in Brussel en Walloni\u00eb, waar de keuring dat nog doet. Deze garage ligt in Vlaanderen (9991 Adegem).\n\n- In Brussel or Walloni\u00eb the last sentence carries the warning: \"met de knop aan betaalt ze de Car-Pass een tweede keer\". Without a Belgian postcode it says the button is off by default.\n- The switch stands as the button does (`BuyerDocumentChoice::offered`).\n- Storage is unchanged (`address` / `always` / `never`). A switch that stands as the address would put it stays `address`; only a switch against the address is stored as `always` or `never`.\n- Only a flipped switch counts: the tab posts how the switch stood when the page opened. Without that, any save of the administrator's dealer sheet (one form for all tabs) would store the old state, and a garage moved from Gent to Luik in the same save would end up on \"always\" and pay twice.\n- Texts in nl, fr, en and de. Rule R S3-9.2 updated. No migration.\n\n## Checked\n\n- `TheGarageChoosesTheCarPassForTheBuyerTest` (9 tests):\n  - one switch, the title once, the default and region line;\n  - off with the warning in Wallonia, the line without a postcode;\n  - how each flip is stored (Luik on/off, Gent on/off, no postcode on);\n  - a value that is not yes or no is refused, and a missing switch keeps the choice;\n  - the administrator flips it on the dealer sheet;\n  - a save that does not flip it leaves the choice, also when the address moves from Gent to Luik.\n- The view tests fail on main.\n- Car-Pass, settings, dealer, garage, rule, ratchet, language, access, order and offer tests: 1196 passed. Full suite: 3614 tests, 2 skipped, 1 incomplete.\n- PHPStan: no errors. Pint passes on the changed class and test.\n",
+            "branch": "workbench/carpass-document-switch",
+            "title": "Car-Pass for the buyer: one switch instead of three choices"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216045249-5e2de3"
+}

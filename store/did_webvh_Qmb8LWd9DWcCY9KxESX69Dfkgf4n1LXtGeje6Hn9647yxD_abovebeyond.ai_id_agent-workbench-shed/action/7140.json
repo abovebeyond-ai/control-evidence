@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe pull request section on `/portal/werkbank` becomes the one list of everything that waits for a review or a merge, across all projects:\n\n- **Proposed**: a session proposed a pull request, but the gateway held it because the project was not admitted. Until now this sat only as a knock further down the page. It now heads the list with the pull request's title and links to the admission.\n- **Waits for review**: open on GitHub with a requested reviewer, so it is in that person's GitHub review list.\n- **Open, no review asked**: opened by the gateway, but the review request did not reach GitHub. It is in none of the owner's GitHub lists, so it shows in orange.\n\nEach row keeps what its checks say (ready to merge, checks failed, still running), and the project name links to the project page. A project's own page shows the same list for its repositories only.\n\nThe section used to disappear when nothing was open, so a quiet day looked as if there was no overview. Once Elixir has reported, it now stays, with a line saying nothing is open or proposed.\n\n## Why\n\nThe gateway has asked the owner for review on every pull request it opens since v0.44.0 (three tries). From 1 to 15 December, 418 of the 419 gateway pull requests had that request in their timeline. The one miss was platform #1176, so this list is the net for the rare request that fails, and it covers work that is not on GitHub yet.\n\n## Checks\n\n- `tests/Feature/PullsTest.php`: review status, proposed rows (a preview, a read knock and an answered knock are not proposals), the empty line, a project page that shows only its own pull requests.\n- Pint and PHPStan are clean. Replaces #432, whose Pint check failed on a docblock type. The full suite passes 800 of 801; `BuildStampTest` fails only in a worktree.\n\nNo Elixir change: `controlPulls` already carries the requested reviewers.\n",
+            "branch": "workbench/pull-overview-2",
+            "title": "List proposed and open pull requests with their review status"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261216041428-5a710d"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P3\nSummary: A tester asks for a clearer split between signals and independent sources, so a reader can see how many separate parties back a trend and not just how many rows there are.\n\nSource: Portal mail:93 (feedback from one of the invited testers).\n\nWhat is asked: the evidence of a trend should show how many independent sources back it, apart from the number of signals. A trend resting on ten signals from four publishers reads very differently from one resting on ten publishers, and right now the reader has to work that out.\n\nWhat exists: the trend page already says \"Every signal this trend rests on: N from M sources\" for readers with the Sources ability, and the card has `source_count`. What it does not do is say what \"source\" means (a publisher, a platform account, a report), nor make the independent count the headline figure. The Standard's evidence line (`TrendCard::evidenceLine`) speaks of signals.\n\nA possible shape, to decide: lead with \"M independent sources\" and put the signal count second; count a source once per publisher or account; mark a report or a press release apart from what young people post themselves (ties in with the issue on youth voices).\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P3"
+            ],
+            "title": "Show independent sources apart from the signal count"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216034434-eb1149"
+}

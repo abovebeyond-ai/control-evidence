@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe phone menu becomes one full screen and a clearer list.\n\n- **Full screen under the bar.** The panel fills the height under the bar (`100dvh` minus the 72px bar) and scrolls on its own when it is taller. The page behind it is locked while it is open. Escape closes it, and so does widening the window to the desktop layout. The button names the panel with `aria-controls`.\n- **One dark field.** While the menu is open the bar turns night and the wordmark white (`brand/gentells-wordmark-light.svg`, the wordmark with a white fill), so bar and menu read as one surface.\n- **Pages first**, one per line, the current one underlined.\n- **Tools next.** Ask Gen and the Observatory, when they open for the reader, sit right under the pages as actions with an arrow.\n- **Then the account**, as in the wide-screen menu: a quiet line with who is signed in and on which plan (\"Ada, Decode\"), then Your plan, Billing and Settings as plain links with the current page underlined, then Sign out in a muted tone. A team account has no Billing.\n- **Tap targets.** Each link carries its own vertical padding, so every target is at least 44px high (46 to 47px measured), instead of a gap between text-high links.\n\nThe panel is positioned absolute to the bar, not `fixed`: the bar's backdrop blur makes it the containing block of any fixed child.\n\n## Why\n\nAs a band, the menu left the page visible and scrolling beneath it. A first full-screen version pushed the account links to the bottom, which left a large empty gap in the middle on a normal phone. It also put the tools (Ask Gen, Observatory) in one stack with account administration, gave every item an arrow so the arrow meant nothing, did not show which account page you were on, and kept a white bar on top of the dark panel. This version answers each of those.\n\n## Tests\n\n- New: the phone menu names the account and plan, underlines the account page you are on and not the others, and has a plain Sign out.\n- Full suite: 924 of 924 pass. Pint is clean.\n- In a browser at 390 x 844 (signed in with Ask Gen and the Observatory on, and signed out) and 360 x 640: the panel runs from the bar to the bottom of the screen, the page is locked, Escape closes it and unlocks the page, and every link measures 46 to 47px high.\n",
+            "branch": "workbench/phone-menu-full",
+            "title": "Phone menu: full screen, one dark field, clearer list"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216050433-aacb0d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a phone, a row in \"The signals behind this trend\" kept its date in a column of its own that never wraps. With the note added in #414 (\"1 Mar 2026 in a report, no link\") that column took about half the screen, and the signal text was squeezed into what was left.\n\nBelow `md` the date now goes under the line and may wrap; from `md` up the row is as it was, the date to the right on one line.\n\n- `resources/views/partials/signal-group.blade.php`: `grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto]`, `md:whitespace-nowrap` on the date.\n- Checked on a rendered trend at 390 px and 1200 px wide: on the phone the date and note sit under the text at full width (342 of 342 px), on desktop the column stays 162 px of 928.\n\nFull suite: 923/923.\n",
+            "branch": "workbench/evidence-rows-mobile",
+            "title": "Evidence rows put the date under the line on a phone"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216045642-521412"
+}

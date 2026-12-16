@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/framework\",\"to\":\"13.44.1\",\"lock\":\"composer.lock\"},{\"pkg\":\"nesbot\\/carbon\",\"to\":\"3.15.2\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/routing\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/http-kernel\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"cross-spawn\",\"to\":\"7.1.1\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 5,
+            "plan_sha256": "4f168c1992200a31a4a2d0a776d1e2fb32ec9e65a6b6acd39529e00fff5680a8",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "01M9WF2WBH4KF4W1C1JP6PDK7Z"
+}

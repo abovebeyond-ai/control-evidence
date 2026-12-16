@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n#1205 let a garage fill in its own Car-Pass login on its garage sheet. In the app that sheet is only reachable from a user's \"Mijn profiel\", through a link called \"Werknemers van je garage beheren\", and the Car-Pass tab is the third one there. A garage would not find it, and the route suggested the login belongs to a user, while it is one account per garage.\n\nInstellingen is the garage's own page for its settings, and it already holds the garage's other outside accounts (Real Garant, remove.bg). The Car-Pass login belongs there.\n\n## What\n\n- Instellingen gets a pane \"Car-Pass\" with username and password: the same fields and explanation line as the Car-Pass tab of the administrator's dealer sheet.\n- Saving goes to `PUT settings/carpass` (`ownuser.update.carpass`). The route name sits under `ownuser`, so the pane and the save ask the right to manage the garage (edit), the same right that guarded the own sheet. The settings right alone is not enough.\n- The save always writes the user's own garage; there is no id in the route. An empty password keeps the stored one. The stored password stays encrypted and is never sent back to the browser.\n- The Car-Pass tab comes off the garage's own sheet again, and that sheet's save no longer accepts the Car-Pass fields. The administrator still fills it in on the dealer sheet.\n- Rule R P2-1.13 updated.\n\n## Checked\n\n- `TheGarageLinksItsCarPassUnderSettingsTest` (4 tests):\n  - with the right: the pane shows, the login is saved encrypted, and the password is not on the page afterwards;\n  - an empty password keeps the stored one;\n  - only the user's own garage is written, even with another garage's id posted;\n  - without the right: no pane, and the save is refused.\n\n  All four fail on main.\n- `GarageWritesOnlyWhatItsFormShowsTest`: the own sheet neither shows nor writes the Car-Pass login.\n- Settings, dealer, garage, rule, ratchet, language, access, route, menu and Car-Pass tests: 1180 passed. Full suite: 3605 tests, 2 skipped, 1 incomplete.\n- PHPStan on the changed controllers and `SettingsTabs`: no errors. Pint passes on the two test files.\n",
+            "branch": "workbench/carpass-login-in-settings",
+            "title": "A garage links its Car-Pass account under Instellingen"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261215165547-997b79"
+}

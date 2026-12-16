@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nRefactor plan, phase 1, step 5: the page queries of the Car-Pass module move into the module, so screens, commands and models reach them through `App\\Domain\\CarPass\\ReadModels`, the front the module boundary test allows. Until now they lived in `App\\Support`, apart from the module they describe.\n\n## What\n\nA move with new names, no change in what the queries do:\n\n| Was (`App\\Support`) | Now (`App\\Domain\\CarPass\\ReadModels`) | Answers |\n|---|---|---|\n| `CarpassPending` | `PendingRequests` | which cars have a request still with Car-Pass, and which are due for a status question |\n| `CarpassIssue` | `OpenIssue` | the open ISSUE or ERROR on a car, and what to show for it |\n| `CarpassToday` | `RequestedToday` | when a car was registered today (the once-per-day rule) |\n| `CarpassExpiry` | `ReportExpiry` | from when a report counts and when it is due for renewal |\n| `CarpassHistory` | `RequestHistory` | the history of requests on the vehicle sheet |\n\n- Every caller follows: the Livewire list, sheet and concern, the resume command, `VehiclePublisher`, `VehicleViews`, the vehicle and dealer models, the vehicle repository, the scheduler, three views, six tests, and the code references in the S3 rules.\n- The old classes are deleted. All callers are in this repository, so no wrappers are needed in between (this also covers step 7 for these five).\n- The ten PHPStan baseline entries for these classes are removed. Their findings (a nullsafe `?->` on the left of `??`, unnecessary there) are fixed in the code instead.\n\n`CarpassLink` and `CarpassPassword` stay in `App\\Support` for now: the first is an action and goes with the actions, the second is a migration helper.\n\n## Checked\n\n- PHPStan on the whole app, with the Car-Pass module boundary and the domain layer rules: no errors.\n- Pint passes on the moved files.\n- Car-Pass, own stock, work list, vehicle, rule, ratchet and architecture tests: 862 passed.\n- Full suite: 3614 tests, 2 skipped, 1 incomplete.\n",
+            "branch": "workbench/carpass-read-models-v2",
+            "title": "Car-Pass read models move into the module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216053342-0d445c"
+}

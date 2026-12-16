@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\n**The welcome mail says where the invoice went.** The mail sent when a plan opens said only \"Trendwolves NV sends the invoice by separate mail\". The invoice itself is Mollie's own mail, sent to the organisation's invoice address (`Customer::invoiceEmail()`), which may be the bookkeeping's and not the reader's. It stays that way: Mollie's mail is the invoice of record, and over Peppol it also goes out as an e-invoice. The welcome mail now says:\n- the address the invoice went to;\n- that every invoice stays in the settings, with a link to `/account/settings#billing` (the invoice links from #402).\n\nThe mail is now headed, and its subject reads, \"Welcome to {plan}\" instead of \"{plan} is open\", in line with the welcome page.\n\n**Text mails say Gentells.** The HTML part of every mail has its own header and footer (`vendor/mail/html/message`). The plain-text part still used the framework's, built from `config('app.name')`. On a server where `APP_NAME` is still \"Laravel\", forwarded copies, which show the text part, read \"Laravel: https://gentells.com\" and \"\u00a9 2026 Laravel. All rights reserved.\" The text part now has the same name and footer as the HTML part, and does not depend on `APP_NAME`.\n\n**A cancellation Mollie does not answer says so.** `BillingController::changeConfirm` answered every failure with \"The payment could not be made\", which belongs to a step up. A cancellation makes no payment: when Mollie does not answer the cancel, it now reads \"Your plan could not be cancelled just now: our payment provider did not answer. Nothing changed. Try again in a minute.\" `Subscriptions::cancel` calls Mollie before it saves anything, so nothing did change.\n\n## Checks\n\n- `MollieModesAndInvoicesTest`: the welcome mail's subject, the invoice address and the settings link.\n- `MollieBillingTest`: a cancellation Mollie answers with a 503 returns to the form with that message, and the plan and the subscription are as they were.\n- New `MailTextPartTest`: with `APP_NAME=Laravel`, the text part starts with Gentells, ends with the Gentells footer, and never says Laravel.\n- Pint passes. The full suite passes: 910 of 911. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n",
+            "branch": "workbench/plan-mail",
+            "title": "Welcome mail says where the invoice goes; text mails say Gentells; a failed cancellation says so"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261215151807-4ecc48"
+}

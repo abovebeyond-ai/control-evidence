@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\n\"Continue to payment\" on the billing details did nothing visible: the page loaded again with no message. Production showed the details saved, the organisation billable (Belgian, standard VAT), and the Mollie customer created, with nothing in the log. So the server answered with the redirect to Mollie, and the browser dropped it.\n\nThe cause is the site's CSP, `form-action 'self'`. Chrome applies form-action to every redirect after a form is posted. That rule was fine while the checkout started from a link. Since #393 it starts from the billing details form (POST, then `/billing/checkout/{plan}`, then Mollie), so the last hop is blocked with only a console error. Buying Ask Gen questions (`POST /ask/credits`, then Mollie) has the same chain. `BillingController::method` already notes this and uses a link.\n\n- `form-action` is now `'self' https://www.mollie.com https://*.mollie.com` on every page except the OAuth routes, which keep `form-action *`. Mollie's payment pages are the only other place a form here may lead.\n\n## Checks\n\n- Checked in Chromium (Playwright): a form whose answer redirects to `https://www.mollie.com/checkout/`.\n  - Under `form-action 'self'` the page stays put, with the console error \"violates the following Content Security Policy directive: form-action\".\n  - Under the new directive it lands on mollie.com.\n- A new test in `SecurityHeadersTest` pins the directive on /pricing, /login and /billing/details. The OAuth test still sees `form-action *` there.\n- Pint passes. The full suite passes: 905 of 906. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n",
+            "branch": "workbench/csp-mollie",
+            "title": "CSP: a form may lead to Mollie's payment page"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261215141122-3cb16f"
+}

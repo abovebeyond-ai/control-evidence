@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8314d33dd6a07e76bd0b01445ff3e392897d64af",
+            "branch": "workbench/gpsr-test-country",
+            "files_sha256": "4ca84f2d5b28fb62e428ee846b0bedd94dd8d20c14a584433e574f9120c20131",
+            "message": "CI: fpdi to 2.6.11, and the GPSR test makes its own country\n\nTwo advisories on setasign/fpdi up to 2.6.10 (GHSA-63p4-h685-pcv4,\nGHSA-xpmm-53f7-7x9j) fail the dependency audit; lock file only. The GPSR\ntest assumed country BE existed, which a fresh test database does not\nhave, so it passed or failed by test order."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261215151143-0b8d8e"
+}

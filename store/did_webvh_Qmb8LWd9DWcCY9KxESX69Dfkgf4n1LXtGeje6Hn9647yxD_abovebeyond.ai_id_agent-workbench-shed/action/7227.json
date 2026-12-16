@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nOn a phone, opening the Filters button (#419) still showed every chip of every group: the wall was only one tap away. Now each group folds to one row.\n\n- New `components/filter-group`: in the desktop column it draws the label above its chips, as before. On a phone (`fold`) it draws one row with the group label and what is chosen (\"All\", or the value's label), with a plus that turns to a minus; the chips show only once that row is tapped (`aria-expanded`).\n- `partials/trends-filter-groups` and `partials/posts-filter-groups` use it for every group, so Trends and Posts behave the same.\n- The filter wrappers now work out a `$chosen` map (group to label) once, used for the folded rows and for the row of chosen filters next to the button.\n- From `lg` up nothing changes.\n\n## Tests\n\n- New in `PhoneLayoutTest`: opened on a phone, each group is one row with the chosen value (Gen Z) or All, and its chips sit in a panel that opens per row.\n- Full suite: 928 of 928 pass. Pint is clean.\n- In a browser at 390 x 844: Trends with Gen Z chosen and the filters open (three rows, 148 px in all), the Sector row open, Posts open; and Trends at 1440 wide with the column unchanged.\n",
+            "branch": "workbench/filter-fold",
+            "title": "Phone filters: each group folds to one row"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216052413-fdc4bf"
+}

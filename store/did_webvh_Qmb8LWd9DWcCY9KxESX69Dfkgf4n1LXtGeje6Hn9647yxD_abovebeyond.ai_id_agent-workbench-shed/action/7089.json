@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P3\nSummary: Some rows in a trend's evidence cannot be clicked. To a reader that looks like a broken link, even where the signal simply has no web address.\n\nSource: Portal mail:93 (feedback from one of the invited testers).\n\nWhat the tester saw: some source links in the evidence were not clickable. No trend or row was named.\n\nWhy it happens: `partials/signal-group.blade.php` renders a row as a link only when the signal has a URL, and the pipeline sends `url: null` for every signal whose address does not start with http (`trendSignalsForSite` in gentells-pipeline). Such a row looks like the rows around it, without the arrow. Only a report signal without an address gets the word \"report\"; every other kind says nothing.\n\nTo do: find which signals on the site's trends have no http address and why (report pages, platform posts cited without fetch, internal ids). Then either give them their address, or say on the row what it is and where to find it (for example \"report R8, page 12\"), so no row looks broken.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P3"
+            ],
+            "title": "Evidence rows without a web address look like broken links"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216034436-dbbde4"
+}

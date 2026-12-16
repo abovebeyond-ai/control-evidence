@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe weekly `mutation` workflow has failed on main both times it ran (7 and 14 December). Infection never got past its first, unmutated test run, so no mutant was ever made.\n\nIn both runs every test passed. One test raised a PHP warning, and Infection sets `failOnWarning`, so PHPUnit exited 1:\n\n```\n1) tests/Unit/GeheugenTest.php:25\nFailed to set memory limit to 268435456 bytes (Current memory usage is 475004928 bytes)\n```\n\n`GeheugenTest` drops `memory_limit` to 256M and then checks that `Geheugen::verruim()` raises it again. PHP refuses a limit below what the process already uses. Under coverage, the whole suite is past 256 MB before this test runs. The normal `tests` job runs without coverage and stays under 256 MB, so it never shows the warning.\n\n## What\n\nThe test's low starting limit is now 256M or current usage plus 64 MB, whichever is higher. The assertion compares against that starting value. `Geheugen` itself is unchanged.\n\n## Checked\n\n- Reproduced locally by holding 400 MB before the test. On main it fails with `--fail-on-warning` and the same warning. With this change it passes, with and without the extra memory.\n- Pint passes on the file.\n- There is no score threshold in `infection.json5`, so after this the weekly run should get to mutating. Whether it finishes inside its 120-minute timeout will show on the next run (Monday 04:00, or by hand with workflow_dispatch).\n",
+            "branch": "workbench/mutation-memory-warning",
+            "title": "Memory test: start above current usage, so the mutation run gets no warning"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261215090254-087e3b"
+}

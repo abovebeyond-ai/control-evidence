@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nRefactor plan, phase 1, step 7: the ratchet numbers go down by what left. The Car-Pass controller went from 710 to 161 lines, but the code it handed over landed in `ObservationFlow` at 585 lines. So the count of files over 500 lines in `app/` stayed at 30.\n\n`ObservationFlow` held two kinds of code side by side:\n- the calls to Car-Pass, the polling and the writes;\n- the readings of an answer and the shapes of the reply the screens read.\n\nThe second kind decides nothing. It sat between the calls and made the flow harder to follow.\n\n## What\n\n- New `App\\Domain\\CarPass\\Answer`, with nothing in it that calls Car-Pass or writes:\n  - `decode`, `requestGuid` and `errorMessage` read an answer. Before, these were the private `decodeCarpassResponse`, `readRequestGuid` and `extractCarpassErrorMessage`.\n  - `error`, `pending` and `issue` build the reply the list, the sheet and the resume task read. The keys and their order are as before.\n  - `PENDING_MESSAGES` moves with them.\n- `ObservationFlow` uses them and keeps its own `buildPendingResponse` and `buildIssueResponse`. These now only log and hand on, so the rules that name them stay true. The file goes from 585 to 472 lines.\n- `tests/quality-ratchet.json`: `app_files_over_500_lines` goes from 30 to 29.\n\n`base64_decode` (299) is left as it is. The Car-Pass PDF and \"km stand OK\" addresses carry the vehicle id in base64, and bell notifications already sent link to them, so changing that form breaks those links. It goes with the opaque ids of the later phase.\n\n## Checked\n\n- PHPStan on the whole app, with the module boundary and domain layer rules: no errors.\n- Car-Pass, ratchet, architecture and rule tests: 284 passed, unchanged. The existing flow tests pin the pending, issue, refused-today and document-unavailable replies.\n- Full suite: 3617 tests, 2 skipped, 1 incomplete.\n",
+            "branch": "workbench/carpass-answer",
+            "title": "Car-Pass answers read in one place; ObservationFlow under 500 lines"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216070527-f4d978"
+}

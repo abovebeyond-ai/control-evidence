@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Update livewire and masterminds/html5 for composer audit\n\ncomposer audit failed the \"Dependency audits\" job on every branch with\nthree medium advisories in two packages:\n\n- livewire/livewire GHSA-vw9g-2c4c-g767 (changing the Host can bypass\n  Livewire persistent middleware), fixed in v4.4.9\n- masterminds/html5 GHSA-pj59-fvjc-74pp and GHSA-6c7p-58mg-f5jv (parser\n  issues), fixed after 2.11.0; pulled in by dompdf/dompdf\n\nLock-only update of exactly those two packages:\n\n- livewire/livewire v4.4.8 -> v4.4.13\n- masterminds/html5 2.10.1 -> 2.13.0\n\ncomposer.json is unchanged. composer audit reports nothing after it.\n\nChecked locally: full suite 1501 passed, 1 skipped (BuildStampTest fails in\nany worktree, also on main), phpstan clean. With --with-dependencies 18\npackages would move (Symfony 8.2 among them), so this stays narrow.\n",
+            "branch": "workbench/audit-bump-2026-12-15",
+            "title": "Update livewire and masterminds/html5 for composer audit"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261215150139-d35e65"
+}

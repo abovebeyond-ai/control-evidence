@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "74496074de3197a301aafb244ae5842ba39eb46c",
+            "branch": "workbench/carpass-link-action",
+            "files_sha256": "536b8c59b7a176f9525286c4c465ac436151155c9d329c92efd51092dff7b49b",
+            "message": "Car-Pass link action and Observation model move into the module\n\nCarpassLink becomes Actions\\AttachLink (normalize, handle, fromPartner)\nand ReadModels\\StoredReports (among, latestFor). CarpassRequests becomes\nModels\\Observation on the same table; its repository and interface go,\nand ObservationFlow runs the same queries in Eloquent. Controllers and\nthe partner API reach both through Actions and ReadModels only (refactor\nplan, phase 1 step 7)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216064603-bb0898"
+}

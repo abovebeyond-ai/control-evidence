@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nVAT numbers were tested mostly in their Belgian shape. A new `VatFormatsTest` runs the lookup over numbers as buyers type them: any case, with spaces, dots or dashes, with or without the country code, from fourteen member states. Two tables:\n\n- **What reaches VIES** (25 cases). It asserts the `countryCode` and `vatNumber` sent: AT with its U, ES with a letter first or last, IE, NL with B01, GR as EL, and the typed code winning over the country chosen.\n- **What is answered without asking VIES** (10 cases):\n  - GB, XI, CH, NO and a chosen US go to `not_eu`;\n  - a Belgian number with the wrong shape, or with a typo, gets the matching message, with the code or without it;\n  - a number that is probably another country's, typed without its code, is asked for the code.\n\nThe tables found two faults, fixed here:\n\n- **A Greek number typed with GR** became `ELGR094259216`, which VIES can never know. Greece is GR to people and EL to VIES. `Vat::normalise` now turns a leading GR into EL.\n- **Nine digits typed without a code while Belgium is chosen** were read as an old Belgian number and told they \"do not add up\". A German or Greek number has nine digits too. Without a code, only the ten-digit Belgian shape now gets the Belgian answer; anything else is asked for its country code. A valid old nine-digit Belgian number still gets its 0 and goes to VIES.\n\n## Checks\n\n- Pint passes. The full suite passes: 904 of 905. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n",
+            "branch": "workbench/vat-formats",
+            "title": "Checkout: VAT numbers in every member state's shape, tested"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261215090739-523d5b"
+}

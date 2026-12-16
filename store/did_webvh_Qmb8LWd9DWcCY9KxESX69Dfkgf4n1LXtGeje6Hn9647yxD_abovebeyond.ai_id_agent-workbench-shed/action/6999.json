@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "aa5e0c921c4371da4d902cec00eaf6d4a52519a5",
+            "branch": "workbench/audit-bump-2026-12-15",
+            "files_sha256": "3545bd86630c465a619e2f339dabcf044b4bb070db2a41dd42b68202ebec4e12",
+            "message": "Update livewire and masterminds/html5 for composer audit\n\ncomposer audit failed the \"Dependency audits\" job on every branch with\nthree medium advisories in two packages:\n\n- livewire/livewire GHSA-vw9g-2c4c-g767 (changing the Host can bypass\n  Livewire persistent middleware), fixed in v4.4.9\n- masterminds/html5 GHSA-pj59-fvjc-74pp and GHSA-6c7p-58mg-f5jv (parser\n  issues), fixed after 2.11.0; pulled in by dompdf/dompdf\n\nLock-only update of exactly those two packages:\n\n- livewire/livewire v4.4.8 -> v4.4.13\n- masterminds/html5 2.10.1 -> 2.13.0\n\ncomposer.json is unchanged. composer audit reports nothing after it."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261215150139-d35e65"
+}

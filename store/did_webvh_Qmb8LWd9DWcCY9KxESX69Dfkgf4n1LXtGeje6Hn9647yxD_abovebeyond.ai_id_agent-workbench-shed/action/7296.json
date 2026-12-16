@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "74496074de3197a301aafb244ae5842ba39eb46c",
+            "branch": "workbench/swipe-photos",
+            "files_sha256": "b1cd107648ec9e491ab87a64e970e3b82a09bd62c4cd78a2ac2e9f2395820436",
+            "message": "Swipe through a car's photos on a phone\n\nOn the car page the photo in the page and the full-screen viewer had\narrows and thumbnails only; a sideways swipe did nothing. swipe.js turns\na single-touch sideways movement of at least 40 px over an element with\ndata-swipe into a ui-swipe event (step 1 next, -1 previous); a vertical\nor short movement stays a scroll. The page photo stops moving on by\nitself after a swipe, and the end of a swipe does not open the viewer.\nRule R S5-3.18."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216064511-c35ecc"
+}

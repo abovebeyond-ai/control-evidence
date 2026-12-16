@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nRefactor plan, phase 1, step 7: the last two Car-Pass pieces outside the module move in. They are the link helper and the `carpass_requests` model with its repository. Screens, the partner API and the showroom sheet now reach them only through `Actions` and `ReadModels`, which is what the module boundary test allows.\n\n## What\n\n| Was | Now |\n|---|---|\n| `App\\Support\\CarpassLink::normalize`, `attach`, `keepFromPartner` | `App\\Domain\\CarPass\\Actions\\AttachLink::normalize`, `handle`, `fromPartner` |\n| `App\\Support\\CarpassLink::withStoredReport` | `App\\Domain\\CarPass\\ReadModels\\StoredReports::among` |\n| `CarpassRequestRepository->first([...success_record => 1], created_at desc)` in `CarpassController` and `AfficheController` | `StoredReports::latestFor($vehicleId)`, the same query |\n| `App\\Models\\Vehicle\\CarpassRequests` | `App\\Domain\\CarPass\\Models\\Observation`, same table (`carpass_requests`), same columns and casts |\n| `ICarpassRequestRepository` + `CarpassRequestRepository` + container binding | gone: `ObservationFlow` writes and reads `Observation` directly |\n\n- `ObservationFlow` keeps the same queries in Eloquent form. Before, it used the repository's `first`, `create` and `deleteWhere`, which ran the same `where` clauses. Each step still stores its raw answer, and a fetched report still deletes that car's earlier unsuccessful rows (R S3-2.12).\n- The model's class name is stored nowhere: there is no morph map, no activity log and no queued job carrying it. So the rename needs no data change.\n- The rule references in S3 and P3 follow the new names.\n- Two PHPStan baseline entries for the deleted files go. The six interfaces and models whose docblock still says \"Class CarpassRequests\" are a copy-paste from long ago, and are left as they are.\n\n`App\\Support\\CarpassPassword` stays in `App\\Support`. It is the migration helper for the old stored passwords, not part of the flow.\n\n## Checked\n\n- PHPStan on the whole app, with the module boundary and domain layer rules: no errors.\n- Car-Pass, partner API, rule, ratchet and architecture tests: 412 passed after the link move.\n- Full suite after both moves: 3617 tests, 2 skipped, 1 incomplete.\n",
+            "branch": "workbench/carpass-link-action",
+            "title": "Car-Pass link action and Observation model move into the module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216064603-bb0898"
+}

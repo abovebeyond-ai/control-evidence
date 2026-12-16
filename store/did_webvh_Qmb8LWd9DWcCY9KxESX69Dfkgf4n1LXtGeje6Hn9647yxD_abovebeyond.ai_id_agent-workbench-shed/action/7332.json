@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e4d19018f879c22e0359b3bb5d47d8ccadb48899",
+            "branch": "workbench/carpass-answer",
+            "files_sha256": "4b99a89b122d0031223e16c8f5de19d12734681b877e028cc0d8bfc4b461870a",
+            "message": "Car-Pass answers read in one place; ObservationFlow under 500 lines\n\nDecoding an answer, its requestGuid and refusal reason, and the shapes of\nthe reply the screens read (error, pending, issue) move from\nObservationFlow into App\\Domain\\CarPass\\Answer. Nothing there calls\nCar-Pass or writes; the flow keeps the calls, the polling and the writes,\nand drops from 585 to 472 lines. The files-over-500 budget goes from 30\nto 29 (refactor plan, phase 1 step 7)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216070527-f4d978"
+}

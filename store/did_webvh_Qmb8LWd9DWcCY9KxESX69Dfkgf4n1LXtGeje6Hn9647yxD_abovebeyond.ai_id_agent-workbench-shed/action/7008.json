@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things fail CI on every pull request today, so they go together: neither turns green on its own.\n\n## 1. setasign/fpdi to 2.6.11\n\nThe \"Dependencies carry no new advisory\" job fails since two advisories for `setasign/fpdi` were published, both for versions up to 2.6.10:\n\n- PKSA-1fxj-39k4-szvc (GHSA-63p4-h685-pcv4): memory exhaustion in the decompression logic.\n- PKSA-f9nt-2wxy-64rf (GHSA-xpmm-53f7-7x9j): an endless loop on a crafted PDF.\n\nThe platform was on 2.6.9. FPDI reads PDFs when an order merges attached PDFs (`OrderController`, `StreamReader`). `composer update setasign/fpdi` moves it to 2.6.11, a patch release; only this package changes in `composer.lock`.\n\n## 2. The GPSR test makes its own country\n\n`TheSheetNamesWhoAnswersForSafetyTest` (from #1201) looked up country BE and assumed it was there. A fresh test database has no countries: BE only exists when an earlier test left it, so on CI the test passed or failed by test order (green on #1201, red on #1202 with `'country' => null`). The helper now creates the country when it is missing, as the same test already does for the language.\n\n## Checked\n\n- `composer audit --locked`: exit 0; only the two advisories ignored on purpose remain.\n- On a freshly prepared test database (no countries): main fails the same 2 tests as CI; with this change all 7 pass.\n- Full suite on the fpdi update: 3599 tests, 2 skipped, 1 incomplete. A first run had 1 failure that did not come back on the second run; it did not name itself in what I kept, so I cannot say which test it was.\n- Pint passes on the test file.\n",
+            "branch": "workbench/gpsr-test-country",
+            "title": "CI: fpdi to 2.6.11, and the GPSR test makes its own country"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261215151143-0b8d8e"
+}

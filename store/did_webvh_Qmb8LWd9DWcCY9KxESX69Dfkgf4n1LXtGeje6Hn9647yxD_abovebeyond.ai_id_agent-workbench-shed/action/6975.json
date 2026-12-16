@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "aa5e0c921c4371da4d902cec00eaf6d4a52519a5",
+            "branch": "workbench/curriculum-check-wider",
+            "files_sha256": "f44d9f9b4420da4754fac29747b502963d9671a2aa5fb33d96ffa827e127c19b",
+            "message": "Catch a level missing from its shared cluster, every night\n\nA school reported WD3_06.09.01 missing from the shared cluster Grafimedia\n(2174). The official row existed and sat in a school's own cluster, so\nnaviskore:eindterm:controle, which looked only for levels in no cluster\nat all, never saw it. Taking a level out of a cluster also left no\ntrace, so \"never linked\" and \"taken out later\" could not be told apart.\n\n- Gaps: an official level is missing when it sits in no open official\n  cluster of its programme while its siblings do; a school's copy no\n  longer hides it. Codes compare without spaces. Each gap says in how\n  many other clusters the level sits and when it was taken out, if it\n  was.\n- Duplicates: only what a cluster shows twice (same code under the\n  same parent in one open cluster, or one row linked twice). The old\n  grouping per programme reported 657 groups of generic codes on\n  production that no report shows twice.\n- Nightly at 3:45, `naviskore:eindterm:controle --melden` reports to\n  Nightwatch only the gaps that are new since the night before, once\n  each; the first run only remembers what is there. Declared to Elixir\n  as a daily job.\n- Removing a level from a cluster writes a row to the new table\n  att_level_cluster_removals (cluster, level, user, linked since,\n  removed at), without foreign keys so the trace outlives what it\n  points at.\n\nRules B2-1.6, B2-2.2 to B2-2.5 updated in docs/bedrijfsregels."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261215145335-2c688d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Feed titles come in with their HTML entities still in them, and the signal keeps its text as it came. The site printed that text as written, so a trend page showed \"All the latest in AI &#8216;music&#8217;\" and \"waar is die AI-disclaimer &#8211;\".\n\nA new `packages/core/html-entities.mjs` (`decodeEntities`) turns numeric, hex and common named entities into their characters, once, and leaves anything it does not know as written. It is applied where a signal's text is made for a reader:\n\n- `trend-signals.mjs`: the label and the source name of every signal a trend goes to gentells.com with. This also covers Gen and the members' MCP server, which read the same reading.\n- `trend-desk.mjs`: what a signal says on the Studio's trend desk.\n\nThe signals themselves are not rewritten.\n\nTests: `test/html-entities.test.mjs` (decoding, one pass, unknown names and invalid code points left alone) and a case in `test/trend-signals-projection.test.mjs`, which fails without the change. Full suite 2240/2240, typecheck clean.\n\nSource: Portal mail:93 (a tester's feedback; see Trendwolves/gentells-site#409 for the evidence the trend pages show).\n",
+            "branch": "workbench/signal-label-entities",
+            "title": "Signal text reaches readers without HTML entities"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216051049-5c75d6"
+}

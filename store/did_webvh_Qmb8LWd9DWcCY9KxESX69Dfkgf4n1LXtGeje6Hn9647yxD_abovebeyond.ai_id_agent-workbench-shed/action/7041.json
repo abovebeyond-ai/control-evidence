@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe invoices sat three steps and a scroll deep: the account square, \"Your plan\", the small \"Settings\" link, then down to the bottom of \"Plan and payments\". Settings itself was in no menu, and it is a long page with no way to jump within it.\n\n- **The account menu** (the square with the initials) lists Your plan, Settings, Invoices and Sign out. The Observatory stays where it opens. On a phone the menu gets \"Settings and invoices\" under Account.\n- **Settings opens with a row of section links**: Profile, Plan and payments, Invoices, Sign-in methods (when there are any), Sectors, Newsletter, Close your account (not for the team). They are plain text links, as in the house style.\n- **`#invoices`** marks the \"Payments and invoices\" list. The welcome page and the welcome mail link there now, not to the top of the billing section.\n- **`scroll-padding-top`** on `html`, so every anchor lands below the sticky nav instead of under it.\n\n## Checks\n\n- New test in `CheckoutStepsTest`: the account menu links Settings and `#invoices`, and Settings has the section links in order and the `invoices` anchor. The welcome mail tests follow the new anchor.\n- Checked in Chromium at 1440 and 390 wide: the menu, the section links, and `#invoices` landing on the list below the nav.\n- Pint passes. The full suite passes: 911 of 912. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n",
+            "branch": "workbench/account-nav",
+            "title": "Settings and invoices one click from the account menu; section links on Settings"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261215153319-7ab2f6"
+}

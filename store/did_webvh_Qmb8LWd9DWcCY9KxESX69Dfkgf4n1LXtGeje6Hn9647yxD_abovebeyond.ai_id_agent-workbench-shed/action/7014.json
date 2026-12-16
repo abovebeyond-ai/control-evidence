@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nOn the billing details, the VAT number comes first and the EU register fills in the organisation and its address. The look-up runs when the field is left, and VIES can take seconds to answer (for Belgium up to about eight, with the retries of #397). A buyer who moved on and started typing the name or the street had it overwritten when the answer came in.\n\n- The register now fills a field only while it is empty, or still holds what the page or an earlier look-up put there (the input's `defaultValue`, then what each look-up wrote).\n- A field the buyer typed in is kept. If it differs from the register, the status line says so and gives the register's value: \"Found. We kept what you typed. The register has: \u2026\".\n- A second look-up for another number still replaces what the first one filled in.\n\n## Checks\n\n- Checked in Chromium (Playwright) against a look-up answer delayed by two seconds:\n  - typing the name while the register is slow keeps that name and fills in the street, postal code and city;\n  - with nothing typed, every field is filled in;\n  - a second number's look-up replaces the first one's details.\n- Pint passes. The full suite passes: 908 of 909. The one failure is BuildStampTest, which fails only in a worktree on a branch.\n",
+            "branch": "workbench/vat-keep",
+            "title": "VAT look-up keeps what the buyer typed"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261215151254-f4ab14"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3d8a45e0bb2c20346abe411d8305d642c834d0ab",
+            "branch": "workbench/mutation-memory-warning",
+            "files_sha256": "85d8236b9dda22f8fdf36e8bee3cf7a47e2a9514be02382f73d3f058a8cdd533",
+            "message": "Memory test: start above current usage, so coverage runs get no warning\n\nUnder coverage the suite is past 256 MB before GeheugenTest runs, PHP refuses\nto lower memory_limit below usage, and Infection fails its initial run on\nthat warning. The weekly mutation workflow never mutated a line."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261215090254-087e3b"
+}

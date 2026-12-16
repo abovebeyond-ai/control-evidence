@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The relay gave every person's entry it proposes the role `founder`, which the rule book's organisation does not have, and it served `bextrust` unless told otherwise. A relay is one company's, and the role is what the book calls it.\n\n- The entry the relay proposes for an enrolled person has the role `registry.RoleKeyHolder` (`key-holder`), as the rule book's organisation names it.\n- `RELAY_ORG` is required: the relay refuses to start without the organisation whose people it enrols, instead of falling back to one.\n- `RELAY_KEY_HOLDER_KINDS` names the kinds a person's entry gets. `RELAY_FOUNDER_KINDS` is still read when it is not set.\n- README, `docs/council.md` and `docs/the-halt.md` say key holders where they said founders. The decision dated 1 November 2026 keeps its words.\n\nNo decision reads the asker's role today (`request.asker_role` is passed on, not decided on), so entries made before keep working.\n\nMerge this before the bextrust change that passes `RELAY_ORG` and `RELAY_KEY_HOLDER_KINDS` from `tools/phone-sim.sh`: an older relay ignores the new name and would propose entries without kinds.\n\nTested: `go vet ./...` and `go test ./...`, with the relay test holding the proposed entry to the key-holder role. With the bextrust and crm changes beside it, `bextrust stack setup --rehearse --org acme --name Acme` held end to end (every entry `acme#\u2026`, role key-holder), and `tools/phone-sim.sh rehearse` held under the default organisation.\n",
+            "branch": "workbench/own-company",
+            "title": "The relay proposes key holders, for the organisation it is told"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261216055747-e57c83"
+}

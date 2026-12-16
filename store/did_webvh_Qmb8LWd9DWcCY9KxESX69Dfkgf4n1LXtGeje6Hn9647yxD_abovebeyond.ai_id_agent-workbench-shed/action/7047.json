@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA garage's Car-Pass login (username and password of its account at Car-Pass) could only be filled in by the platform administrator, on the dealer sheet. The garage did not see the tab on its own sheet, and saving the own sheet dropped the fields (R P2-1.13, since 28 November).\n\nThat grouped the login with what really is the administrator's: the paid VIN lookups (VWE), the portals, the modules, the API token. The Car-Pass login is different: it is the garage's own account, it costs the platform nothing, and a wrong one only makes Car-Pass refuse (no charge). Keeping it with the office meant a garage had to send its password to the office, and its Car-Pass link broke each time it changed the password at Car-Pass. With the paid Car-Pass for the buyer coming on 1 January, more garages will need to link it.\n\n## What\n\n- The Car-Pass tab shows on the garage's own sheet too, with one line on what the login is for. Portals, VWE and Nederland Mobiel stay hidden there.\n- Saving the own sheet accepts `carpass_username` and `carpass_password`; everything else stays as it was. An empty password field still keeps the stored password (it is never sent to the browser).\n- The administrator can still fill it in on the dealer sheet.\n- Dutch labels: tab \"Car-Pass\" (was \"Carpass\"), \"Gebruikersnaam\" (was \"Username\"), \"Wachtwoord\" (was \"Paswoord\").\n- Rule R P2-1.13 updated.\n\n## Checked\n\n- `GarageWritesOnlyWhatItsFormShowsTest`, two new tests: the garage stores its own login (encrypted, not in the clear) and an empty password keeps it; the own sheet shows the Car-Pass tab and not Portals, VWE or Nederland Mobiel. Both fail on main.\n- The existing test that the own sheet does not write the paid lookups or the API token still passes.\n- Dealer, garage, rule, ratchet, language and Car-Pass tests: 900 passed. Full suite: 3601 tests, 2 skipped, 1 incomplete.\n- PHPStan on the controller: no errors. Pint passes on the test; the controller already failed Pint on main and CI checks added files only.\n",
+            "branch": "workbench/own-carpass-login",
+            "title": "A garage fills in its own Car-Pass login"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261215153447-85b269"
+}

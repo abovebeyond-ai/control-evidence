@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The pull request a hand opens now names everything that moved in the lockfiles, not only the packages the plan asked for.\n\nThe first runner-only security fix on gentells (Trendwolves/gentells-site#399) listed five packages under \"within semver\" while composer moved 58, `brick/math` from 0.18.0 to 1.0.0 among them. The tests caught nothing, but the reviewer could not see it. The runner now reports a `moved` list (abovebeyond-ai/elixir-fix#13); this side renders it.\n\n- `HandsOverToTheRunner`: reads `moved` from the runner's result, drops the packages the plan named (they are listed above already) and passes the rest to the body.\n- `WorksTheCheckout::prBody` gets an optional `$moved` and a new `movedLines()`: a \"Moved along\" section with the count; a package that crosses a semver line stands open under its own line; the rest (within semver, added, removed) folds into a `<details>` block. No `moved`, no section, so an older runner gives the body it gave before.\n- `Headers::prBody` takes the same parameter to keep the signature; a files plan moves no packages.\n- Every line is a `Transcript` carrying its datum, so the proposal's number check holds. Rendered with #399's real lockfile changes, the check passes and the section reads \"moved 54 more\", with `brick/math` open and 53 folded.\n\nTest: `ControlledHandsTest::test_the_pull_request_names_what_moved_beyond_the_plan` drives the hand-over through the gateway fake and reads the body the pull request is opened with; it fails without this change.\n\n789 tests green, pint and phpstan clean.\n",
+            "branch": "workbench/pr-names-what-moved",
+            "title": "Name in the pull request what moved beyond the plan"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261215093301-78af05"
+}

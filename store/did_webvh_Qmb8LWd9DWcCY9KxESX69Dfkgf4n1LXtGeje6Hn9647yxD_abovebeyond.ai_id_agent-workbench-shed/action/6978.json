@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A school reported WD3_06.09.01 missing from the shared cluster Grafimedia\n(2174). The official row existed and sat in a school's own cluster, so\nnaviskore:eindterm:controle, which looked only for levels in no cluster\nat all, never saw it. Taking a level out of a cluster also left no\ntrace, so \"never linked\" and \"taken out later\" could not be told apart.\n\n- Gaps: an official level is missing when it sits in no open official\n  cluster of its programme while its siblings do; a school's copy no\n  longer hides it. Codes compare without spaces. Each gap says in how\n  many other clusters the level sits and when it was taken out, if it\n  was.\n- Duplicates: only what a cluster shows twice (same code under the\n  same parent in one open cluster, or one row linked twice). The old\n  grouping per programme reported 657 groups of generic codes on\n  production that no report shows twice.\n- Nightly at 3:45, `naviskore:eindterm:controle --melden` reports to\n  Nightwatch only the gaps that are new since the night before, once\n  each; the first run only remembers what is there. Declared to Elixir\n  as a daily job.\n- Removing a level from a cluster writes a row to the new table\n  att_level_cluster_removals (cluster, level, user, linked since,\n  removed at), without foreign keys so the trace outlives what it\n  points at.\n\nRules B2-1.6, B2-2.2 to B2-2.5 updated in docs/bedrijfsregels.\n\n## After merge\n\n- The deploy runs the migration; check `php artisan migrate:status` shows\n  `2026_12_15_120000_a_level_taken_out_of_a_cluster_leaves_a_trace` as run.\n- Nothing to do for the watch: its first night only remembers the gaps that\n  are there (35 on 2026-12-15: 2 in cluster 2518 and 33 tails of old\n  numbered sets in programmes 125 and 144). From then on only a new gap\n  reaches Nightwatch.\n- `php artisan naviskore:eindterm:controle` shows the narrower duplicates\n  section; expect far fewer than 657 groups.\n\n## Tests\n\nFull suite on MariaDB: 1504 passed, 1 skipped; only BuildStampTest fails,\nwhich happens in a worktree on a branch and not in CI. Pint and PHPStan\nclean.\n",
+            "branch": "workbench/curriculum-check-wider",
+            "title": "Catch a level missing from its shared cluster, every night"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261215145335-2c688d"
+}

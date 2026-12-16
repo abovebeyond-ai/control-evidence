@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn a phone, the car page (stocklist detail, also used for a bid) shows its photos in two places: in the page and full screen. Both had arrows and thumbnails, and a sideways swipe over the photo did nothing. The photo in the page also moved on by itself every three seconds, under the thumb of someone looking at it.\n\n## What\n\n- `resources/js/swipe.js` (new, started from `app.js`)\n  - A single touch that ends at least 40 px sideways, and further sideways than up or down, over an element with `data-swipe`, becomes a `ui-swipe` event on that element. `detail.step` is 1 (finger left: next) or -1 (previous).\n  - A short or mostly vertical movement stays a scroll.\n  - The listeners sit on the document, so the order of scripts and the viewer moving in the DOM do not matter.\n- `stocklist/_tabs/general.blade.php`\n  - The page photo and the viewer stage carry `data-swipe` and `touch-action: pan-y`, and step on `ui-swipe`.\n  - After a swipe the page photo stops moving on by itself.\n  - The tap that ends a swipe does not open the viewer.\n- New rule R S5-3.18.\n\n## Checked\n\n- `swipe.test.js`: 5 tests. They cover the step for left and right, and no swipe for short, vertical, two-finger or outside touches. They also cover a child inside the element, and an element added later.\n- In a 412px browser on a demo car (real touch events through the DevTools protocol):\n  - left and right step through the photos, and a vertical move changes nothing;\n  - there is no auto-advance after a swipe, and the viewer stays closed;\n  - the viewer steps both ways.\n- All JS tests: 108. Rule, stocklist and photo PHP tests: 497. Full suite: 3617 tests, 2 skipped, 1 incomplete.\n",
+            "branch": "workbench/swipe-photos",
+            "title": "Swipe through a car's photos on a phone"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216064511-c35ecc"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nTwo phone changes, both below `lg` (or `md` for the table); desktop does not change.\n\n### A low header on the pages read every day\n\nTrends, Posts and Reports opened on a phone with the full collage (5:4, about 310 px), a large heading, the intro and the ticker: the first trend sat about 900 px down, the latest post about 1280 px.\n\n- `components/page-hero` gets a `compact` prop. Below `lg` it draws the picture as a low band (5:2), the heading at 2rem instead of 2.4rem, tighter padding, and moves the pale word behind the heading to match. From `lg` up nothing changes.\n- Trends, Posts and Reports use it. Pricing, Services, AI tools and Contact keep the tall picture: they are read once, as pages that sell.\n- One spacing rhythm under the header on a phone, on Trends and Posts: 32 px from the header to the first control, 16 px between controls, 32 px to the first card or post, 48 px on either side of the line between the Posts sections. Before, Trends had 48 above the search and 40 above the first card, and Posts 57 above its latest post.\n\nMeasured at 390 x 844 with local demo data: first trend from 899 to 659 px (now on the first screen), latest post link from 1279 to 962 px (its picture now starts on the first screen).\n\n### Pricing: the plan choice stays in view\n\nThe one-plan switcher from #419 now sticks under the bar while the comparison table scrolls past, so the plan in view is never out of sight. The table's header row, which only repeated the chosen plan's name, is not drawn below `md`.\n\n## Tests\n\n- New in `PhoneLayoutTest`: Trends and Reports draw the low band and Pricing keeps the tall one; the plan switcher is sticky and the header row is hidden below `md`.\n- Full suite: 930 of 930 pass. Pint is clean.\n- In a browser at 390 x 844, before and after, for Trends and Posts, and Pricing scrolled halfway down the table.\n",
+            "branch": "workbench/phone-heads",
+            "title": "Phone: low header on the daily pages, one spacing rhythm, plan choice in view"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216054140-506049"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn a phone the menu (the drawer behind the hamburger) was a list of bare words that never showed where you were:\n\n- **No icons.** A rule meant for the desktop bar, which drops icons below 1250px so the bar fits, also hit the drawer.\n- **The current section stayed closed.** The template's script opens a section only when a link equals the whole address, so `?sort=...` or a filter was enough to break it.\n- **The current page was never marked.** Each child was compared with its parent's route instead of its own.\n- **Two icons showed as an empty space.** Stocklist and Mijn inzichten take their glyph (`fa-list`, `fa-chart-bar`) from `menus.icon`. The theme stylesheet is purged at build time down to the classes the code names, and these two names appeared only in the database. The same gap hit the desktop bar above 1250px.\n- **An empty row** where Nuttige links has no links.\n- **The alert button floated over the open drawer** and covered a chevron.\n- **The hairlines stopped 38px short of the edge.** That space is kept for the alert button in the desktop bar.\n\n## What\n\n- `navigation.blade.php`\n  - The section of the current page renders open (`in`, `aria-expanded=\"true\"`). The current child is marked by its own route.\n  - The section icons are named in the view, with `menus.icon` as the fallback for a section the view does not know.\n  - The drawer leaves out what the desktop bar leaves out: work lists and useful links for a trader (R P1-2.2), the garage's Inzichten for an administrator, and useful links when there are none.\n- `refresh.css`: within the phone block, icons are shown, the hairlines run edge to edge, and the alert button hides while the drawer is open. The file keeps the same line count and `!important` count, so the ratchet budgets do not move.\n- New rule R P1-1.31 in `31-p1-dagelijks-werk.md`.\n\n## Checked\n\n- `ThePhoneMenuOpensWhereYouAreTest`: 3 tests (open section and marked page with a query string, every icon named in the view, no empty row). All three fail on main.\n- Rendered at 412px wide against the demo dataset (`stocklist:demo-screens`) as a garage and as a trader.\n  - The alert button is hidden with the drawer open and back when it closes.\n  - Both glyphs are in the purged theme after `npm run build`.\n- Full suite: 3617 tests, 2 skipped, 1 incomplete.\n",
+            "branch": "workbench/mobile-menu",
+            "title": "The phone menu opens where you are"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216055815-63ae3b"
+}

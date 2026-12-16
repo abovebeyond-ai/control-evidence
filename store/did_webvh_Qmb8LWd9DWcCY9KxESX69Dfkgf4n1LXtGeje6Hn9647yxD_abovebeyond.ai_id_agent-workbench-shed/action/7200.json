@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every page loads `resources/js/app.js`, which started a Vue app with three components: `offerings-for-schoolyear`, `offerings-for-grade` and `offering`. No view mounts any of them, and no page has the `#app` element the app mounts on. So every page, on phones on the school wifi too, downloads 226 KB of script (84 KB gzipped) that does nothing.\n\nThose components were the only callers of the routes in `routes/api.php`:\n- `GET api/grades`;\n- `GET`, `POST` and `DELETE api/offerings`;\n- `POST api/offerings/toggle`.\n\nThey are admin-only. `DELETE api/offerings/{offering}` deleted a class without the checks `kubo:structure` makes (pupils, marks, lesson plans, attendance).\n\n## What goes\n\n- **The routes.** All five, so `routes/api.php` is empty. `api/backup/report` lives in `routes/web.php` and stays.\n- **The Vue app.** The three Vue components, the Vue setup in `app.js` and `vite.config.js`, and the packages `vue`, `axios` and `@vitejs/plugin-vue`.\n  - `app.js` stays as an empty entry point.\n  - Livewire brings Alpine, and nothing else uses Vue or axios.\n- **The model method.** `Offering::toggle()`, which nothing called.\n- **The map.** The three map entries for the routes in `config/agents.php`. `todo_baseline` goes from 7 to 6.\n\n`offerings.activated` stays. The rollover, the installer and the seeders still write it, nothing reads it, and dropping it would mean a migration on every server for nothing. The map's note said a migration had dropped it, but none has.\n\n## Effect\n\n`npx vite build`, before and after:\n\n| | before | after |\n|---|---|---|\n| app JS | 226.20 kB (84.20 kB gzip) | 0.00 kB |\n| app CSS | 67.86 kB (12.36 kB gzip) | 67.86 kB (12.36 kB gzip) |\n\nCI rebuilds `public/build` after the merge, as it does for any front-end change. The servers still need no Node.\n\n## Checked\n\n- `npm ci` works from the new lock file, and the build passes.\n- `route:list --path=api` shows only `api/backup/report`.\n- `kubo:agent-check` shows 6 actions with no command yet, and every action is on the map.\n- `kubo:design-check` passes.\n- The full suite passes: 722 tests, 2 skipped.\n",
+            "branch": "workbench/remove-offerings-api",
+            "title": "Remove the dead offerings API and the Vue app behind it"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261216050109-fd9a05"
+}

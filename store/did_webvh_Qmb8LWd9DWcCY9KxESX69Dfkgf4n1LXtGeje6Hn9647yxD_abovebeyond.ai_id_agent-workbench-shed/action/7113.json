@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A row in \"The signals behind this trend\" without a web address looked like the linked rows around it, only without the arrow, so a reader took it for a broken link. Such rows come mostly from signals read out of reports: a PDF has no page to link to, and the pipeline sends `url: null` for any address that does not start with http.\n\nEvery row without a link now says so in the date column: \"in a report, no link\" for a report signal, \"no link\" otherwise. Linked rows are unchanged. Only readers who see the sources get these rows; the sample for other readers still has no links, by plan.\n\n- `resources/views/partials/signal-group.blade.php`: the note replaces the old bare \"report\".\n- `tests/Feature/EvidenceRowsWithoutLinkTest.php`: a member sees the note on both kinds of row and not on a linked row. It fails without the change.\n\nFull suite: 920/920.\n\nSource: Portal mail:93.\n\nCloses #411\n",
+            "branch": "workbench/evidence-rows",
+            "title": "Evidence rows without a web address say they have no link"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216040211-f9eefe"
+}

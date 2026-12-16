@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Trends without a region get the one their signals give.\n\n**Why.** When a trend is written, the model gets its signals' regions with a rule: one region above 40% is the trend's, two above 25% are both, no dominant region is \"global\", weak evidence is nothing. `suggest.mjs` then dropped the word \"global\" before reading the answer, so every trend without a dominant region was stored with no region at all. On the box on 2026-12-15: 1,214 of 9,249 live trends had no region, 66 of the 176 on gentells.com.\n\n**What changes.**\n- `suggest.mjs`: \"global\" resolves to `region-global` like any other spelling; only \"unclear\" is dropped.\n- `core/trend-regions.mjs`: the same rule without the model (weights as in `suggest.mjs`: relevance x source trust, a source in full for three signals and at 0.3 after). Fewer than three signals with a region says nothing.\n- New change `trends regions [--all] [--limit N]`: preview with a digest, apply with a receipt, undo through `receipts undo`. Fills only empty lists, through `updateRecord`, so the edit trail keeps the value before. By default the trends on gentells.com; `--all` for every live trend.\n\n**After merge, on the box:** `node bin/gentells.mjs trends regions` (preview), then apply with the digest. The site shows the regions after its next pull of the trends. `--all` afterwards if wanted.\n\nTests: `test/trend-regions.test.mjs` (rule, source cap, spellings, plan, preview/apply/undo, `--all`). Full suite 2237/2237, typecheck strict.\n",
+            "branch": "workbench/trend-regions-fill",
+            "title": "Trends without a region get the one their signals give"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216040852-e147c6"
+}

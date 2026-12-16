@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe CI job \"Dependencies carry no new advisory\" fails on every pull request since two advisories were published for `vlucas/phpdotenv` 5.8.0:\n\n- PKSA-z26z-pvg7-6wn1 (GHSA-v37r-475v-c294), affects >=3.0.0,<5.8.1;\n- PKSA-w814-cy5q-nwjc (GHSA-3jfq-76j9-qmgg, low): nested variable references can consume excessive CPU time, affects >=4.0.0,<5.8.1.\n\n## What\n\n`composer update vlucas/phpdotenv`: 5.8.0 to 5.8.1 in `composer.lock`, nothing else moved. `composer.json` is unchanged.\n\n## Checked\n\n- `composer audit --locked`: exit 0 (only the two advisories that were already ignored with a reason).\n- Env, config, settings, Car-Pass, mail and PDF tests: 501 passed.\n- Full suite: 3605 tests, 2 skipped, 1 incomplete.\n",
+            "branch": "workbench/phpdotenv-5.8.1",
+            "title": "Update vlucas/phpdotenv to 5.8.1"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216042558-2a0e8f"
+}

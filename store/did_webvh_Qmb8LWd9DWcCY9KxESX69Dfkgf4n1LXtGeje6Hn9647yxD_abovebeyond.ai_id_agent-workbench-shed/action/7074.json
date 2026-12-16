@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P1\nSummary: An invited tester in the UK cannot open the \"Choose your password\" link, neither the button nor the plain address under it. This is the second UK tester who cannot reach gentells.com, and the test runs only until 25 December.\n\n## What was reported\n\nA tester invited for the user test replied to the invitation (the 14 December resend with the \"Choose your password\" button). Neither link opens for them. Setup: Chrome on macOS 15.7, at home on Virgin Media broadband in the UK.\n\nThe mail does not say what they see: a timeout, a browser warning, a block page or an error from Gentells.\n\n## What was checked from the workbench (2026-12-16)\n\n- gentells.com and a `/reset-password/{token}` URL answer 200 within a second. `showReset` renders the form for any token. A token is only checked when the form is posted, so a stale link cannot fail at the click.\n- `PreLaunch` lets `reset-password/*` through the cover, and lets a signed-in account through after that.\n- TLS: Let's Encrypt chain YE1 > Root YE > ISRG Root X2 > ISRG Root X1, verifies OK, TLS 1.3. www and http redirect to https://gentells.com/. No AAAA record.\n- Quad9, Cloudflare for Families (1.1.1.2 and 1.1.1.3), OpenDNS FamilyShield and Google DNS all resolve gentells.com normally. The server IP is not on Spamhaus ZEN, Barracuda or SpamCop, and the domain is not on Spamhaus DBL. Virgin Media's own resolvers cannot be queried from outside their network.\n\n## Likely cause\n\nSomething between that home connection and the site, not the site itself. The earlier UK case (14 December) looked the same: every page timed out on two devices, with \"connection is not secure\" in the site controls. McAfee then rated the domain \"Uncategorized, Medium Risk\". The domain is young (registered March 2026), and UK broadband filters such as Virgin Media's Web Safe are known to block young or uncategorised domains.\n\n## What would settle it\n\n1. Ask the tester what they see when they click, ideally as a screenshot, and whether the link opens on mobile data or on another network.\n2. Check gentells.com on blocked.org.uk (the Open Rights Group's checker for UK ISP filters). It refuses automated requests, so a person has to open it.\n3. If Virgin Media blocks it, the account holder can switch Web Safe off, and the site owner can ask Virgin Media to review the domain.\n\nNo code change is planned until one of these points to the site.\n\nSource: Portal mail:92.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P1"
+            ],
+            "title": "Invited tester in the UK cannot open the set-password link"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216034418-40bc04"
+}

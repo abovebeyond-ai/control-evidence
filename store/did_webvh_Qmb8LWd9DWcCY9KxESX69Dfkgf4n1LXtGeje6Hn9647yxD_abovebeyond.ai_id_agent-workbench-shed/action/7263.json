@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "kubo-kolibri removes its old mapping API (`POST kolibri/mapping`, `DELETE kolibri/mapping/{mapId}`). No page called it, and content is now mapped to skills on the mapper screen and with `kubo:mapping`.\n\n- `KolibriBridgeSecurityTest` loses the four tests for those routes. The pupil test for the Kolibri catalogue stays.\n- `config/agents.php` loses their two todo entries, and `todo_baseline` goes from 4 to 2. Two items are left without a command: term reports as files, and role permissions.\n- `AgentCheckTest::test_the_todo_list_cannot_grow` set the baseline to a fixed 3, which only fails while 4 or more items are open. It now sets the baseline to one below the current count.\n\n**Merge after kubo-global/kubo-kolibri#9.** CI clones kubo-kolibri from main. Until the routes are gone there, `kubo:agent-check` reports them as missing from the map and this PR's checks fail.\n\nChecked: with the kubo-kolibri change in place, the full suite passes (723 tests, 2 skipped). `kubo:agent-check` reports 2 open items, the maximum allowed. `kubo:design-check` passes.\n",
+            "branch": "workbench/drop-mapping-api-tests",
+            "title": "Drop the tests and map entries of the removed Kolibri mapping API"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261216054524-b26663"
+}

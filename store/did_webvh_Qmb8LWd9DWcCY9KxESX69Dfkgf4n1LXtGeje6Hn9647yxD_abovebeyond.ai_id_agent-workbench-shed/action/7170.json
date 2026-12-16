@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nOn a phone, the open menu lists the pages one per line instead of side by side.\n\n## Why\n\nThe page names were in a `flex-wrap` row. In large capitals they broke into a ragged cloud: Reading room alone, then Trends Posts, then Reports GenAI, then How to use. The pairs shifted with the screen width. A stacked list reads as a menu and stays the same on every phone.\n\n## Tests\n\nFull suite: 923 of 923 pass. Pint is clean. Checked at 360 and 390 px wide, signed in.\n",
+            "branch": "workbench/phone-menu",
+            "title": "Phone menu: one page per line"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216043008-755757"
+}

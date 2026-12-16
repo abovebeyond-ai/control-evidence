@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two fixes to `bextrust dev up`.\n\n## It builds again when the sources moved\n\nBefore, `dev up` on an existing dev company only started what did not answer, with the binaries it was first built with. New code never reached it without `dev reset`, which throws away its keys, record and data.\n\nNow:\n- `dev up` keeps the state of the checkouts it built from, in `built.json` in the company's folder. That state is each checkout's commit, plus a digest of any change not committed.\n- When a checkout has moved since, `dev up` stops the services, builds them again (new `phone-sim.sh rebuild` stage) and starts them from what the company holds. Its test keys, record and data stay, and each system migrates its own data on start.\n- A company built before this change has no record, so it is built again once.\n- A checkout whose `phone-sim.sh` has no `rebuild` stage yet starts the company as it is, and the plan says why.\n\n## A dry run does nothing\n\nBefore, `dev up --dry-run` only stopped when sources had to be cloned. With a checkout present, it built and started the company.\n\nNow `dev up` makes its plan first:\n- `--dry-run` shows the plan and stops;\n- `--apply <digest>` holds to the digest;\n- a plain `dev up` goes ahead as before.\n\n## Checks\n\n- `go vet` and `go test ./...` pass.\n- New tests in `cmd/bextrust/devup_test.go`:\n  - a rebuild after no record, after a new commit, and after a change not committed; none when nothing moved;\n  - a dry run (text and JSON, new company and set up) and a wrong digest never run the script;\n  - the fallback for an older script.\n- `TestWithoutACheckoutSetupSaysHowToGetOne` now gets a home of its own. It failed on any machine where `~/bextrust-src` exists.\n- Tried on a real dev company:\n  - `--dry-run` left the binaries as they were;\n  - `dev up` rebuilt and restarted all 6 services with the CRM's data intact;\n  - a second `dev up` only started what did not answer.\n",
+            "branch": "workbench/dev-rebuild",
+            "title": "dev up builds again when the sources moved, and a dry run does nothing"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261215090548-501427"
+}
