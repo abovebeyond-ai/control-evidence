@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "46a4ea049b70869870fefd9ab7bffc041399bd95",
+            "branch": "workbench/control-leftovers",
+            "files_sha256": "f8e66691c1e835b69168121ae6b13147ba54ea104c1d023a4673eb21ca23d526",
+            "message": "Remove shadow mode, the local gateway binary and in-process anchoring\n\nProduction has run the control gateway in service mode on the confidential\nVM since 2026-09-10. Four paths stayed behind that only made sense before:\n\n- Shadow mode (2026-09-07 to 09-10): the in-process gateway acted and every\n  submission also went to the service, dry. Its rollback needed personal\n  GitHub tokens that were removed on 2026-09-16, so it no longer worked.\n  Removed App\\Control\\Shadow, the shadow branches in the playbook concerns\n  and control-verify, and 'shadow' from Client::MODES.\n- The local gateway binary: control-service started and supervised a pinned\n  gateway on this box when control_remote was false. It now only keeps the\n  tunnel open, and raises an alert if control_remote is off, since there is\n  no gateway on the box to reach. The gateway checksum pin is gone.\n- control-publish fallbacks: a github-token-<owner> file for pushing the\n  mirror, and failure logs next to a local store. The box holds neither;\n  the mirror is pushed with its deploy key, and the failure count comes\n  from the gateway through Client::agentsAnswer(), which retries.\n- In-process anchoring: Anchor::anchor() submitted the September chains to\n  Hedera through control/anchor.mjs and the Hiero SDK. Those chains have not\n  grown since 2026-09-10 and their last anchors cover their final sizes\n  (19 and 11 records). control-anchor now runs only the Go anchorer over the\n  gateway's checkpoints and the identity log. Anchor keeps latest(), verify()\n  and verifyAgainstChain(), which control-verify still uses on the frozen\n  chains. @hiero-ledger/sdk and its three security overrides are dropped from\n  package.json; proveml stays for bin/control-replay.\n\nThe README paragraphs on the service and on anchoring now describe this."
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216160711-277440"
+}

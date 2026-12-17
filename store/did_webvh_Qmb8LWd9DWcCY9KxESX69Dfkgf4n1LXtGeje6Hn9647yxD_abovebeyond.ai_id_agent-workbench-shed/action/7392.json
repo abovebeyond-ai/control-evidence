@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The caption under a course's progress bar read \"X% behaald op Y% afgenomen evaluaties.\" Y is the cluster's `scored` fraction: the share of the course's attainment levels that has been evaluated at least once (`StudentProgressService::getPercentageAchievedAndScoredForAttainmentLevelCluster`), not a share of evaluations taken. X is what is attained of those levels. The caption named Y for something it is not.\n\nIt now reads:\n\n- \"Voorlopig X% behaald van de Y% aangereikte eindtermen\"\n- \"Nog geen eindtermen aangereikt\" when nothing has been offered yet, instead of \"0% behaald op 0% afgenomen evaluaties.\"\n\nNumbers and rounding are unchanged.\n\n## Where\n\n- `resources/js/components/ProgressBar.vue`: the progress report (TableSection) and the deliberation screen (DeliberationSection).\n- `resources/views/reporting/deliberation_student/export/section.blade.php`: the deliberation HTML export, which repeats the caption in Blade.\n\nThere is no school setting for this caption, so every school sees the new wording.\n\n## Tests\n\n- New `tests/Feature/Reporting/ProgressBarCaptionTest.php` reads the caption in the deliberation export; it fails on main.\n- Full suite: 1505 passed, 1 skipped; `BuildStampTest` fails only in a git worktree (`.git` is a file there).\n\n",
+            "branch": "workbench/progress-bar-copy-2",
+            "title": "Name the offered attainment levels in the progress bar caption"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216085253-aaf72f"
+}

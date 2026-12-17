@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4bc6e91ea0fa1232ce114a6216bf55cd0675ed4d",
+            "branch": "workbench/symfony-advisories-2026-12-16",
+            "files_sha256": "36136497eb03565d9f52f04c68400e163839390f96524f36cb36ffeb47ee92d0",
+            "message": "Update Symfony to the 8.1 patch releases for today's advisories\n\nSymfony published 35 advisories on 16 December 2026 against eight of\nits packages (one critical in psr-http-message-bridge, high ones in\nhttp-foundation, http-kernel, mime and serializer), and the audit step\nfails on every branch. This takes the Symfony packages to their latest\n8.1 patch release (8.1.14 and 8.1.15). Only composer.lock changes; no\nminor version jump, no other package."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216104517-b8cbf5"
+}

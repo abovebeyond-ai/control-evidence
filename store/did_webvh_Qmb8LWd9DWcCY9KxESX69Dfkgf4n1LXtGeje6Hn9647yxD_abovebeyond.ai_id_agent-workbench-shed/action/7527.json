@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Refactor plan, phase 2, step 3, second of four pull requests: the code that reads `dealers.module_1` and `module_2` moves to the garage's plan (R P2-14.4).\n\n## This pull request: vehicles\n\n| Reader | Was | Now |\n|---|---|---|\n| Vehicle sheet, own stock tab, type field (type choice, intern number) | `module_1 == 1 && module_2 == 1` | `Dealer::hasBothModules()` |\n| Own stock row, work list widgets (column width) | `module_2 == 1` | `Dealer::hasTrading()` (new) |\n| Buy box on the shared stocklist | `module_1` | `Dealer::hasOwnStock()` (new) |\n| `OwnStockController::index` (no own stock goes to biddings) | `module_1 == 0` | `! hasOwnStock()` |\n| `Vehicle::onStocklist`, the two stocklist counts | `dealers.module_2 = 1` | `Entitlements::whereGarageHas(..., Trading)` |\n| Shared stock on a dealer's website | `module_1 = 1` | `Entitlements::whereGarageHas(..., OwnStock)` |\n\nA commented-out export block in `ownstock/header.blade.php` still mentioned `module_2`; it is removed. That lowers the `blade_onclick` ratchet from 221 to 220.\n\n## The list condition\n\n`Entitlements::whereGarageHas($query, $column, $feature)` (`ReadModels\\GaragesWith`) is the SQL form of the one-garage question:\n\n- **Garage whose first plan has started:** it has the feature when the plan of the day carries it, or an extra of the day gives it.\n- **Garage without a started plan:** its switches decide, as `Feature::fromSwitches` maps them.\n\nIt uses subqueries on the three entitlement tables, so the list stays one query. Each subquery is one lookup on the `dealer_id` index per vehicle, the same pattern as the `whereExists` on `dealers` it replaces.\n\n`test_the_list_query_selects_the_garages_the_one_garage_question_allows` builds every kind of garage: switches only, plan from today, plan that starts later, ended plan, plan with an extra. It checks, per feature, that the list condition selects exactly the garages `Entitlements::has` allows. Breaking the \"plan has started\" part of the condition makes it fail.\n\n## Why nothing changes\n\nSince 16 December 2026 every garage with a module is on its legacy plan, and `entitlements:sync` confirmed the switches match. Garages without a plan still answer from their switches. Full suite green, full PHPStan clean.\n\n## Next\n\n1. Mails, exports and jobs (these reuse `whereGarageHas`).\n2. Office screens.\n3. Then the columns go.\n",
+            "branch": "workbench/entitlements-readers-2",
+            "title": "Read own stock and trading from the plan on the vehicle screens"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216151459-ee8852"
+}

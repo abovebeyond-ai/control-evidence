@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n1. **Filtered trend pages get their own name.** A trends page filtered by generation, lifestage, sector or region now carries a title, description and heading of its own, built by `Taxonomy::listingTitle`:\n   - \"Gen Z trends\"\n   - \"Trends among teens\"\n   - \"Gen Z trends in Fashion\"\n   - \"Trends in East Asia\"\n\n   Before, `/trends?generation=gen-genz` was titled \"What's moving right now\", the same as the unfiltered list. A sector title was built from the raw query value, so `?sector=fashion` came out as \"fashion trends\". The unfiltered list keeps its own heading.\n\n2. **Those pages are in the sitemap.** Every sector, generation and lifestage that has at least three trends behind it gets a sitemap entry, dated by its most recent check. Thinner pages stay reachable through the filters but are not put forward. Combinations of filters are left out: a narrowing is not a page anyone searches for.\n\n3. **A PNG logo in the Organization schema.** `public/brand/gentells-logo.png` is the full logo from `gentells-logo-full.svg`, drawn at 1200\u00d7400 on white. The existing PNGs, made for mail, are 77 px high, under the 112 px a search engine asks for. `sameAs` stays out until the footer's social links are real.\n\n## Checked\n\n- New tests:\n  - titles for generation, lifestage and combined views, with the unfiltered title unchanged;\n  - the sitemap lists a generation or sector with three trends, and leaves out ones with fewer;\n  - the schema carries the logo, and the file exists.\n- Screenshots of a filtered page on desktop and on a phone.\n- Full suite: 951 passed; pint is clean.\n",
+            "branch": "workbench/seo-landing",
+            "title": "Generation and sector trend pages named for search and in the sitemap; PNG logo in the schema"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216183809-af9113"
+}

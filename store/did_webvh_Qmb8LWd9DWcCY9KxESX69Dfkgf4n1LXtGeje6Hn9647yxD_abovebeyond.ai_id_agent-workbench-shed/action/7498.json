@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "57a008e6f579c3122cd81fc574f004320e2fe4f1",
+            "branch": "workbench/entitlements",
+            "files_sha256": "b6be48c89ec81c620364e3fb299d5fd251f25a5ef0d22b32b18d4cccf23ee9da",
+            "message": "Decide what a garage may do from its plan\n\nRefactor plan, phase 2, step 2a: one Entitlements module that says per\ngarage what it may do, from a day until a day. The features are code\n(own stock, trading, transport, dealer insights); which plan carries\nwhich feature, its price, term and payment are rows the office manages\non Beheer > Formules. A garage gets a plan and temporary extras on the\nnew Formule tab of its sheet. Every change is logged.\n\nUntil a garage's first plan starts, module 1 and module 2 decide as\nbefore, so this changes nothing for any garage. The Gates act-as-dealer,\nact-as-trader and use-transport, Dealer::hasTransport and\nFeatures::entitled now ask the module. Garages on a plan get their\nswitches written from it (on every change and nightly at 00:05), so the\nold readers stay right; their switches in the dealer list are locked.\n\nSix plans are seeded: Legacy dealer (yearly invoice outside the\nplatform) and Trader (free) hold exactly what the switches give today;\nthe four plans of the offer are prepared but cannot be assigned until\nthe direct debit exists. entitlements:move-to-legacy moves today's\ngarages on a day both parties set; the rights recording gives the same\nanswers with every garage on its legacy plan."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216141049-3ee31d"
+}

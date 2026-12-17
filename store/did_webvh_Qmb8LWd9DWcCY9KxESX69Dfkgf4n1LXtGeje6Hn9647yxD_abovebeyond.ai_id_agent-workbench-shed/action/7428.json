@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Vooruitgang card on the student page (attainment levels attained, offered and in total, per course) was visible to teachers and admins only. A school can now show it to its pupils, on their dashboard, through a new school rule.\n\n## What changes\n\n- **School rule `shows_progress_summary_to_pupils`** (`SchoolRules::showsProgressSummaryToPupils`), with a checkbox on the school settings screen. Display only, no figures change.\n- **Migration** `2026_12_16_090000_pottelberg_shows_pupils_their_progress` turns it on for Athena Pottelberg (school 11), idempotent, same shape as the CLW migration of 2026-09-21.\n- **Component** `x-student-progress-card`, extracted unchanged from `students/show.blade.php`; the student page uses it, so the teacher's view is the same as before.\n- **Pupil dashboard** (`StudentDashboardController`): when the rule holds for the pupil's current class group, the card sits above \"Recentste scores\" and links to `student.my-progress`. No class group this year, or a school that stopped reporting: no card.\n\n## Privacy\n\nThe summary is `StudentYearSummary::fromReport` on the signed-in pupil's own progress report, generated while the pupil is the authenticated user, so `ReportService::isProgressReportViewedByPupil` applies: an unreleased exam does not count, as on \"Mijn vooruitgangsrapport\". No class or classmate figures are read. The \"Laatste scores\" card of the teacher page is not reused: it links to `evaluations.show`, a teacher route.\n\n## Also fixed\n\nA pupil without a class group this year got a 500 on their dashboard: `getLatestTestsAndInternshipsForCurrentStudent` looked the pupil up with `Student::find`, which runs under the school scope that hides such a pupil from teachers. The pupil looking at themselves now uses `Student::fromEverySchool()`.\n\n## Tests\n\n- New `tests/Feature/Reporting/PupilProgressCardTest.php`: card with the rule and the pupil's own summary, no card without it, a pupil and a classmate each see only their own figures, no card (and no 500) without a class group this year, migration turns the rule on for Pottelberg once.\n- `SchoolRuleSettingsTest` checks the new checkbox (and the CLW one, which it missed) for its hidden field.\n- Rules B5-2.1 to B5-2.3 documented; R S4-1.7 now counts six school rules.\n",
+            "branch": "workbench/pupil-progress-card-2",
+            "title": "Show pupils the snapshot of their own progress when their school wants it"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216104429-32aa04"
+}

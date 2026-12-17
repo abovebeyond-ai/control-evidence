@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4bc6e91ea0fa1232ce114a6216bf55cd0675ed4d",
+            "branch": "workbench/rights-golden-master",
+            "files_sha256": "8a63d1fe09aad56559e36f3e879664c442b78bcb200d925f6631da9adfbad8d7",
+            "message": "Record what every kind of user may do today\n\nBefore the rights move into one Entitlements module (refactor plan, phase\n2), a test records the answer of the five places that decide them today,\non production's reference data of 16 December 2026 (roles, menus, the\nrole table, feature flags; no person). For 7 roles x 4 module\ncombinations x inside or outside a flag's garage list: the rights per\nmenu key as the Access middleware ends with them, the four Gates, the six\nflags, and the side menu or where the user is sent instead.\nRECORD_RIGHTS=1 records again; without it the test compares."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216101430-05a66e"
+}

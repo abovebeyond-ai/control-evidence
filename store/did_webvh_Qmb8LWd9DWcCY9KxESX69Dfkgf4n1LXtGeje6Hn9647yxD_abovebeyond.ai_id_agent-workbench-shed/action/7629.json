@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` reported 80 advisories in 11 runtime packages of Elixir itself, among them laravel/framework (29 advisories), several symfony components (http-foundation, http-kernel, routing, mime, mailer), guzzlehttp/guzzle, league/commonmark, nesbot/carbon and vlucas/phpdotenv. Elixir does not measure its own repository, so nothing raised them.\n\n## What changes\n\nOnly `composer.lock`: `composer update -W` within the constraints already in `composer.json`, none of which changed.\n\n- laravel/framework 13.35.0 to 13.48.0\n- symfony components 8.1 to 8.2\n- guzzlehttp/guzzle 8.2.0 to 8.8.0, with promises and psr7\n- the dev tools along: phpunit 13.5.4, larastan 3.16.0, pint 1.33.0\n\nThree dev-only packages drop out of the tree: myclabs/deep-copy, symfony/polyfill-uuid and theseer/tokenizer, which the new phpunit no longer pulls in.\n\n## Checks\n\n- `composer audit`: no advisory left.\n- 781 tests green.\n- Pint and PHPStan (level 5, now 2.4.0) clean.\n- `artisan about` reports Laravel 13.48.0 on PHP 8.5, and `schedule:list` loads.\n\n## After merge\n\n`deploy` runs `composer install --no-dev` on the box. Watch the next `elixir-deploy` run and the minutely jobs after it.\n",
+            "branch": "workbench/dependency-update",
+            "title": "Update the PHP dependencies within their constraints"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216173647-7b41b6"
+}

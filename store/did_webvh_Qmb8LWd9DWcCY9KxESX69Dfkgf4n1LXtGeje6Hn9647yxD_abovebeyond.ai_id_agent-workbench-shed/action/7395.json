@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a691efec5ae605dadf3f01d12a02b83571502401",
+            "branch": "workbench/carpass-button-before-january",
+            "files_sha256": "278dc163f0819a9ebc9dd104a457dee2f1b49df7840a13e04524f6fdba233010",
+            "message": "Show the Car-Pass for the buyer button before the first day\n\nThe button waited for 1 January 2027, so a garage could not see it, link\nits Car-Pass account or top up its balance in advance. It now shows\nwhenever the garage is offered it (Flanders or its own choice, account\nlinked). Until the first day the window explains the document and its\nprice, says from when it can be requested, and has no form; sending a\nrequest still needs the first day (CarPassPolicy::mayRequestDocument)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216090016-d674c4"
+}

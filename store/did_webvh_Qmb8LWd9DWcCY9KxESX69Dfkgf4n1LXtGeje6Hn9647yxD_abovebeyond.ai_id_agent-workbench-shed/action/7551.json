@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Refactor plan, phase 2, step 3, third of four pull requests: the code that reads `dealers.module_1` and `module_2` moves to the garage's plan (R P2-14.4).\n\n## This pull request: mails, exports and jobs\n\n| Reader | Was | Now |\n|---|---|---|\n| `MailHelper::sendMails` (a new bidding to everyone, to dealers only; the seller's own copy) | `'module_2' => 1` in the dealer query; `dealer->module_2 == 1` | `Entitlements::garageIds(Trading)`; `dealer?->hasTrading()` |\n| `DailyExports` (daily bidding digest) | `'module_2' => 1` | `Entitlements::garageIds(Trading)` |\n| `ExportVehicleRepository::getBiddingOfferOverview` (bidding offer and digest content) | `module_2 = 1` in raw SQL | `Entitlements::has($dealer, Trading)`, no rows when false |\n| `dealer:has-open-worklist-items` (worklist mail) | `dealers.module_1 = 1` in raw SQL | filtered on `Entitlements::garageIds(OwnStock)` |\n| `GarageHealth` (stopped, stock, bidding) | the two columns | `garageIds(OwnStock)`, `garageIds(Trading)` |\n| `IntegrationChecks::dealer` (first dealer with own stock) | `where('module_1', 1)` | `whereGarageHas(..., OwnStock)` |\n\n`MailHelper` also stops failing when a bidding's vehicle has no dealer: the own-copy check is now nullsafe.\n\n## New: `Entitlements::garageIds(Feature)`\n\nThe ids of the garages that have a feature today, in one query, built on `whereGarageHas` from the previous pull request. It is used where a job selects many garages at once and asking per garage would be one query per garage.\n\n## Tests\n\n- `test_the_list_query_selects_the_garages_the_one_garage_question_allows` now also checks `garageIds` against `Entitlements::has` for every feature.\n- New test `test_a_bidding_reaches_only_garages_whose_plan_trades`:\n  - a garage on a plan without trading, with `module_2` still on, gets no bidding mail and no bidding in its offer;\n  - a garage without a plan follows its switch.\n\n  It fails against the old code.\n- `WorklistMailTest` already turns module 1 off and expects no worklist mail; it stays green.\n\n## Not in this pull request\n\nThe dealers Excel export (`dealerExcelResource`) keeps its two module columns. It goes with the garage list in the next pull request, where the module columns become one Plan column.\n\n## Next\n\n1. Office screens.\n2. Then the columns go.\n",
+            "branch": "workbench/entitlements-readers-3",
+            "title": "Read own stock and trading from the plan in mails, exports and jobs"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216153028-a6865f"
+}

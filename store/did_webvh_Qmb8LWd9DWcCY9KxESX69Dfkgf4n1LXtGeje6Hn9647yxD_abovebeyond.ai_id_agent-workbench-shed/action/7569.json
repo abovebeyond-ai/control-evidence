@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nFour changes from today's SEO audit of the launched site.\n\n1. **Trend descriptions** (`TrendCard::searchDescription`). The meta description of a trend page is now the first sentence of the reading a person checked, followed by its evidence when that still fits in 155 characters. For example: \"Players turn on studios that disclose AI late (26 signals, 22 sources).\" Before, every trend read \"Seen 10 times on platforms, last on 25 November 2026\": the same template under every trend in a search result. A card nobody checked keeps that measured line, so no unread model text goes out.\n\n2. **Unknown filter values are a 404.** This covers `sector`, `generation`, `lifestage` and `region` on /trends, plus `topic` on /posts (which takes the other four as well). `/trends?sector=zzzz` answered 200 as \"zzzz trends\" with a canonical to itself: an endless set of empty, indexable pages. Values the Gentells Standard knows still open (`Taxonomy::knows`), and retired cohorts still redirect with a 301 as before.\n\n3. **Sitemap:**\n   - A trend's `lastmod` is now `checked_at`, the last editorial change this side knows of. It used to be `synced_at`, so every reconcile gave all 55 trends the same timestamp.\n   - Reports with neither a file nor a preview (\"This one is not out yet\") are left out.\n   - `/how-to-use` is added.\n\n4. **The home graph says what it draws.** A line under it reads, for example: \"Drawn here: the 27,504 signals behind the 55 trends on Gentells now, out of 540,000+ read.\" The counts come from the showcase graph and the reach stat, so they move with the data. Without the line, a visitor saw 540,000+ in the band above and about 27,500 in the legend, with no reason given.\n\n## Checked\n\nNew tests:\n- an unknown value on each filter returns 404, known values return 200, and an old cohort still redirects;\n- a checked trend is described by its reading plus its evidence, and an unchecked one by the measured line, never the unread text;\n- the sitemap uses `checked_at` and not the sync time, leaves out a report that is not out yet, and includes `/how-to-use`;\n- the line under the graph appears with its counts.\n\nTwo existing tests expected the old empty page for an unknown sector or generation, and now expect a 404. Full suite: 948 passed, and pint is clean.\n",
+            "branch": "workbench/seo-trends",
+            "title": "Search-ready trends: checked descriptions, 404 for unknown filters, honest sitemap dates, what the home graph draws"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216154648-13da2a"
+}

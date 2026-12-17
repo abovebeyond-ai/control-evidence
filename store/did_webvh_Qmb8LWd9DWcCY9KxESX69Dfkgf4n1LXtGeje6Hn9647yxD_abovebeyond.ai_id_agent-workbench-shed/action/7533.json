@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n- **Home page title:** it was only \"Gentells\" and is now \"Gentells: youth trend intelligence for brands\". The same title is used for og:title and twitter:title. The layout takes the new title from `$documentTitle`. Every other page keeps \"Page \u00b7 Gentells\".\n- **Home page description:** it was 233 characters and is now 140: \"Youth trend tracking for brands and innovation teams. Gentells reads youth culture from the inside, on twenty years of Trendwolves research.\"\n- **Sitemap:** `/privacy` is added. `/terms` was already in it.\n\n## Why\n\nThe title is the link text in a search result and in a shared link. The name alone did not say what Gentells is. Search results cut a description off near 155 characters, so the old one stopped mid-sentence.\n\nThe sitemap already exists (`SitemapController`). It answers 404 while the pre-launch cover is on, and appears as soon as `PRELAUNCH` is off. That is also when every page stops sending `X-Robots-Tag: noindex`. This change gets the home page ready for that day.\n\nBoth lines are copy, and Trendwolves may want to word them differently. Changing them is one line in `resources/views/pages/home.blade.php`.\n\n## Checked\n\n- New test `test_the_home_page_says_what_gentells_is_in_a_search_result`. It checks:\n  - the title says more than the name;\n  - og:title matches the title;\n  - the description is at most 155 characters;\n  - other pages keep \"Page \u00b7 Gentells\".\n- `SitemapTest` now also expects `/privacy`.\n- Full suite: 939 passed, and pint is clean.\n",
+            "branch": "workbench/seo-sitemap",
+            "title": "Home page title and description for search results; privacy in the sitemap"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216151825-b90930"
+}

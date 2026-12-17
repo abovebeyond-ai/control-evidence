@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a830b4bce71d7b2b5aabeb165b9fa27f2f0259da",
+            "branch": "workbench/restore-manifest-on-failure",
+            "files_sha256": "4fba3bc94198461019210c754620434b806f4526ea926741247f3fb15cb00978",
+            "message": "Put package.json back when npm refuses an override\n\nWhen npm refused an override (ETARGET for a version it does not know), the\nrunner reported the package as failed but left the override in\npackage.json. npm stops before writing the lockfile, so the proposed branch\ncarried a manifest pinning a version that does not exist next to an\nuntouched lockfile. npm ci then failed in the project's CI, while the judge\nin the runner passed on the node_modules that were already installed.\n\nThe override path now restores the manifest it wrote when the install\nfails. A new test runs the package plan against a fake npm on PATH: a\nrefused override leaves package.json byte for byte as it was, and an\noverride that worked in the same run stays. Both tests fail without the\nfix."
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261216182517-c5c014"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend set in more than two places takes the region that holds them.\n\n**Why.** After #600, `trends regions` gave 59 of the 66 trends on gentells.com a region from their text. Where the text named more than two places, the model still picked two of them, because the rule allowed two regions:\n\n| Trend | Places in the text | Got | Should be |\n|---|---|---|---|\n| Tweens Start Adult Skincare as Teens Ask TV for Real Faces | BE, NL, FR, DE, IT | Belgium + Netherlands | Europe |\n| Young Adults in Europe Carry Pension Risk on Short Term Jobs | SI, NL, AT | Netherlands + DACH | Europe |\n| Brands Borrow Meme Formats as Bilibili Users Call Out Misfires | FR, NL, BE, China | Belgium + Netherlands | Europe + East Asia |\n| Courts and Lawmakers Target App Features That Keep Teens Hooked | US, FR, UK, AU, DE | North America + France | Global |\n| Graduates in China and Europe Share Stories of Stalled First Jobs | CN, DE, BE, UK, US | East Asia + DACH | Global |\n\n**What changes.** `REGION_RULE_TEXT` (writer and reader alike) gets a procedure for more than two places: group them by continent; a continent with one place keeps that place's region, a continent with several takes the most precise region holding them all; one or two continents are tagged, three or more are `region-global`. One or two places are tagged as before.\n\n**Checked.** A first, looser wording (\"take the region that holds several\") still gave Belgium + Netherlands for the skincare trend and dropped China twice, so the rule is written as steps. On Haiku 5.5 with each trend's headline and a sentence naming its places, the five above came out as in the last column, twice in a row; French blockades stay France, France with Germany stays France + DACH, China stays East Asia, a gaming trend that names no place stays empty. Region tests 8/8; full suite 2250/2250; typecheck strict, clean.\n\n**Not changed.** The trends on the site keep the regions they have; the five above can be corrected in the Studio. New trends are written with the new rule.\n",
+            "branch": "workbench/region-rule-many-places",
+            "title": "A trend set in more than two places takes the region that holds them"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216141206-d943a8"
+}

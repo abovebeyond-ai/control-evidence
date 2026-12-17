@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Refactor plan, phase 2, step 3, first of four pull requests: the code that reads `dealers.module_1` and `module_2` moves to the garage's plan (R P2-14.4), so the two columns can be dropped at the end.\n\n## This pull request: rights and menus\n\n| Reader | Was | Now |\n|---|---|---|\n| `GarageRights::switches` (menus under `module_rights`, the stopped customer, the session stamp) | the two columns | own stock and trading from `Entitlements` |\n| `Dealer::isTrader`, `isTraderOnStocklist`, `hasBothModules` (the navigation) | the two columns | `Entitlements` |\n| `HomeController::index` (own stock goes to the own stock list) | `dealer->module_1` | `Entitlements` |\n| `RequireDealerPackage` (the website embed) | `module_1 == 0` | no own stock in the plan |\n| `RightsDryRun` | the two columns in its query | `GarageRights::switches` per garage |\n\n`HomeController` no longer fails on a user whose garage was deleted: that user is treated as having no own stock.\n\n## Why nothing changes\n\nSince 16 December 2026 every garage with a module is on its legacy plan (121 Legacy dealer, 315 Trader). `entitlements:sync` confirmed that each garage's switches match its plan. A garage without a plan still answers from its switches. So every reader gives the same answer as before:\n\n- `TodaysRightsAreRecordedTest` is green, with and without the legacy plans.\n- New test `test_the_rights_readers_follow_the_plan_and_not_the_column`: it sets the plan (Trader) and the column (`module_1` on) apart on purpose, and every reader follows the plan. Against the old code it fails.\n\n## What this does not change\n\nWhich garages have their menus follow their modules stays the `module_rights` flag (StockCars). Making that the rule for every garage would change rights for many users, so it is a separate decision. This pull request only changes where the answer is read from.\n\n## Next\n\n1. Own stock and the vehicle sheet.\n2. Mails, exports and jobs (garages selected in bulk).\n3. Office screens.\n4. Then the columns go.\n",
+            "branch": "workbench/entitlements-readers-1",
+            "title": "Read own stock and trading from the plan in the rights code"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216144351-07268d"
+}

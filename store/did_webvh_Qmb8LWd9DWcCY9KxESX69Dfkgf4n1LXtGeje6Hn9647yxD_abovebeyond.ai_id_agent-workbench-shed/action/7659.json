@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n1. **Checked trends are Articles in structured data.** A trend whose reading an editor checked gets an `Article` JSON-LD block with:\n   - `isAccessibleForFree: true`, since a trend page is readable in full by anyone;\n   - `datePublished` and `dateModified` set to `checked_at`;\n   - the description from `TrendCard::searchDescription`, the byline, and the publisher `@id`.\n\n   A card nobody checked shows only what was measured, and gets no Article block. Posts are untouched: they already declare `isAccessibleForFree: false` without a `hasPart` selector, which is right, because the gated text is never sent.\n\n2. **Newsreader fallback faces sized to Newsreader.** Until Newsreader arrives, a phone draws headings in its own serif. Unscaled:\n   - On Android that is Noto Serif, about a tenth wider. The home heading \"Read, understand, activate\" broke over three lines and jumped to two when the real font arrived.\n   - On iPhone, Mac and Windows it is Georgia, within two percent.\n\n   Two `@font-face` rules on `local()` letters, each with a `size-adjust`, now come first in `--font-display`. A face whose letter is not on the device is skipped.\n\n## Measured\n\nThe live home page at 390px, on a throttled 1.6 Mbit/s connection, with Android's fonts (Noto Serif and Roboto, isolated with fontconfig), with these faces injected into the live CSS:\n\n- layout shift **0.069 \u2192 0.008**\n\nThe `size-adjust` values come from comparing widths on a paragraph of the site's own copy:\n\n| Fallback | Normal | Italic |\n|---|---|---|\n| Georgia (measured against Gelasio, which has the same metrics) | 98.2% | 88.5% |\n| Noto Serif | 90.4% | 86.1% |\n\nPreloading the fonts was tried first and changed nothing: on a slow connection they still land after the first paint.\n\n## Checked\n\n- New tests: a checked trend carries an Article that is free to read and dated by its check; an unchecked trend carries none.\n- Full suite: 950 passed; pint is clean.\n",
+            "branch": "workbench/seo-round2",
+            "title": "Trends as Articles in structured data; sized Newsreader fallback stops the phone hero jumping"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216182645-d25c4c"
+}

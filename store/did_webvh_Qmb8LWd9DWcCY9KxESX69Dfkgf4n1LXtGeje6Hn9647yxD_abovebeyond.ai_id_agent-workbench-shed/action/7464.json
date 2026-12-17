@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend could hold while none of its evidence shows what it is about. The support judge gives each signal a verdict on its own, and a signal that shows any one part of a claim counts. \"You Learn Money Before You Search for It\" held on signals that show young people seeing money content; none shows that they learn from it. A tester read the trend and pointed that out, along with trends that describe a behaviour that has always existed without saying what is new.\n\nTwo changes, both advisory: what holds and what goes to the site stays as it is (Standard, rules/trend.json#support).\n\n**The part of a claim no evidence shows** (`packages/core/claim-gaps.mjs`)\n- Once every signal of a trend is judged on its current claim, the judge run reads the claim as a whole: two to five parts, and for each part the evidence that itself shows it. The prompt names the usual slips (seeing is not learning, wanting is not buying, a brand's plan is not what young people do, one country is not every country).\n- Kept in `insight_claim_gaps` per claim (`claimKey`, like the verdicts): a new headline or \"what is happening\" is read again. A part counts as shown only while a signal that shows it is still evidence, so a person judging a signal out can open a gap without a new read.\n- `judge-support.mjs` does the reads after the verdicts, as many per run as it judges insights (`maxInsights`, 6 by default), trends on gentells.com first. `--dry` prints the parts, `--id` reads one trend. An id in a trend's list whose signal is gone from the store no longer holds the read back.\n- `evidenceShape` (GET /insights/:id/evidence-shape) carries `claimGaps: {parts, gaps, readAt}`, null until read. The Studio shows the gaps beside the evidence (Trendwolves/gentells-studio, the companion PR).\n\n**What changed, why now, why this generation**\n- `voice.mjs` READING_VOICE and both writer prompts in `suggest.mjs` ask \"why it matters\" to answer what changed, why now, and why in this generation rather than in young people before them. READING_VOICE also guides the Studio's rewrite chat (`insight-shape.mjs`) and `plain-edit.mjs`, so a rewrite keeps to the same three questions.\n\nCost: one extra model call per trend per claim, on the support-judge model.\n\nTests: `test/claim-gaps.test.mjs` (queue, prompt, reading the answer, gaps per claim, a part losing its evidence). Full suite 2248/2248, typecheck clean.\n\nRefs Trendwolves/gentells-site#412\n",
+            "branch": "workbench/claim-gaps",
+            "title": "Name the part of a trend's claim no evidence shows; ask what changed, why now, why this generation"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216134254-9680d6"
+}

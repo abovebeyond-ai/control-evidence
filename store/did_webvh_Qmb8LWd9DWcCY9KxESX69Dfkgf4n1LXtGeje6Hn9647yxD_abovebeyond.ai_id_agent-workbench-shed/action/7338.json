@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c3fd3fdb9d593b51fc895e34f829c75ecb5206fb",
+            "branch": "workbench/trend-regions-read",
+            "files_sha256": "44294b49237dec6eaddc7b0511936de18c0f63d779f351f56234e6c79d04558e",
+            "message": "A trend's region is where its behaviour happens, read from its text\n\nThe region rule went by the shares of a trend's signals alone: one region\nabove 40% is the trend's, two above 25% are both, otherwise Global. The\nshares say where the sources were published, and North America led in\nnearly every trend. Applied to the 66 trends on gentells.com stored without\na region, the rule gave Global to 65, among them \"Young Adults in China Pay\nMore for Homegrown Brands\" (East Asia 37%, North America 23%) and \"French\nHigh School Students Blockade Schools\" (North America 32%, France 17%).\n\nOne rule text (core/trend-regions.mjs REGION_RULE_TEXT) now serves the\nwriter and the reader: tag where the behaviour happens as the text and\nevidence describe it, the shares as support; Global only when the\nbehaviour is tied to no place; empty when nothing says where. The writer\ngets it whether or not a signal has a place.\n\n'trends regions' has the model read each trend without a region (title,\ntext, shares) and shows the region with the reason per trend. Reads are\nkept by trend and prompt (trend_region_reads), so the apply finds the\npreview's reads and the digest holds; a trend whose text changed is read\nagain, a failed read is named and left out."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216075740-7ec5be"
+}

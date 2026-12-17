@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c6400e57e61777e129f60c020944bb878d869eeb",
+            "branch": "workbench/english-pr-body",
+            "files_sha256": "8593356a27c466aeefc0f950abf2996bbd9995a38275cba7f2e55ac08e5f1f73",
+            "message": "Write the package hands' pull request text in English\n\nThe security-fix and maintenance hands opened pull requests with an English\ntitle and commit, but a Dutch body: \"Bijgewerkt binnen semver\", \"Blijft\nliggen\", \"Mislukt\", \"Bewijs\" and \"Voorgesteld door Elixir\". The headers\nhand already wrote English. The package body now uses the same wording\n(Updated within semver, Left as is, Failed, Evidence, Proposed by Elixir.\nA human merges.), and the docblock is translated along.\n\nA new test renders a body with done, left and failed packages and a judge,\nchecks it passes the proposal law, and checks no Dutch line is left. It\nfails without the change."
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216185431-f1d87f"
+}

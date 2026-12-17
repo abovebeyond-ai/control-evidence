@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe report page now has a single \"Read the report\" / \"Read the preview\" button. The cover still opens the reader, but it no longer carries a second white label with the same words. A small full-screen mark sits in its top-right corner instead.\n\n## Why\n\nThe page showed the same white button twice, side by side on desktop. The second one sat on the cover's bottom-left corner, over the report's own footer (\"GENTELLS \u00b7 Decoding youth culture\"). It added nothing the button beside it did not already say. The cover is still a large, obvious target, and the corner mark is enough to show that it opens.\n\n## Checked\n\n- Screenshots on desktop (1440px) and phone (390px) with a real report cover, before and after.\n- Report tests: 44 passed.\n",
+            "branch": "workbench/report-read",
+            "title": "Report page: one Read button, a full-screen mark on the cover"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216174211-abf04d"
+}

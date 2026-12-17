@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "How much a school uses KUBO could only be found with a shell on its server. This adds a read-only command for it.\n\n## What it does\n\n`kubo:usage` (and `kubo usage <school> [<weeks>]` from a laptop) reads when records were saved and shows, for the last 4 weeks:\n\n- week by week: marks entered, marked absent and changed, assessments made, registers taken (one class on one day), lesson plans, remarks and health records;\n- per class of the current year: pupils, marks and registers in those weeks with the day of the last one, lesson plans, and the marks still empty in the current term;\n- the classes with nothing entered in those weeks.\n\n`kubo usage` without a school gives one line per school (`--brief` on the server) and ends with exit 4 if a school does not answer, as `ping` does. `--json` gives the fields. It is also in the menu.\n\nIt changes nothing and shows counts and class names only, never a pupil. KUBO keeps no record of sign-ins and a score does not record who saved it, so the output says this is what was entered, not who visited.\n\n## Changes\n\n- `app/Support/SchoolUsage.php`: the counts.\n- `app/Console/Commands/UsageCommand.php`: `kubo:usage {--weeks=4} {--brief} {--json}`.\n- `tools/kubo/kubo`: `cmd_usage`, the all-schools list, catalog, usage header, menu entry; kubo 0.19.0.\n- `tools/kubo/README.md`: a section on it.\n- `tests/Feature/UsageCommandTest.php`: weeks, per class, quiet classes, no pupil names in the output, the brief line, bad `--weeks`.\n\n## Checked\n\n- Full suite: 748 passed, 2 skipped.\n- `kubo:agent-check` and `kubo:design-check` clean.\n- The CLI against a stand-in server on the seeded demo database: one school, 2 weeks, all schools with one down (exit 4), JSON parses, bad weeks exit 2.\n\nA school needs a `kubo deploy` before the command answers there; until then kubo says to deploy first.\n",
+            "branch": "workbench/usage-stats",
+            "title": "Add kubo usage: how much a school uses KUBO, per week and per class"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261216153808-e8f672"
+}

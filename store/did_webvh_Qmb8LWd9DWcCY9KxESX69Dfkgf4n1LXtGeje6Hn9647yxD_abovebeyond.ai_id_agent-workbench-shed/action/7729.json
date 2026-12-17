@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Opened from the menu, the room screen of `kubo clients` took the whole window, and the turning banner was gone until you left it.\n\n## What changes\n\n- From the menu, the room keeps the menu's head: the banner, turning while you pick a client, when the room fits under it (turned a quarter if that makes it fit), else the banner's folded line, as the menu does in a short window. Opened directly (`kubo clients <school>`), it has no banner, as before.\n- The action picker and the preview stay under the banner; the preview scrolls in the rows below it only, as a command's output does in the menu.\n- The banner's frames are read before the room's subshell starts. A frame the subshell read from the pipe would be gone for the menu and put its count off. The menu's banner turns on from where the room left it.\n- An action's error in the room (such as \"nothing was sent\" with `--demo`) went to the menu's answer instead of the screen. It shows on the screen now.\n- A never-seen client's second line says it shows up once it checks in, instead of \"not known yet\".\n\nkubo 0.20.1.\n\n## Checks\n\n- Driven in a pseudo-terminal on bash 3.2.57 and bash 5: menu at 50 rows, open the room (banner shown and turning between two moments), act on every client, say yes, back to the room, leave (the menu's banner turns on). At 41 rows the room gets the folded line. Opened directly, unchanged.\n- Full suite green (760, 2 skipped).\n",
+            "branch": "workbench/clients-banner",
+            "title": "kubo clients: keep the menu's banner above the room"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261216194127-31ed44"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nParents have no Naviskore account; they look along on the pupil's account (Smartschool login). Since #298 a manual can be for teachers, pupils or parents, but `Documentation::scopeVisibleTo` gave the pupil role only the pupil manuals. A manual for parents was therefore invisible on the one account parents actually use, and reachable only through its no-login link.\n\n## What changes\n\n- `scopeVisibleTo`: the pupil role sees manuals for pupils **and** for parents. Manuals for teachers stay 404 for a pupil.\n- The Handleidingen page shows the \"Voor\" column to everyone, so a shared pupil/parent account can tell the two apart. The \"Link voor ouders\" column stays for teachers and admins (`showParentLink`).\n- The menu already follows the scope, so a pupil now finds Handleidingen once there is a manual for pupils or for parents.\n- The no-login link for parents is unchanged (B10-2).\n- Rules B10 intro, R B10-1.2 and R B10-1.3 updated.\n\n## Tests\n\n- `ManualsPerAudienceTest`: the pupil's account lists and opens the parents' manual, sees no parent link, and gets the menu item when only a parents' manual exists. Both tests fail on main.\n- Full suite: 1509 passed, 1 skipped (BuildStampTest fails only in a worktree). Pint and PHPStan clean.\n",
+            "branch": "workbench/pupil-account-sees-parent-manuals",
+            "title": "Let a pupil's account show the manuals for parents too"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216135746-2e60a4"
+}

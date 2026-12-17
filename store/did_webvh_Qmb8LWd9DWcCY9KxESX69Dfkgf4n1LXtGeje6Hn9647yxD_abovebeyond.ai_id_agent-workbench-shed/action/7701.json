@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b85e86c0acdadf4cec772a81bc74560a10861a56",
+            "branch": "workbench/vite-advisory",
+            "files_sha256": "04f696730622144a4b936343880a534faa78a0da493e85c9f28e440430f09007",
+            "message": "Move Vite to 8.3.8 for the dev server advisory\n\nGHSA-p4f5-76q4-ffq7 (critical, published 16 December 2026): a Vite\ndevelopment server exposed on the network runs remote code, in 8.3.0 to\n8.3.6. The lock had 8.3.4, so the audit job counted three high or critical\nadvisories against a ceiling of two and every pull request went red.\n\nVite 8.3.8 is the patched 8.3 release (no minor bump). It brings rolldown\n1.2.19, postcss 8.5.35 and rolldown's optional wasm binding with its\nhelpers. Production builds only use Vite to compile the assets; the dev\nserver runs on a developer's machine."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216185453-18cb1e"
+}

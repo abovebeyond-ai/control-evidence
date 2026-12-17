@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first real run of `kubo reports albreda sheets all` made sheets for Term 3 of 2025-2026, because that is the newest year the school has in KUBO. Nothing in the output said which year it was. The output also reported \"32 pupils without remarks\" for sheets, which print no remarks. And it did not say that pupils with no marks were left off: Grade 1 - A has 32 pupils, of whom 29 are on the sheet.\n\nThree changes to the output of `kubo:reports` when it writes files:\n\n- **The year and term.** A first line names the school year and term, for example `2025 - 2026, Term 3:`, or the year alone for report books.\n- **Pupils left off.** Cards and sheets leave out a pupil with no marks for the term, as before. Each file now reports how many as `left_off` in `--json`, and as \"3 pupils left off, with no marks for the term\" in text.\n- **No remarks for sheets.** Readiness for a sheet no longer counts missing remarks, since a sheet prints none. Cards still count them.\n\nThe tools README says so in one line.\n\n## Checked\n\n- `ReportsCommandTest`: a class with a pupil without marks gives a sheet with `pupils` 1 and `left_off` 1, with no remarks count. The text output starts with the year and term and names the pupil left off.\n- The full suite passes: 733 tests, 2 skipped.\n",
+            "branch": "workbench/sheet-output",
+            "title": "kubo reports: name the year and term, count pupils left off"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261216075751-b481e6"
+}

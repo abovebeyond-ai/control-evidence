@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn 16 December 2026 at 08:12 UTC Symfony published 35 security advisories against eight of its packages. Because of them, the \"Dependencies carry no new advisory\" step (`composer audit --locked`) fails on every branch, main included.\n\n| Package | Advisories | Worst |\n|---|---|---|\n| symfony/psr-http-message-bridge | 2 | critical |\n| symfony/http-foundation | 8 | high |\n| symfony/http-kernel | 7 | high |\n| symfony/serializer | 7 | high |\n| symfony/mime | 5 | high |\n| symfony/routing | 3 | medium |\n| symfony/mailer | 2 | medium |\n| symfony/error-handler | 1 | medium |\n\n## What\n\n- Each Symfony package goes to its latest 8.1 patch release: 8.1.15, or 8.1.14 for css-selector, type-info, uid and var-dumper. The two polyfills that come with them go to 1.44.1.\n- Only `composer.lock` changes.\n- No package changes minor version. An unrestricted update would have moved Symfony to 8.2; that is left for its own upgrade.\n\n## Checked\n\n- `composer audit --locked`: only the two advisories that were already ignored, with their reasons in `composer.json`.\n- Full suite on the updated packages (Symfony 8.1.15 installed): 3618 tests, 2 skipped, 1 incomplete, the same as on main.\n",
+            "branch": "workbench/symfony-advisories-2026-12-16",
+            "title": "Update Symfony to the 8.1 patch releases for today's advisories"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216104517-b8cbf5"
+}

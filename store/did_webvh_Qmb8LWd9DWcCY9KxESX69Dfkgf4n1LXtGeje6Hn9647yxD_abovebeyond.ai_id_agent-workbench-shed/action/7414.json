@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`kubo ping` stopped on macOS with `line 1599: g?: unbound variable`.\n\nThe line built each school's mark as `$g\u25cf$o`. The bash 3.2 that macOS ships, in a UTF-8 locale, reads the first byte of `\u25cf` as part of the variable name, so it asks for a variable that does not exist and `set -u` ends the script. Bash 5 on Linux stops the name at the multibyte character, which is why it did not show up here.\n\n- `tools/kubo/kubo`: the colour variables are braced, `${g}\u25cf${o}` and `${y}\u2715${o}`. Version 0.17.1.\n- `tests/Feature/KuboCliScriptTest.php`: fails when any `$name` in the script runs straight into a non-ASCII character. It fails on the old script and points at line 1599; it passes on this one.\n\nFull suite: 734 passed, 2 skipped. Not run on a real bash 3.2; the first `kubo ping` on a Mac after a pull is that check. Until then `LC_ALL=C kubo ping` works around it.\n",
+            "branch": "workbench/ping-bash32",
+            "title": "kubo ping on macOS bash 3.2"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261216101630-3bef96"
+}

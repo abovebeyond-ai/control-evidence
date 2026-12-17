@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c2e8246dbded163ab5a102a5f33527f9fc828e80",
+            "branch": "workbench/region-rule-many-places",
+            "files_sha256": "7048ff834e3d10e6b59486479543bfdba9902c4dd643171d229b1fb988f523ca",
+            "message": "A trend set in more than two places takes the region that holds them\n\nThe region rule allowed two regions, and a trend whose text named more\nplaces got two of them picked out: \"Tweens Start Adult Skincare\" (Belgium,\nthe Netherlands, France, Germany, Italy) got Belgium and the Netherlands,\n\"Courts and Lawmakers Target App Features\" (US, France, UK, Australia,\nGermany) got North America and France.\n\nThe rule now goes in steps for more than two places: group them by\ncontinent; a continent with one place keeps its region, one with several\ntakes the most precise region holding them all; one or two continents tag\nthat, three or more are Global. One or two places are tagged as before\n(France and Germany stay France + DACH)."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216141206-d943a8"
+}

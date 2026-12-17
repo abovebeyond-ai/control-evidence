@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "db325480fb35c10712cb586293222e9a4a04f8b9",
+            "branch": "workbench/fresh-install-before-judge",
+            "files_sha256": "2a99303e58d7f6da3eec4226dfc5317fc9afc269d44a284fbc637c70c3c114d2",
+            "message": "Install the changed lockfiles fresh before the judge\n\nThe tests after the change ran on the node_modules the hand had just\ninstalled into. A manifest that no longer matched its lockfile therefore\npassed the judge in the runner and failed npm ci in the project's own CI\n(afrodidact-website#56).\n\nA new step between the fix and the judge reads which npm lockfiles the hand\nchanged, removes their node_modules and runs npm ci in each directory, the\nway the project's CI will. When the pair is out of sync, npm ci refuses,\nthe run fails and nothing is proposed. The workflow check in test.yml now\nasserts the step is there, sits between the fix and the judge, and\ninstalls from scratch."
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261216185448-b9f3e0"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`Mail::send` returns false in two cases: when `RESEND_API_KEY`, `MAIL_FROM` or `OWNER_EMAILS` is missing, and when Resend refuses the send. In neither case did it record anything. On the box none of the three keys was set until 16 December 2026, so no uptime mail and no job transition mail went out, and nothing said so.\n\n## What changes\n\n- `Mail::problem()` names what is missing (\"alert mail is off: MAIL_FROM not set\"), or why the last send failed (\"the last alert mail failed: Resend answered 403\"). A failure is kept for a day, and the next send that goes out clears it.\n- `system-health` runs every half hour. When mail cannot go out, it adds the problem to its note and raises an alert, so Portal shows it. When the mail itself is broken, Portal is the only place left to see it.\n- The `system-health` summary now names down units only when there are any. A disk or mail problem alone used to read as \"5 units: 5 ok, 0 down\".\n\n## Checks\n\n- New `MailProblemTest` covers three things: missing keys are named; a refused send is remembered until one goes out; `system-health` raises the problem with every process faked. All three fail without the change.\n- 788 tests green.\n- Pint and PHPStan (level 5) clean.\n",
+            "branch": "workbench/mail-not-configured",
+            "title": "Raise alert mail that cannot go out"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216160839-ca83b1"
+}

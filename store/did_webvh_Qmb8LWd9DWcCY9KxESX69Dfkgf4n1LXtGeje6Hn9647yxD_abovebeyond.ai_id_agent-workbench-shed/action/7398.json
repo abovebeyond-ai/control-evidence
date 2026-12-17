@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe \"Car-Pass for the buyer\" button on the order list only appeared from 1 January 2027, the first day Car-Pass accepts the paid document. Before that day a garage had nothing to see, so it could not check that it is offered the button, link its Car-Pass account or top up its balance in advance. The office was also told the button is already there and that its window says from when, but that window could not be reached.\n\n## What\n\n- `CarPassPolicy::mayOfferDocument`: the garage's own car, offered the document (Flanders by default, or the garage's own choice), Car-Pass account linked. The order list shows the button on this, and the window opens on it.\n- `CarPassPolicy::mayRequestDocument` is now `mayOfferDocument` plus the first day. Sending, fetching and answering an issue still need it, so nothing leaves before 1 January (unchanged).\n- Before the first day the window shows what the document is, what it costs and \"can be requested from 01/01/2027\", and no form. The date comes from `PaidDocumentFlow::opensOn` (`CARPASS_DOCUMENT_FROM`), so a test environment can still open it earlier.\n- Rule R S3-9.1 now says this.\n\n## Checked\n\n- New test: before the first day the window says from when and shows the price. It has no form, and a post is refused with nothing sent.\n- The order list test now runs with the first day passed and with it still to come. In both cases the button shows for Gent and not for Li\u00e8ge.\n- The window was rendered in Dutch and French before and after the first day.\n- Car-Pass, rule, architecture and ratchet tests: 286 green. PHPStan: no errors.\n",
+            "branch": "workbench/carpass-button-before-january",
+            "title": "Show the Car-Pass for the buyer button before the first day"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216090016-d674c4"
+}

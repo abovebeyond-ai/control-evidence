@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "aa602246b1e5366d7e14ee6b645057f16f621792",
+            "branch": "workbench/garage-list-plans",
+            "files_sha256": "d35ff1420c60b196a384bceccec3d5a7af8c54748a8976fed20778163fd8078e",
+            "message": "Show each garage's plan in the garage list instead of the module switches\n\nRefactor plan, phase 2, step 3 (fourth, part two): Beheer > Dealers\nshows the plan of today in one column, \"Geen formule\" for a garage\nwithout one, and filters on it. The two module switches, their yes/no\nfilters, the update_module route and resources/js/dealer-switches.js go:\nwhat a garage may do is set on the Formule tab of its sheet. The Excel\nexport carries the same column.\n\nThe list filter is a new search type, 'scope', that calls a local scope\nthe model declares in listFilters (Dealer::scopePlan), so only declared\nnames reach the query. A sheet update no longer accepts module_1 or\nmodule_2 from anyone.\n\nTests move from the switch route to the Formule tab (a garage user and a\nrepresentative are refused, the administrator gets in) and to plans for\ntransport. Lowers the base64_decode ratchet to 298."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216173712-f5de95"
+}

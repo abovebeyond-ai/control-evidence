@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend on gentells.com could list the same report finding twice. In March and April 2026 the same report was read in many times, each reading with its own signals and its own `report://<slug>-<stamp>#n` url, so the UNIQUE url never caught them: 115 of 502 report sources were read as text more than once, one of them 42 times. The intake guards that exist today (a Drive report with signals is skipped; a failed report is only queued again without signals) stopped that after April; the last such re-reading of a much-read report was on 27 August. The doubles are still in the store, and a read-only count on 16 December 2026 found 49 of the 176 trends on the site with a finding twice in their evidence (66 signals).\n\nThis change leaves them out of what the site gets:\n\n- `siteSignals` (behind `trendSignalsForSite`, which keeps its shape) drops a report signal that states what an earlier signal from the same report already said. The first stays, so the existing order decides: outright evidence first, then the most relevant.\n- One report, whatever its spelling: the report is keyed on its reader name, lowercased to letters and digits, first 30, so \"Six New Cultural Shifts Shaping Our World\" and \"...World.pdf\" are one report.\n- Same finding: two shared figures (a share, a decimal or a number of three digits or more; never a year, never a bare small number such as an age band; never from the closing `[Source: ...]` line every signal of the report carries), or at least three shared title words that make up 60% of the shorter title, with generic openers (\"young\", \"adults\", \"brands\", ...) left out.\n- Only report signals are compared. Two articles on one event are two sources, not a double.\n- `heavy.mjs` takes the dropped number off the reading's `signal_count` as well, so `signals_more` stays what it was and the count beside the list never promises signals that are not there.\n\nThe store itself is unchanged: a cleanup of the later readings (keep the first, retire the rest, with a preview) is a separate step, after looking at what it does to trend scores and source counts.\n\nTests: `test/trend-signals-projection.test.mjs` gains a block with pairs taken from the real doubles (and non-pairs: a shared year, an age band, a generic opening, the report line). Full suite 2243/2243, typecheck clean.\n\nCloses Trendwolves/gentells-site#409\n",
+            "branch": "workbench/report-doubles-evidence",
+            "title": "List a report finding once in a trend's evidence on the site"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216125810-f3af77"
+}

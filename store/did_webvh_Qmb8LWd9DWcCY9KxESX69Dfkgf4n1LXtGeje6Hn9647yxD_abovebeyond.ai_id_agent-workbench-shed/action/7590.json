@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "46a4ea049b70869870fefd9ab7bffc041399bd95",
+            "branch": "workbench/drop-web-and-database",
+            "files_sha256": "7ca6309352e128ea6dc285fc1b7d5fbdee48bea330139cecf07dbf9af604a284",
+            "message": "Drop the web surface and the unused database\n\nElixir runs from the scheduler and only talks outward, to Portal and the\ncontrol gateway. Nothing serves elixir-app/public on the box (no nginx site\npoints at it), and the box runs CACHE_STORE=file, QUEUE_CONNECTION=sync and\nSESSION_DRIVER=file, so no database table is read or written. What was left\nof the Laravel skeleton for those:\n\n- the welcome route and view, the empty base controller, public/ and the\n  /up health route; bootstrap/app.php now registers only console routes\n- the users, sessions, cache and jobs migrations, the User model, its\n  factory, the seeder, the Database\\ autoload entries, fakerphp/faker and\n  phpstan's parseModelCastsMethod\n- the migrate step in deploy and in the composer setup scripts\n\nThe cache, queue and session defaults now match the box (file, sync,\nfile), so an install without those keys in .env needs no database either;\n.env.example says so. The scheduler's withoutOverlapping locks work on the\nfile store."
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216160810-21e572"
+}

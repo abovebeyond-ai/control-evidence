@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bf7c9e3c630317b104447b2935dc8e4fe874c606",
+            "branch": "workbench/tests-on-plans-3-v2",
+            "files_sha256": "c8e9de6bb1b54744d29538bff3ea794bd127cdd20bcca917c8702f75de324e34",
+            "message": "Set up test garages on a plan instead of the module switches (3 of 3)\n\nRefactor plan, phase 2, step 3, before the columns go: the tests now say\nwhat a garage may do the way production does, with a plan (R P2-14.4),\ninstead of writing dealers.module_1 and module_2 and leaning on the\n\"no plan yet, the switches decide\" fallback.\n\ntests/OnPlan.php wraps the call that creates a garage and hands it back\nunchanged: dealer() is the Legacy dealer plan, trader() the Trader plan,\nownStockOnly() a test plan with own stock and transport, stopped() no\nplan, and with() picks one from two booleans. Plans hold from 1 January\n2000, so tests that move the clock back still find them. Tests that\nflipped a switch halfway now change the plan.\n\nThe rewrite was mechanical (a parser-based script wrapped every garage\ncreated with the two keys, about 280 files); 17 cases were done by hand.\nNo application code changes. The tests about the switches themselves,\nthe fallback, the sync and the move to legacy plans are left for the\nchange that drops the columns."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216194554-b508dd"
+}

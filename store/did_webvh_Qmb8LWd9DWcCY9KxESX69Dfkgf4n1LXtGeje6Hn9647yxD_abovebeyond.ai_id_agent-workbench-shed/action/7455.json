@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "38ff31ba4973b4cb5b802a3a2b3c7a0b9a8d98e0",
+            "branch": "workbench/pupil-card-every-school",
+            "files_sha256": "8eadafa07fcf98461d5b71737e8fbe9ef98bdf636e699150b286453ea9397427",
+            "message": "Show every pupil the snapshot of their own progress\n\nThe progress card on the pupil's dashboard sat behind a per-school rule\nthat only Athena Pottelberg had. The request was for every school, so the\ncard now shows for every pupil with a class group this year, and the rule\ngoes: its setting on the school page, SchoolRules::showsProgressSummaryToPupils\nand, through a migration, its rows in school_rules.\n\nPortal: Alle leerlingen zien op hun startpagina hun eigen vooruitgang per vak."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216133632-218593"
+}

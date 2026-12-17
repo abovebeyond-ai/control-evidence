@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two CI failures that are not about any one change: they hit every open branch and main.\n\n## composer audit\n\nAdvisories published on 2026-12-16 make `composer audit --locked` fail:\n\n- `laravel/nightwatch` GHSA-gq2x-q923-f9f8 (affected 1.11.0 to 1.30.2)\n- `vlucas/phpdotenv` GHSA-v37r-475v-c294, GHSA-3jfq-76j9-qmgg, GHSA-cj75-hrg2-rf88, GHSA-9wq6-fmxc-f5rf (fixed in 5.8.1)\n\nLock-only, nothing in `composer.json` changes:\n\n| Package | From | To |\n|---|---|---|\n| laravel/nightwatch | v1.28.7 | v1.30.7 |\n| vlucas/phpdotenv | v5.6.4 | v5.8.1 |\n| graham-campbell/result-type | v1.1.4 | v1.2.0 (needed by phpdotenv 5.8.1) |\n| phpoption/phpoption | 1.9.5 | 1.10.0 (needed by phpdotenv 5.8.1) |\n\n`composer audit` is clean after this. `npm audit --audit-level=high` passes (one moderate, below the threshold).\n\n## A test that failed by chance\n\n`TheUsageCountsPerClassTest::the_part_shows_the_classes_and_forgetting_counts_them_again` asserted `assertDontSee('1X')`. The Livewire component's random `wire:id` can contain those two characters, and on CI it did (`wHeHjrV1J4orOO91XHWK`). The two classes that must stay out are now named `1X elders` and `1Z vorig jaar`: a `wire:id` never holds a space.\n\n## Tests\n\nFull suite locally: 1504 passed, 1 skipped; `BuildStampTest` fails only in a git worktree (`.git` is a file there). Pint clean on the changed test.\n",
+            "branch": "workbench/audit-bump-2026-12-16",
+            "title": "Update nightwatch and phpdotenv for composer audit; steady a usage test"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216083641-2d3a13"
+}

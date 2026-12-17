@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn afrodidact-website#56 the runner left overrides for versions npm does not know in the root `package.json` (fixed in #14). The runner's own judge still passed: the tests after the change ran on the `node_modules` the hand had just installed into, and those worked. The project's CI installs from scratch with `npm ci`, and failed there.\n\n## The change\n\n- `fix.yml`: a new step, `Fresh install` (id `fresh`), between the fix and the judge. It reads which npm lockfiles the hand changed (`applied[].lock`), removes their `node_modules` and runs `npm ci` in each directory. If a manifest and its lockfile are out of sync, `npm ci` refuses, the run fails, no branch is laid out, and Elixir reports the run as ended without a proposal.\n  - With no npm lockfile changed (a files plan, composer only, or nothing applied) it does nothing.\n- `test.yml`: the workflow check now asserts the step exists, sits between `fix` and `judge`, and installs from scratch.\n\n## Checked\n\n- The workflow check from `test.yml`, run locally: passes.\n- `node --test \"test/*.test.mjs\"`: 13 pass.\n- The step's script, extracted from `fix.yml` and run against a small project:\n  - a matching lockfile installs and passes;\n  - an override to a version that does not exist, with the lockfile untouched, stops with `npm error code EUSAGE` (not in sync) and exit 1;\n  - an empty `applied` exits 0 without installing.\n\nEach run costs one extra `npm ci` per changed lockfile.\n",
+            "branch": "workbench/fresh-install-before-judge",
+            "title": "Install the changed lockfiles fresh before the judge"
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261216185448-b9f3e0"
+}

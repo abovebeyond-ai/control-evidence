@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "46a4ea049b70869870fefd9ab7bffc041399bd95",
+            "branch": "workbench/mail-not-configured",
+            "files_sha256": "c7a9a939f5fd6271e2556e679d6b71f9bc490567992b9af79c9b6d46b3eb90d4",
+            "message": "Raise alert mail that cannot go out\n\nMail::send returns false without RESEND_API_KEY, MAIL_FROM and OWNER_EMAILS,\nand on a send Resend refuses, and nothing recorded either. On the box none\nof the three keys was set until 16 December 2026, so no uptime or job\ntransition mail went out and nothing said so.\n\nMail::problem() now names what is missing, or why the last send failed\n(kept for a day, cleared by the next send that goes out). system-health,\nevery half hour, adds it to its note and raises an alert, so Portal shows\nit: when the mail itself is broken, Portal is the only place left to see\nit. The system-health summary names down units only when there are any."
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216160839-ca83b1"
+}

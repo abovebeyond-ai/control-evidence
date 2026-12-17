@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "856ded2770c7191c5e48923388668edcc8f1f74d",
+            "branch": "workbench/pupil-progress-card-2",
+            "files_sha256": "c1274a1716fe14a6829b01839beae8511cc09e9daeb9723bb03e5a9cda4974fc",
+            "message": "Show pupils the snapshot of their own progress when their school wants it\n\nThe Vooruitgang card on the student page (how many attainment levels are\nattained, per course) was for teachers and admins only. A school can now\nshow it to its pupils on their dashboard with the school rule\nshows_progress_summary_to_pupils; a migration turns it on for Athena\nPottelberg. Parents have no account and see what the pupil's login shows.\n\nThe card is a component now (student-progress-card), used by the student\npage and the pupil dashboard. On the dashboard it reads the progress\nreport as the pupil sees it, so an exam not yet released to them does\nnot count and the card agrees with \"Mijn vooruitgangsrapport\". It holds\nthe signed-in pupil's figures only and links to their own report.\n\nAlso: a pupil without a class group this year got a 500 on their\ndashboard. Student::find runs under the school scope, which hides such a\npupil from a teacher, and so it did not find the pupil looking at\nthemselves. The dashboard now looks the pupil up from every school.\n\nRules B5-2.1 to B5-2.3; the school settings screen has the new checkbox.\n\nPortal: Leerlingen van Athena Pottelberg zien op hun startpagina hun eigen vooruitgang per vak."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216104429-32aa04"
+}

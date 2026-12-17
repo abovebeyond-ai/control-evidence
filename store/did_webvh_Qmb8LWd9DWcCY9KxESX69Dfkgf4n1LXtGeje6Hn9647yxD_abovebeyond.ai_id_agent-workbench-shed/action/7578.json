@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3cba52127c25db51b7c1328eddfcb559ba884ba3",
+            "branch": "workbench/entitlements-readers-4",
+            "files_sha256": "b152fe953c885b9ff07a10c1fbc6dac81154a8c27d4effd4b90119cfddb60b84",
+            "message": "Read own stock and trading from the plan in Inzichten and the garage lists\n\nRefactor plan, phase 2, step 3 (fourth, part one): Inzichten, the\nfavourite and seller dropdowns, the radius search for shared stock, the\nworklist mail selection and the module sections of the garage sheet stop\nreading dealers.module_1 and module_2 and ask the garage's plan.\n\nInzichten keeps the names module_1 and module_2 in its rows, so the\nscreen reads them as before; their values now come from\nEntitlements::garageIds. A new test sets plan and column apart and\nshows the warning and the dropdown following the plan.\n\nWhat remains on the columns is the garage list itself (switches,\nfilters, Excel export), which changes what the office sees and follows\nseparately."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216160714-6464f0"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"vite\",\"to\":\"8.2.5\",\"lock\":\"package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"7.30.1\",\"lock\":\"package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"8.12.2\",\"lock\":\"package-lock.json\"},{\"pkg\":\"zod\",\"to\":\"4.6.6\",\"lock\":\"package-lock.json\"},{\"pkg\":\"astro\",\"to\":\"7.4.7\",\"lock\":\"package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"7.8.6\",\"lock\":\"package-lock.json\"},{\"pkg\":\"vite\",\"to\":\"8.2.5\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"ws\",\"to\":\"8.23.0\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"dompurify\",\"to\":\"3.5.0\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"source-map-js\",\"to\":\"1.2.2\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"ws\",\"to\":\"8.23.0\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"6.3.2\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"5.7.3\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"smol-toml\",\"to\":\"1.9.0\",\"lock\":\"sanity\\/package-lock.json\"}]"
+            },
+            "packages": 14,
+            "plan_sha256": "53a3c0221331c281885c67f7636d4148e600be3c1e3c092084e8c1ec16bb7dde",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "01MA022KNTG0HW0SZ5GVK8KCVQ"
+}

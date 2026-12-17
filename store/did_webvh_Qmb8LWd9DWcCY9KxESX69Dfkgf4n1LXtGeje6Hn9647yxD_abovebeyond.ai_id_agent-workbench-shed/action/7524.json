@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e9278870e300b906bcd3ed9b3f1e8b55db3ced54",
+            "branch": "workbench/entitlements-readers-2",
+            "files_sha256": "13f18ac18368747b4536d642172e65b2157039dd43f74c07cd91e0bfc3988f46",
+            "message": "Read own stock and trading from the plan on the vehicle screens\n\nRefactor plan, phase 2, step 3 (second of four): the own stock list,\nthe vehicle sheet, the buy box, the work list widgets and the shared\nstocklist stop reading dealers.module_1 and module_2 and ask the\ngarage's plan.\n\nFor lists that select vehicles in SQL there is now one condition,\nEntitlements::whereGarageHas, which says in SQL what the resolver says\nfor one garage. A test checks both agree for every kind of garage and\nevery feature. Vehicle::onStocklist, the stocklist counts and the\nshared stock on a dealer's website use it.\n\nEvery garage's switches match its plan since 16 December 2026, so no\nanswer changes. Removes a commented-out export block from the vehicle\nheader, which lowers the onclick ratchet to 220."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216151459-ee8852"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`docs/nginx-security-headers.sh` adds `X-Robots-Tag: noindex, nofollow` to the Observatory's security-header snippet. The snippet is included in the server block and in every location that has its own `add_header`, so the header reaches every response on observatory.gentells.com: the dashboard, the Studio under `/studio/`, the API and the assets. The script's final check now lists the header too.\n\n## Why\n\nThe Observatory and the Studio are tools behind a sign-in, but both showed up in Google search results. The dashboard answers every path with its app shell, `/robots.txt` included. A companion change in gentells-dashboard puts a noindex meta tag in that shell; this header covers what a meta tag cannot reach.\n\nThe robots.txt deliberately gets no `Disallow`. A crawler that may not fetch a page never sees its noindex, so an address that is already indexed would stay in the results.\n\n## To apply\n\nRun as root on the box, from the pipeline checkout:\n\n```\nbash docs/nginx-security-headers.sh\n```\n\nEach path in the check at the end should show `x-robots-tag: noindex, nofollow`.\n",
+            "branch": "workbench/noindex-observatory",
+            "title": "Observatory host: X-Robots-Tag noindex on every response"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216173236-46aebd"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Elixir runs from the scheduler and only talks outward, to Portal and the control gateway. A read of the box on 2026-12-16 showed that:\n\n- no nginx site points at `elixir-app/public`;\n- the box `.env` has `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` and `SESSION_DRIVER=file`, so no database table is read or written.\n\nSo the parts of the Laravel skeleton that served a web page or held a database can go.\n\n## What goes\n\n- The welcome route and view, the empty base controller, `public/`, and the `/up` health route. `bootstrap/app.php` now registers console routes only. The JSON rule for `api/*` goes too, since no such route exists.\n- The users, sessions, cache and jobs migrations, the `User` model, its factory, the seeder, the `Database\\` autoload entries, `fakerphp/faker`, and PHPStan's `parseModelCastsMethod`.\n- The `migrate --force` step in `deploy`, and the migrate steps in the composer setup scripts.\n\n## What changes\n\nThe cache, queue and session defaults in `config/` now match the box: file, sync and file. An install without those keys in `.env` therefore needs no database either, and `.env.example` says so. The scheduler's `withoutOverlapping` locks work on the file store. Checked with a lock taken through the default store, and with `schedule:list`, without a `.env`.\n\n`database/.gitignore` stays, so a leftover `database.sqlite` on the box does not show up as an untracked file.\n\n## Checks\n\n- 785 tests green; no test used the database or the web route.\n- Pint and PHPStan (level 5) clean.\n- `composer.lock` loses only faker.\n",
+            "branch": "workbench/drop-web-and-database",
+            "title": "Drop the web surface and the unused database"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216160810-21e572"
+}

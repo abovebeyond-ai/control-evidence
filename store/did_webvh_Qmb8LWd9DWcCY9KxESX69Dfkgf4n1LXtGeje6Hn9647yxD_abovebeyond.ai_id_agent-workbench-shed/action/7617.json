@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe account square with the member's initials in the header is now white, with a grey hairline border (`border-line`) and ink text. It is 44px high, the same as the Ask Gen line. The border darkens on hover and on the account page itself. Before, the square was filled light green (`bg-mint-light`), and green on the account page.\n\n## Why\n\nThe square sits right beside the coral Ask Gen line. A tinted square there is a second colour asking for attention, and it is only the way into your own account. Outlined, it reads as a quiet control next to the one thing in the header that is meant to stand out. Matching the height also lines the two up.\n\n## Checked\n\n- Screenshots before and after on desktop, signed in, with Ask Gen open.\n- Nav, account and Ask Gen tests: 129 passed.\n",
+            "branch": "workbench/avatar-gray",
+            "title": "Header: outlined, colourless initials square beside Ask Gen"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216173248-bae637"
+}

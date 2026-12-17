@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "47b4475987d5a3b84e26e11297507856c9334343",
+            "branch": "workbench/entitlements-readers-3",
+            "files_sha256": "bcbc22eceab76fbf56e00c563f84b73b7ca3974dcbe49d9ccd70446010beb2dd",
+            "message": "Read own stock and trading from the plan in mails, exports and jobs\n\nRefactor plan, phase 2, step 3 (third of four): the bidding mails, the\ndaily bidding digest, the bidding offer, the worklist mail, the garage\nhealth overview and the integration check stop reading dealers.module_1\nand module_2 and ask the garage's plan.\n\nEntitlements::garageIds(feature) gives the garages that have a feature\ntoday in one query, built on whereGarageHas, for jobs that select many\ngarages at once. The agreement test now checks it too, and a new test\nshows a bidding reaching only garages whose plan trades, also when\nmodule_2 is still on.\n\nThe dealers Excel export keeps its module columns; it moves with the\ngarage list in the next pull request."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216153028-a6865f"
+}

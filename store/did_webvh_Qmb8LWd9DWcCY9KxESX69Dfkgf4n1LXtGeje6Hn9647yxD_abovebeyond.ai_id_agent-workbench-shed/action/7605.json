@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe Observatory's app shell (`index.html`) now carries `<meta name=\"robots\" content=\"noindex, nofollow\">`.\n\n## Why\n\nobservatory.gentells.com is a tool behind a sign-in, but it showed up in Google search results. The host answers every path with this same file, `/robots.txt` included, and nothing told a crawler to leave it out. The Studio already had a noindex in its own page; the dashboard had none.\n\nA companion change in gentells-pipeline adds an `X-Robots-Tag` header in nginx, which covers every response on the host (Studio and API too). This meta tag works as soon as the dashboard deploys, before that script is run again.\n",
+            "branch": "workbench/noindex-observatory",
+            "title": "Keep the Observatory out of search: noindex on the app shell"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261216173222-6bdee7"
+}

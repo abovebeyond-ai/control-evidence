@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3587ff15565f4cb33e7f1816de023a7f6f5b4c2c",
+            "branch": "workbench/audit-bump-2026-12-16",
+            "files_sha256": "9abf0353c998aa741a6ac2e7d2fc4470affef3566ed3ce337bc26b58412cfbaf",
+            "message": "Update nightwatch and phpdotenv for composer audit; steady a usage test\n\ncomposer audit fails on main since advisories published on 2026-12-16:\nlaravel/nightwatch GHSA-gq2x-q923-f9f8 (fixed after 1.30.2) and four\nvlucas/phpdotenv advisories (fixed in 5.8.1). Lock-only, within the\nexisting constraints: nightwatch v1.28.7 -> v1.30.7, phpdotenv v5.6.4 ->\nv5.8.1, and the two packages phpdotenv 5.8.1 needs newer lines of\n(graham-campbell/result-type v1.1.4 -> v1.2.0, phpoption/phpoption\n1.9.5 -> 1.10.0).\n\nTheUsageCountsPerClassTest asserted that '1X' does not appear in the\nrendered part. The component's random wire:id can contain those two\ncharacters (wHeHjrV1J4orOO91XHWK did on CI), so the test failed by\nchance. The classes that must stay out now carry a space in their name,\nwhich a wire:id never holds."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216083641-2d3a13"
+}

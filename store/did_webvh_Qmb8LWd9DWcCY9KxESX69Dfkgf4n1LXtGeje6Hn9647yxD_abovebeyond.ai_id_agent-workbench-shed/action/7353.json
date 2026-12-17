@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3587ff15565f4cb33e7f1816de023a7f6f5b4c2c",
+            "branch": "workbench/progress-bar-copy",
+            "files_sha256": "6f6b22f041709d01113aa2a4fae4c357d33d7153db48dcab12b609ed476e9798",
+            "message": "Name the offered attainment levels in the progress bar caption\n\nThe caption under a course's progress bar read \"X% behaald op Y%\nafgenomen evaluaties\". Y is the share of the course's attainment levels\nthat has been evaluated at least once, not a share of evaluations, and X\nis what is attained of those. It now reads \"Voorlopig X% behaald van de\nY% aangereikte eindtermen\", and \"Nog geen eindtermen aangereikt\" when\nnothing has been offered yet instead of \"0% behaald op 0%\".\n\nSame caption in ProgressBar.vue (progress and deliberation report) and\nin the deliberation export, which repeats it in Blade. Numbers and\nrounding are unchanged.\n\nPortal: De tekst onder de vooruitgangsbalk zegt nu \"voorlopig X% behaald van de Y% aangereikte eindtermen\"."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216081923-d2cfd0"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #410.\n\nThe trend page showed one number of sources in its header and another above its list (\"26 sources\" over \"42 from 28 sources\"). The header counted the feeds the signals came in through, the list the names they came with. A tester asked for a clear line between signals and independent sources.\n\nThe pipeline now counts publishers (Trendwolves/gentells-pipeline#605): a website, a research paper, a report, or a platform for what people posted there. It sends the sources by kind with each trend, and each listed signal with its publisher.\n\n## What changes on the page\n\n- The list of signals is grouped by publisher. One website read through two feeds is one group under one name, and TikTok posts from three searches are one group, \"TikTok\".\n- The list opens with the card's count and its kinds: \"Every signal this trend rests on: 42 from 28 sources (14 publications, 9 reports and 5 platforms), 2 Aug 2026 to 21 Oct 2026.\" The header's \"42 signals, 28 sources\" is now the same count.\n- A trend synced before the pipeline change keeps the old grouping and line until the next sync.\n- A reader whose plan does not open the sources gets no publisher names either (`Reader::signalsFor` strips `publisher` and `publisher_name` with `source` and `url`).\n\n## Changes\n\n- Migration: `trend_cards.source_kinds` (json, nullable).\n- `Projection`: stores `source_kinds`, only the four known kinds, as integers.\n- `TrendCard::sourceKinds()` and `sourcesLine()`.\n- `trend-detail.blade.php`: groups by `publisher`, falls back to `source`.\n\n## Tests\n\n`TrendSignalsTest` (grouping by publisher, the opening line, the sentence, no names for sample readers) and `TrendMeasuredOnlyTest` (the kinds arrive with a sync, an older payload leaves them empty). Full suite green (882 passed, 60 skipped).\n",
+            "branch": "workbench/sources-by-publisher",
+            "title": "List a trend's signals by publisher and say who its sources are"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216152517-48140f"
+}

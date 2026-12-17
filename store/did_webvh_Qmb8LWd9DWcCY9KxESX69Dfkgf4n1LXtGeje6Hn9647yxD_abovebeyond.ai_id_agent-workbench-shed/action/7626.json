@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "50ad596d6c0088d3bdbcdc6c280de4d235997d80",
+            "branch": "workbench/dependency-update",
+            "files_sha256": "6e32dda59eeda07e1cee44620044fa1866c70ea2b93722c246b18f4bb1b3fdca",
+            "message": "Update the PHP dependencies within their constraints\n\ncomposer audit reported 80 advisories in 11 runtime packages, among them\nlaravel/framework (29), symfony/http-foundation, http-kernel, routing,\nmime and mailer, guzzlehttp/guzzle, league/commonmark, nesbot/carbon and\nvlucas/phpdotenv. Elixir does not measure its own repository, so nothing\nraised them.\n\ncomposer update -W, lock only, no constraint changed: laravel/framework\n13.35.0 to 13.48.0, symfony 8.1 to 8.2, guzzle 8.2.0 to 8.8.0, and the dev\ntools along (phpunit 13.5.4, larastan 3.16.0, pint 1.33.0). composer audit\nnow finds no advisory."
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261216173647-7b41b6"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n- `.env.example` lists every setting the app reads, in groups (App, Logs and monitoring, Database, Sessions/cache/queue/files, Mail, Who gets which mail, The Signal Observatory, Launch, Billing, Ask Gen, Sign-in and apps, Forms and CRM), each with one line on what it does. Optional settings are commented out with their default.\n- `bin/env-sort.php .env > .env.sorted` puts a server's .env in that order:\n  - it keeps every value;\n  - it drops the explanations;\n  - it puts names `.env.example` does not know last, under their own heading.\n\n  On stderr it reports three things. It names settings that were set twice; the last value is kept, as Laravel does. It names `${...}` references that would read differently once sorted. And it says how many comment lines were left out. It prints names only, never values.\n- The README's second list of settings was stale (`BILLING_DRIVER`, `STRIPE_*`, \"not in .env.example\"). It now points to `.env.example`.\n\n## Why\n\n`.env.example` named about 70 settings, but the app reads about 120 of its own. A server's .env grew in the order settings were added, with some names set twice. One finding: with a name set twice, a `${NAME}` above the second line takes the first value. `MAIL_FROM_NAME=\"${APP_NAME}\"` is an example.\n\n## Checked\n\n- The full suite runs with `.env` copied from the new `.env.example`, as CI does: 938 passed, and pint is clean.\n- `env-sort.php` was run on a .env with the production names and dummy values. That .env had duplicates, a comment, a multi-line quoted value and no final newline. Every name was kept. Dotenv reads the same values before and after sorting, except for the two `${APP_NAME}` references, and stderr reports those.\n",
+            "branch": "workbench/env-example",
+            "title": "Group and explain every setting in .env.example, add bin/env-sort.php"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261216140753-1d7bf2"
+}

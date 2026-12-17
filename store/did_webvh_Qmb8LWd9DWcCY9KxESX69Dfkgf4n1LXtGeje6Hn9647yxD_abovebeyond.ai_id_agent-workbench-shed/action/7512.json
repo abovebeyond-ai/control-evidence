@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "114f1f0ed70c1e0211168ee9db5ee83373657102",
+            "branch": "workbench/entitlements-readers-1",
+            "files_sha256": "655676e7f4db8fe1ce65cc9137a7b2a61a69f151e39483f1fadf1aee5324efd9",
+            "message": "Read own stock and trading from the plan in the rights code\n\nRefactor plan, phase 2, step 3 (first of four): the rights code stops\nreading dealers.module_1 and module_2 and asks the garage's plan.\nGarageRights::switches (the menus under module_rights, the stopped\ncustomer, the session stamp), Dealer::isTrader, isTraderOnStocklist and\nhasBothModules (the navigation), the start page redirect, the website\nembed gate and the rights dry run now go through Entitlements.\n\nEvery garage is on its legacy plan since 16 December 2026 and its\nswitches match it, so no answer changes; the rights recording still\ngives the same rights, Gates and menus. A new test sets the plan and the\ncolumn apart on purpose and shows every reader following the plan."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216144351-07268d"
+}

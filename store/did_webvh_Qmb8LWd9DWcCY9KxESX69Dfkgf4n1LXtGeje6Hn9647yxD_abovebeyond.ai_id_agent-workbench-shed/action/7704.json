@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The npm audit job (\"Dependencies carry no new advisory\") turned red today on every pull request. It found three high or critical advisories against a ceiling of two. The new one is [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7), rated critical: in Vite 8.3.0 to 8.3.6, a development server exposed on the network runs remote code. The lock had 8.3.4.\n\n## Change\n\n- Vite 8.3.4 is now 8.3.8, the patched release in the same minor line. `package.json` now says `^8.3.8`.\n- Vite brings these updates with it:\n  - rolldown 1.2.15 to 1.2.19;\n  - `@oxc-project/types`, postcss 8.5.31 to 8.5.35, and source-map-js;\n  - rolldown's optional wasm binding with its helpers (`@emnapi/*`, `@napi-rs/wasm-runtime`, `@tybys/wasm-util`, tslib).\n- The comment above the audit job records the advisory. The ceiling stays at two: cross-spawn and undici, both build-time only.\n\nThe production site only uses Vite to compile assets. The dev server runs on a developer's machine, so this was never reachable on production. It still blocks every PR.\n\n## Checked\n\n- `npm run build` builds.\n- `npm run test:js`: 7 files, 102 tests pass.\n- `node .github/scripts/npm-audit-ceiling.mjs 2`: 2 high or critical, cross-spawn and undici.\n",
+            "branch": "workbench/vite-advisory",
+            "title": "Move Vite to 8.3.8 for the dev server advisory"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261216185453-18cb1e"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6b1c21c88248a251122a0cb7ab5ea9aa7bddf677",
+            "branch": "workbench/manuals-pupils-and-parents",
+            "files_sha256": "aec230480303e5bcb31023b7fedbdeb0fd5834c05861d0e1d1f23dc00d9ce73f",
+            "message": "Make pupils and parents one audience for manuals\n\nParents have no account of their own: they read along on the pupil's. A\nmanual for parents was its own audience, which the pupil's account did not\nshow, so parents only reached it through its link without login. Pupils and\nparents are now one audience, \"Leerlingen en ouders\", shown on the pupil's\naccount. Every manual of that audience keeps or gets the link without login,\nfor parents who do not read along. A migration moves the manuals for parents\ninto it with their link, so links already sent go on working.\n\nPortal: Handleidingen voor leerlingen en ouders zijn er nu \u00e9\u00e9n: ouders vinden ze op het account van de leerling."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216140939-1e2aea"
+}

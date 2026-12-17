@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\n#319 put the progress card on the pupil's dashboard behind the school rule `shows_progress_summary_to_pupils`, switched on for Athena Pottelberg only. The request was for every school, so:\n\n- The dashboard shows the card to every pupil with a class group this year. No class group, or a school that stopped reporting: no card, as before.\n- The rule is gone: the checkbox on the school page, `SchoolRules::showsProgressSummaryToPupils`, and its rows in `school_rules` (migration `2026_12_16_150000_every_pupil_sees_their_progress_card`, which deletes them; idempotent). The migration of #319 stays, since it already ran.\n- Rule B5-2.2 says every school; R S4-1.7 is back to five school rules.\n\nNothing else moves: the card still holds only the signed-in pupil's figures, read from the report as the pupil sees it (B5-2.3).\n\n## Tests\n\n- `PupilProgressCardTest` now runs on Athena Heule, a school with no rules, and fails without this change. The migration test checks that the old rule goes and other rules stay.\n- Full suite: 1509 passed, 1 skipped (BuildStampTest fails only in a worktree). Pint and PHPStan clean.\n",
+            "branch": "workbench/pupil-card-every-school",
+            "title": "Show every pupil the snapshot of their own progress"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261216133632-218593"
+}

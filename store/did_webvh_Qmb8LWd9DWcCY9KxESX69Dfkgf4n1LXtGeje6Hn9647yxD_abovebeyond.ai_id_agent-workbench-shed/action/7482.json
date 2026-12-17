@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A post on gentells.com listed its sources once per citation, labelled with the classifier's note. A writer cites a source under each sentence that leans on it, and each citation is a row of its own, so \"A polished application is no longer enough\" listed ten rows from four sources: the same ISE survey three times, a Savills page four times. A tester read that as padded evidence. A read-only count on 16 December 2026 found the same in 5 of the 93 published posts with sources.\n\nThe label was worse. It was the signal's `notes`, the classifier's one sentence for the pipeline, so the same post told readers that a careers page was \"only a cookie-consent banner, so it shows no youth behaviour\", and that another source was \"relevant to young job seekers\". Trend pages stopped showing those notes on 9 November 2026 (`trend-signals.mjs`); posts kept them, in every post that cites a signal.\n\n`projectedArticle` (what the site fetches for a post) now passes the evidence through `evidenceForSite` (`packages/core/post-sources.mjs`):\n\n- A signal goes once, in the place of its first citation.\n- Its label is what the post says about it: the first sentence that cites it (the anchor). Without one, the signal's own text. Never the classifier's note.\n- Its source is named as a reader knows it (`readerSourceName`: \"Business Insider\", not \"All Content from Business Insider\"), with HTML entities decoded in label and source, as on trend pages.\n- Insights, statistics and other rows keep their label; a row repeated with the same reference goes once.\n\nThe Studio is unchanged: `getArticle` still returns every citation with its anchor and note, which is what the writer works with. The author-citation page key is added after the list is made, as before.\n\nTests: `test/post-sources.test.mjs`, shaped on the post above (three citations of one source, a feed name, entities, notes that must not show). Full suite 2250/2250, typecheck clean.\n\nRefs Trendwolves/gentells-site#409\n",
+            "branch": "workbench/post-evidence-rows",
+            "title": "List a post's sources once on the site, with what the post says about them"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261216140108-295d90"
+}
