@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "FlexLease raised its mileage limit: a vehicle now qualifies up to 70,000 km instead of 50,000 km. The other two conditions, a VAT vehicle and a first registration less than four years ago, stay as they were.\n\nThe 50,000 km limit was hard-coded in seven places. It now lives in one constant, `Vehicle::FLEXLEASE_MAX_MILEAGE` (70000), and every check reads it there:\n\n- `Vehicle::getFlexleasePossibleAttribute`: the FlexLease button and badge, the lease banner on the showroom slide, the lease calculator on the website and the public API\n- `VehicleRepository`: the \"Flexlease only\" filter and the sort on FlexLease price in the three searches, `getFlexleaseVehicles` and `resetFlexleaseVehicles` (the daily starting price)\n- `IntegrationChecks::checkFlexlease`\n\nA car between 50,001 and 70,000 km that meets the other conditions gets a starting price on the next daily run (`dailyFlexleaseUpdate`); no migration or backfill is needed. A dead commented-out copy of the old check in `getFlexleaseVehicles` is removed.\n\nBusiness rules R S2-7.7, R S4-7.1, R S4-7.8 and R S5-1.12, the public API docs, the OpenAPI description and acceptance test T-6.5 say 70,000 km now. The change is recorded as decision `flexlease-70000-km` in `docs/bedrijfsregels/bronnen/beslissingen/`.\n\nTests: new `FlexLeaseTakesCarsUpTo70000KmTest` pins 60,000 and exactly 70,000 km as eligible and 70,001 km as not, for both the attribute and the daily starting price. `ShowroomBadgesTest` and `AWebsiteOnThePublicApiOffersTheLeaseCalculatorTest` moved their \"over the limit\" case to 70,001 km. Full suite green locally (3660 tests), Larastan clean, `bin/rules-sources` without problems.\n\nCloses #1245\n",
+            "branch": "workbench/flexlease-70000-km-2",
+            "title": "FlexLease: vehicles qualify up to 70,000 km"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261218125751-d56a02"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: question  Priority: P2\nSummary: Trendwolves asks whether a launch mail for Gentells describes the tool and its billing correctly before it goes out. A wrong price or term in a sales mail becomes a promise to every recipient.\n\nSource: Portal mail:95.\n\n## What is asked\n\nA draft of a promotional mail (\"Onboard your own Gen Z/Alpha strategist. Gentells is up and running.\") went out as a test send. The question is whether two things in it are right: what it says the tool does, and how it says paid plans are billed.\n\n## Checked against the live offer (gentells.com/pricing, 2026-12-17) and `App\\Plans\\Offer`\n\nBilling, all correct:\n\n- \"Start free\": Explore is free (latest posts and the weekly letter).\n- \"Connecting your AI? That starts at \u20ac14.99 a month\": Signal is EUR 14.99 a month excl. VAT, and AI tools are open from Signal up.\n- \"Price per person, excl. VAT, 12-month term, billed monthly\": the pricing page says the same: every plan is personal, runs twelve months and is billed monthly, prices excl. VAT.\n\nContent, correct in substance:\n\n- \"Connect it to ChatGPT or Claude via MCP\": yes. The pricing page also names Codex and Cursor.\n- GEN, \"public data, news, industry reports and cultural forecasts\": the pipeline reads news and report feeds, Google Trends, Wikipedia, charts and research (OpenAlex).\n- TELLS, \"social listening on the networks where young people talk\": active sources include TikTok, Instagram, YouTube, Reddit, Bluesky, X, Pinterest, Twitch and Roblox, Xiaohongshu and Chinese hot lists.\n- TRENDWOLVES, \"what it all means\": no trend reaches the site without an editor's approval.\n- \"Global signals, read through a European lens\": the site's own line.\n- \"20 years\" of European youth culture is a Trendwolves fact; nothing in the product says it either way.\n\nOne nuance worth knowing for replies: on Signal the AI tool gets one full reading and ten reads a day, without the sources by name; Decode opens those.\n\n## Not the product, but in the test send\n\n- The salutation field shows a different person's name than the address it went to: the merge fields of the campaign tool come from another lead.\n- The tracked links carry a test task id (`tsk_fake`). Check in the real campaign that \"Start free\" and \"See the plans\" land on gentells.com/register and gentells.com/pricing.\n- The mail is sent and tracked from a separate domain, not gentells.com. That is a choice for the sender, but a recipient sees an unfamiliar domain asking them to sign up.\n- The site records where a sign-up came from (`App\\Usage\\Arrival`). Links with `utm_source`, `utm_medium=email` and `utm_campaign` make this campaign visible in usage next to the weekly letter.\n\nNo change to the site is needed for this question.\n",
+            "labels": [
+                "mail",
+                "question",
+                "priority:P2"
+            ],
+            "title": "Does the Gentells launch mail describe the tool and its billing correctly?"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261217083240-8857e7"
+}

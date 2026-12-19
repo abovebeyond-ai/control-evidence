@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "GitHub can answer a server error to a pull request it did create. On 2026-12-10 the gateway opened stocklistdealer-eu/platform#1176, GitHub answered 500, and the effect record said `effect failed: GitHub answered 500: <nil>` while the pull request stood open. control-reconcile then found one pull request on a gateway branch with no performed effect and flagged it for seven days.\n\n## What changes\n\nAfter a 5xx, or a transport error such as a timeout, on `pull.open` the gateway looks before it records:\n\n- it lists the open pull requests from the branch into the base, after 2 s and again after 5 s;\n- the one with exactly the title and body it sent is this action's (the body carries the evidence footer), and is recorded as opened, with the first answer kept as `read_back`; the review request follows as usual;\n- no pull request, or only one with another title or body, stays a failure, and the error says the gateway looked.\n\nA 4xx is GitHub's answer and is recorded as before, without a look. The waits fit inside the minute an effect gets.\n\n## Tests\n\n`effects/githubapp_test.go`: created despite a 500 (body returned with CRLF), 502 with nothing created, another pull request on the branch, a lost answer, and a 422 that is not looked after. `go test ./...` is green.\n\nTakes effect with the next gateway release.\n",
+            "branch": "workbench/pull-open-readback",
+            "title": "pull.open: look for the pull request after a server error"
+        },
+        "resource": "abovebeyond-ai/control"
+    },
+    "run": "workbench-20261218142308-84ec95"
+}

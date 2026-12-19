@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #434\n\nIn the members' reading room nine trends stood on three pictures. A trend card showed the fixed picture of its sector, so two trends of one sector always matched. A card without a sector picture took one of six pieces of collage, chosen from its title alone.\n\n**What changes**\n- The cards of a page share `App\\Services\\CardPictures` (one per request), which remembers what the page already shows. The first trend of a sector carries the sector's picture; the next one takes a piece of the collage that is still free, never another sector's picture.\n- An item that stands on a page twice, in the latest and on the radar, has the same picture both times.\n- Twenty-five new pieces of collage, so there are 31. They are details cut from the designer's own large collage with `bin/collage-parts.php`. The licensed character, the politicians and the protest signs are left out. The six older, wide pieces are used only once the details run out, because a detail beside the wide piece it comes from looks like the same picture.\n\n**Also affected**\n- The home page, Trends and Posts use the same cards, so they repeat less too. Trends can have more cards than there are pieces; there the least used piece comes back first.\n- A trend can have a different picture on another page, because it depends on what else is there.\n\n#408 (a picture made or chosen for each trend) stays open.\n\n**Checked**: 955 tests pass, with new ones that render the reading room with the nine trends from the report. The page was also looked at in a browser with those trends in a local database.\n",
+            "branch": "workbench/card-pictures",
+            "title": "Cards: no two on a page with the same picture"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261217172852-c47a3d"
+}

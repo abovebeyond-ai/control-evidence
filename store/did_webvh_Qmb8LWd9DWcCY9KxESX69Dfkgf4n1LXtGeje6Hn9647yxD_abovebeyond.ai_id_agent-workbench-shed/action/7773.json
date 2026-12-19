@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Closes #1235\n\nAdds the make Farizon with the models V7E and SV, so a garage can enter a Farizon van on the sheet, through the VIN lookup or through the partner API.\n\n**Why a migration and not the Hexon import.** `stocklist:hexon_import` reads Hexon's passenger-car list (`category=AUTO`), and Farizon is not on it (checked 17 December 2026). Hexon's commercial-vehicle list (`category=BEDRIJF`) has Farizon with only the SV; the V7E is on neither list. There is no admin screen for makes, so the rows are written by a data migration, as other data changes in this repo are.\n\n**What the migration writes**\n- `manufacturers`: `Farizon`, active, `hexon = 0`.\n- `models`: `V7E` and `SV` under it, active, `type = 1` (vehicle), `models = 1`, `hexon = 0`.\n- No Hexon flag, because the rows do not come from Hexon's list. The make and model lists of the sheet filter on `active`, not on that flag, and the weekly `--new-models` run only touches makes on Hexon's passenger-car list, so it leaves these rows alone.\n- A Farizon row that is already there (matched the way the import matches a make, merged rows excluded) is reused and switched on; so is a model it already has. A second run writes nothing. `down()` takes nothing back: once a garage has entered a Farizon, its car points at these rows.\n\nLeft empty, as the import leaves them: the RealGarant code of the make and the models (no warranty offer until `real-garant:mapping` fills them), the Modix number and the system code.\n\nR S1-3.1 now says how a make that is not on Hexon's passenger-car list gets in.\n\n**Tests**\n- `FarizonIsAMakeTest`: the rows and their flags; a second run writes nothing; an existing inactive `FARIZON` with an inactive `sv` is switched on and gets only the V7E; the sheet's make and model lists (the same repository calls `VehicleForm` makes) offer Farizon, the SV and the V7E.\n- Full suite on a fresh test database: 3643 tests, OK (2 skipped, 1 incomplete).\n",
+            "branch": "workbench/add-make-farizon",
+            "title": "Farizon is a make, with the V7E and the SV"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217084051-9c06ac"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bd8ac942b3f2afa7f5d59133358c580fcd4143d0",
+            "branch": "workbench/embed-lightbox-viewport",
+            "files_sha256": "3c4ebc6a93c105d2a3d5b11c7fcb1562c2b6c94e9aabb0d9846ea193198b3b24",
+            "message": "Show the enlarged photo in the visible part of a stretched iframe\n\nA dealer's site stretches the website iframe to the height of its document\n(documentHeight), so the iframe's viewport is the whole document. The photo\nlightbox was position: fixed and centred, which put the enlarged photo in the\nmiddle of the frame: on a live dealer page a frame of 8,351 px placed it at\n3,816 px while the visitor only saw the dark overlay. The dialogs got a fix\nfor this in September; the lightbox did not.\n\nThe overlay stays fixed. Photo, arrows and close button now sit in one stage\nthat website.openLightbox moves to the band of the frame that is on screen,\nmeasured with an IntersectionObserver (it clips against the top-level\nviewport, also across origins, so the dealer's own listener script needs no\nchange). Without an observer the stage centres on the click. While the photo\nis open, wheel and one-finger touch scrolling are held back so the dealer's\npage does not scroll away from it; pinch zoom still works. The photo's max\nheight follows the stage (88vh in a stretched frame is 88% of the document).\nOpened outside an iframe, nothing changes.\n\nPortal: Vergrote foto's in de voorraad op de website van de dealer verschijnen weer in beeld, ook als de website het iframe meerekt."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261218095002-14d369"
+}

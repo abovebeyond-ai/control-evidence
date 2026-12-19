@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A report PDF over 50 MB cannot be uploaded in The year, and the Studio did not say why.\n\nnginx in front of the Observatory stops a request body at 50 MB (measured on 18 December: 49 MB reaches the pipeline, 51 MB gets `413 Request Entity Too Large` from nginx). The pipeline itself takes up to 100 MB, so the 413 never reached code that explains it, and the toast read only \"Upload failed\".\n\nWhat changes:\n\n- `src/report-upload.js`: the 50 MB limit in one place, `uploadProblem(file)` (checked when a file is chosen) and `uploadFailure(status, error)` (a 413 or a sign-out that still happens says what to do; any other refusal keeps the pipeline's own words).\n- `Reports.jsx`: with a file over the limit the Upload button stays off and the reason stands under it, with the size and how to make the file smaller.\n- `hooks.js`: `useUploadReport` throws the message from `uploadFailure`.\n\nIf nginx on the box is raised to the pipeline's 100 MB, `UPLOAD_LIMIT_MB` goes with it.\n\nTests: `npm test` 187/187 (two new in `report-upload.test.js`), `npm run build` clean.\n",
+            "branch": "workbench/report-upload-size",
+            "title": "Reports: say a PDF is too large before it goes up"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261218095004-9fb01f"
+}

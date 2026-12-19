@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P1\nSummary: The report calendar has to change before the launch mail goes out on 18 December 2026 at 14:30: three announced reports leave \"Coming next\", and a report that is out now goes back to it. The Studio cannot remove an announced report, so the first half is not possible today.\n\nSource: Portal mail:98.\n\nWhat is asked, for the Reports page on gentells.com:\n- Remove from \"Coming next\": State of European Youth Culture 2027, Directions, Shifts.\n- Take \"Going Out, Staying In\" off the site and list it under \"Coming next\".\n- List \"The New Status System\" under \"Coming next\".\n\nWhat exists: the calendar lives in the pipeline and is edited in the Studio. \"Take the file off the site\" moves a report back to \"Coming next\". There is no way to take an announced report out of the calendar: `deleteReport` exists in `packages/core/reports-store.mjs`, but no route and no button reach it.\n\nOpen question: \"The New Status System\" is out now. The mail expects five published reports and four to come. Moving both reports leaves four published; moving only \"Going Out, Staying In\" leaves five published and three to come.\n\nDone when: an announced report without a file can be removed from the calendar in the Studio, and gentells.com follows.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P1"
+            ],
+            "title": "Reports: take an announced report out of the calendar"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261217172501-9e3dee"
+}

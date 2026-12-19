@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Twitch has given no signal since `twitch-games` was switched on (#584). This gives it a source row of its own, and makes a reader that stays silent visible on the wall.\n\n## Why Twitch gave nothing\n\n`twitch-games` claimed the row `src-twitch`, which belongs to `twitch-trends` and is switched off. An adapter whose every row is off does not run (`everyRowOff`), so the collector skipped it 154 rounds in a row from 13 December, with the reason \"every source it reads is switched off\". Apify was never asked.\n\n## What changes\n\n- **twitch-games** reads `src-twitch-games`, a new row that the collector makes on trial, like the other readers of the December trial. `src-twitch` stays off and keeps its history.\n- **Collect** writes a run down when the Apify budget holds a paid reader back. Those readers were taken off the list before the loop, so nothing recorded that they did not run.\n- **The monitor** names each active reader it does not hear from as a blind spot:\n  - at once, when the register says on and every row it reads is off;\n  - otherwise when nothing came in within the window the adapter declares (`meta.expects`), with the outcome and reason of its last run.\n\n  The wall only looked at intake as a whole before. Elixir does judge each adapter, but with half a window of grace: a weekly source counts as late after ten and a half days. A reader that only waits on another silent one is named with that one. Blind spots do not change the verdict.\n\n## Tests\n\n- A whole collect round for `twitch-games` on a database where `src-twitch` is off, with Apify replaced by a stand-in. It fails on the old code with the reason above.\n- No active adapter may claim a row of an adapter that is off.\n- The silence check: window, never delivered, no run yet, rows off, dependents, and from the database to the wall.\n\nFull suite 2282/2282, type check clean.\n\n## After the merge\n\n- The wall will also name `web-browse`: nothing new since 11 December, where it expects one a day.\n- Twitch delivers once the Apify account has room for a round of the paid readers. None of them has run since the evening of 16 December.\n",
+            "branch": "workbench/twitch-silent",
+            "title": "Twitch games on a source row of its own, and silent readers named on the wall"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261217202047-3f809b"
+}

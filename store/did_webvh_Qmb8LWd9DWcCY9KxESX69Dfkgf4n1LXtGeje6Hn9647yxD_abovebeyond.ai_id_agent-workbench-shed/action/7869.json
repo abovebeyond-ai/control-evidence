@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6288e8a73f1edd9e954cb0370c0eceef382f129b",
+            "branch": "workbench/drop-module-columns-2-v4",
+            "files_sha256": "ade20c92a6a0458ad6a67577b72a88ba513ea5cf99bd52701dba1df8f5b60fd4",
+            "message": "Drop the module switches: a garage may do what its plan gives\n\nRefactor plan, phase 2, step 3, last part: dealers.module_1 and module_2\ngo. What a garage may do is its plan of the day plus its extras (R P2-14.4);\na garage on no plan may do nothing.\n\n- Resolver and GaragesWith: the \"before the first plan the switches\n  decide\" fallback is gone, in the one-garage answer and in SQL alike.\n- SyncSwitches, the nightly entitlements:sync and Feature::fromSwitches\n  go. The actions now call GarageChanged, which forgets the request cache\n  and the minute the garage's rights are cached for, as SyncSwitches did.\n- MoveToLegacyPlans and entitlements:move-to-legacy go: the move ran on\n  16 December 2026.\n- GarageEntitlement loses source, onPlan(), module1() and module2(); the\n  Formule tab says \"Geen formule vandaag\" for any garage on no plan.\n- Migration 2026_12_17_100000 drops both columns and the Module2 index.\n  It refuses while a garage has a switch on without a plan that day.\n  down() adds them back, filled from today's plans.\n- DemoScreensSeeder gives its garages plans.\n\nThe rights recording changes in one place, recorded again: a garage on no\nplan that is in the dealer_insights flag list no longer gets Mijn\ninzichten (the fallback gave every garage dealer_insights). In production\nthat list holds only StockCars, which is on a plan."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217194054-b5497d"
+}

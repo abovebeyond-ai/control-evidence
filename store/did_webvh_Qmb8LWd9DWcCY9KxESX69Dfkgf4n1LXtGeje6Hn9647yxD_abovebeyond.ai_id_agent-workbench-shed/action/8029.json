@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`widen-evidence.mjs` finds platform posts for live trends by full-text search, has the judge confirm them, and folds them in. The search (`searchSignals`) ranks by how well a post's words match and looks back a year by intake date. For a trend whose card says \"Last seen\" in August, the best matches are often just as old, so widening it adds evidence but leaves the date where it was.\n\n## What\n\n- `searchSignals` takes `seenWithinDays`: only posts from the last n days, counted from the day they were posted (`published_at`, else `ingested_at`). That is the date a trend card shows as last seen. `sinceDays` (intake date) stays as it was; the window is a bound parameter, and anything that is not a positive number of days throws.\n- `widen-evidence.mjs --seen-within <days>` passes it on. Without the flag nothing changes.\n- The dry run lists `seen` (that date) for every accepted post, so a review can see how recent the new evidence is.\n- `post-evidence.mjs` also calls `searchSignals` and is not touched.\n\n## Use\n\n```bash\nnode packages/pipeline/widen-evidence.mjs --only <id,...> --seen-within 60   # dry: store/widen-dry.json\nnode packages/pipeline/widen-evidence.mjs --apply --from store/widen-dry.json\n```\n\nThe card's date moves once `judge-support.mjs` has given the folded posts a supporting verdict (hourly from cron, or `--id <insight>`).\n\n## Tests\n\nNew case in `test/signal-search.test.mjs`: a post from 10 days ago and one from 200 days ago both match; with a 60-day window only the recent one is returned; a non-number throws. Full suite: 2290 of 2290 pass.\n",
+            "branch": "workbench/widen-seen-within",
+            "title": "Widen evidence: only recent posts with --seen-within"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218142239-48fcd3"
+}

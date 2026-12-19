@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "196b9e31474c1eda33c9a5464dd28c34eda60102",
+            "branch": "workbench/flexlease-70000-km",
+            "files_sha256": "b39b328a92b06dc83eef3d83ea2cca1d03c31bf098aa0cbf32e210e47a839ca0",
+            "message": "FlexLease: vehicles qualify up to 70,000 km\n\nFlexLease raised its mileage limit from 50,000 to 70,000 km; the other\ntwo conditions (VAT vehicle, first registration less than four years\nago) are unchanged. The limit now lives in one place,\nVehicle::FLEXLEASE_MAX_MILEAGE, and every eligibility check reads it\nthere.\n\nPortal: Flexlease is now offered for vehicles up to 70,000 km (was 50,000 km).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261218125419-7b2bfe"
+}

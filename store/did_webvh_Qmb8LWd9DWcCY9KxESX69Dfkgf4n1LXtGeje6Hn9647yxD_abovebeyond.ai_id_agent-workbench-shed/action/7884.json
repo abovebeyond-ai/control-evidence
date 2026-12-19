@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part of #608.\n\nWhether a report is \"Out now\" or under \"Coming next\" on gentells.com followed from its file alone. Announcing a report that was already out meant deleting its PDF on the pipeline and uploading it again when it comes out.\n\nA report can now be held back with its file kept:\n\n- `reports.held_back_at` (added at start, no manual step) and `holdReport` / `holdProblem` in `reports-store.mjs`.\n- The projection sends a held report without a fingerprint, page count, preview pages or links. The site already drops its own copy on that and lists the report under Coming next, and fetches the file again when the fingerprint returns, so gentells-site needs no change. The PDF and page routes answer 404 for a held report.\n- `POST /reports/:slug/hold {held}` for the Studio.\n- `gentells reports hold <slug>` and `gentells reports release <slug>`, with preview, digest, receipt and undo.\n- A new file uploaded while a report is held stays held. Deleting the file ends the hold.\n\nChecked: full suite 2272/2272 (5 new in `test/report-hold.test.mjs`), typecheck. Merge this before the Studio's pull request, whose button calls the new route.\n",
+            "branch": "workbench/report-hold",
+            "title": "Reports: hold a report back under Coming next with its file kept"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261217200229-186793"
+}

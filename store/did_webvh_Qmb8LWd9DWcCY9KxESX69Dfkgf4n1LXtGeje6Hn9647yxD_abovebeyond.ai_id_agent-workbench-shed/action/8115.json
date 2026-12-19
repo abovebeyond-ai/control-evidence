@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: bug  Priority: P1\nSummary: Trendwolves report that new reports still cannot be uploaded, the day after launch. The uploads do arrive, but every report taken in on 18 December except one ended as \"failed: No signals could be extracted\", so from their side nothing new comes in.\n\nSource: Portal mail:105 (follow-up on mail:100, where uploads above 50 MB were refused by nginx; that limit is 100 MB since 18 December, studio #137 and #138).\n\n## What the Observatory shows (read 18 December, 19:50 UTC)\n\nReports created on 18 December (`reports` store query):\n\n| created (UTC) | file | status |\n|---|---|---|\n| 12:39 | Netflix 26 Streaming Audience Report | failed, No signals could be extracted |\n| 13:26 | Dentsu US Consumer Navigator | done, 11 signals |\n| 13:29:14 | kringloop, numerator, retaildrive, super awesome (four at once) | failed, No signals could be extracted |\n\nAlso 17 December 19:38: VICE Guide to Culture 26 (a Google Slides export), failed in vision (`claude -p --allowedTools Read` exited non-zero).\n\nThe four at 13:29:14 were dropped together. `/upload-report` starts one `ingest-report` per file at once, inside `pipeline.service`, besides the queued copy for the worker. Two minutes later (13:31:28) Docling was OOM-killed and, with `OOMPolicy=stop` at that time, the whole API went down (fixed on the box and in #615).\n\n## Where \"No signals could be extracted\" comes from\n\n`ingest-report.mjs` writes it when the text was read (100 characters or more) but no chunk gave a signal: every model call threw, or every answer failed to parse, or the model found nothing in the text. Which of the three it was is only in the journal. Candidates, not verified:\n\n- Text that is noise: Docling skipped (the lock is held by the parallel run, or memory is low), pdftotext thin on a designed PDF, vision failing, and the last resort (printable runs from the raw PDF bytes) passed to the model.\n- All four running at once against two accounts close to their weekly line (a1 and a2 had about $0.05 room at 19:50 UTC).\n- The chunk prompt goes through a fixed path, `/tmp/tw-ingest-report-chunk-<n>.txt`, shared by every run: parallel runs write over each other's prompt between write and read.\n\n## Needed to settle it\n\nThe journal of the failed runs, on the box as `pipeline`:\n\n```\njournalctl -u pipeline --since \"2026-12-18 12:30\" --until \"2026-12-18 17:00\" --no-pager | grep -E \"ingest-report|\\[models\\]\" > ~/ingest-2026-12-18.log\n```\n\nAnd which screen the upload was done in (the Observatory's Reports page, or the Studio's report shelf) and what it said.\n\n## Found on the way (fixed separately)\n\nThe Observatory's drop zone offered Word, PowerPoint and Excel in the file picker but dropped .pptx and .xlsx without a word before sending (its own list still said pdf, txt, md, docx). Picking the same file again after a failure also did nothing. Dashboard PR to follow.\n",
+            "labels": [
+                "mail",
+                "bug",
+                "priority:P1"
+            ],
+            "title": "Reports uploaded on 18 December end as 'No signals could be extracted'"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218195335-39be24"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: FlexLease changed one of its eligibility conditions: a vehicle now qualifies up to 70,000 km instead of 50,000 km. The platform still applies 50,000 km everywhere, so vehicles between 50,001 and 70,000 km miss the lease button, badge, banner, filter and daily starting price.\n\nFlexLease conditions as they now stand:\n\n- VAT vehicle\n- first registration less than four years ago\n- at most 70,000 km (was 50,000 km)\n\nThe other two conditions are unchanged. The 50,000 km limit is hard-coded in `Vehicle::getFlexleasePossibleAttribute`, in `VehicleRepository` (the \"Flexlease only\" filter in three searches, `getFlexleaseVehicles` and `resetFlexleaseVehicles` for the daily starting price) and in `IntegrationChecks::checkFlexlease`, and it is written down in business rules R S2-7.7, R S4-7.1, R S4-7.8, R S5-1.12, the public API docs and acceptance test T-6.5.\n\nSource: Portal mail:102.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "FlexLease: vehicles qualify up to 70,000 km instead of 50,000 km"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261218111354-45b205"
+}

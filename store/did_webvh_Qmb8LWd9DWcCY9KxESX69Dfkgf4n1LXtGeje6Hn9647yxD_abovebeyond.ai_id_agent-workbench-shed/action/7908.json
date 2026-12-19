@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7a8f02b448bde980a98d99a9029de75d078a738d",
+            "branch": "workbench/xhs-tags",
+            "files_sha256": "ee6a05d9c0b030b038c820e5639fac11a2cb60f1b7407e6d65a18e4c70b72b2d",
+            "message": "Xiaohongshu search: read the tags from the note, not from tag_info\n\nThe actor's tag_info is one object, and the adapter read it as a list, so\nevery run crashed after it was paid for. A failed run does not rest, so it\nran every collect round: 147 times from 13 to 16 December 2026, with no\nsignal kept. The tags are the hashtags in the note's own text now."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261217203944-22aee9"
+}

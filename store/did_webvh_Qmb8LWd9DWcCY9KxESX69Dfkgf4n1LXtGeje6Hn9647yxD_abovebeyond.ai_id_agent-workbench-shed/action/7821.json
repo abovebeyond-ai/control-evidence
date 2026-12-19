@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c8e89185a5d7211824213f46bae30f56b62ca427",
+            "branch": "workbench/duplicate-vehicle-safe",
+            "files_sha256": "b6a67434239c9aecc4ece76bcd70ec7679642ad5173cfaf944557bcd24657bec",
+            "message": "Copy a vehicle without waiting for its photos, and only once\n\nCopying was a GET that copied every photo file on the bucket inside the request. A vehicle with\nmany photos ran into the 30-second limit and ended in a 504, and every repeat of the address (a\nreload, the login that returns to it) made another copy.\n\nThe request now writes the rows in one transaction and CopyVehicleFiles brings the files over on\nthe queue. Copying is a POST with a guard against a second click; the old address copies nothing."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217171244-3ad4a1"
+}

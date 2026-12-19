@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On 18 December 2026 the Observatory API was down from 13:31 to 13:33 UTC, and every sign-in to the Observatory and the Studio failed with it. A report upload had started Docling inside the `pipeline` unit, and the kernel killed Docling for memory. The unit had `OOMPolicy=stop`, systemd's default: one killed process stops the whole unit. `Restart=always` brought it back two minutes later, and `NRestarts` was 2 that day.\n\n**Change.**\n\n- `workflow/docling-extract.py` raises its own `oom_score_adj` to 1000 before Docling loads. A process may raise its own score without privileges. When memory runs out, the kernel now picks the report reader and not the server, and the report falls back to the lighter extractors as it already did.\n- `docs/systemd-oom.sh` writes a drop-in with `OOMPolicy=continue` for `pipeline` and `tw-supervisor`, reloads systemd and checks the result. No restart needed. The same setting was put on the box by hand on 18 December; the script records it here, so a rebuilt box gets it too.\n- `CLAUDE.md` notes the setting under Infrastructure.\n\n**Tests.** `test/docling-oom.test.mjs` runs the script with a stand-in `docling` package that reports the score it was imported with: 1000, so the score is set before Docling loads. The test fails without the change. Full suite: 2289 pass.\n\n**After merge.** Nothing to run: the drop-in is already on the box. On a new box, run `docs/systemd-oom.sh` as root.\n",
+            "branch": "workbench/docling-oom",
+            "title": "Docling goes first when memory runs out, the API stays up"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218134223-12b9c1"
+}

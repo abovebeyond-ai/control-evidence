@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-up to #137. nginx in front of the Observatory now takes a request body up to 101M (it stopped at 50 MB), verified from outside: 60 MB and 99 MB reach the pipeline, 102 MB gets 413. The pipeline's own limit is 100 MB.\n\nSince #137 the Studio checked 50 MB before uploading, so a file between 50 and 100 MB was still refused here although the server would now take it. `UPLOAD_LIMIT_MB` goes to 100, the pipeline's limit; the comment says why nginx sits at 101M.\n\nTests: `npm test` 187/187, `npm run build` clean.\n",
+            "branch": "workbench/report-upload-100",
+            "title": "Reports: take a PDF up to 100 MB"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261218111641-b43763"
+}

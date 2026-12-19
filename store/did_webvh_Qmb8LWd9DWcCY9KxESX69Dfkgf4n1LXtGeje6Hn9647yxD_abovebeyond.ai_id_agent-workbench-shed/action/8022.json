@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Trendwolves' own Sector and Topic lists, each term with a definition, and at most two of each per piece (0.23.0).\n\n**Why.** A sector was a sales label that pointed at exactly one topic, so a sector filter showed a topic under another name. Retail, Hospitality, Gaming and Luxury could not exist, and Media & Platforms sat on 56% of the live trends and on 54 of the 176 trends on gentells.com (count of 15 December 2026).\n\n**What changes**\n- `taxonomy/topics.json`: 15 live topics, each with a definition. Merged, split and renamed topics are retired with `replacedBy` and keep their old labels, the short ones included, as hidden labels.\n- `taxonomy/sectors.json`: 16 sectors with definitions. New: luxury, retail-ecommerce, gaming-toys, sports-fitness. `related.topics` is a hint, no longer the sector itself.\n- `rules/tags.json#lead` and tag mode `lead` on Trend and Post: at most two topics and two sectors, the main one first. `validate-graph` refuses more on a piece stamped 0.23.0 or later and warns on older ones.\n- Conformance graphs for two, too many and older.\n\n**Checks.** 113/113 tests; `tools/compat.mjs` reads v0.1.0 to v0.22.0.\n\nAfter merge: tag `v0.23.0`, then the site and the pipeline sync from the tag.\n",
+            "branch": "workbench/sector-topic-taxonomy",
+            "title": "Trendwolves' Sector and Topic lists, each term defined, at most two per piece (0.23.0)"
+        },
+        "resource": "Trendwolves/gentells-standard"
+    },
+    "run": "workbench-20261218142115-57110f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two small hardening changes for the Observatory box.\n\n**Server header without a version.** observatory.gentells.com answers with `Server: nginx/1.24.0 (Ubuntu)`, which tells a scanner which advisories to try first. `server_tokens off;` now sits in the security-headers snippet that `docs/nginx-security-headers.sh` writes. That snippet is already included in the Observatory's server block and in every location with its own `add_header`, and `server_tokens` is valid in both contexts, so the whole host answers with a plain `Server: nginx`. gentells.com in the same file is untouched. The script's closing check now prints the `Server` header next to the security headers.\n\n**semver 7.8.5 to 7.8.6.** Lockfile only. Closes GHSA-rfgr-cjwv-66j6 (moderate ReDoS), the one open advisory on this project.\n\n## After merge\n\nOn the box, as root: `bash /home/pipeline/app/docs/nginx-security-headers.sh`. The script is idempotent: it rewrites the snippet, leaves the existing includes alone, runs `nginx -t` and reloads. Every path in its output should show `server: nginx` without a version.\n",
+            "branch": "workbench/pipeline-hardening",
+            "title": "Hide the nginx version on the Observatory, semver 7.8.6"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261217195838-a0156a"
+}

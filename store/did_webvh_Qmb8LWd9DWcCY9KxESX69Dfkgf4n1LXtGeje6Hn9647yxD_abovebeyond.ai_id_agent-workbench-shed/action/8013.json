@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "How it works said nothing about a report's sources. A writer drafting a report cites pages by name, with no address, and did not know the Studio can hold them in Gentells and print each with its page on gentells.com.\n\nNew section, \"The sources of a report\":\n- where it is: Curate, Reports, the report's page, The source list\n- find what Gentells holds, or paste one source per line with the page's own address (a name alone is not taken)\n- what Check against Gentells answers: ready, new (read once), front page refused unless the site itself is the source, unreadable page held when named\n- Copy the list for the design goes into the report before the PDF is uploaded on the same page\n- own research tables and image credits stay as printed credits\n\nIts `shows` anchors (The source list, Find a source in Gentells, Or paste the sources, Check against Gentells, The site itself is the source, Copy the list for the design) make guide.test.js fail if one of those words leaves the screen.\n\nTests: 187/187, `vite build` clean.\n\nCloses #139\n",
+            "branch": "workbench/guide-report-sources",
+            "title": "Explain a report's source list in How it works"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261218141926-c36578"
+}

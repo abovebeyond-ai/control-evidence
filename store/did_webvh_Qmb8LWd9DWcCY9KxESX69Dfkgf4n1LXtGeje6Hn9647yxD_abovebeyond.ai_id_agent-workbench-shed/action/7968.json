@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend whose record is shorter than four complete months has no direction yet (`directionOf` in the pipeline's `core/recurrence.mjs`, rule `recurrence.direction` in the Standard). The card and the trend page said \"Too new to tell\" there. On 18 December that was 10 of the 47 cards with a momentum word on /trends, so on a page meant to show what moves, one card in five opened with what we cannot say.\n\n\"New\" says the same thing: we have watched this for a short time. No direction, threshold or number changes; only the word.\n\n- `TrendCard::momentumWord()`: `too new` reads \"New\".\n- `MomentumInWordsTest`: a record without a direction reads New on /trends and on the trend page, and \"Too new to tell\" is gone from both.\n\nTests: `php artisan test` 956/956.\n",
+            "branch": "workbench/momentum-new",
+            "title": "Trend momentum: 'New' instead of 'Too new to tell'"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261218112058-460d80"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "93fe3975e470da9c659603f04749eb1c8f36f6af",
+            "branch": "workbench/sector-topic-taxonomy",
+            "files_sha256": "9c459c52e06405a4da39e7dfe3a40162360d44e10d2660862cadf32b7f18e69e",
+            "message": "Sectors of their own on trends and posts (Standard 0.23.0)\n\nThe Standard is pinned at 0.23.0: Trendwolves' Sector and Topic lists,\nat most two of each per piece, the main one first. A trend and a post\nstore their own sector_tags; the Sector filter reads those, and every\ntopic with content has its own Topic filter on Trends and Posts. A\nsector is linked and stored by its id, which is the slug the twelve\nsectors always had, so saved interests and briefs keep working.\n\nUntil now ?sector= named a topic by its short label. Such a link goes\non with a 301 to the sector or the topic that carries its meaning now\n(?sector=Gaming to ?topic=gaming, ?sector=media to ?topic=creators).\nThe tagging gate carries sectors, folds merged topics and caps each\nlead scheme at two. A card's picture is its main sector's; the four\nsectors without a picture yet keep a piece of the collage. Search\nfinds a trend by its sector's name too.\n\nPortal: gentells.com filters trends and posts by Trendwolves' new sectors and topics"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261218144003-c02053"
+}

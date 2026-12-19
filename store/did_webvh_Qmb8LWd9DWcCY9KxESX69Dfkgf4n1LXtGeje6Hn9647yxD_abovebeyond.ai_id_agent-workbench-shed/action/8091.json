@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6d5fd3a2a3ea21ab189ce28a3811b440d598048c",
+            "branch": "workbench/sector-topic-taxonomy",
+            "files_sha256": "97452c0cfb0370b01992ab81ccbfe4320dfb00b05b586a3f06aca7ecdc875118",
+            "message": "Trendwolves' topics and sectors: sectors on trends and posts, two at most (Standard 0.23.0)\n\nThe Standard is pinned at 0.23.0: 15 topics and 16 sectors, each with a\ndefinition, at most two of each per piece, the main one first. Insights\nand articles store their own sector_tags; the writer, post tags and\nclassify read the definitions and choose at most two of each. Retired\ntopics resolve to their successor, old short labels included.\n\nstandard remap moves the stored topics onto their successors, and\nstandard read lets an engine set topics and sectors from the definitions,\nboth with a preview, a digest, a receipt and an undo. The site and Studio\nprojections, Ask Gen, the trend desk and expert feedback carry sectors;\nan editor puts a sector on and takes it off, two at most.\n\nPortal: The pipeline tags trends and posts with Trendwolves' new sectors and topics"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218144705-e9774d"
+}

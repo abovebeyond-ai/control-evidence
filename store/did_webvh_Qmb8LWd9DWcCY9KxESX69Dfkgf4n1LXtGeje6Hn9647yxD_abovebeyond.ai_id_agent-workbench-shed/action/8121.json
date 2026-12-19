@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part of Trendwolves/gentells-pipeline#621 (does not close it: the failed readings themselves are in the pipeline).\n\n## What was wrong\n\nThe Reports page has one file input and one drop zone. The input's `accept` lists PDF, Word, PowerPoint, Excel and text (since #165), but `uploadFiles` filtered on its own older list (pdf, txt, md, docx). A .pptx or .xlsx, picked or dropped, was filtered out and the function returned before anything was sent or said. The page looked as if it ignored the file.\n\nPicking the same file a second time (after a failed or ignored try) also did nothing, because the input kept its value and `onChange` did not fire.\n\n## What changes\n\n- One `REPORT_EXTS` list (the pipeline's, `packages/core/report-intake.mjs`) for the picker, the drop zone and the link to an uploaded file.\n- Files the page cannot take are named under the drop zone, with what it does take, both when nothing is left to send and next to the queued count.\n- The input is emptied after each choice.\n- The \"How report ingestion works\" step names the same formats.\n\n## Checked\n\n`npm run build` and `npm run brand` pass. `eslint` reports the same two errors on `origin/main` (lines 37 and 201, not touched here).\n",
+            "branch": "workbench/report-drop-office",
+            "title": "Reports: drop zone takes PowerPoint and Excel, and says what it left out"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261218195350-a3cdc0"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A writer can now cite a file from the Studio: a report that came by mail, a Word file, a deck. A file need not be online anywhere, so its source page on gentells.com may have no link.\n\n**Change.**\n- **Migration.** `cited_sources.url` is nullable. `down` removes the pages without a link before it makes the column required again.\n- **Reconcile.** `reconcileCitedSources` takes a source without a link. A link that is there must still be http or https, as before.\n- **Source page.** Without a link the page shows no \"Read it at\" button and no address, and says: \"The author cited this from a document. It has no public link.\" A source with a link is unchanged.\n\nThe icon lookup (`SourceIcons::hostOf`) already passes over a page without a host.\n\n**Tests.**\n- `CitedSourcePageTest::test_a_file_without_a_link_gets_a_page_without_a_way_out` checks:\n  - the page of a file without a link;\n  - that a `javascript:` link is still skipped;\n  - that a page with a link keeps its way out.\n- Full suite: 957 pass.\n\n**Merge first.** It migrates on deploy. Then the pipeline change that sends such a page, then the Studio form.\n",
+            "branch": "workbench/cited-file",
+            "title": "A cited source may have no link: a file the author cited"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261218142416-f43911"
+}

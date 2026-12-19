@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The live engine log has been empty since 28 November 2026, in both places that show it: Live activity on the Overview and Engine Live Log on the Pipeline page.\n\n**Cause.** Both opened `/api/pipeline/logs` with an `EventSource`, which cannot send an `Authorization` header. The route has been for admins only since that day, so every request got a 401.\n\n**Change.** `followLogs()` in `src/pipelineApi.js` reads the same stream with `pipelineFetch`, which signs the request like every other call.\n\n- A dropped stream is opened again after five seconds. The server then sends its recent lines again, so the log panel clears the old ones first and no line shows twice.\n- A 401 or 403 is final: no retry. The log panel then says the log is for admins only; the Overview keeps its usual empty text.\n\n**Tests.** Three browser tests: the request is signed and a line shows once after a reconnect, a refusal is not retried, and the Overview shows an event from the log. The lint and brand ceilings are lowered to the current count.\n\n**Goes with** a change in gentells-pipeline that makes the route follow the logs the workers write. Without it the request is accepted, but the server still looks at a file that nothing writes any more. The order of merging does not matter.\n",
+            "branch": "workbench/dash-logs",
+            "title": "Live engine log: sign the request"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261217204113-c59d7a"
+}

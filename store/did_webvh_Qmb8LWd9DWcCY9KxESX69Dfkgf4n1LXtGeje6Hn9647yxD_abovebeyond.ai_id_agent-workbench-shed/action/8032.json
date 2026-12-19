@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "web-browse has delivered nothing since 2026-12-11. Every run ends as \"nothing new\".\n\n## Cause\n\nThe page went to the model with every tag stripped, links included, and the model was asked for each item's article address. It never saw one: on Curbed, Grub Street, ABN AMRO and the page FiveThirtyEight now redirects to, not a single address was left in the text it was sent. An item then took the front page's own address (`\"otherwise {URL}\"`). That address was known after the first read, so every later item was dropped as known. The signals that exist are stored at addresses like `https://www.revolt.tv/` and `https://www.curbed.com`. Only Revolt.tv spells out a few addresses in its text; elsewhere an article address that came back anyway was not on the page, so it can only have been guessed.\n\n## Change\n\n- `readablePage(html, pageUrl)` keeps the address of every headline link, written after its text as `headline (https://...)`. The address is made absolute against the URL the page was served from after redirects, and each one appears once. Links whose text is shorter than 20 characters (menu items, \"More\") and links to the front page itself keep only their text. Numeric entities (`&#x27;`) are decoded now.\n- `linkedUrl(url, links)` accepts an item only at an address that is one of the page's links (`www.`, a trailing slash and a fragment do not matter). An item without one is dropped and logged, and is not counted as fetched.\n- The prompt asks for the address in parentheses after the headline, and only for items that have one. The fallback to the front page's address is gone.\n\nTried on the live pages: Curbed gives 25 article addresses in the text, Grub Street 47 (47 of 54 within the 12,000 characters sent), Revolt.tv 9, ABN AMRO 6, abcnews.com/politics 14. Before, it was 0, 0, 7, 0 and 0.\n\n## Not in this change\n\n16 of the 19 web-browse sources are muted, Revolt.tv and Grub Street among them. Switching them back on is done on the Sources page. FiveThirtyEight now redirects to abcnews.com/politics.\n\n## Tests\n\n`test/web-browse-links.test.mjs` fails on the old code, because the reader has no link reading, and passes with this change. The full suite passes (2293), the typecheck is clean.\n",
+            "branch": "workbench/web-browse",
+            "title": "web-browse reads a page with its links and keeps only items that carry one"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218142243-67e628"
+}

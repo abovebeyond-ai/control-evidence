@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "14ca03c5dfbfdbc7ebe9b015cf3c5255b23d3404",
+            "branch": "workbench/card-pictures",
+            "files_sha256": "1401d7830dde12ec2fe3db48f4a1b04ac35311961b64b24e5258f8af4c4d5a7e",
+            "message": "Cards: no two on a page with the same picture\n\nA trend card showed the fixed picture of its sector, and any card without one took a piece of\nthe collage from six, chosen from its title alone. In the reading room nine trends stood on\nthree pictures.\n\nThe cards of a page now share App\\Services\\CardPictures, which remembers what the page shows:\nthe first trend of a sector carries the sector's picture, the next one a piece of the collage\nthat is not on the page yet. An item that stands on a page twice keeps one picture.\n\nTwenty-five new pieces, details cut from the designer's own collage (bin/collage-parts.php),\nbring the folder to thirty-one."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261217172852-c47a3d"
+}

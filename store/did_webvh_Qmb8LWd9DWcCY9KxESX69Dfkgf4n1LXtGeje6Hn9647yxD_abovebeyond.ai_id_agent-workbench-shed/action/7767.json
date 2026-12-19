@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Add the make Farizon with the models V7E and SV, so Farizon vans can be entered on the platform. Without the make, no sheet, VIN lookup or partner can give a car this make (R S1-3.1).\n\nSource: Portal mail:96.\n\nThe office asks for a new make, Farizon (Geely's van brand), with two models: V7E and SV.\n\nMakes and models normally come from Hexon's reference list (R S1-3.24), but `stocklist:hexon_import` only reads the passenger-car list (`category=AUTO`), and Farizon is not on it. Hexon's commercial-vehicle list (`category=BEDRIJF`) has Farizon with only the SV; the V7E is on neither list. So `--make=Farizon --apply` cannot add it, and a new make is a decision for the platform's administrator anyway (R S1-3.1). There is no admin screen for makes, so this needs a data migration.\n\nWhat the rows need:\n- a make `Farizon`, active, so it appears in the make lists of the sheet and the partner API;\n- models `V7E` and `SV` under it, active, type 1 (vehicle);\n- no Hexon flag, because neither row comes from Hexon's passenger-car list;\n- if a Farizon row already exists in production, inactive or not, reuse it instead of adding a second one.\n\nLeft empty, as with any make the import adds: the RealGarant code on the make and models (no warranty offer until `real-garant:mapping` fills them), the Modix number and the models' system code.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Add the make Farizon with the models V7E and SV"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217083302-7abcc1"
+}

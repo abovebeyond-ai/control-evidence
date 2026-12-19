@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: A writer drafting a report cites sources outside Gentells and is asked to run them through Gentells, so the printed source list carries a gentells.com/sources link. The Studio can already do this, but the How it works guide never mentions it, so the request reached the writer as \"I think the Studio has something for that\".\n\n## What is asked\n\nA report draft (the fandom report, slug `the-fandom-playbook` on the shelf) lists its sources by name only: three journal articles, a press release, a company blog post, a product page and a news article, plus image credits. None carry a web address, so none can link through Gentells.\n\nThe Studio already covers this since 19 November: Curate, Reports, open the report, The source list. A writer pastes one source per line with the page's address, checks them against Gentells, adds them, and copies the numbered list (each source with its address on gentells.com) into the design. The upload check then compares the PDF with that list.\n\n## What is missing\n\nThe How it works guide (src/guide.js) says only \"Reports: the year of reports a subscription buys.\" Nothing tells a writer that the source list exists, where it is, that each line needs the page's own address, that a front page is refused unless the site itself is the source, or that the list is made before the design. Every Studio account can open it, so the guide is where they should find it.\n\n## Proposed change\n\nA section in How it works on a report's sources: where the list is, what a line needs, what the check answers, and that the copied list goes into the design before the PDF is uploaded. Its `shows` anchors keep it in step with the screen.\n\nSource: Portal mail:103.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Explain in How it works how a report's sources link through Gentells"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261218120025-cb35f4"
+}

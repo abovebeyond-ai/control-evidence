@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dfcb368c9709d80c15a6b978e7629b63a2276647",
+            "branch": "workbench/add-make-farizon-2",
+            "files_sha256": "9aa8946364891fd24f5f9ef6aee3d9195a503fb624b9e367f8a10d9452d10c49",
+            "message": "Farizon is a make, with the V7E and the SV\n\nHexon's passenger-car list, the only source of stocklist:hexon_import,\ndoes not have Farizon, so --make=Farizon cannot add it. A migration\nwrites the rows the way the import does (active, type 1), without the\nHexon flag, and reuses a Farizon row that is already there.\n\nCloses #1235\n\nPortal: Het merk Farizon staat in Stocklist, met de modellen V7E en SV."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217155207-526f47"
+}

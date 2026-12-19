@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`observatory.trend_edit` names topics and sectors in its words and in docs/mandates.md. The pipeline's trend_edit takes field `topics` and `sectors` (Gentells Standard 0.23.0). `go test ./policy` green.\n",
+            "branch": "workbench/trend-edit-sectors",
+            "title": "observatory.trend_edit: name topics and sectors in its words"
+        },
+        "resource": "abovebeyond-ai/control"
+    },
+    "run": "workbench-20261218195923-d0b7bf"
+}

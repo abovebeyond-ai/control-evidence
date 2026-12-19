@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`widen-evidence.mjs` read an empty value as no value. `--only \"$(cat /tmp/list.txt)\"` with a list file that was never written became `--only \"\"`, which counted as no filter: the dry run sent every approved trend to the judge instead of the 25 it was meant for. It only cost model calls, because it was a dry run. The same gap is worse with `--apply --from \"\"`: the `--from` branch is skipped, and the script folds a fresh draw from the model into every live trend instead of the file that was reviewed.\n\n## What\n\n- Every flag that takes a value (`--only`, `--undo`, `--from`, `--ids`, `--out`, `--shard`, `--seen-within`) stops the script with exit code 1 and \"needs a value; nothing was run\" when the value is missing, empty, only commas or spaces, or is the next flag.\n- `--only` and `--undo` trim their ids, so `a, b` works as `a,b`.\n\n## Tests\n\nNew `test/widen-evidence-args.test.mjs` runs the script against a throwaway database for seven empty or missing values and checks that each stops before any trend is read. Full suite: 2323 of 2323 pass.\n",
+            "branch": "workbench/widen-empty-flag",
+            "title": "Widen evidence: refuse a flag without its value"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218153416-621999"
+}

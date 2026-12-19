@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Since 5 December the Observatory's report picker offers PowerPoint and Excel, and the pipeline reads both (`REPORT_EXTS` in `packages/core/report-intake.mjs`). The drop handler in `ReportUpload` kept its own list (`pdf|txt|md|docx`), so a `.pptx` or `.xlsx` was dropped before the request went out, with no message. The page looked as if nothing had been chosen.\n\n- `src/reportFormats.js`: one list, the same as the pipeline's, for the picker's `accept` and for the handler.\n- A file the Observatory does not read is named under the drop zone (\"Not read here: ...\") instead of disappearing.\n- `e2e/report-drop-formats.spec.js`: a deck goes up and is queued; an Excel sheet goes up beside a PDF while a zip is named; only a zip sends nothing and says so. All three fail on main.\n\nChecks: e2e 126/126, build, brand ratchet. ESLint is clean on the new files; the two errors in `Reports.jsx` (lines 28 and 195 on main) were there before.\n",
+            "branch": "workbench/report-drop-formats",
+            "title": "Reports: take PowerPoint and Excel when dropped, and name what is not read"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261218195846-940aea"
+}

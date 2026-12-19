@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Runs `real-garant:mapping` every Monday at 06:40 (Brussels), on production only.\n\n**Why.** A vehicle gets a RealGarant warranty offer only when both its make and its model carry a RealGarant code. This command fills those codes, and nothing ran it: a make RealGarant takes on later stayed without a code until someone remembered. Farizon (#1235) is the current case: it is on the platform, and RealGarant's imported list does not have it yet.\n\n**What changes**\n- `routes/console.php`: the weekly run, after the Hexon import of 06:20, so that morning's new models can get their code, and clear of the integration smoke test of 06:30, which asks RealGarant too. The run fills only codes that are empty.\n- `RealGarantMappingCommand`: a failed call comes back from `RealGarantService` as `['success' => false, 'message' => ...]`. The command looped over that as if it were a list of makes and broke on `->code`. Now:\n  - without the makes, it stops, writes nothing and gives the reason;\n  - a make whose series failed is skipped and the others are matched;\n  - when RealGarant stops answering altogether, it does not wait out the time-out for every remaining make;\n  - each of these ends as a failed run with a warning in the log, and the next run tries again. Codes that were filled are logged too.\n- R S1-3.24 says when the run happens and what it does when RealGarant does not answer.\n\n**Limit.** Matching is by name. If RealGarant lists a model under another name than ours, its code stays empty and a person has to look at it, as before.\n\n**Tests**\n- `ScheduleTest`: day, hour, timezone, production only, no overlap.\n- `RealGarantMappingLandsOnLiveRowsTest`: no makes, one make failing, and RealGarant going silent halfway.\n- Full suite: 3655 tests, no failures (2 skipped, 1 incomplete). PHPStan: no errors.\n",
+            "branch": "workbench/real-garant-mapping-weekly",
+            "title": "Map RealGarant's codes every week"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217203853-5d33ab"
+}

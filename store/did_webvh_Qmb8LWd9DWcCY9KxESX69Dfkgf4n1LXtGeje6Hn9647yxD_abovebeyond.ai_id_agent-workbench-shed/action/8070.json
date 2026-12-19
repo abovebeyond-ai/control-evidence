@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Pins the gateway VM's boot script to v0.47.0, built by the release workflow from 97df6de.\n\n`control-gateway-linux-amd64` sha256 `827e0d4fe8d5c5f5ab57c222046bbd2bb16321e3d6cbe148e030bfb3e64c1cc8`, as in the release's `SHA256SUMS` and checked against the downloaded binary.\n\nSince v0.46.0 this release carries:\n\n- #141 `observatory.trend_edit` names regions in its words;\n- #142 harder path segments, limits and the per-action spend;\n- #143 `pull.open` looks for the pull request after a server error or a lost answer.\n\nCarried to the VM with `deploy/gcp/rehearse.sh upgrade` after the merge.\n",
+            "branch": "workbench/pin-v0.47.0",
+            "title": "The gateway runs v0.47.0"
+        },
+        "resource": "abovebeyond-ai/control"
+    },
+    "run": "workbench-20261218144023-7e36b5"
+}

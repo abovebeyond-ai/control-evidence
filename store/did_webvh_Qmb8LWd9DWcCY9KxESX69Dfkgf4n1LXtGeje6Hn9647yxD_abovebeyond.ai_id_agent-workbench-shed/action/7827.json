@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #1237: same change, on a main that has the Guzzle update of #1238 and Farizon of #1239.\n\nCopying a vehicle with many photos ended in a 504, and the same vehicle was there twice afterwards.\n\n**Why.** Copying was a GET that copied every photo file on the bucket inside the request: up to four files per photo, up to three bucket calls per file, for the own photos and the platform photos. Production stops a request after 30 seconds, so a vehicle with enough photos could not finish. There was no transaction, so the copy stayed behind with the photos that had made it. And because it was a GET, every repeat of the address made another copy: a reload of the error page, a restored tab, or the login, which returns to the page that was last asked for.\n\n**What changes**\n\n- `VehicleDuplicator` writes the draft, its options, the 18 damage locations and the photo rows in one transaction. `CopyVehicleFiles` copies the files afterwards on the `default` queue, the way a buy-over does since #848. The photo tiles are on the sheet at once, marked as processing, and the existing poll swaps each one when its files are there.\n- A retry does only what is left. After the last try a photo shows the original's file instead of a tile that keeps turning.\n- Copying is a POST, sent once per click. A second request for the same vehicle within 30 seconds gets the copy that was just made. The old address copies nothing: it opens the sheet and says so.\n- The sweep for failed cut-outs leaves a copy that waits for its files alone; it would have sent those photos to the paid service again after half an hour.\n- A damage photo of a copy goes into the folder of the copy, where an uploaded one goes too. It used to get a folder named after its own encoded id.\n- Nine constructor-injected properties of `OwnStockController` that nothing read are gone. PHPStan could not see them before, because of a dynamic property access in the removed code.\n\nRules R S1-10.5 and R S1-10.6 are new; the finding is `kopieren-liep-in-de-tijdslimiet-en-maakte-twee-kopieen`. Test: `ACopyOfAVehicleDoesNotWaitForThePhotosTest`.\n\n**Not changed, but seen.** R S1-10.3 says that copying with \"export\" (the bidding list) deletes the original. It does not: the id is encoded twice before the delete, so nothing is found. Left as it is, because starting to delete vehicles is a decision of its own.\n\nNo migration. The queue worker has to restart with the deploy, as it does today.\n",
+            "branch": "workbench/duplicate-vehicle-safe-2",
+            "title": "Copy a vehicle without waiting for its photos, and only once"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261217171434-bca0a8"
+}

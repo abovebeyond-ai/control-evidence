@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Trendwolves' topics and sectors (Gentells Standard 0.23.0): sectors on trends and posts, two of each at most, and the store moved onto the new topics.\n\n**What changes**\n- Standard 0.23.0 vendored. `taxonomy.mjs`: topics with definitions, sectors with id, definition and a topic hint, `canonicalSectors`, `LEAD_MAX`.\n- `sector_tags` on insights and articles. `updateRecord` and `updateArticle` canonicalise and cap topics and sectors at two. `trend_edit` takes `topics` and `sectors`.\n- The writer, post tags and classify prompts read the Standard's definitions and choose at most two topics and two sectors, the main one first.\n- `standard remap`: moves every stored topic onto its successor (signals, concepts, patterns, insights, articles, gold set) and caps insights and posts at two. Preview, digest, receipt, undo.\n- `standard read`: a model rereads the trends on the site and the published posts for topics and sectors. Preview with a sample, then apply; undo restores.\n- The site and Studio projections carry `sector_tags` and today's topics. Ask Gen reads real sectors. The Studio's site overview counts posts per sector. Expert feedback puts sectors on and takes them off, two at most. The source list maps gaming, sport, retail and luxury onto their sectors.\n\n**Checks.** Standard pinned from the `v0.23.0` tag; 2316 tests green. Typecheck green.\n\n**After merge, on the box** (`/home/pipeline/app`): `node bin/gentells.mjs standard remap`, then `--apply --digest <d> --by <name>`; then `standard read` for a sample Trendwolves checks before apply. Undo is `receipts undo <n>`.\n",
+            "branch": "workbench/sector-topic-taxonomy",
+            "title": "Trendwolves' topics and sectors: sectors on trends and posts, two at most (Standard 0.23.0)"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218144705-e9774d"
+}

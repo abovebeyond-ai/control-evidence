@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`GET /logs` streams the engine log to the Observatory. Without a `?file=` it followed `/tmp/worker.log`, a name nothing in this repo writes any more: the supervisor gives every worker a log of its own, `/tmp/tw-worker-<account>-<id>.log`, and replaces workers all day.\n\n**Change.** Without a `?file=` the route now follows the logs the workers are writing.\n\n- `packages/server/worker-logs.mjs` picks the worker logs written to in the last quarter of an hour, or the last one written when the engine is idle. Regular files only, since `/tmp` is open to every user on the box.\n- The route looks again every ten seconds: a worker that starts while someone watches is followed from its first line, and one that went quiet is let go.\n- Each look also sends an SSE comment, so nginx does not close an idle stream.\n- The `tail` processes stop when the viewer hangs up.\n\nA named `?file=` works as before, with the same check on `/tmp/` and `.log`, and the route stays for admins only.\n\n**Tests.** Five new ones in `test/logs-route.test.mjs`, among them a worker that starts while the stream is open, and a symlink that is not followed. Full suite: 2288 pass.\n\n**Goes with** gentells-dashboard #169 (merged), which signs the request. Before it the dashboard got a 401.\n",
+            "branch": "workbench/live-logs",
+            "title": "Live log: follow the logs the workers write"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261218085333-bb8996"
+}
