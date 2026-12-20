@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "1b343588dfba5692d0c6cd04909476f901e969b4",
-            "branch": "workbench/app-reads",
-            "files_sha256": "08162e6f950b217fcee35e2eab617c65f4a79c5accf91702e35df5e0c828c9ae",
-            "message": "Let the Gentells app read posts and reports, and answer /me for the Observatory's own tokens only"
+            "base": "main",
+            "body": "The Studio had two modes, Write and Curate, split between making and publishing. The split followed the software rather than the work:\n\n- **A post changed place half-way.** It sat under Write as a draft and under Curate once in review.\n- **The newsletter, which is writing, sat under Curate.** Research briefs and the tone of voice sat under Write.\n- **Approving a trend and writing about it were in different halves.**\n- **The start screen asked again for a choice the header already offered.** Its two doors showed counts that did not say what to do.\n\nThis names the Studio's places after what gentells.com shows, and opens on what needs a person.\n\n## What changes\n\n- **The header** lists Today, Posts, Trends, Reports, Newsletter and Front page, plus Members for an admin. The lockup and the places sit on the left, the links out on the right. Curate's tab band is gone, and Members keeps its own tabs. The count beside Trends is the number of trends waiting for approval.\n- **Today** is where the Studio opens. It has three parts:\n  - **Needs you** gathers what a person has to do from every place: reports due, trends to approve, posts in review and research briefs ready. Each row opens where the work is done.\n  - **Your desk** shows your three latest pieces, with New piece.\n  - **Just went live** lists the latest posts and trends on gentells.com.\n- **Posts** is one place for a piece, from its first line to live. It holds In progress (your drafts, shared ones, briefs from the voice), In review, and Live on gentells.com with its filters and band. `SitePosts` is exported for this. Its line pointing to Write and its second \"Write a post\" button are removed; New piece is the one way to start.\n- **Front page** keeps only what is decided on the page: the strip over it is \"To place\", posts in review. Trends to approve and reports due are on Today (`reportsDue` is exported from `Site.jsx` for it).\n- **Old addresses still land:**\n  - `?mode=site&tab=<tab>` opens the matching place;\n  - `?mode=write` opens Posts;\n  - an old `from=site:<tab>` returns to that place.\n\n  A piece opened from a place goes back there, with \"\u2190 Today\" and the like.\n- **The guide** (\"How it works\") and the review messages name the places instead of Write and Curate.\n\n## Checked\n\n- `npm run build` passes.\n- `npm test`: 189 pass, 0 fail. This includes the guide test that every word it explains is still in the Studio.\n- On mock data:\n  - screenshots of Today, Posts, Front page and Members;\n  - `?mode=site&tab=trends` opens Trends;\n  - a post opened from Today returns with \"\u2190 Today\".\n",
+            "branch": "workbench/studio-today",
+            "title": "Places instead of Write and Curate, opening on Today"
         },
-        "resource": "Trendwolves/gentells-site"
+        "resource": "Trendwolves/gentells-studio"
     },
-    "run": "workbench-20261029081249-7b920e"
+    "run": "workbench-20261220070937-ae67ce"
 }

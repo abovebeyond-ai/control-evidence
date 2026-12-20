@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "pull.open",
+        "kind": "branch.push",
         "params": {
-            "base": "main",
-            "body": "The `Soort` field on an event (live music, quiz, card night, theme night, other) was asked in the Studio but never used by the site: no page reads `kind`. It was one more field for the owner to fill in for nothing.\n\n- Removed the field from the `event` schema.\n- Removed `kind` from the event queries and the `EventDoc` type.\n\nNo document in the dataset has a value for `kind` (`count(*[defined(kind)])` is 0), so nothing is lost and the Studio shows no unknown-field warning.\n\nChecked: `astro build` against the live dataset and `tsc --noEmit`, both clean.\n",
-            "branch": "workbench/drop-event-kind",
-            "title": "Drop the event kind field"
+            "base_sha": "c9f57cd5ad2a0aa56bab4aca3c9fc796eea13352",
+            "branch": "workbench/trends-calm",
+            "files_sha256": "65093b7d93ab9064cbf900074026eba91e281f1ae470d557bfddec6c0141e26b",
+            "message": "Trends: calmer lists, hover in gentells.com's mint"
         },
-        "resource": "ShaneDeconinck/cafe-t-hoekske"
+        "resource": "Trendwolves/gentells-studio"
     },
-    "run": "workbench-20261028202249-e1f5dd"
+    "run": "workbench-20261220070656-5caa6e"
 }

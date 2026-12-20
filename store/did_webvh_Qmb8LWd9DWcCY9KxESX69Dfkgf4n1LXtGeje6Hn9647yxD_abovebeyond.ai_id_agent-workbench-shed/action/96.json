@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "789ab79e3b9d19b8bec504c93d2136de618c15e2",
-            "branch": "workbench/manual-form",
-            "files_sha256": "57bf40c24c8d650d177a4b5c68a83adb6fc1f5ec6ac9955213485de4763dd579",
-            "message": "Put the add-a-manual form on the shared form components"
+            "base": "master",
+            "body": "Three changes to the conversation on the phone, and one that keeps the desk building. App 0.8.8 (versionCode 44), same signer as before.\n\n## What you send shows at once (0.8.5)\n\nA sent ask appeared only after about four seconds, together with the answer. The asks were read from SharedPreferences through a getter, which is not Compose state; with strong skipping the conversation did not recompose until other state changed (the reply). `CouncilModel` now keeps `asks` and the ask on its way (`sending`) as state: your words show the moment you send them, with the thinking line under them.\n\n## Set a draft's fields yourself (0.8.6)\n\n**Change** on a draft opened a free text box only. It now shows the draft's values per record as fields to edit (`Edits.kt`: `editable`, `editsOf`). **Save with my changes** turns them into an ask with exact values for the Principal AI (`changeAsk`), turns down the old draft, and waits for the redraft. When it arrives, `heldTo` compares it with what you set: if it holds every value, the passkey is asked at once; if not, the card says which value differs and offers no shortcut. Nothing is written in between. Values that point elsewhere (references, persons, book words) stay out of the fields. The value reading of `showWrite` moved into `Reading`, so both use one reading.\n\n## Copy a line, or edit and send yours again (0.8.7, 0.8.8)\n\nA long press on a line of the conversation opens a small menu under it: **Copy** puts the words on the clipboard; on a line of your own, **Edit and send again** puts them in the box below. 0.8.7 drew the menu with material3 and Android's `ClipData` inside `Daylight.kt`, which the desk compiles too, without material3; `:desktop:compileKotlin` failed. 0.8.8 draws it with a plain `Popup` (under the line, above it when there is no room) and lets each platform hand in the copy: the phone puts the words on Android's clipboard, the desk on the system clipboard.\n\n## Checked\n\n- `testSimDebugUnitTest` and `testAcmeDebugUnitTest`: 190 tests, 0 failures. New: `EditsTest` (5), `ThreadTest` (3), `ThreadMenuTest` (3, with a shot of the open menu).\n- `:desktop:compileKotlin` and `:desktop:compileTestKotlin` build. `./gradlew test` still stops at `:desktop:test`, which finds no tests in a module that holds only the shots and try mains; that is as on master.\n- On a phone against the phone simulation: an ask, approved with the passkey, written to the CRM through the gate, and the record chain verified (`cmd/verify --offline`: 39 records, each action with request, effect and result).\n- Not yet tried on a phone: editing a draft's fields through to the redraft, and the menu as drawn in 0.8.8.\n\n## Known limits\n\n- **Save with my changes** sends the fields; words typed in the box below at the same time go only with the send arrow.\n- The question on the card stays the old one until the redraft arrives.\n",
+            "branch": "workbench/ask-shows-at-once",
+            "title": "Show your words at once, set a draft's fields yourself, copy a line (0.8.8)"
         },
-        "resource": "ShaneDeconinck/naviskore"
+        "resource": "bextrust/bextrust-android"
     },
-    "run": "workbench-20261028160432-42164d"
+    "run": "workbench-20261219151158-c1e767"
 }

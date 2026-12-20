@@ -1,10 +1,16 @@
 {
-    "action": "5efb38e6d3c1c2c9cfa3ad58f2d5afa2",
+    "action": "f45429593a71a8b57be52fdbdce935d1",
     "effect": {
-        "performed": false,
-        "why": "refused"
+        "detail": {
+            "base": "6c3d846e3545e2e148e85018c3281df911549f97",
+            "branch": "workbench/report-thumbs",
+            "commit": "eccfa17379b6d264058a56ec7a70e47a3a47e375",
+            "files": 4,
+            "via": "app"
+        },
+        "ok": true
     },
-    "reason": "the capability does not cover branch.push on Trendwolves/gentells-pipeline",
+    "reason": "within grant",
     "step": 174,
-    "verdict": "DENY"
+    "verdict": "ALLOW"
 }

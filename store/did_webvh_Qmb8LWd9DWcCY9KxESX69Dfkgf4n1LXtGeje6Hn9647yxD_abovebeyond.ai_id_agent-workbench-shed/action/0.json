@@ -3,12 +3,12 @@
         "classification": "public",
         "kind": "branch.push",
         "params": {
-            "base_sha": "3a1f822937ddfce5bcba1a858b887978d81f0714",
-            "branch": "workbench/remove-vera",
-            "files_sha256": "8e58ec62f8427ba5484157579414a94a9b3033f494466baee76664c8b07c8a08",
-            "message": "Remove Vera as a hand: the review door, its ticket and its words\n\nVera, the review product, is gone, and the gateway has not served #agent-vera\nsince 5 October. Portal still issued review tickets, kept operator words for\nthat hand and named it on the grants page.\n\n- POST /api/ingest/capability/vera/{slug}/{review} and reviewCapability are\n  removed, with Capability::issueForReview, REVIEW and REVIEW_KINDS and the\n  vera agent fragment.\n- OperatorKeys no longer accepts a word signed for #agent-vera; it is refused\n  like any hand the gateway does not serve.\n- Grants drops the \"Reviews in Vera\" type, the review target and the Vera\n  branch in admitted(). WorkbenchAdmission drops VERA and forAct().\n- History stays: the 2026_09_13_190000 migration and every admission row.\n  act() still reads an old word that names an act, so it is never taken for a\n  period, and a Vera row still in force reads as a past hand on\n  /portal/grants (Grants::PAST_HANDS) instead of a bare fragment.\n- docs/agent-doors.md keeps the dated history and loses the Vera door, its\n  table row and the Vera-only open question.\n- Tests: the review-ticket tests are replaced by one that a Vera word is\n  refused and the door is 404, one that an old Vera row admits no one, and\n  one that it renders as a past hand. The kind fixture loses review.*."
+            "base_sha": "1e42b1dc3176b46a94d13d392d4caa7d428f5d4c",
+            "branch": "workbench/observatory-foundation",
+            "files_sha256": "edebf60c8e343185efaa21b946e520933aca7e0fadf56811ce405e4f49730db7",
+            "message": "Observatory foundation: white, warm, light, and a bar grouped by the work"
         },
-        "resource": "abovebeyond-ai/portal"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028145344-0e622a"
+    "run": "workbench-20261219121526-4e9b32"
 }

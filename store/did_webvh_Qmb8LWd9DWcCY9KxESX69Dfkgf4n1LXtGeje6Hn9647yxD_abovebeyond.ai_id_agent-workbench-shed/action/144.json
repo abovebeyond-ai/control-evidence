@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "875bfa736248eac26c461d1eac47c2dcbedf12ef",
-            "branch": "workbench/unrelated-left-out",
-            "files_sha256": "c4542f11126364e4065945f86ab465af0f64ff07b94fcde11e86539ee783f0f2",
-            "message": "Leave the signals judged unrelated out of an opened insight"
+            "base": "main",
+            "body": "The team's Overview in the Observatory lists what needs someone: trends to judge, adapters and sources to fix. An item leaves the list when it is handled where it lives. Some items are left unhandled on purpose for a long time. tiktok-trends, for one, has failed for three months while its scraper is being replaced. Kept on the list, such an item teaches the team to read past the list.\n\nThis adds a place to put an item aside, for the whole team:\n\n- **until a date:** it comes back on that day, handled or not;\n- **until it changes:** it comes back as soon as its reason is no longer the one it was put aside with (another error, another count). It stays away while the same thing is wrong.\n\n## What changes\n- `packages/core/desk-aside.mjs` adds the table `desk_aside (key, until, why, by, at)`, created when first used, and three functions:\n  - `putAside` puts an item aside. Doing it again replaces the earlier entry.\n  - `bringBack` ends it at once.\n  - `asideList` lists what is aside now. A dated entry whose day has come is dropped.\n- The key is the Overview's own key for the item (`adapter:tiktok-trends`, `source:src-x`, `report:r-1`). This module does not interpret it, so a new kind of item needs nothing here.\n- `packages/server/routes-desk-aside.mjs` adds three routes: `GET /desk/aside`, `POST /desk/aside {key, until?, why?}` and `POST /desk/aside/back {key}`.\n  - Any team member may use them. Putting an item aside hides it from the team's list and decides nothing about the item itself. The person's name and the time are kept.\n  - Guests are refused: by guest.mjs's read rule for the writes, and because the read is not on its allowlist. The routes also check the role themselves.\n\nThe dashboard side (the Put aside buttons on the Overview, and Mute on a failing source) is a separate PR on gentells-dashboard. This one needs to be deployed first.\n\n## Checks\n- `test/desk-aside.test.mjs`:\n  - an item put aside until a date leaves the list on that day;\n  - an item put aside until it changes keeps its reason;\n  - putting an item aside again replaces the earlier entry, and bring back ends it;\n  - bad input is refused.\n- The full suite passes (2354 tests), and the strict typecheck passes. `every-route-gated` passes with the new routes behind the gate.\n",
+            "branch": "workbench/desk-aside",
+            "title": "Put an Overview item aside for the team, until a date or until it changes"
         },
-        "resource": "Trendwolves/gentells-dashboard"
+        "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261028201422-aedc3c"
+    "run": "workbench-20261220065850-e8ffd5"
 }

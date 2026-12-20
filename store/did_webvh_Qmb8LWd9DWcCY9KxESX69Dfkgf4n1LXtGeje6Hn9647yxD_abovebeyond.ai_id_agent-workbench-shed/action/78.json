@@ -1,13 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "portal.task",
+        "kind": "pull.open",
         "params": {
-            "key": "mail:36",
-            "note": "Looking up where the teacher manual is linked in the webapp",
-            "state": "in-progress"
+            "base": "main",
+            "body": "Replaces #175, which failed CI on the lint ratchet (one error fewer than the ceiling); the branch could not be updated, so this is a new one.\n\nThe team's Overview opened on four desk cards, the week's best backed insights, sectors, the mix and a question box. What waited for a person was a sentence in one of the cards; the rest lived on Sources, Reports and the Studio. This makes the team's Overview a list of what needs someone.\n\n## What the team sees\n\n- **To judge**: trends in the editorial check (`/insight-checks`, with why each waits), and sources that passed their trial.\n- **To fix**: failed or empty adapter runs, failing sources, sources switched on without an adapter, reports that could not be read, the engine off, rate-limited model accounts.\n- Oldest first, each with why and how long. **Open** is the only action and goes where the item is handled (a trend to its page, a source to Sources, a report to Reports); an item leaves the list once it is handled there.\n- A broken item carries an ochre dot, one not set up yet a ring, a trend none.\n- Beside it: reports being read, with a coral meter filled to the step count from the pipeline's message (\"Analyzing section 18/33\"), and what changed this week (sectors that moved most in what was read, the pattern rising most).\n- When nothing waits: \"Nothing needs you.\" and a link to this week's insights.\n- The machine fold stays at the foot.\n\nMembers keep their Overview unchanged; `Overview.jsx` now holds only theirs and hands the team to `TeamOverview.jsx`.\n\n## Reports: in motion is not in trouble\n\nWarm and hot became one ochre with the states (#173), so `extracting`, `analyzing` and `queued` were drawn in the same colour as `failed`, and the heading of the job list turned ochre as soon as one report failed. In-motion statuses now follow the states rule: the word in ink, the colour in a coral dot. Only `failed` stays ochre. A test holds it.\n\n## Notes\n\n- No pipeline change: everything comes from routes the dashboard already reads (insight-checks, sources, collection, trials, reports, workers, budget, mix, overview).\n- `needsYou.js` gathers and sorts the items, apart from the page.\n- `MachineDetail` moved to its own component. The brand ratchet counts its middle dots and spacing as new in that file; the ceiling is rewritten and the total stays at 661 (Overview.jsx goes down by the same amount).\n- `useReports` takes a `refetchInterval`: every 10 s while a report is being read, every minute otherwise.\n\n## Checks\n\n- `vite build` OK.\n- Playwright 138/138 (with the new Reports test). The team tests in `overview.spec.js` are rewritten for the new page; the member tests are unchanged and pass. `mocks.js` gains an `/insight-checks` mock.\n- `bin/lint-ratchet.mjs`: 18 errors, ceiling lowered from 19 (the Overview no longer sets `document.title` during render).\n- `bin/brand-ratchet.mjs` OK.\n",
+            "branch": "workbench/overview-needs-you-2",
+            "title": "Overview for the team: what needs someone, to judge and to fix"
         },
-        "resource": "portal:naviskore-webapp"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028154710-63f76c"
+    "run": "workbench-20261219143640-9aec32"
 }

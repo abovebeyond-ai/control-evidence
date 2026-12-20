@@ -20,6 +20,19 @@
         "stocklist.photos_repair",
         "studio.research_draft"
     ],
+    "lifecycle": {
+        "checkpoint_every": 4,
+        "checks": [
+            "tests"
+        ],
+        "done": [
+            "branch.push",
+            "pull.open"
+        ],
+        "max_handovers": 3,
+        "max_minutes": 240,
+        "max_requests": 40
+    },
     "max_per_kind": 1,
     "path_aware": true,
     "premises_for": [],
@@ -32,22 +45,23 @@
     "resources": [
         "Hoet-design/cabrio-eyewear",
         "Hoet-design/cabrio-eyewear-mirror",
-        "Hoet-design/hoet-design-web",
         "Hoet-design/hoet-eyewear",
         "Hoet-design/hoet-eyewear-mirror",
         "Hoet-design/hoet-sanity",
         "ShaneDeconinck/cafe-t-hoekske",
         "ShaneDeconinck/cides",
-        "ShaneDeconinck/dbc-subsidieportaal",
+        "ShaneDeconinck/dare-to-call-studio",
         "ShaneDeconinck/elisabethdevestele",
         "ShaneDeconinck/good-governance",
         "ShaneDeconinck/naviskore",
         "ShaneDeconinck/naviskore-viz",
+        "ShaneDeconinck/rechiclettes",
         "ShaneDeconinck/schoutteet",
         "ShaneDeconinck/schoutteet-sanity",
         "ShaneDeconinck/shanedeconinck.be",
         "ShaneDeconinck/trendwolves-call-agents",
         "ShaneDeconinck/vlamingdam-frituur",
+        "Trendwolves/gentells-app",
         "Trendwolves/gentells-dashboard",
         "Trendwolves/gentells-pipeline",
         "Trendwolves/gentells-site",
@@ -68,9 +82,13 @@
         "abovebeyond-ai/proveml-demos",
         "abovebeyond-ai/proveml-research",
         "abovebeyond-ai/trustedagentic.ai",
-        "abovebeyond-ai/vera",
         "abovebeyond-ai/verify-abovebeyond",
         "abovebeyond-ai/workspace",
+        "bextrust/bextrust",
+        "bextrust/bextrust-android",
+        "bextrust/control",
+        "bextrust/crm",
+        "bextrust/gate-demo-box",
         "forge:abovebeyond",
         "forge:afrodidact-website",
         "forge:axa-dare-to-call",
@@ -80,16 +98,13 @@
         "forge:cafe-t-hoekske-website",
         "forge:cides-portfolio",
         "forge:control",
-        "forge:dbc-webapplicatie",
         "forge:elisabethdevestele-website",
         "forge:elixir",
         "forge:elixir-fix",
-        "forge:find-your-voice",
         "forge:garage-de-backer-website",
         "forge:gentells",
         "forge:glk-transferor",
         "forge:hoet",
-        "forge:hoet-design-web",
         "forge:hoet-eyewear-mirror",
         "forge:kubo-it-lab",
         "forge:kubo-platform",
@@ -100,18 +115,18 @@
         "forge:proof-of-control",
         "forge:proveml",
         "forge:proveml-research",
+        "forge:rechiclettes-website",
         "forge:schoutteet",
         "forge:shanedeconinck-be",
-        "forge:she-cosmetics-website",
         "forge:signal-observatory-gentells",
         "forge:sportbusinessgame",
         "forge:stocklist-dealer-landing",
         "forge:stocklistplatform-eu",
         "forge:swallow-method",
         "forge:trustedagentic",
-        "forge:vera",
         "forge:verify-abovebeyond",
         "kubo-global/afrodidact-website",
+        "kubo-global/kubo-kolibri",
         "kubo-global/kubo-school-platform",
         "kubo-global/kubo-website",
         "kubo-global/swallow-method",
@@ -125,16 +140,13 @@
         "portal:cafe-t-hoekske-website",
         "portal:cides-portfolio",
         "portal:control",
-        "portal:dbc-webapplicatie",
         "portal:elisabethdevestele-website",
         "portal:elixir",
         "portal:elixir-fix",
-        "portal:find-your-voice",
         "portal:garage-de-backer-website",
         "portal:gentells",
         "portal:glk-transferor",
         "portal:hoet",
-        "portal:hoet-design-web",
         "portal:hoet-eyewear-mirror",
         "portal:kubo-it-lab",
         "portal:kubo-platform",
@@ -145,16 +157,15 @@
         "portal:proof-of-control",
         "portal:proveml",
         "portal:proveml-research",
+        "portal:rechiclettes-website",
         "portal:schoutteet",
         "portal:shanedeconinck-be",
-        "portal:she-cosmetics-website",
         "portal:signal-observatory-gentells",
         "portal:sportbusinessgame",
         "portal:stocklist-dealer-landing",
         "portal:stocklistplatform-eu",
         "portal:swallow-method",
         "portal:trustedagentic",
-        "portal:vera",
         "portal:verify-abovebeyond",
         "stocklist:platform",
         "stocklistdealer-eu/landing",
@@ -323,30 +334,6 @@
             },
             "required": {
                 "number": "int"
-            }
-        },
-        "review.invite": {
-            "optional": [],
-            "required": {
-                "email": "string"
-            }
-        },
-        "review.publish": {
-            "optional": {
-                "by": "string",
-                "title": "string"
-            },
-            "required": {
-                "page_sha256": "hex64"
-            }
-        },
-        "review.sign": {
-            "optional": {
-                "judged": "int",
-                "readings": "int"
-            },
-            "required": {
-                "root": "string"
             }
         },
         "run.checkpoint": {

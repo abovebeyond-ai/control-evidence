@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "pull.open",
+        "kind": "branch.push",
         "params": {
-            "base": "main",
-            "body": "The Gentells app for Android trades the sign-in code at gentells.com itself and keeps the member's access and refresh tokens, so the member stays signed in for up to 30 days instead of a working day. It then needs an Observatory session from that access token, without a new code each time.\n\n## What changes\n\n- **`POST /auth/site/token {accessToken}`** asks gentells.com who the token belongs to (`/api/observatory/me`) and answers with a session, the same as `/auth/site` after a code exchange.\n- `siteIdentityOfToken({base, accessToken})` is split out of `fetchSiteIdentity`. `finishSiteLogin(me, send)` is shared by both logins, so the role is decided by one piece of code.\n- The route is in the gated-route list and in `guest-writes`' own-credential pattern, like `/auth/site`.\n- `docs/design/one-account.md`: a section on the token login.\n\n## Security\n\ngentells.com answers `/api/observatory/me` only for tokens issued to the Observatory's own client (Trendwolves/gentells-site#239). Without that check, any token with the `observatory` scope, including one a member granted to an agent, could open a session here. **Merge gentells-site#239 first.**\n\n## Checked\n\n- `guest-role.test.mjs`, 3 new:\n  - the app's own token: no code exchange, gentells.com is asked who it is;\n  - a token gentells.com does not answer for is refused, without a user;\n  - the token login decides the role like the code login: no Observatory access, no session.\n- Full suite 1494/1500. The 6 failures are `report-render`, because the workbench has no `pdftoppm`. Unrelated.\n- `tsc` clean.\n",
-            "branch": "workbench/site-token",
-            "title": "POST /auth/site/token: an Observatory session from the app's own gentells.com token"
+            "base_sha": "b838619ddbd2bb49a94ba2d721e3a3c86aa51bad",
+            "branch": "workbench/record-checks-gaps",
+            "files_sha256": "63251e0f456d7ef01d47b232f2fbff36b998ebf8242486048bdbe90e46872dec",
+            "message": "Record checks: close the vehicle doors that never asked whose it was\n\nPart of audit finding A5. Five actions took a vehicle by its id from the URL\nand never checked that the signed-in garage may act on it or see it:\n\n- sending a vehicle's bidding mails and taking it off Nederland Mobiel (writes);\n- the \"in option\" window and the new-bidding window (seller side);\n- the offer, order and rental windows and the Flexlease price (buyer side),\n  where Flexlease also took another garage's customer from the request.\n\nThe seller-side doors now use OwnVehicle::fromKeyOrFail. The buyer-side doors\nuse VisibleVehicle, the detail page's rule (own, shared or sold) moved into\none class that the detail page now reads too. A foreign customer is left out\nof the Flexlease calculation. The worklist search, which built a method and a\nview name from the decoded id, accepts the existing widget keys only.\n\nRules R P1-1.9 and R S2-1.9 extended. The bidding-mail tests sign in as the\nseller. Ratchet: base64_decode 297 -> 290. Two PHPStan baseline entries that the\nchange fixed are removed."
         },
-        "resource": "Trendwolves/gentells-pipeline"
+        "resource": "stocklistdealer-eu/platform"
     },
-    "run": "workbench-20261029081351-6dc051"
+    "run": "workbench-20261220072344-faf176"
 }

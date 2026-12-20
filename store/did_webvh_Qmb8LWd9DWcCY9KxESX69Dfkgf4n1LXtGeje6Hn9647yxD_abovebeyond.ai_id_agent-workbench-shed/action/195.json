@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "ad6a1133fda9d21cd5543b9041a60ba488441cc0",
-            "branch": "workbench/sites-hourly",
-            "files_sha256": "49a2b698fafcf763497251d894be4461a448ef64023e5848c61c2a3bea6ddf84",
-            "message": "Sync the sites every hour"
+            "base": "main",
+            "body": "The report line (#630) changed the worker's `ingest-report` step to call `claimNextReport`, `readingNow` and `REPORT_EXTRACTION_TIMEOUT_MIN`, but did not import them. The step's own `try/catch` turned each `ReferenceError` into a log line (`[worker] Ingest-report error: claimNextReport is not defined`), so the worker has not read a report since #630 deployed. Two reports put in line this morning, after a stuck reading was cleared, waited and nothing took them.\n\nThe server's side of the line was not affected: an upload or a retry still starts a reading when nothing is being read.\n\n## What changes\n\n- `packages/engine/worker.mjs` imports the three names.\n- `test/defined-names.test.mjs` runs TypeScript's \"Cannot find name\" check (TS2304, nothing about types) over the long-running entry files: worker, engine, server, report reader, query endpoint, the report script and report intake. The project's typecheck covers two files, and no test runs the worker's loop, so the suite was green with this mistake.\n\n## Checked\n\n- The new test fails without the import (it names the three) and passes with it.\n- Full suite: 2355 passed.\n",
+            "branch": "workbench/worker-line-imports",
+            "title": "The worker imports the report line it calls"
         },
-        "resource": "Trendwolves/glk-transferor"
+        "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261029143214-b7e462"
+    "run": "workbench-20261220072649-6154f0"
 }

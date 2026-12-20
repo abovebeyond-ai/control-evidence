@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "0fe1f1400b89fb77bab4fb964573ff025a403ccb",
-            "branch": "workbench/ask-router-shadow-race",
-            "files_sha256": "388a0bcba0d2e5bb4d25edad87f38a38877169b7696a5b310cc57d2d33c9d97b",
-            "message": "The router's shadow test waits for the router before counting its call"
+            "base": "main",
+            "body": "## What\n\n`DOCLING_LOCK` is now declared above the exit and signal handlers in `packages/pipeline/ingest-report.mjs`, not under Helpers at the bottom.\n\n## Why\n\nThe script runs its body at the top level. The handlers call `releaseDoclingLock()` on every way out, and the first use of the lock happens before the `const` at the bottom has run:\n\n```\n[ingest-report] ERROR: Cannot access 'DOCLING_LOCK' before initialization\n    at releaseDoclingLock (ingest-report.mjs:476:15)\n    at process.<anonymous> (ingest-report.mjs:52:47)\n    at process.emit\n```\n\nBefore #623 the old lock code read the file inside a try/catch, so the same error was swallowed and the lock was never taken. That is why four Docling runs could start side by side on 18 December. #623 replaced it with `takeLock`, which does not swallow it. Since then every report that reaches Docling, and every early exit, crashes. The retries of kringloop (09:04 and 14:29 UTC) and VICE (14:30 UTC) on 19 December failed this way and show \"Ingestion failed: at process.emit\" in the Observatory.\n\n## Checks\n\n- `test/docling-lock.test.mjs`: runs the script without a file and expects its usage line, not the error. It fails on main and passes with the fix.\n- Full suite: 2337 of 2337 pass. Typecheck green.\n\n## After merge\n\nRetry the reports of 17 and 18 December one at a time (kringloop, VICE, Netflix, numerator, retaildrive, super awesome).\n\nRefs #621\n",
+            "branch": "workbench/docling-lock-init",
+            "title": "Reports: declare the Docling lock before the exit handlers use it"
         },
         "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261028153225-6fc512"
+    "run": "workbench-20261219143645-cbb3e7"
 }

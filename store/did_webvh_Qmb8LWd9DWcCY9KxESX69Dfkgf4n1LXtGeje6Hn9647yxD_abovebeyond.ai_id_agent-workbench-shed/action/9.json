@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`trends edit` takes two more fields, `sectors` and `topics`, beside headline and the texts:\n\n```\nnode bin/gentells.mjs trends edit <id> sectors employer-branding + education\nnode bin/gentells.mjs trends edit <id> sectors Education\n```\n\n- Ids or labels of the Standard, joined with `+` (a label such as \"Hospitality, travel & leisure\" holds a comma), the main one first, at most two (rules/tags.json lead).\n- Refused: a name the Standard does not know, more than two, or the value the trend already has.\n- Same two steps as every change: a preview with before and after and a digest, an apply with `--by` that leaves a receipt, and `receipts undo` that refuses when the field changed since.\n- Stored as `standard read` stores it, through `updateRecord`, so it shows in the record's edit trail like a Studio edit.\n\n## Why\n\nAfter the full `standard read` (receipt 28) a handful of trends kept a second sector for an industry that would only follow from the behaviour, not one the young people in it deal with. Until now a sector could only be corrected by clicking in the Studio; this makes the correction a command an agent can prepare and a person can run, with a receipt.\n\n## Checks\n\n- `test/cli-changes.test.mjs`: three new tests (set by id or label and undo, take one off with topics untouched, refusals).\n- Full suite: 2338 of 2338 pass. Typecheck green.\n",
+            "branch": "workbench/trend-edit-tags",
+            "title": "trends edit sets a trend's sectors or topics by hand"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261219122225-d2a2a2"
+}

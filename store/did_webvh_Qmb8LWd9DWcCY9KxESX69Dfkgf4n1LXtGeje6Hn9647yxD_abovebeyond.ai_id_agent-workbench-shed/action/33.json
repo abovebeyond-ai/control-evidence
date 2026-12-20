@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "4d646febfe9b92071c1030a46b815c7bccd09299",
-            "branch": "workbench/remove-vera",
-            "files_sha256": "730778014104fd259e0fe29f41c8fb4ae1976d3002bc1d733a9b203be534f09a",
-            "message": "Remove the Vera page, and let the DID script take a role out\n\nVera, the review product, is gone.\n\n- src/pages/vera.astro is removed; /vera and /vera/* redirect to the\n  homepage (301), as the site does for other addresses that were public.\n- The night hue for Vera leaves globals.css. The trust page names ProveML\n  alone for checking claims. The README, the brand guide and the parked keys\n  page stop presenting Vera as current; dated notes and the signed blog post\n  stay as they are.\n- scripts/did-webvh.mjs: --remove assigned to an undeclared `invocation`,\n  so any version that removed a role threw a ReferenceError before it was\n  built (no key was spent). The line goes, and the summary now names the\n  roles a version removed. Rehearsed on a throwaway log with software keys:\n  the old script fails on `rotate --remove`, the fixed one writes a version\n  without the removed roles and verifies.\n\npublic/id/did.jsonl and did.json are untouched: taking #agent-vera and #vera\nout of the identity is a signed version made on the YubiKeys."
+            "base": "main",
+            "body": "## What happens without this\n\nOn 2026-12-19 the gateway VM came back from a stop and start on new Google firmware. Its measurement changed (`sha-384:f21e6b48\u2026` to `sha-384:8fd75eca\u2026`), and the gateway now serves a new chain for each agent, starting again at step 0. The same happened on 2026-10-28; the mirror was then sorted out by hand (`<agent>.jsonl.mrtd-c1ee9c16`).\n\nThe next control-publish run would, for each agent:\n\n- overwrite `store/<agent>.jsonl` with the new, short chain;\n- keep the old chain's attachments in `store/<agent>/`, and because an attachment that exists is never fetched again, pair them with the new chain's steps of the same number;\n- hold the old chain's 404 list (#272) against the new chain's steps, so new attachments at those steps would never be asked for.\n\n## The change\n\n- **The absent list is per chain.** It lives at `evidence-absent/<agent>/<first 16 hex of the chain head of record 0>.txt`. A new chain starts with an empty list.\n- **A replaced chain moves aside in the mirror.** When the first record in the mirror has another chain head than the first record the gateway serves, the mirrored file and its attachments directory are renamed with the measurement they were judged under: `<agent>.jsonl.mrtd-xxxxxxxx` and `<agent>.mrtd-xxxxxxxx/`, the names used by hand in October. The new chain is then mirrored under the plain name with its own attachments. The run's output, `coverage.json` (`retired_chains`) and the job-run summary name what moved.\n- If a retired name already exists, the run stops and says so rather than overwrite it.\n\n## Tests\n\n`test_a_new_chain_retires_the_mirrored_one` mirrors a three-record chain, then serves a two-record chain under another measurement: the old chain and its attachments are kept under `mrtd-f21e6b48`, the new chain's attachments are all asked for and land under the plain name, none of the old ones sit beside it, and a third run moves nothing and asks for nothing. It fails without the change, as does the updated absent-list test.\n\nThe full suite is green (786), Pint passes, PHPStan reports 0 errors.\n",
+            "branch": "workbench/absent-per-chain",
+            "title": "control-publish: a new chain retires the mirrored one and starts its own absent list"
         },
-        "resource": "abovebeyond-ai/abovebeyond"
+        "resource": "abovebeyond-ai/elixir"
     },
-    "run": "workbench-20261028145619-b16c18"
+    "run": "workbench-20261219135345-a02dfc"
 }

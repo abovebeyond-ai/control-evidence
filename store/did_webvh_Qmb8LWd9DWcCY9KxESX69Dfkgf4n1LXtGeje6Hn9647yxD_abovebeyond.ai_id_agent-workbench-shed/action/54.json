@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-up to #274. When control-publish retires a mirrored chain, the chain's anchor receipts in the mirror now move with it: `anchors/<agent>/` becomes `anchors/<agent>.mrtd-xxxxxxxx/`, beside `store/<agent>.jsonl.mrtd-xxxxxxxx` and `store/<agent>.mrtd-xxxxxxxx/`.\n\n## Why\n\nReceipts are copied from the box into the mirror and never removed there. After the gateway started new chains on 2026-12-19, the box no longer holds receipts under the plain agent names, but the mirror still does: the last one for `agent-workbench-shed` anchors size 8169. Left in place, that receipt would sit beside a new chain of a few dozen records, and anyone verifying the mirror would read it as truncation. Moved aside, it stays with the chain it anchors, as the October retirement did by hand.\n\nA retired name that already exists among the anchors stops the run, as it already did for the store.\n\n## Tests\n\n`test_a_new_chain_retires_the_mirrored_one` now also mirrors a receipt for the first chain, removes it from the box as the chain changes, and checks that the mirror keeps it under `anchors/<agent>.mrtd-f21e6b48/` and has no `anchors/<agent>/` beside the new chain. That assertion fails without the change.\n\nThe full suite is green (786), Pint passes, PHPStan reports 0 errors.\n",
+            "branch": "workbench/retire-mirrored-anchors",
+            "title": "control-publish: a retired chain takes its mirrored anchors along"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261219140235-e957e2"
+}

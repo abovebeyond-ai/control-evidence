@@ -3,12 +3,12 @@
         "classification": "public",
         "kind": "branch.push",
         "params": {
-            "base_sha": "8da6ca446a1a3ff412d42207217181f133df7010",
-            "branch": "workbench/genially-manual",
-            "files_sha256": "7516c685987fb55ffc1e27fa0c70c174a68b8c93c55095a06519adca2ea01b14",
-            "message": "Allow the Genially teacher manual in frame-src"
+            "base_sha": "8a95dedc2701c6b635136db3331437d76b4c7c5a",
+            "branch": "workbench/billing-mandate",
+            "files_sha256": "8be498ca4dccfb68e9a25ddd787ef419e2215b7f6eccc52e1ed8d4034731f2e1",
+            "message": "Billing: a garage starts its direct debit with a first payment\n\nThe second part of the Billing module, behind the new feature flag billing\n(off). A garage becomes a Mollie customer and pays its first month through\nthe checkout; that first payment creates the SEPA mandate and the plan starts\nthe day it is paid.\n\n- billing_mandates: one per garage, pending until the first payment is paid,\n  then valid with the method, holder and the end of the account number.\n- StartDirectDebit: the first month (plan price excl. VAT + 21%) as a ledger\n  line and a Mollie payment with sequenceType first. An open checkout comes\n  back when asked again; another plan is refused while it is open; after a\n  failure the old line is canceled and a new one asked.\n- RecordPayment: the Mollie webhook sends payments of type billing here. Paid\n  makes the mandate valid and assigns the plan from today; failed starts\n  nothing; money on a line that can no longer be paid is logged for the office.\n- AssignPlan accepts a direct-debit plan once the garage has a valid mandate.\n- billing:start previews the first month, and with --apply prints the checkout.\n- Plan prices are labelled excl. VAT on Beheer > Formules.\n\nRules R P2-15.5 and 15.6, R P2-14.2 and 14.3 updated."
         },
-        "resource": "ShaneDeconinck/naviskore"
+        "resource": "stocklistdealer-eu/platform"
     },
-    "run": "workbench-20261028155115-1bb42a"
+    "run": "workbench-20261219145052-5c35f9"
 }

@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "01c6d69fb4aae1ef9abcb4d7e24a36eb0bd0fcf0",
-            "branch": "workbench/ask-icon-chat",
-            "files_sha256": "ac71443f20019704e22725cae2afbaf7d3f96b37734a0f24c82cf058d4a3a6ee",
-            "message": "Ask's icon is a round chat bubble with three dots"
+            "base": "main",
+            "body": "After the foundation (#143) every title in the Studio was still Instrument Sans at 500, so a list of trend headlines read as a list of form fields. The Observatory keeps the serif for a page's own name. The Studio is where the team writes, so here its sections and the names of its pieces carry Newsreader as well, as they do on gentells.com.\n\n## What changes\n\n`src/style.js` gets four title styles. Every title now uses one of them instead of its own inline style:\n\n- `pageTitle`: Newsreader 400 at 32px (`--text-2xl`, new in `index.html`, the Observatory's page-title size). Used for Start, Writing, a research brief and the members-only notice.\n- `sectionTitle`: Newsreader 400 at 24px. Used for every section heading in Curate and Members (Waiting for approval, On gentells.com, The front page, Usage, Visitors and so on), the mode tiles on Start, and the cover and signals headings in a piece.\n- `pieceTitle`: Newsreader 400 at 20px. Used for the name of a piece in a list: trends, posts, reports, research questions, the cards in Write and the front-page tray.\n- `subTitle`: Instrument Sans 500. Used for a heading inside a section (Members active per day, By plan), so the serif stays the larger voice.\n\nControls, filters, counts and the metadata line under a piece stay in Instrument Sans. The editor of a piece and the `.gt-*` drawing of gentells.com are unchanged.\n\n## Checked\n\n- `npm run build` passes.\n- `npm test`: 189 pass, 0 fail.\n- Before and after screenshots of Start, Write, Front page, Posts, Trends, Newsletter and Members were compared on mock data.\n",
+            "branch": "workbench/studio-titles",
+            "title": "Studio titles: sections and the names of pieces in Newsreader"
         },
-        "resource": "Trendwolves/gentells-dashboard"
+        "resource": "Trendwolves/gentells-studio"
     },
-    "run": "workbench-20261028161503-a6a0d4"
+    "run": "workbench-20261220063240-6496ae"
 }

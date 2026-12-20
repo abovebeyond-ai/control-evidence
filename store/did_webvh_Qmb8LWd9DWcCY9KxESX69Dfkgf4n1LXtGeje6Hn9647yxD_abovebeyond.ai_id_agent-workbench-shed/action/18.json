@@ -3,12 +3,12 @@
         "classification": "public",
         "kind": "branch.push",
         "params": {
-            "base_sha": "ff81d4ed2485a55783fd1f16c299a3cbebc200f9",
-            "branch": "workbench/remove-vera",
-            "files_sha256": "63c7beeee31f889ef1c74f0cb3f1e6df5cfe1fcf0e10d46763fc9a882e08d162",
-            "message": "The review hand leaves with the Vera app\n\nThe Vera app is gone, and the gateway stopped serving #agent-vera on\n5 October, when its key left the configuration Elixir writes. This takes\nthe hand out of the release:\n\n- effects/vera.go and its test removed: no review.publish, review.invite\n  or review.sign is performed any more, and no vera-seal.key is made at\n  boot; /v1/key publishes the gateway's own key only.\n- The three review kinds leave the built-in kind table; an action naming\n  one is refused as an unknown kind. Replaying old policy versions is\n  unchanged: a kind outside the table and a review kind both had no\n  radius.\n- vera_base leaves the configuration. The configuration is read with\n  plain json.Unmarshal, and Elixir never wrote the field, so no carried\n  configuration is affected.\n- The read-token door and the boot script no longer treat vera/\n  resources apart, and the boot script and rehearse.sh no longer fetch\n  or carry a vera-token secret.\n- The per-action word and the \"/*\" resource prefix stay: both are\n  generic. Their tests and examples now use branch.delete and a neutral\n  prefix instead of the review kinds.\n- The conformance statement lists three hands and drops the review\n  kinds from the in-scope actions, with the hand's dates kept as history.\n\nThe records the review hand left stay in the log and verify as before:\na record carries its own action, and no verifier reads the kind table."
+            "base_sha": "bfcdaeed4e0fee66470c32f885a22c2226f66431",
+            "branch": "workbench/billing-ledger",
+            "files_sha256": "e8d02e7b2c48db01f2bd2ed7d5c074d8a8120d23487dd2220662c0f296b1c7a1",
+            "message": "Billing: one ledger of what a garage is charged, and Money in cents\n\nThe first part of the Billing module (refactor phase 2). Two empty tables and\nthe code that writes them; nothing calls it yet, so no screen and no Mollie\ncall changes.\n\n- Money: an amount in whole cents, read from and written as the DECIMAL(10,2)\n  string, VAT rounded to the cent half away from zero. AsMoney casts a column\n  and refuses a float.\n- billing_ledger_lines: one line per amount asked of a garage (plan month, VIN\n  credits, transport) with total, VAT rate, VAT, period, subject, Mollie payment\n  and state. What a line charges cannot change; a line is never deleted.\n- billing_ledger_events: every state move, never edited.\n- RecordCharge: writes an open line; a once key (unique index) refuses a\n  second charge for the same thing, also under a race.\n- RecordOutcome: moves a line along the allowed states under a row lock; a\n  repeated Mollie report changes nothing.\n\nRules R P2-15.1 to R P2-15.4, decision betalen-met-domiciliering."
         },
-        "resource": "abovebeyond-ai/control"
+        "resource": "stocklistdealer-eu/platform"
     },
-    "run": "workbench-20261028145509-92b056"
+    "run": "workbench-20261219133026-40d79e"
 }

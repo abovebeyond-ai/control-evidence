@@ -4,11 +4,11 @@
         "kind": "pull.open",
         "params": {
             "base": "main",
-            "body": "Vera, the review product, is removed.\n\n- `src/pages/vera.astro` is removed. `/vera` and `/vera/*` redirect to the homepage (301), as the site does for other addresses that used to be public.\n- Vera's night hue leaves `globals.css`. The trust page names only ProveML for checking claims. The README, the brand guide and the parked keys page no longer present Vera as current. Dated notes and the signed blog post are unchanged.\n- `scripts/did-webvh.mjs`: `--remove` assigned to an undeclared `invocation`, so building any version that removed a role threw a `ReferenceError` before the version was built (no key was spent). The line is removed, and the summary now names the roles a version removed. Rehearsed on a throwaway log with software keys: the old script fails on `rotate --remove`, and the fixed one writes a version without the removed roles that verifies.\n\n`public/id/did.jsonl` and `did.json` are untouched. Taking `#agent-vera` and `#vera` out of the identity is a signed version made on the YubiKeys, and it can come later. Until then, keeping the `#vera` key listed means old Vera sign-offs can still be verified.\n\n`npm test` (build plus tests): 33 passed, 1 skipped.\n",
-            "branch": "workbench/remove-vera",
-            "title": "Remove the Vera page, and let the DID script take a role out"
+            "body": "The visitors' home page lists its trends under \"Latest Trends\", but it gave each row the day the trend was **first** seen and kept the pipeline's rank as the order. A trend still turning up on platforms this week (\"Creators and Gamers Pick Each App for a Different Job\", last seen 15 December) showed as \"Seen 14 May 2026\", and the list opened on a trend last seen in October. The trend cards on /trends already show the day last seen.\n\n## Changed\n\n- `trend-row` shows \"Last seen {day}\" from `last_seen`, as `trend-card` does. A card without `last_seen` keeps \"Seen {observed_at}\".\n- `TrendCard::scopeLatestSeen()`: by `last_seen`, newest first, then rank; cards without `last_seen` go last.\n- `HomeController`: the visitors' home page takes its trends with `latestSeen()`. The reading room (signed in) keeps the rank under \"On the radar\".\n\n## Checks\n\n- `HomeLatestTrendsTest` (new, 3 tests): order and date for a visitor, the fallback to the first-seen day, and the reading room keeping the rank.\n- Full suite: 952 passed. Pint clean.\n",
+            "branch": "workbench/home-latest",
+            "title": "Home page: Latest Trends by the day last seen, and that day on each row"
         },
-        "resource": "abovebeyond-ai/abovebeyond"
+        "resource": "Trendwolves/gentells-site"
     },
-    "run": "workbench-20261028145619-b16c18"
+    "run": "workbench-20261219135404-96dfa9"
 }

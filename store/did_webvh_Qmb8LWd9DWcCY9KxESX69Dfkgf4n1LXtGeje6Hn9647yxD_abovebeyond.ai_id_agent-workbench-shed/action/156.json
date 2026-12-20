@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "edbd8b1bc0f9bf314636bc809672aac25af32698",
-            "branch": "workbench/plain-placeholders",
-            "files_sha256": "2ade74dad831936b28e157d9640b7a04b2fd39df520ba75762f70f4f132cdd7b",
-            "message": "Plain placeholder copy and an initial as favicon"
+            "base": "main",
+            "body": "On the Trends screen the tools carried more weight than the trends:\n\n- two waiting trends had a search field, two boxed selects and a state bar above them;\n- every one of the fifty-odd live trends carried View, Signals and a boxed Take off button;\n- Take off, the rarest move, was the loudest thing in each row.\n\nHover across the Studio was a second cream (`#F6F3EE`), the same as the raised surfaces, so a row under the pointer hardly changed.\n\n## What changes\n\n- **List tools only when needed.** `ListTools` renders only over a list longer than eight rows (`LIST_TOOLS_FROM`), or while a filter is narrowing it. The selects and the search are words with an underline (`textSelect`) instead of boxed fields. The choices and their order are unchanged.\n- **One sheet for both lists.** The trends on gentells.com sit on the same sheet (`listPanel`) as the ones waiting for approval.\n- **Moves under the pointer.** View, Signals and Take off on a live trend show when the pointer is on the row or it holds the focus. They also stay while its signals or the take-off question are open, and on a touch screen (`hover: none`) they are always visible. Take off is a text button.\n- **Shorter lines.** \"Seen 12 times, last on 19 Dec\" (no \"on platforms\"), and one sentence under Waiting for approval.\n- **Hover in gentells.com's mint.** `S.hover` is now `#D2EFE7` (the site's `--color-mint-light`), and every hover in the Studio uses it:\n  - rows in Trends;\n  - the cards in Write;\n  - the two doors on Start;\n  - the member menu;\n  - the usage table.\n\nNo behaviour changes: the same filters, actions and endpoints.\n\n## Checked\n\n- `npm run build` passes.\n- `npm test`: 189 pass, 0 fail.\n- Screenshots on mock data (two waiting, sixteen live) compared before and after, with and without the pointer on a row.\n",
+            "branch": "workbench/trends-calm",
+            "title": "Trends: calmer lists, hover in gentells.com's mint"
         },
-        "resource": "ShaneDeconinck/cafe-t-hoekske"
+        "resource": "Trendwolves/gentells-studio"
     },
-    "run": "workbench-20261029081232-92f81b"
+    "run": "workbench-20261220070656-5caa6e"
 }

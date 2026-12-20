@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "0fe1f1400b89fb77bab4fb964573ff025a403ccb",
-            "branch": "workbench/tests-without-live-router",
-            "files_sha256": "e4f1a204960a790cc82bdef47f21d76518cd71998c97331413ca0da5675b72a7",
-            "message": "Tests read Ask's router from their own scratch file, not the live one on the box"
+            "base": "main",
+            "body": "Two pages had the Newsreader title; ten set theirs as a bold 20px h2. Under the serif, a `<strong>` kept the browser's 700 and its line started 4px below the title, so a light serif title was followed at once by a heavy sans line. And 181 inline weights in components were still 600 or 700, because the foundation (#172) changed only the stylesheet.\n\n## What changes\n\n- **Page titles.** Every page's title is an `h1` with `.page-title`: Newsreader, 16px above it and 8px of air under it. The Overview's gets 12px under it.\n- **Weights.** `strong` and `b` are 500. Every inline, conditional and SVG weight of 600 or 700 is 500, so the system's two weights, 400 and 500, hold on every page.\n\n## Checks\n\n- `npx playwright test`: 139 passed. New in `e2e/type.spec.js`: on ten pages, the title is Newsreader and no visible text is heavier than 500.\n- `vite build` passes; `eslint .` reports the same 40 findings as main; `npm run brand` passes.\n",
+            "branch": "workbench/observatory-type",
+            "title": "Observatory type: every page title in Newsreader, nothing heavier than 500"
         },
-        "resource": "Trendwolves/gentells-pipeline"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028152015-057077"
+    "run": "workbench-20261219135632-e7c634"
 }

@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "c73807e9ae7df925c9993ce6c91d40eb7d9816d4",
-            "branch": "workbench/header-calmer",
-            "files_sha256": "8889dfe69a262b3cb390fc5a87a0087ae9862a971fb4146fb4e3c84bdbdd72a0",
-            "message": "The header's right side fits on one line: Ask gets its icon, the time is the refresh, signing out sits under the name"
+            "base": "main",
+            "body": "The Studio and the Observatory are used by the same people on the same day, yet they looked like two products: the Studio in Plex and Fraunces on a pencil-yellow accent, the Observatory in Instrument Sans and Newsreader on white with one green action colour. This brings the Studio onto the Observatory's foundation. Page titles and the pages themselves follow in later changes.\n\n## What changes\n\n- **Faces.** Instrument Sans for the interface, Newsreader for the title of a piece. `@fontsource-variable/ibm-plex-sans` and `fraunces` are removed, `instrument-sans` is added. Archivo stays for the drawing of gentells.com in Curate.\n- **Tokens (`src/style.js`).** White paper, warm neutrals (`#1D1D1B` ink, `#6F6A63` pencil, `#ECE8E2` rule), `#416E68` as the one action colour. New tokens for state: `moving` (coral) for what is in progress, `broken` (ochre) for what needs a person.\n- **Yellow is gone,** and with it the brown that was only there to make text in that yellow readable.\n- **Weight.** Nothing heavier than 500. Labels (`eyebrow`, filter buttons) are sentence case, no letter-spaced capitals.\n- **Navigation and buttons.** The current mode and tab get an ink underline. Filled buttons carry white lettering.\n- **Lockup.** The same lockup as the Observatory, with the product name small and not in capitals.\n- **Start screen.** Write and Curate are two equal, quiet tiles with a 1px rule instead of a yellow and a black block.\n- **In progress.** The thinking dots in Write and the bar while a draft is drawn use the coral `moving` token on its groove.\n\nThe colour and weight changes across `src/` are a mechanical map from the old palette to the new tokens.\n\n## Left as they are, on purpose\n\n- The `.gt-*` drawing of gentells.com in Curate, `exporting.js` and `piece.js`: they show what the site or the exported document looks like, so they keep that look.\n- The inbox preview in the letter desk keeps its 600 subject and sender, because it imitates a mail client.\n\n## Checked\n\n- `npm run build` passes.\n- `npm test`: 189 pass, 0 fail.\n- The Studio has no browser tests. Before and after screenshots of home, Write, the editor, the front page and trends in Curate, Members and the login were compared on mock data.\n",
+            "branch": "workbench/studio-foundation",
+            "title": "Studio foundation: the Observatory's faces and tokens"
         },
-        "resource": "Trendwolves/gentells-dashboard"
+        "resource": "Trendwolves/gentells-studio"
     },
-    "run": "workbench-20261028160720-ef145e"
+    "run": "workbench-20261220061001-f07373"
 }

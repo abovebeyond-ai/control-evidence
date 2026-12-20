@@ -3,12 +3,12 @@
         "classification": "public",
         "kind": "branch.push",
         "params": {
-            "base_sha": "40f01b084a4d2827ca89f96a01962ec45f69bbea",
-            "branch": "workbench/deploy-over-tailnet",
-            "files_sha256": "4f9a18aa936a580644281618810424eb85e525a1c75713d1895f2b0188050b8b",
-            "message": "Deploy over the tailnet"
+            "base_sha": "2db8731cdb30a8ee53c70800fcbc80821bd6920a",
+            "branch": "workbench/trend-edit-tags",
+            "files_sha256": "ac83e887bab878de1ccfa59abb7211f960d084aa37d722e27d16f84272dd378e",
+            "message": "trends edit sets a trend's sectors or topics by hand\n\nA sector the read chose can now be corrected from the command line, with the\ndesk's preview, digest, receipt and undo, as a headline already could:\n\n  trends edit <id> sectors employer-branding + education\n\nIds or labels of the Standard, joined with \"+\" because a label may hold a\ncomma, the main one first, at most two. An unknown name, a third one or the\nvalue it already has is refused. The edit goes through updateRecord, so it\nlands in the record's edit trail like a Studio edit."
         },
-        "resource": "kubo-global/afrodidact-website"
+        "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261028145449-617728"
+    "run": "workbench-20261219122225-d2a2a2"
 }

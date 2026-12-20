@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "pull.open",
+        "kind": "branch.push",
         "params": {
-            "base": "main",
-            "body": "## What\n\nEvery Ask question started by building its context, and that began with `getPipelineStats()`: the Overview's statistics, some ten walks over every signal (counts by status and platform, averages, relevance buckets, a `json_each` over every signal's topics). The driver is synchronous, so for that time the server's one thread did nothing else: every other request waited, as `heavy.mjs` describes for `/pipeline-delta`, which is why that route and `/pipeline-stats` run on a thread of their own. The context used two of those numbers.\n\nIt now counts them itself: all signals, and those promoted (`idx_status`). Nothing else in the context changes.\n\n## Why now\n\nAsk's router has run in shadow on the box since today, and logs how long its call to Jev took. Two real questions: 3,795 and 3,820 ms. The same Jev, called from the box's command line on 61 questions, took 0.2 s at the median. The call waited behind the context: the request cannot go out while the thread is busy. The wait was never the router's: it is the time every Ask answer, and every other request to the server at that moment, already lost.\n\nOn the workbench, on a signals table filled to the box's 325,000 rows (short synthetic rows), `getPipelineStats()` takes about 0.5 s and the two counts 4 ms. The box's rows carry whole texts on a shared 4-core machine, so it is longer there; how much, this line says on the box:\n\n```bash\nnode -e \"import('./packages/core/db.mjs').then(m=>{const t=Date.now();m.getPipelineStats();console.log(Date.now()-t,'ms')})\"\n```\n\n## Checked\n\n- `test/ask-context.test.mjs`, new: through the real server with a stand-in CLI, the context still says \"3 signals (2 promoted)\" for three signals of which two are promoted; and the context function does not call `getPipelineStats`, which fails on main.\n- The whole suite on the workbench: 1,489 of 1,495; the 6 are `report-render`, which needs `pdftoppm`, absent there.\n",
-            "branch": "workbench/ask-context-counts",
-            "title": "Ask's context counts two numbers instead of walking every signal on the server's thread"
+            "base_sha": "c22ddbdff733e2cc078ac9f3bc3d0f819eb9066d",
+            "branch": "workbench/observatory-type",
+            "files_sha256": "6d0cb483f6372a0e3814894a32e0fd66ee5f585648f47d4783d68982d221a608",
+            "message": "Observatory type: every page title in Newsreader, nothing heavier than 500"
         },
-        "resource": "Trendwolves/gentells-pipeline"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028145826-b5e272"
+    "run": "workbench-20261219135632-e7c634"
 }

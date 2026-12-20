@@ -1,17 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "issue.open",
+        "kind": "pull.open",
         "params": {
-            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: feedback  Priority: P3\nSummary: The teacher manual is maintained by the school's pedagogical direction, outside this repo. They ask that future changes to the platform also find their way into the manual.\n\nThere is no step today that tells the manual's authors what changed in Naviskore. Once the renewed manual is linked (see the request from the same mail), every change to a screen teachers use can make it outdated without anyone noticing.\n\nPossible shapes, to decide: a short note per release for the manual's authors, a checklist item on pull requests that touch teacher-facing screens, or a changelog page in the app.\n\nSource: Portal mail:36.\n",
-            "labels": [
-                "mail",
-                "feedback",
-                "priority:P3"
-            ],
-            "title": "Keep the teacher manual in step with platform changes"
+            "base": "main",
+            "body": "`curate_queue`, the Observatory tool agents use to go through the approval queue, read the trends the old daily proposer had marked `showcase_status = 'proposed'`. The Studio's Trend check no longer reads that list: its \"Waiting for approval\" comes from `checkQueue` (insight-check.mjs) over `siteTrendRows({checkedOnly: false})`. So the tool could answer \"0 waiting\" whatever the Studio showed.\n\nWhen both were 0, the tool also said nothing about why. The engine made 12 trends this week and 41 the week before, and some of this week's hold on their evidence, but they did not reach the queue.\n\n## Changed\n\n- `curate_queue` returns the Studio's queue, the same list in the same order. For each trend: why it waits (passes the rule, carried from before approval, changed since its check, cited by a post), how often and how lately it was seen on a platform, `ready`, and earlier decisions.\n- New `lately` block: the trends the engine made in the last `days` (default 14). It gives how many there were, how many are online and how many are waiting. For each trend that is neither waiting nor online, it gives the part of the site's rule it misses, in the rule's own terms:\n  - not live, or taken off by a person;\n  - evidence does not hold yet (supporting count and sources);\n  - seen N times on a platform where the site asks `TW_SITE_MIN_OBSERVED` (news and reports do not count);\n  - last seen on a platform more than `TW_SITE_FRESH_DAYS` ago.\n- `siteRuleStanding(id)` in articles-store.mjs computes that, with the same counts as `siteTrendRows` over the trend's evidence (`trendEvidence`).\n- The tool description and input schema mention the new part (`days`, 1 to 90).\n\nThe tool still only reads. `listShowcasePending` and the old proposer are untouched; nothing else used the tool's old answer.\n\n## Checks\n\n- `test/curate-queue.test.mjs` (new) covers, with real evidence and the check started:\n  - the queue as the Studio has it;\n  - the three ways a new trend misses the rule (news only, quiet for 40 days, not judged);\n  - that online trends are left out;\n  - that nothing is written.\n- The old `curate_queue` test in `observatory-tools.test.mjs` asserted the proposed list. It now asserts the tool does not read that list.\n- `node --test test/*.test.mjs`: 2340 passed. `npm run typecheck` clean.\n",
+            "branch": "workbench/curate-queue",
+            "title": "curate_queue reads the Studio's queue and says why new trends miss it"
         },
-        "resource": "ShaneDeconinck/naviskore"
+        "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261028154810-64fc11"
+    "run": "workbench-20261219143845-ef2c31"
 }

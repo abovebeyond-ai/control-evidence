@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "01c6d69fb4aae1ef9abcb4d7e24a36eb0bd0fcf0",
-            "branch": "workbench/unrelated-words",
-            "files_sha256": "f139b32998283a3600ad159db15e1b0352dc7aededab0ab3fb64279813a8637b",
-            "message": "Say what an unrelated signal is in the evidence line"
+            "base": "main",
+            "body": "On a phone the Observatory was hard to use: the header took four rows, and Sources ran off the side of the screen. Two commits.\n\n## The header folds into a menu\n\nThe header took four rows on a phone: the pages wrapped under the lockup, about 230px of a sticky bar on a 390px screen, so the page itself started halfway down.\n\n- Under 768px the bar is one row: the lockup, Ask, and a **Menu** button (three lines and the word; a cross and **Close** when open).\n- Menu opens a sheet under the bar with every page the person may open, in the bar's own groups: Overview, reading, intake, then **More** and, for admins, **System** as headed sections. The current page is marked like the desktop dropdown's active row. Each row is at least 44px tall.\n- At the end: the Studio (team) or gentells.com (members), the signed-in address, gentells.com for the team, and Sign out. On a phone these were behind the name menu, which no longer fits.\n- The sheet closes on choosing a page, on Escape, when Ask opens (and opening the sheet closes Ask), and when the window widens past 768px. While open it keeps the page behind it from scrolling.\n- From 768px nothing changes: the bar still fits in two rows at 768 and 1024px.\n\n## Sources fits a phone\n\nMeasured with the live list of 1,969 sources at 390px:\n\n- **1,116px wide.** The tile track was `1fr`, which is never narrower than its widest tile. As `minmax(0, 1fr)` a tile that does not fit is cut with an ellipsis; its full name is in the panel. Now 390px.\n- **42,000px long once it fitted**, a tile to a line, 1,284 of them read by no adapter. Under 768px a group shows its busiest 24 (in the chosen order) and then **Show all N**. A wider screen shows every tile as before, and the search finds any source at any width. Now about 4,200px.\n- **The panel** squeezed the name and its explanation into half the width beside Mute and Close. On a phone those two now sit on their own line above the name.\n\nStyles sit in `index.css` as classes, so the inline-style and hand-button counts do not grow.\n\n## Checked\n\n- `e2e/header.spec.js`: three new tests. A 390px admin gets a one-row bar, the full sheet, 44px rows, and closing on a page, on Escape, on Ask, and signing out from the sheet. At 768px there is no Menu button. A member on a phone gets the reading pages and gentells.com, not the Studio or System.\n- `e2e/sources-phone.spec.js`: at 390px the page is no wider than the screen, a group of 40 shows 24 and then all 40, and the panel's Close sits above the name; at 1280px all 40 show and there is no Show all. The first two fail without the change.\n- Full suite: 142 passed. The 2 failures in `e2e/atlas-text.spec.js` fail on main too, without this change.\n- Lint and brand ratchets at their ceilings, build green.\n- Screenshots at 390px looked at, the Sources ones with the live source list.\n",
+            "branch": "workbench/mobile-menu",
+            "title": "The Observatory on a phone: a menu, and Sources that fits"
         },
         "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028161314-3241c0"
+    "run": "workbench-20261220062945-952394"
 }

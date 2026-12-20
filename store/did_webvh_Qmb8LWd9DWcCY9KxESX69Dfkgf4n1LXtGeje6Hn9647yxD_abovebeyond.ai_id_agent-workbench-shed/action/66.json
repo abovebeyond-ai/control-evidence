@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "287a29a28819c2ceed76671dd6854b38d53adc3e",
-            "branch": "workbench/pin-v0.46.0",
-            "files_sha256": "3ac4c3ca686d123140e2fc248d38471d9113029c99a135214d9db54266e42511",
-            "message": "The gateway runs v0.46.0"
+            "base": "main",
+            "body": "Production reported `App\\Support\\StorageUnavailable: Server error: HEAD .../vehicles/24613/stocklist_car_image_3.jpeg resulted in a 503 Slow Down response`. The object storage said it was asked too much, on all three attempts that `StorageUnavailable::retryPastThrottle` makes (one second, then four seconds apart).\n\n## Where it hurt\n\nEvery platform copy gets its name in `PlatformPhotoService::queue` \u2192 `duplicate()` \u2192 `PhotoNames::free()`, which asks the bucket whether the name is free. That happens inside the dealer's request in four places:\n\n- saving the vehicle sheet;\n- saving a shared vehicle in the old form;\n- \"publish\" from the vehicle list;\n- the \"make the copies now\" button on the photo tab.\n\nNothing caught the exception, so a bucket that was busy for a few seconds turned sharing a vehicle into an error page.\n\n## What changes\n\n- **`queue()` catches `StorageUnavailable`.** The copies already made stay. The rest are left to a new job, `QueuePlatformPhotos`, dispatched a minute later, and the method returns. A copy that could not be named leaves no half row, because the row is only written after the name.\n- **`PlatformPhotoOutcome` gains `later`**, and the message says what happens, for example: \"1 platformfoto wordt nu aangemaakt. Nog 1 platformfoto wordt over enkele minuten aangemaakt: de foto-opslag was even te druk.\" The button's JSON carries `later` too.\n- **`QueuePlatformPhotos` asks again what is missing**, so a copy made in the meantime is never made twice. It only does so for a vehicle that is still shared, not sold and not in a bidding. It calls `queue($vehicle, later: false)`: while the bucket stays busy it releases itself for a minute (up to 10 attempts), and the last attempt throws, so a vehicle left without copies shows in the failed jobs.\n\n`ProcessImage::dupliceer()` already released itself on a busy bucket and is unchanged. The single-photo duplicate button (`Photo::duplicate`, through `PhotoNames::free`) still names its copy inside the request. That is one HEAD for one photo, so it is left for now.\n\n## Rule\n\nR S2-1.13 now says what happens when the photo storage does not answer, and from which date.\n\n## Tests\n\n- **Three new tests in `PlatformPhotosOnShareTest`.** The bucket is a fake that refuses `fileExists` for the matching paths.\n  - The button with one busy name: one copy now, one later, the message, the job pushed, no half row.\n  - Saving the sheet with every name busy: the vehicle is saved and the flash says the copies follow.\n  - The job: it is released while the bucket stays busy, makes the missing copy once it answers, and makes nothing for a vehicle no longer shared.\n- **Checks:** PHPStan is clean on `app/`, and Pint ran on the added job.\n- **Full suite, serially:** 3676 passed, 2 skipped, 1 incomplete, none failed.\n",
+            "branch": "workbench/platform-photos-throttle",
+            "title": "Platform photos: a busy bucket no longer turns sharing a vehicle into an error"
         },
-        "resource": "abovebeyond-ai/control"
+        "resource": "stocklistdealer-eu/platform"
     },
-    "run": "workbench-20261028152647-0db1f8"
+    "run": "workbench-20261219142724-04fb56"
 }

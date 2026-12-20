@@ -3,12 +3,12 @@
         "classification": "public",
         "kind": "branch.push",
         "params": {
-            "base_sha": "2cd871af7acbfca791410af006c71bda28207e58",
-            "branch": "workbench/remove-vera",
-            "files_sha256": "0e04527cb5530fba15b2eda5e69f7662918016af80a5a9fced3fcc5899da1b23",
-            "message": "Remove the Vera hand from admit: the workbench is the only hand words are signed for\n\nVera, the review product, is gone, and Portal no longer keeps a word signed\nfor #agent-vera. hand.mjs admit drops --hand vera and --act (a word for one\nact only ever existed for that hand), admittedKinds drops its Vera branch,\nand the comments that pointed at Vera's machine now name the workbench at\nhome, which is the other machine that fetches an admission from Portal."
+            "base_sha": "1028f630c016dd3178a5486dd64bd68776645f9f",
+            "branch": "workbench/read-keeps-hand-edits",
+            "files_sha256": "e81e179618d9ce7f143a7efd1cd90af03ffa23a726de73091861d71945da0e0f",
+            "message": "standard read keeps the topics and sectors a person set by hand\n\nA read laid the model's answer over every piece, also over a list an editor\nhad corrected in the Studio or with trends edit: the preview after seven\nsector corrections put four of them back.\n\nThe read now leaves a list alone when a person set it. A trend counts as set\nby hand while its latest record_edits row for the field is a person's (not\nsigned \"(standard read)\") and still what it carries. A post's article_edits\nrow names the fields of a save, so there the latest save naming the field\ndecides; the read now logs its own post changes there, naming only the lists\nit changed. A trend with both lists set by hand is not read at all. The\npreview says how many pieces kept a hand edit."
         },
-        "resource": "abovebeyond-ai/portal-cli"
+        "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261028145555-0b3efa"
+    "run": "workbench-20261219134308-130510"
 }

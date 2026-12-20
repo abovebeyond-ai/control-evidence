@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "f51aac29a2f2d8bfb4a8839c05d9c8703350c97f",
-            "branch": "workbench/verify-defaults-mistral",
-            "files_sha256": "b3f0975f60ddf9b9bd2a79cb1c2c3b63dd33cc9e5546f0622f620dc00a02a58c",
-            "message": "Verify-tier defaults follow production onto Mistral Large 3; Together's last model is withdrawn"
+            "base": "main",
+            "body": "The Reports page opened on a finished Drive queue (205 / 205, a full bar) and four columns of spaced capitals explaining ingestion. What was happening now sat below both, as a bare status word with a still dot. A retry said \"failed\" for two more seconds and then jumped to \"extracting\". The drop zone said each file \"becomes a background job\", which did not say whether dropping ten was safe. A file read before came back as \"1 already ingested, skipped\" over two names joined by an equals sign.\n\n## What changes\n\n- **In progress, right under the search:** a list that heads \"1 being read, 2 waiting, 1 failed\".\n  - The report being read shows the pipeline's own step (\"Vision: reading document\") and a moving meter. The meter fills when the step has a count (\"Analyzing section 3/12\") and slides when it does not; it holds still under reduced motion.\n  - Waiting reports show their place: \"next in line\", \"2nd in line\".\n  - Failed ones show why, and Retry.\n- **Retry** moves the row to the back of the line the moment it is pressed, then takes the place the pipeline answers. A refusal shows as a toast.\n- **Refresh:** the list refreshes every 3 seconds while anything is read or waits.\n- **The drop zone** says \"Drop as many as you like: they are read one at a time, in the order they come.\"\n- **After a drop** the page says what happened in sentences: \"numerator.pdf is in line, 3rd.\" A file read before reads \"retaildrive.pdf was read before, as *Gen Z, Gen Alpha\u2026*, so it is not read again\", with **Show it**, which searches the library for it.\n- **The Drive queue** shows only while the Drive has work.\n- **How a report is read** is folded at the foot of the page.\n- `e2e/live-reports-check.mjs` waits for the drop zone instead of the Drive queue.\n\nThe places come from the pipeline PR (Reports are read one at a time). Without it a waiting report shows \"waiting\", and the rest works as described.\n\n## Checked\n\n- `e2e/reports-retry-search.spec.js`, four new or rewritten tests; they fail without this change:\n  - the one being read has its step, a moving meter and the coral dot, and a failed one the ochre dot;\n  - the waiting ones are in order of place;\n  - a Retry joins the line as \"3rd in line\" before the pipeline answers;\n  - the drop result in sentences, with Show it filling the search;\n  - the explanation is folded.\n- Full suite: 144 passed. `atlas-text.spec.js` (2) fails on main too. `auth.spec.js` timed out once and passed when run again.\n- Lint and brand ratchets at their ceilings; the brand ceiling for `Reports.jsx` comes down (2 uppercase labels gone). Build green.\n- Screenshots at 1280px, before and after, looked at.\n",
+            "branch": "workbench/reports-line",
+            "title": "Reports: what is happening first, a retry that answers at once"
         },
-        "resource": "Trendwolves/gentells-pipeline"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028195040-cb0594"
+    "run": "workbench-20261220065004-d2bbfc"
 }

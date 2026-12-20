@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "0fe1f1400b89fb77bab4fb964573ff025a403ccb",
-            "branch": "workbench/poem-rules-classify-2",
-            "files_sha256": "93d2cb846f2a99ed41447a009197cad77f3966ee25a57963de5c092ec989b6d0",
-            "message": "POEM rules for sources that report on something else, and classify@2 to hold the classifier to them"
+            "base": "main",
+            "body": "The team's Overview opened on four desk cards, the week's best backed insights, sectors, the mix and a question box. What waited for a person was a sentence in one of the cards; the rest lived on Sources, Reports and the Studio. This makes the team's Overview a list of what needs someone.\n\n## What the team sees\n\n- **To judge**: trends in the editorial check (`/insight-checks`, with why each waits), and sources that passed their trial.\n- **To fix**: failed or empty adapter runs, failing sources, sources switched on without an adapter, reports that could not be read, the engine off, rate-limited model accounts.\n- Oldest first, each with why and how long. **Open** is the only action and goes where the item is handled (a trend to its page, a source to Sources, a report to Reports); an item leaves the list once it is handled there.\n- A broken item carries an ochre dot, one not set up yet a ring, a trend none.\n- Beside it: reports being read, with a coral meter filled to the step count from the pipeline's message (\"Analyzing section 18/33\"), and what changed this week (sectors that moved most in what was read, the pattern rising most).\n- When nothing waits: \"Nothing needs you.\" and a link to this week's insights.\n- The machine fold stays at the foot.\n\nMembers keep their Overview unchanged; `Overview.jsx` now holds only theirs and hands the team to `TeamOverview.jsx`.\n\n## Notes\n\n- No pipeline change: everything comes from routes the dashboard already reads (insight-checks, sources, collection, trials, reports, workers, budget, mix, overview).\n- `needsYou.js` gathers and sorts the items, apart from the page.\n- `MachineDetail` moved to its own component. The brand ratchet counts its middle dots and spacing as new in that file; the ceiling is rewritten and the total stays at 661 (Overview.jsx goes down by the same amount).\n- `useReports` takes a `refetchInterval`: every 10 s while a report is being read, every minute otherwise.\n\n## Checks\n\n- `vite build` OK.\n- Playwright 138/138. The team tests in `overview.spec.js` are rewritten for the new page; the member tests are unchanged and pass. `mocks.js` gains an `/insight-checks` mock.\n- eslint: same findings by rule as main.\n- `bin/brand-ratchet.mjs` OK.\n",
+            "branch": "workbench/overview-needs-you",
+            "title": "Overview for the team: what needs someone, to judge and to fix"
         },
-        "resource": "Trendwolves/gentells-pipeline"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261028152506-7089bb"
+    "run": "workbench-20261219142204-5d3e8a"
 }

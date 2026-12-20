@@ -1,17 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "portal.project.patch",
+        "kind": "pull.open",
         "params": {
-            "links": [
-                {
-                    "kind": "repo",
-                    "label": "gentells-app",
-                    "url": "https://github.com/Trendwolves/gentells-app"
-                }
-            ]
+            "base": "main",
+            "body": "Each imported report on the Reports page now shows its first page at the head of its row. A list of report titles alone reads as a list of file names, and the cover is what a person recognises a report by.\n\n**Needs Trendwolves/gentells-pipeline#632 deployed first.** Until then the request answers 404, and each row shows an empty page outline where the cover goes.\n\n## What changes\n- **`src/components/ReportCover.jsx`:**\n  - The cover is fetched as a blob through `pipelineFetch`, not as an `<img src>`: the pipeline wants the bearer token, and an image tag cannot send it.\n  - It is only asked for once the row comes within 200 px of the view, so a page of twenty rows asks for twenty covers.\n  - TanStack Query keeps each cover for the session, so paging back does not fetch it again.\n  - A pulse shows while the cover loads.\n- **What a row shows:**\n  - A report whose notes name a deck, a sheet or a text file shows its kind (`pptx`) in small grey mono, and nothing is fetched for it.\n  - A report whose notes name no file may still be a PDF, so its cover is asked for. Without one, the place stays an empty page outline.\n- **The cover:**\n  - It sits in a 36 by 48 portrait frame with a hairline border.\n  - A landscape cover is cut on the right: its title starts at the top left.\n\n## Checks\n- `e2e/reports-cover.spec.js`:\n  - a PDF report shows its cover, fetched with the token;\n  - a deck shows `pptx`, and nothing is fetched for it;\n  - a report without a file note is fetched, and stays empty on a 404.\n- `e2e/mocks.js` answers 404 for covers by default.\n- e2e: 146 of 148 pass. The two `atlas-text` tests also fail on main.\n- Build, brand ratchet and lint ratchet pass (18, equal to the ceiling on main).\n",
+            "branch": "workbench/report-thumbs",
+            "title": "Reports: each imported report shows its first page"
         },
-        "resource": "portal:gentells"
+        "resource": "Trendwolves/gentells-dashboard"
     },
-    "run": "workbench-20261029143250-fd8733"
+    "run": "workbench-20261220072701-0ce4d0"
 }

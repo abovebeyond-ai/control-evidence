@@ -1,14 +1,14 @@
 {
     "action": {
         "classification": "public",
-        "kind": "branch.push",
+        "kind": "pull.open",
         "params": {
-            "base_sha": "0f35da4e1b15a990a0389bf2d663f154f01fb6dc",
-            "branch": "workbench/site-token",
-            "files_sha256": "64d1475eda87b492203a45047f2b262ac3cb61543e163a6d176d1e449b5e99bd",
-            "message": "Let the Gentells app log in with its own gentells.com token"
+            "base": "main",
+            "body": "The Reports page in the Observatory lists every imported report by its title alone. Titles like \"Gen Z Report 2025\", \"Youth Trends\" or \"GWI Q3\" read as file names. A cover is what a person remembers a report by, and at a glance it tells a consultancy deck from a survey from a magazine.\n\nThis adds the first page of an imported report as a small picture, for its row on that page.\n\n## What changes\n- **`packages/core/report-thumb.mjs`**, `reportThumb(src)`:\n  - finds the report's file the way the worker does (`reportFileOf`);\n  - renders page one with `pdftoppm`, 400 px wide, then sharp scales it to a 200 px webp at quality 72;\n  - keeps the result in `store/report-thumbs/<source id>.webp`, which is now in `.gitignore`.\n- **When it renders:** on the first request, not at upload. The reports already in the store get their covers without a backfill run, and a report nobody scrolls to costs nothing.\n  - A kept cover is used while it is newer than the file, so a report read from a new upload gets a new one.\n  - A failed render is not kept, so the next request tries again.\n- **The server keeps answering while it renders:**\n  - `pdftoppm` runs as an awaited child process, never `execFileSync`. The server answers one request at a time, and a 24 MB PDF must not hold up everything behind it.\n  - At most two renders run at once.\n  - Two requests for the same cover share one render.\n- **Only PDFs have a cover.** A Word, PowerPoint or Excel file has no first page without an office suite on the box. The route answers 404, and the dashboard shows the kind of file instead.\n- **`GET /report-thumb/:sourceId`** in `server.mjs`:\n  - answers `image/webp` with `Cache-Control: private, max-age=86400`;\n  - only answers for sources of type `report`;\n  - checks the id against a plain-name pattern before it is used in a path.\n  - It sits behind the gate, and guests do not reach it: it is not on guest.mjs's read allowlist, just as the `reports` collection is not.\n\nThe dashboard side is a separate PR on gentells-dashboard. Until this one is deployed, every row there shows an empty page outline.\n\n## Checks\n- `test/report-thumb.test.mjs`:\n  - a report that is not a PDF has no cover, and nothing is rendered;\n  - a report whose file is gone has no cover;\n  - an id with a path in it is refused;\n  - the cover is rendered once and kept;\n  - two requests at once render it once;\n  - a newer file gets a new cover;\n  - a failed render is tried again;\n  - a real PDF through `pdftoppm` and sharp comes out as a 200 px webp in the page's proportion.\n- Full suite: 2362 tests pass.\n- The strict typecheck passes.\n- `every-route-gated` and `guest-writes` pass with the new route.\n",
+            "branch": "workbench/report-thumbs",
+            "title": "Reports: the first page of an imported report, as a small cover"
         },
         "resource": "Trendwolves/gentells-pipeline"
     },
-    "run": "workbench-20261029081351-6dc051"
+    "run": "workbench-20261220072104-7901ce"
 }
