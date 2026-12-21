@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two cookies told every visitor which framework runs the site. The session cookie took its name from `APP_NAME` (`laravel-session` with the default name), and every response also set `XSRF-TOKEN`. Those two are exactly what fingerprinting tools such as Wappalyzer use to identify Laravel. Neither gives away the version, so the risk was small, but both are cheap to remove.\n\n## What changes\n\n- **Session cookie:** `config/session.php` defaults to the fixed name `schoutteet_session`, independent of `APP_NAME`.\n- **No `XSRF-TOKEN` cookie:** `App\\Http\\Middleware\\PreventRequestForgery` extends Laravel's middleware with `$addHttpCookie = false` and replaces it in the web group. CSRF checks are unchanged.\n  - Every form (contact, price proposal, purchase, beheer) posts its token in a hidden `_token` field.\n  - No script reads the cookie: the `fetch` calls in the vehicle list are GETs, and the phone beacon (`go/*`) is exempt, as before.\n- **Privacy page:** the cookie table takes the session cookie name from the config, so it can no longer drift from the real one, and the `XSRF-TOKEN` row is gone.\n- **`welcome.blade.php` removed:** Laravel's unused start page with links to the Laravel docs. No route used it.\n- **`.env.example`:** `APP_NAME=\"Schoutteet Trucks\"`. `MAIL_FROM_NAME` takes its value from it, so a new environment no longer sends mail as \"Laravel\".\n\nWhat still shows: an encrypted cookie value keeps Laravel's format (base64 JSON with `iv`, `value`, `mac`). That is recognisable to someone who looks closely, but not to the usual tools.\n\n## Checks\n\n- **`CookieNamesTest`:**\n  - `/contact` sets exactly one cookie, `schoutteet_session`.\n  - The contact form still carries `_token`.\n  - The privacy page lists `schoutteet_session` and no longer mentions `XSRF-TOKEN` or `laravel_session`.\n- **Local server, real CSRF checks:**\n  - `GET /contact` set only `schoutteet_session`.\n  - The contact form posted with its token answered 302 and the mail went to the log.\n  - A post without a token from a foreign origin answered 419.\n- `php artisan test`: 67 passed\n- `vendor/bin/pint --test`: passed\n\n## At deploy\n\n- In the Forge environment, remove `SESSION_COOKIE` if it is set, so the new default applies.\n- Set `APP_NAME=\"Schoutteet Trucks\"` there if it still says `Laravel`.\n- Current visitor sessions end once. Before go-live that only affects staging.\n",
+            "branch": "workbench/neutral-cookies",
+            "title": "Neutral session cookie, no XSRF-TOKEN cookie"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261028112455-df0790"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e23fb7da5452943356e5b6d2f45575f868e5e404",
+            "branch": "workbench/customer-policies",
+            "files_sha256": "caee19954e66c7743e99ff8a1911f1446339bfb9b0a4207e135475ab67066f5c",
+            "message": "Record checks: customers, transports, leads and merchants ask a policy\n\nThe propose window loaded any vehicle on its plain id; it now accepts\nonly a vehicle the garage may see (VehiclePolicy::view). The walk runs\nthe relation_proposals switch on, lists the two routes with their real\nid, and sends the POST as the page does.\n\nDealerRelationPolicy and TransportPolicy (the garage's, or any for the\noffice), LeadPolicy and MerchantPolicy (the garage's) replace the\nhand-written comparisons."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261220201522-153ce3"
+}

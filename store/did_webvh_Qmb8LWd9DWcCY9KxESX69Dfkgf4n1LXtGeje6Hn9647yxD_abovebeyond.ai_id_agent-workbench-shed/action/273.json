@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A report with nothing on young people was treated as a file that could not be read.\n\nForrester's *2027 Predictions: B2B Go-To-Market* (8 pages, 19 MB, no text layer) went through vision six times. Each time the model answered with the report's title, three citations and no signal. That made it `failed` with \"No signals could be extracted\", and the sweep queued it again until the attempts ran out. Each round paid for a full vision reading of the file, and the answer never changed.\n\n## What changes\n\n- `ingest-report` counts the parts that got a parsed answer. When every part answered and none held a signal, the reading was a reading:\n  - the report closes as `done`, under the title the model read (when it read one);\n  - the message is \"Read in full: nothing on young people in it (N citations seen)\";\n  - attempts and last error are cleared, so it is not queued again.\n- `failed`, with its attempts, stays for the rest: no readable text, a part whose call failed, or an answer that could not be parsed.\n- `readInFull` and `closeAsNothingOnYoungPeople` live in `report-intake.mjs`, next to the line they leave.\n\nThe Reports page already shows a done report's message in its drawer, so the dashboard needs no change. A person can still put such a report back in line with Retry.\n\n## Checked\n\n- New tests in `test/report-line.test.mjs`:\n  - only a reading where every part answered counts;\n  - the report closes as done under its own title, owes no attempts, the failed-report sweep leaves it, and the Reports state shows it as done with the message;\n  - without a title read, it keeps its name.\n- `npm run typecheck`, and the full suite: 2371 passed.\n",
+            "branch": "workbench/report-nothing-young",
+            "title": "A report read in full with nothing on young people closes as read"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220081016-231697"
+}

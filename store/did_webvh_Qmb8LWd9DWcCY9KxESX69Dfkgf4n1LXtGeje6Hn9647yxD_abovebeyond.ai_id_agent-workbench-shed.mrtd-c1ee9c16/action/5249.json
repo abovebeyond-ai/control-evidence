@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "afae87fed015541a73831114d43e2d40e53f6c20",
+            "branch": "workbench/monitor-machine",
+            "files_sha256": "1c7f3f073af40eceb7463a43af2340b9169dbd310692becd3856bca42217e8ef",
+            "message": "The monitor reads the machine it runs on\n\nmeasure() now carries machine: the disk the database writes to and the\nroot when that is another filesystem (free GB and share), memory\navailable and swap, and the load. assess() judges the fullest disk:\nbelow 20% free is this week, below 10% is now; memory and load are\nshown, not judged. A disk that cannot be read is a blind spot.\n\nThe disk reached 93% in August 2026 and nothing said so. GET /elixir\nhas carried the free share since, but only Elixir's hourly scan reads\nit; /monitor is what the owner's agents and the voice read on the read\nmandate, so the disk belongs here too. No new route and no change to\nwhat the mandate opens.\n\nThe verdict test passes its machine explicitly, like the deploy state:\na box whose own disk is filling would otherwise refuse its own deploys."
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261028112453-eb2f2d"
+}

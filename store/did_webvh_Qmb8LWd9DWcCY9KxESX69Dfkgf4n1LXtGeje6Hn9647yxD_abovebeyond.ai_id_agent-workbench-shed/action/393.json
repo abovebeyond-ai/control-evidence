@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #642. gentells.com's Visitors report now follows Netlify's analytics and people's visits through the site (gentells-site, \"Page views keep their origin, people told from machines, visits followed\"). This passes the choices through, and gives the owner's agents the new figures without addresses.\n\n- `GET /site/visitors` passes these on to the site:\n  - `days` (now also `1`: the last 24 hours, per hour);\n  - `who`: `people`, the default, or `all`;\n  - `offset`: whole periods back, 0 to 52;\n  - `q`: the machine search, at most 100 characters.\n\n  The site signs its path without the query, so the signature does not change.\n- `site_figures` takes `days: 1` and `offset` for visitors, and passes:\n  - `statuses`, `clients`, `client_names` and the clients per day;\n  - `ai_pages`, cleaned like pages;\n  - `networks` and `not_found`;\n  - `machines`, without `ip`;\n  - `journeys`, as counts and page sections. A section that could carry a token becomes `other`.\n\n  It still works from a list of fields that may pass.\n\n## Checks\n- `node --test test/*.test.mjs`: 2404 of 2404 pass. New tests check:\n  - period, offset and search passed through;\n  - journeys passing as counts and sections, a token never;\n  - unknown funnel steps and status fields dropped.\n- `npm run typecheck` passes.\n",
+            "branch": "workbench/pipeline-analytics-flows",
+            "title": "Visitors like Netlify's analytics: period, search, client kinds and journeys"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220202949-8e3bf4"
+}

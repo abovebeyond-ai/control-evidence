@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "867aae072f9088388b79dd3490dbc4e32a688888",
+            "branch": "workbench/machine-status",
+            "files_sha256": "0e18fe930a5f073961bc5006d6643453075f507bac5523cb040f4422c8f12083",
+            "message": "One read of how the workbench is doing\n\nmachine.mjs (and lib/machine.mjs) reports the machine itself: each disk\nwith its free GB and share, memory available and swap, the processor\n(load and how busy), the agents and the queue as the governor counts\nthem, the user services and timers with their last result and run, and\nthe Gentells pipeline's own judged reading from /monitor. What needs a\nlook comes last, each finding with the figure behind it and a horizon.\n\nThe voice answered \"4.8 GB free\" to a question about free space: it had\nthe queue's memory figure and no disk figure at all. The same morning\nthe root disk stood at 85% and the nightly backup timer had never run.\n\nRead only. The machine's figures are what bench can read without sudo;\nthe pipeline's part is a signed read on the existing 30-day read mandate\nfor the Observatory. Also offered as the systems MCP tool\nworkbench_machine and the voice's machine_status; agent_queue now says\nits freeMb is memory, not disk."
+        },
+        "resource": "abovebeyond-ai/portal-cli"
+    },
+    "run": "workbench-20261028112515-ab711d"
+}

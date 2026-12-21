@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds `agy-ask`, one command for any session on the workbench to ask Antigravity (agy) for a second opinion, with files, and get only the answer back.\n\n## How it works\n\n- The question and the files' contents travel as one prompt on stdin over `ssh agy` to the separate `agy` user (no TPM, docker, sudo or access to `/home/bench`). No path of this machine is shared.\n- On agy's side the prompt is written into a fresh `mktemp -d` folder; agy answers from there and the folder is removed on exit or on HUP, INT and TERM.\n- agy runs with `write_file(*)`, `command(*)` and `mcp(*)` denied through `--settings`, plus `--sandbox`, and `--output-format json`, so only the final response is printed. Checked against agy 1.6.1: edits, writes and commands are refused, subagents get the same refusals, and reads outside the folder are auto-denied in headless mode.\n- ssh runs with `-T`, no agent, X11 or port forwarding.\n\n## What it refuses\n\nSince the content goes to Google, it refuses before sending: secret-looking files (by name, folder and symlink target), content that matches key or token patterns, binary files, pipes, and more than 200 KB. It names the file, the line and the kind, never the value. Exit codes: 0 answered, 1 agy failed or timed out, 2 usage, 3 refused, 69 no way to agy.\n\nOff the workbench (no `~/.config/control/hand.json`) it uses a local `agy` if one exists, and otherwise says it only works on the workbench.\n\n## Install\n\n```bash\ninstall -m 755 ~/Projects/portal-cli/workbench/bin/agy-ask ~/.local/bin/\n```\n\n## Tests\n\n`node --test lib/agy-ask.test.mjs`: 16 tests for the refusal rules, the prompt, the runner and the output parsing, none of which call agy. Two real calls with a harmless question answered in 9 to 13 s. The full suite has 3 failures that also fail on `origin/main` (mcp tests and the machine snapshot test).\n\nThe second commit comes from a review of agy-ask by agy itself; each point was checked before acting, and one (that edits, subagents and outside reads escape the deny list) was refuted by test.\n",
+            "branch": "workbench/agy-ask",
+            "title": "Add agy-ask: a read-only second opinion from Antigravity"
+        },
+        "resource": "abovebeyond-ai/portal-cli"
+    },
+    "run": "workbench-20261220204817-a85087"
+}

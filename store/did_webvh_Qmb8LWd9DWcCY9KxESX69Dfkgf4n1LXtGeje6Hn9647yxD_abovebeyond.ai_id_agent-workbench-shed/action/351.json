@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The October enrich backfill (c0642866, 053465c4) is done, and its crontab line can go. Its own comment says: \"remove this line when --progress shows October done\".\n\n## Measured on the box today\n\n```\n$ time node bin/enrich-backfill.mjs --progress\narchived   without concepts      4\npromoted   without concepts    141\npromoted   with concepts      5291\nwith a concept a live pattern names:   4189 of 5436\ncited by an insight:                    898 of 5436\nreal 11m15.659s   user 6m39.934s   sys 4m35.627s\n\n$ time node bin/enrich-backfill.mjs --since 2026-10-01\npromoted since 2026-10-01 without a concept, promotable again after enrich: 0\nreal 0m0.254s\n```\n\nThe apply has sent 0 signals back every evening for weeks (`sent back to enrich: 0` in `logs/enrich-backfill.log`). The guard in front of it, `--progress | grep -q ^classified`, still runs the whole progress report first. That costs 11 minutes, most of it in `enrichBackfillYield`, which walks every insight's signal list for each of 5436 marked signals.\n\n## Why now\n\nToday from 18:36 to 18:42 UTC, writers on the same database could not get the lock within their five seconds (#636 has the trace). This job ran from 18:30 to 18:42 and is the heaviest thing on the box in that window. It mostly reads, so it does not hold the write lock itself. What it does is keep a 4 GB box busy for 11 minutes with 4.5 minutes of system time, and the other writers' transactions run long while it does. That it is the whole cause is not proven. It does nothing useful, though, so it can go either way.\n\n## What changes\n\n- `ops/crontab` loses the backfill line and its comment.\n- `bin/enrich-backfill.mjs` stays, so `--progress` can still be read by hand.\n\n## After merge\n\nThe crontab on the box changes only when it is installed: `bin/crontab-install --apply`.\n\n## Checked\n\n`test/crontab.test.mjs`: 18 passed.\n",
+            "branch": "workbench/enrich-backfill-ends",
+            "title": "The October enrich backfill leaves the crontab"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220195427-e0fc6b"
+}

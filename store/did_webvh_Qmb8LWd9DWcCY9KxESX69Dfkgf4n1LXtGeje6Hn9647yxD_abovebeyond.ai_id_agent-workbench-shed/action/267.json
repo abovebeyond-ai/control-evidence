@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe footer's \"Developed by Maarten Leyts\" no longer has a line of its own above the copyright. The copyright line now reads:\n\n> \u00a9 2026 Gentells by Maarten Leyts. Trendwolves NV, Vlasgaardstraat 52, 9000 Ghent, Belgium, VAT BE 0882.982.288\n\nMail and phone follow as before. The line names who made Gentells, as a book names its author, then the company that sells it. Trendwolves NV stays the company of record in the same line.\n\n- `x-company-line` takes an optional `by`. The footer passes it.\n- The cover page (coming soon) uses the same component without it, so it is unchanged.\n- `FooterCreditTest` now checks that the name sits in the copyright line, before the company and its address, and that no \"Developed by\" remains.\n\nReview page with the footer before and after, desktop and phone: https://claude.ai/artifact/VBtyG6KpiSdpuTbbUf4cuj\n\n## Checks\n- `php artisan test`: full suite green.\n- `npm run lint`, `node bin/lint-tailwind` and `vendor/bin/pint --test` pass.\n- Footer checked in a browser at 1440 and 390 wide.\n",
+            "branch": "workbench/footer-credit-copyright",
+            "title": "Footer: Gentells by Maarten Leyts in the copyright line"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261220080329-1bf113"
+}

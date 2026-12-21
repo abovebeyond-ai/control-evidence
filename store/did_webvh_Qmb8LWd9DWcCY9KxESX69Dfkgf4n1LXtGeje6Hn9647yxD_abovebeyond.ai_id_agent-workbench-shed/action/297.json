@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "At 18:38 UTC today the Observatory's pipeline API was down for about four minutes. The report line (#630, #634) turned a busy database into an outage.\n\n## What happened\n\nFrom 18:36 another writer held the database lock for long stretches (the line's minute check logged `database is locked` each minute).\n\n1. A Retry at 18:38:48 started a reading of FORRESTER. The reading died at import: `installStamps` drops and recreates fourteen triggers in every process that opens the database, and it waits five seconds at most for the lock.\n2. The reader's exit handler in the server then called `recordReportAttempt`, which hit the same lock and threw. It runs in the server's event loop, so the error was uncaught and the server exited.\n3. systemd restarted it every few seconds, and each start died on `installStamps` until the lock came free at 18:42.\n\n## What changes\n\n- **The reader's exit handler cannot throw** (`packages/server/report-reader.mjs`). A write that fails is logged as \"could not close\", and the line still asks for the next reading. What was not written is written later: the next claim closes a reading whose process is gone, and the server tries the line every minute.\n- **A reading is marked by its process id as the server starts it.** One that dies before it marks itself, as this one did, no longer holds the line for ninety minutes. The reading writes the same mark again when it starts.\n- **`installStamps` writes only when a trigger is missing or out of date** (`packages/core/standard-stamp.mjs`). It compares each trigger's stored SQL with the one it would create. With the stamps in place, starting a process only reads, so the server and every script start under a held write lock. After a Standard bump, the first process to start writes the new triggers as before.\n\n## Not in this\n\nWhat held the lock for minutes is not known yet. The daily 18:30 `enrich-backfill` logged nothing unusual. Finding it is a separate question.\n\n## Checked\n\n- New tests, each red without its fix:\n  - `test/standard-stamp.test.mjs`: with another connection holding `BEGIN IMMEDIATE`, `installStamps` on a second connection (50 ms timeout) goes through; a missing or outdated trigger is still recreated.\n  - `test/report-reader.test.mjs`: with `recordAttempt` throwing `SQLITE_BUSY`, the exit handler does not throw, logs, and the next report starts because the dead reading's mark frees the line.\n- `npm run typecheck`, and the full suite: 2374 passed.\n",
+            "branch": "workbench/server-survives-busy",
+            "title": "The server survives a busy database, and a start needs no write lock"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220185740-b67e1f"
+}

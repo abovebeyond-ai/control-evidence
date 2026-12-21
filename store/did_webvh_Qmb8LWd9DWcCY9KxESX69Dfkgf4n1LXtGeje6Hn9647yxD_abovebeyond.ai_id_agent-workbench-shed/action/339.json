@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An agent on the owner's read mandate could not read gentells.com's figures (visitors, member usage, members) at all. The routes behind the Studio's Visitors, Usage and Members pages name people, so the mandate rightly does not open them. This adds one tool on the agent door that gives the same three answers as totals only.\n\n## The tool\n`GET /observatory/tools/site_figures?args={\"part\":\"all\",\"days\":30}`. `part` is `visitors`, `usage`, `members` or `all`; `days` is 7, 30 or 90.\n\n- **visitors:** totals, the previous period, per day, devices, pages, channels (with the accounts and sign-ups each brought) and campaigns.\n- **usage:** totals, the previous period, per day, per plan, and the pieces opened most. The list of members is replaced by how active members were spread: none, one day, two to four days, five or more.\n- **members:** how many, by kind now (paying, trial, trial ended, free, made by the team), by plan and by arrival channel, plus:\n  - Observatory readers, blocked accounts, open invitations and newsletter sign-ups;\n  - how many were seen within 7 and 30 days;\n  - new members per week by kind.\n\n  The team's own accounts are left out, as Members leaves them out.\n\nA part the site cannot give comes back as `{error}`; the other parts still come.\n\n## No people in it\nEach answer is shaped on a list of fields that may pass, not a list of fields that may not. A field the site adds later stays out until it is added in `site-figures.mjs`. The answers carry:\n\n- no name, email address, account id or invitation link;\n- page addresses without their query;\n- no addresses that carry a token, such as a password reset, an invitation or a confirmation;\n- for an arrival, the referring site's host only.\n\nThe tests run fixtures with a name, an address and a token through each shape and check that none of them come out.\n\n## Who may read it\nThe business's figures are not for every member of staff who may use the other tools. The tool is listed and answered only for a request on the owner's mandate and for an admin. Any other role does not see it in the list and gets a 403. `/observatory/tools` is already on the mandate's route list, so `MANDATE_ROUTES` does not change.\n\n## Checks\n- `node --test test/*.test.mjs`: 2400 of 2400 pass, including 8 new tests in `test/site-figures.test.mjs`. The server tests cover an admin who sees and calls the tool, and an editor who neither sees it nor can call it.\n- `npm run typecheck` passes.\n",
+            "branch": "workbench/site-figures",
+            "title": "Agent tool site_figures: gentells.com in figures, totals only"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220194543-0a8274"
+}

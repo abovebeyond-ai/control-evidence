@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## The read and document routes act only on the dealer's own records\n\nFollow-up to #1052 and #1053, from the October architecture audit (#1047). These routes took the\nrecord id straight from the URL (base64, so guessable) and acted without checking whose record it\nwas. The `Access` middleware guards the verb, not ownership.\n\n- **Relation data** (`StockListController::getRelationData`) \u2014 returned a relation's name and its\n  for-export cars. A dealer could read another garage's relation by guessing the id (and a missing id\n  threw). Now refuses another dealer's relation (403) and a missing one (404), on `dealer_id`.\n- **AI text** (`VehicleTextController::generate`) \u2014 runs a paid model request against a car's facts\n  and returns the text. A dealer could run it on another garage's car, at the platform's cost and\n  with that car's data. A car that is not the dealer's own is now answered as not found (404, same\n  JSON shape), so it neither generates nor reveals the car exists.\n- **Agreement & borderel** (`ExportController::printAgreement`, `printBorderel`, and the\n  `showAgreementModal`/`showBorderelModal` that open them) \u2014 the heaviest: these **write** the\n  takeover price and the borderel fields onto the bidding before rendering, so a dealer could not\n  only read another garage's takeover documents but overwrite their fields. All four now go through\n  `ownExportOrFail` (the selling dealer, `export_vehicle->vehicle->dealer_id` \u2014 the same check\n  `printWinner` already made), the refusal before the write.\n\nThe bidder-facing routes (`detail`, `addBidding`) stay open on purpose: there, another dealer is the\nbidder.\n\n### Still open (named, not in this PR)\n\nThe seller's bidding-detail view (`showUser`/`showUserModal`) reads the bids without an ownership\ncheck too \u2014 a read view, a candidate for its own pass. And from the audit: the broad filter-key\nallowlist in `VehicleRepository::extendedSearch`/`extendedSearchCount`.\n\n### Tests\n\n`ReadAndDocumentRoutesCheckOwnershipTest`: each route refuses a stranger dealer (403, or 404 for the\nAI knob), and the print routes leave the takeover price and borderel fields untouched; the own\nrelation, own car and own bidding work. The refusal cases fail on main; the own cases already pass.\n`VehicleTextService` is mocked so no model is called.\n\nRules R S4-4.14, R S1-4.6 and R B1-6.1 carry the ownership; a finding records it. PHPStan clean; full\nsuite green.\n",
+            "branch": "workbench/read-pdf-ownership",
+            "title": "The read and document routes act only on the dealer's own records"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261028112509-19e203"
+}

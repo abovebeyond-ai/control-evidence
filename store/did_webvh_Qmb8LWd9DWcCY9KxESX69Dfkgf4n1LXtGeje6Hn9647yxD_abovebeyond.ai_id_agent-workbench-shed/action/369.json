@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "gentells.com's Visitors report now tells people from machines and names the networks and addresses behind the machines (gentells-site, \"Page views keep their origin\"). This passes the choice through, and gives the owner's agents the new figures without the addresses.\n\n- `GET /site/visitors` passes `who=people` (the default) or `who=all` on to the site. Anything else counts as people. The site signs its path without the query, so the signature does not change. A site without the change ignores the parameter.\n- `site_figures` takes `who` for the visitors part. `shapeVisitors` passes:\n  - `traffic`, `countries` and `networks`;\n  - `not_found`, cleaned like the pages;\n  - `machines`, without `ip`: network, country, browser string, requests, pages, misses, the bot and data-centre marks, script runs, first and last seen;\n  - the people and machine counts per day.\n\n  It still works from a list of fields that may pass, so the address stays out.\n\n## Checks\n- `node --test test/*.test.mjs`: 2402 of 2402 pass. `site-accounts.test.mjs` checks `who` passed through and defaulted; `site-figures.test.mjs` checks that a machine passes as its network and what it did, and that its address and a token in a path do not.\n- `npm run typecheck` passes.\n",
+            "branch": "workbench/pipeline-analytics",
+            "title": "Visitors: people or all traffic, and site_figures with networks, machines and misses"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220201154-e5cb6a"
+}

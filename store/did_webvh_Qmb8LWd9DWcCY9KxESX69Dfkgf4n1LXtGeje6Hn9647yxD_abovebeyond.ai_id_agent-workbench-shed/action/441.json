@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Browser traffic only counted the scraper as people. Over 30 days it showed 20,370 visitors and 50,364 pages, 92% on a computer, and 19,201 of 19,275 visits were one page. \"Accounts made\" showed 27, against 1 that came by itself.\n\nTwo causes:\n\n- **Rows from before the origin was kept.** When page views started keeping their origin (#449), the migration marked every older row as having run the page script, so that real visitors from before would still count. Nothing else is known about those rows, and nearly all of them were the scraper: 18,500 pages on /posts on 20 December. A person now also needs `ms` set, which every row has since the origin was kept. Rows from before stay under All traffic, but count as no one in Browser traffic only, the journeys included. The Studio already says from which day people are told from machines (`origin_since`).\n- **Accounts made by the team.** The count left out the team's own accounts, but not the invitations and test accounts made in Members (`created_by_editorial_at`). Those did not come by themselves and are left out now, as the member chart already does.\n\n## Checks\n- `php artisan test --filter='InternalVisitorsTest|PageViewsTest|InternalAccountsTest'`: 32 of 32 pass. The new test checks two things: rows without an origin count under All traffic but not as people, and an account made by the team is no new account.\n- `pint` passes.\n",
+            "branch": "workbench/site-people-fix",
+            "title": "Visitors: no scraper from before the origin as people, no team invitations as accounts"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261220205055-2e8dba"
+}

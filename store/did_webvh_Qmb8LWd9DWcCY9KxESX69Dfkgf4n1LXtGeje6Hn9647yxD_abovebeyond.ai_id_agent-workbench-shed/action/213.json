@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\n**One frame for every place.** The places had five widths between them:\n\n- Today: 1120\n- Front page: 1280\n- Posts: 1440\n- Trends, Reports, Newsletter and Members: 1680\n- The year in Reports: 1056\n\nThe left edge jumped with every click in the header. `frame` in `style.js` (1120, centred, Today's padding) is now the page for:\n\n- Today, Posts and Trends\n- Reports, Newsletter and Front page\n- Members, whose tab band lines up with it\n- the guide and the loading sheets\n\nTwo kinds of page keep their own width on purpose:\n\n- A trend's own page and the writing desk are work surfaces with a side column.\n- A research brief keeps its 680 reading column.\n\n**Add a report by the title.** \"Add a report\" is the green button beside \"The year\", as New piece is in Posts. Before, it was a small word under the last list, below the fold once the year was full.\n\n- The form opens under the head with the cursor in the title.\n- Its code hint is the next free R-number instead of a fixed \"R11\".\n- `NewLink` moves to its own file so Reports can use it without importing Site, which imports Reports. Site re-exports it, so Studio's import stays.\n\nReview page with every place before and after: https://claude.ai/artifact/4PTJcGEmuNRnF6o1EEKhfJ\n\n## Checks\n- `npm run build` passes.\n- `npm test`: 189 pass, 0 fail.\n- Every place shot at 1440 wide against test data, before and after.\n",
+            "branch": "workbench/one-frame",
+            "title": "One frame for every place, Add a report by the title"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261220073931-e5834b"
+}

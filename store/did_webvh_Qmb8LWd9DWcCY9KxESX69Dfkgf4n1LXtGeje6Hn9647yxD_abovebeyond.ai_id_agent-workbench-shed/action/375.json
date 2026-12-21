@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "gentells.com's Visitors report now tells people from machines (gentells-site, \"Page views keep their origin\"; gentells-pipeline passes `who` through). This shows it.\n\n- **People / All traffic** beside the period. People is the default. The lead says what counts as a person, and that the address and browser are kept 90 days.\n- **Countries**: visitors per country, with a groove against the first.\n- **People and machines**, whatever the view above:\n  - a line with requests, pages to people and to machines, not found and errors;\n  - pages per day stacked: people at the bottom in the green, machines above in grey. The two steps differ clearly in lightness. Hovering or focusing a day shows both; there is a table view.\n  - **Networks**: the networks with the most requests, cloud or provider, and their pages to people;\n  - **Machines**: the busiest addresses that were not people, each with its network, country, requests, pages, misses, a short browser name (the whole string on hover), why it counts as a machine and when it was seen;\n  - **Not found**: the addresses asked for that do not exist.\n- The DB-IP attribution its licence asks for (CC BY 4.0) is under the section.\n- New helpers in `visitors.js`: `machineWhy`, `countryWords`, `agentWords` and `TRAFFIC_KINDS`, with tests.\n\nAn older pipeline or site simply leaves the new sections out: each shows only when its figures are there.\n\n## Checks\n- `npm test`: 192 of 192 pass. `npm run build` is clean.\n- Looked at with sample figures at desk and phone widths.\n",
+            "branch": "workbench/studio-visitors",
+            "title": "Visitors: people and machines, countries, networks and pages not found"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261220201212-7a089d"
+}

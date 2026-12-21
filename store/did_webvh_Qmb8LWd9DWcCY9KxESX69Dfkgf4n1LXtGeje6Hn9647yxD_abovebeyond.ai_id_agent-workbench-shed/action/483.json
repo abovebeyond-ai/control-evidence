@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dee91f577c5f3d8ddc104d9419b47c6aad7b7448",
+            "branch": "workbench/vehicle-lifecycle",
+            "files_sha256": "4dfee9a9e8ca21dc01172c46e157eba57879d0d6c2d1a73e8033e4e4a802a72d",
+            "message": "Vehicle state, step 1: the lifecycle is read in one place, the funnel asks it\n\nLifecycle::of reads where a vehicle stands (concept, incoming, in stock,\nin option, sold) from the flags it has today. FunnelStep::of decides the\nfunnel column of the own stock, which was a chain of @ifs in the row view;\na test holds it against that chain for all 128 combinations of the fields\nit read. stocklist:vehicle-lifecycle counts the states and lists the flags\nthat contradict them, read-only. No behaviour changes."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221061418-689aa0"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1eb85ac859413d2b863299b08e1a8a135d05de33",
+            "branch": "workbench/walk-owner-reaches",
+            "files_sha256": "b139627810e4ec7079d91f18dc29d8c56775bc2da443a2a733401b365eaee66b",
+            "message": "Record checks: the walk proves the owner gets through and nothing is written\n\nThe owner control now also fails on a 403 or 404 for the owner, and any\ndatabase write during the other garage's request fails the walk. The 19\nroutes this turned red are fixed in the catalogue (wrong id or kind) or\ngiven the state their action needs (Car-Pass account, lookup, attachment,\napiKey right, a page to go back to). Test-only."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261220203800-7b1bb4"
+}

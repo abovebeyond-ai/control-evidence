@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nEvery place opens with one head, `PageHead` (`src/PageHead.jsx`). It holds:\n\n- the place's name as the page title;\n- a count, when the place is a list;\n- what can be started there, as the green button on the right;\n- one line saying what the place is, in one size and one tone.\n\nBefore, three places opened with a page title: Today, Posts and Reports. Trends, the Newsletter and the Front page opened on a section heading (\"Waiting for approval\", \"Gentells This Week\", \"To place\"). The lines under the heads came in three sizes and two greys.\n\nPer place:\n\n- **Trends:** a page title over Waiting for approval and On gentells.com.\n- **Newsletter:**\n  - \"Newsletter\" is the title, with Gentells This Week named in its line.\n  - \"Write a newsletter\" is the green `NewLink`, as New piece is in Posts.\n- **Front page:**\n  - \"Front page\" is the title.\n  - The preview under it is called \"As it stands\" instead of repeating \"The front page\".\n  - The guide's text and its `shows` list follow.\n- **Members, Usage, Visitors, The offer:** their heading becomes the page title. Their line is the size used everywhere else.\n- **Today, Posts and Reports:** these use the same head, so the line under Posts moves from small pencil to the common size.\n\nReview page with every place before and after: https://claude.ai/artifact/XRT5anVU7tZrFD9oG6TbUR\n\n## Checks\n- `npm run build` passes.\n- `npm test`: 189 pass, 0 fail, the guide's words test included.\n- Every place shot at 1440 wide against test data, before and after.\n",
+            "branch": "workbench/page-titles",
+            "title": "One head for every place"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261220074833-6b9429"
+}

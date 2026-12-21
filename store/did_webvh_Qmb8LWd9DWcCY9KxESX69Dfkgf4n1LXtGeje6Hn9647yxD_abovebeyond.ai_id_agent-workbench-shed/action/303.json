@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`workflow/docling-extract.py` takes the lowest processor priority and caps its thread pool before Docling is imported.\n\n- `os.nice(19)`: the API server and the workers always go first. Docling gets the cycles they leave.\n- `OMP_NUM_THREADS` is set to one less than the number of cores the process may use (`sched_getaffinity`), with a minimum of 1. `DOCLING_THREADS` overrides it. Both torch and Docling's accelerator options read this variable once, when they load, which is why it is set before the import.\n\n## Why\n\nWhile Docling read a report, the pipeline API answered late or not at all. Docling is a separate Python process, but it ran at the server's own priority, and torch starts one thread per core. On the box the server had to compete for every core with a 2.9 GB layout model for as long as the reading lasted.\n\nDocling's own oom_score_adj (since 18 December) deals with memory: when memory runs out, the kernel kills the reader, not the server. This change deals with the processor in the same way: the reader yields, the server does not.\n\n## Cost\n\nA Docling reading takes longer when the box is busy, and on an idle box it uses one core fewer. The report line already waits for one reading at a time, and the Docling budget (300 s) is unchanged. If a large report now runs out of that budget, `ingest-report` falls back to the lighter extractors as it already does.\n\n## Tests\n\n`test/docling-oom.test.mjs` puts a stand-in `docling` package on the path, which prints what it was loaded with. It now also checks:\n- the niceness at import is 19;\n- the thread count is one less than the available cores;\n- `DOCLING_THREADS` takes precedence.\n\nThe full suite passes locally (`node --test test/*.test.mjs`), and so do `npm run typecheck` and `node --check packages/server/server.mjs`.\n",
+            "branch": "workbench/docling-yields",
+            "title": "Docling yields the processor to the server"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220191917-bc3475"
+}

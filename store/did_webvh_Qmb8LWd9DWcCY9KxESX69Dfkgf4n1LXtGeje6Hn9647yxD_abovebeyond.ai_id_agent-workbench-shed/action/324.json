@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ce8672c08f1ffda1c8b1df2d2ad452df5c260a65",
+            "branch": "workbench/vehicle-policy",
+            "files_sha256": "f64dda3bbc7c81d9d959739f2b87f25682e3d212d4b324594e20646a5d4cf6cb",
+            "message": "Record checks: one VehiclePolicy decides whose vehicle it is\n\nThe ownership check on a vehicle was written out by hand in seven forms\nacross about 30 places. VehiclePolicy now holds it (update: the garage's\nown; view: own, shared, or sold and its seller or buyer), and OwnVehicle,\nVisibleVehicle, the transport and Car-Pass helpers and the inline\ncomparisons ask it.\n\nA sold vehicle no longer opens for every garage: only its seller and its\nbuyer see the detail; another garage hears that it is sold."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261220193310-ccf988"
+}

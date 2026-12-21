@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a phone the footer's page links (Trends to Contact) stood as two columns against the left edge. That left half the screen empty beside the largest type in the footer. On a large screen the pair was already centred in its third of the footer.\n\nThe pair is now centred on every width: `justify-center` instead of `justify-start lg:justify-center`. Inside each column the words keep their left edge, as on a large screen. On a small phone (iPhone SE) the two columns nearly fill the width, so little changes there.\n\n## Checks\n- Full PHP suite: 953 of 953 pass.\n- `bin/lint-tailwind` passes.\n- Looked at on a Pixel 7 and an iPhone SE size, with the class applied to the live page.\n",
+            "branch": "workbench/site-footer",
+            "title": "Footer: the page links centred on a phone too"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261220075550-d226f8"
+}

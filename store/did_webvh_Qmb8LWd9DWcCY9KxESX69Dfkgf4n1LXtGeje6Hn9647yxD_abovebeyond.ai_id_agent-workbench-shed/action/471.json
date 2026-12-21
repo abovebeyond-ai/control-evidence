@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Wrap a system beside the CRM and mail, sign its release, put key holders on phones, and a note on how to choose a wrapped system's kinds.\n\n## What changes\n\n- **`company wrap`**: put a system that speaks bextrust/0 beside the CRM and mail; its kinds join the agent's grant and catalogue, and its version rides on the policy (`cmd/company/wraps.go`). No new rule book is needed to connect one (rule book cases L7, L8 and `rulebook/decisions/connected.dmn`).\n- **Releases**: `bextrust protocol release` signs the version a system runs, for whoever set it up.\n- **Key holders on phones**: `company to-phones` moves the key holders to phone passkeys and keeps the security key registered last; `company key-holders` sets people up on their phones from the start.\n- **Protocol**: describe may carry the system's own `icon` (a PNG data URI up to 16 KiB, shown only, never trusted), checked by the verifier as rule D7.\n- **`protocol/WRAPPING.md`**: how to choose a wrapped system's kinds. Verbs in code per system type, the surface (record types and fields) as configuration the key holders approve and part of the version, the agent mapping requests onto general verbs, and how good a system's preview is as the question for any new system.\n\n## Checked\n\n`go test ./...` passes, including the verifier's new D7 cases.\n",
+            "branch": "workbench/connected-systems",
+            "title": "Wrap a system, sign its release, key holders on phones, and how to choose its kinds"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261220214735-dbec78"
+}

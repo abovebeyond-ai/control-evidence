@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nEvery connection that turns WAL on now also sets `journal_size_limit` to 64 MB. The value is `WAL_SIZE_LIMIT` in `packages/core/db-path.mjs`. The connections are in:\n- `packages/core/db.mjs`\n- `packages/core/store.mjs`\n- `packages/server/query-endpoint.mjs`\n\n## Why\n\nAfter each full checkpoint, SQLite reuses the `-wal` file from the start, but it never makes the file smaller. One large write therefore leaves the file at its largest for good. On the box, `signals.db-wal` was 888 MB, while `PRAGMA wal_checkpoint` reported 96 pages in the log (about 400 KB). That is close to a gigabyte on a disk that was 79% full.\n\nWith the limit, the connection that starts the log over cuts the file back to 64 MB. That happens inside a write that already holds the lock, so it takes no lock of its own. A pragma is a connection setting, not a schema write, so it does not reintroduce the start-up lock wait that #636 removed.\n\n## Tests\n\n`test/wal-size.test.mjs`:\n- the main connection reports the limit;\n- every file that turns WAL on also sets the limit, so a new connection cannot forget it;\n- on a small database with a 1 MB limit, one large write grows the log past 4 MB. A checkpoint alone leaves the file that size, and the next write cuts it back to 1 MB or less.\n\nThe full suite, `npm run typecheck` and `node --check packages/server/server.mjs` pass locally.\n",
+            "branch": "workbench/wal-stays-small",
+            "title": "The write-ahead log is cut back once it has been written back"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220203034-099efb"
+}

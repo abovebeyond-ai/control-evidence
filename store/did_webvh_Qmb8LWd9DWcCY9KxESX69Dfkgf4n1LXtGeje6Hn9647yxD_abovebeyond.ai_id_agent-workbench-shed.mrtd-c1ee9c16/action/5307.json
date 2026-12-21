@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A **Testers** page under System, for admins. It shows who outside the team tries the Observatory with a gentells.com account, and how it goes for them. It reads `GET /testers` and `GET /testers/:key` from the pipeline (Trendwolves/gentells-pipeline#395, merge that one first).\n\n**The list.** One row per tester:\n- who made their test account and when, or that their plan opens the Observatory, or that they were never given access;\n- when they signed in and how often, with refused logins and their reason in red, and the day an access ended;\n- Ask: questions, sessions, answered, failed, left, and times stopped at the day's number;\n- the median answer time;\n- when they were last active.\n\nAbove the list, two sentences give the totals and Ask per role (the team's questions too, for a test of Ask itself). A select counts from the start, the last 7 days or the last 30. When gentells.com does not answer, the page says so and says what is missing.\n\n**One tester.** Click a row for:\n- their plan, trial and last visit to gentells.com;\n- their chat sessions: one row per Ask conversation, with its first question, or \"Deleted by them\";\n- everything on record, newest first, each event as a sentence.\n\nThe full questions and answers are not shown: what a member asked stays in their own Ask history.\n\n**Who reaches it.** The menu offers it to admins. A member of gentells.com who types the address lands on the Overview, as for every page outside the guest's screens, and the report is never requested. The pipeline refuses everyone but an admin anyway.\n\n**Checks**\n- `e2e/testers.spec.js`: the list, a row opened (sessions and the timeline as sentences), the count window sent as `since`, the notice when gentells.com is down, the System menu entry, and a guest kept away. 4/4.\n- Full e2e on the workbench: 67 passed. Three tests that do not touch this page timed out under load: the password reset in auth.spec, insight-open and live. All three spec files pass when rerun with this commit, 11/11.\n- Lint ratchet equal to its ceiling, no new problems in the touched files. Build green.\n",
+            "branch": "workbench/tester-report",
+            "title": "A Testers page for admins: who outside the team tries the Observatory, and how Ask goes for them"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261028112610-4502b5"
+}

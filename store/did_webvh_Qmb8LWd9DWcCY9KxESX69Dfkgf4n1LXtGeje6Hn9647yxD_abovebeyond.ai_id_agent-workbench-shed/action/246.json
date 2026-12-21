@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d0948d2c9f0e7f1355c023bd43c56601ed272ec2",
+            "branch": "workbench/record-routes-net",
+            "files_sha256": "75bd4e71801ecfba027261aebbb73eebaaa3b75b538d04acb38772126b8fc2b4",
+            "message": "Record checks: a test walks every id route as another garage\n\nPart of audit finding A5. tests/Support/RecordRoutes.php lists the 247 routes\nbehind the login that take an id, each with what the id names: a record of the\ngarage (own), a vehicle on the stock list (shared), Stocklist's own screens\n(office), the signed-in user (self), reference data (lookup) or a blank form.\nA new route that takes an id and is not listed fails the test.\n\nEveryRecordRouteRefusesAnotherGarageTest builds a record of one garage for\nevery own route (16 record types) and calls the route as a user of another\ngarage: refused, the record unchanged, no mail, no outbound call. As a control,\nthe owner with the same rights is not turned away at the door, so the refusal\nis the record check and not the test's rights. Form validation is bypassed for\nthe walk so it reaches the check. Shared routes are walked with a vehicle that\nis not shared.\n\nThe walk found no open door. It found refusal paths that crashed, fixed here:\nmerchant edit redirected to a route that never existed, the damage-photo\ndelete and three Real Garant contract actions hit null on another garage's\nid, the rental update and the vehicle sheet update read the form before\nchecking whose record it was. Two routes pointed at methods that do not exist\n(PUT own-vehicles/{id}, PUT export/{id}/update) and are removed."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261220075636-0baf7d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-up to #630 and #633.\n\n## What happened\n\nA report reading held the line until it had not moved for ninety minutes. A manual run stopped with Ctrl-C left its report on `classifying`: the script's signal handlers cleared workspaces and the Docling lock, then exited without a status. Two reports put in line behind it waited for nobody.\n\nThe Reports page did not show why. The query reports a report with signals as done, so the one holding the line looked finished.\n\nAfter it was cleared by hand, nothing started the next either. The server moves the line on an upload, a retry, or the end of a reading. The worker's turn comes only when the engine picks `ingest-report`, which at a score of 42 rarely beats classify at 50.\n\n## What changes\n\n- **A reading proves it lives.** `ingest-report` writes its process id to `store/reports/.reading/<source id>` when it starts. `readingNow` asks whether that process lives. `closeDeadReadings` (run before every claim and every retry) closes one that is gone: done when it wrote signals, else failed with an attempt counted. A reading without a mark (begun before this) keeps the ninety minutes.\n- **The script ends its own reading on every way out.** On exit, SIGINT/SIGTERM/SIGHUP included, a report still in a reading status gets done (with signals) or failed, and the mark goes. A report whose reading wrote its own ending is left as it is.\n- **One failure, one attempt.** The worker counts an attempt only when the report is still in a reading status after the script exits. When the script already wrote \"The reading was stopped\", the worker's own reason (a timeout) replaces those words.\n- **The holder shows.** The `reports` query gives the report holding the line its raw step and message, even when it has signals, so the Reports page lists it under being read.\n- **The line moves by itself.** The server tries to start the next reading every minute and once at start. With something being read, or nothing in line, that is one query.\n\n## Checked\n\n- New tests in `test/report-line.test.mjs`:\n  - a live process holds the line, and a dead one frees it at once, failing its report with one attempt;\n  - a dead reading with signals is closed as done, and its mark is gone;\n  - a retry goes through for a dead reading;\n  - the query shows the holder as being read with its step, while the next waits at place 1;\n  - the real script, run on a missing file, leaves no reading status and no mark.\n- `npm run typecheck`, and the full suite: 2368 passed.\n",
+            "branch": "workbench/reports-line-alive",
+            "title": "The report line frees a reading whose process is gone"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261220074401-f0e01c"
+}

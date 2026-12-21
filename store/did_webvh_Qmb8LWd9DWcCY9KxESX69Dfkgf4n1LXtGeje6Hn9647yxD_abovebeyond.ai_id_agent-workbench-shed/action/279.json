@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What it is for\n\nThe gateway can now retire a chain itself when it comes up under a new measurement, and keep serving it (`GET /v1/chains`, `chain=` on records and attachment; control, separate pull request). This is the Elixir side, so a firmware change on a stop and start needs nobody on the VM or the box.\n\n## The change\n\n- **`Client`**: `chains($agent)`, and an optional `$chain` on `records()` and `attachment()`. A gateway without the route answers 404, read as no retired chains, so this is safe before the gateway is upgraded.\n- **`control-publish`** mirrors each retired chain the gateway serves into `store/<agent>.jsonl.<name>`, with its attachments under `store/<agent>.<name>/`. A retired chain does not grow, so only the records and attachments the mirror lacks are read: on 2026-12-19 that would have been the 60 records written between the last run and the upgrade. The records are written only once their attachments all came through, so a dropped read is asked again the next day from the same step. A mirrored file whose first record is another chain's is left alone and named in `coverage.json` (`retired_chains_not_mirrored`). The attachment loop moved into `mirrorAttachments`, shared by live and retired chains, unchanged in behaviour.\n- **`RetiredAnchors::sortOut`**, run by `control-verify` and `control-anchor` before they touch the receipts: when the latest receipt in `anchors/<agent>/` is not carried by the live chain, and a retired chain has exactly that head at that size, the directory moves to `anchors/<agent>.<name>/`. A receipt no chain carries stays where it is, so the verifier still reports a rewritten history. No gateway call is made when there are no receipts or the live chain carries the latest.\n\n## Tests\n\n- `test_a_retired_chain_the_gateway_serves_is_mirrored_to_its_last_record`: the mirror had three records; the gateway retires the chain at five and starts a new one; the retired file ends at five, only the two missing records' attachments are asked for, and the next run asks for none.\n- `RetiredAnchorsTest`: receipts move beside the retired chain that carries them; receipts the live chain carries stay without asking for chains; a receipt no chain carries stays for the verifier.\n\nThe full suite is green (791), Pint passes, PHPStan reports 0 errors.\n",
+            "branch": "workbench/mirror-retired-chains",
+            "title": "Retired chains: mirror them from the gateway, and move their anchors beside them"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261220083122-fb2a06"
+}

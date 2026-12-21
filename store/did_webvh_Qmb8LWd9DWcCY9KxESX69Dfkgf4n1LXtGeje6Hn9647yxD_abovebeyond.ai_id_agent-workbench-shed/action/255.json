@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What went wrong\n\nOn 2026-12-19 the gateway came up under a new measurement and started new chains at step 0. On 2026-12-20 control-reconcile counted only the live chains against GitHub's pull requests since 2026-12-13, and reported 34 repositories with pull requests the gateway had not performed. They had been performed; their effect records are on the chains that were retired, which control-publish keeps in the mirror as `store/<agent>.jsonl.mrtd-xxxxxxxx` (#274).\n\n## The change\n\n- After the live chains, control-reconcile reads every chain file in the mirror clone on the box whose first record is not the first record of a live chain and whose last record falls inside the window. Chains that ended before the window (October's `mrtd-c1ee9c16`) are not read, and only their first and last lines are opened to decide that.\n- A chain is counted once, by its first record's chain head, so the mirror's copy of a live chain is not counted twice.\n- `reconciliation.json` names the retired chains it read (`retired_chains_read`).\n- The counting itself moved unchanged into `countPerformed`, with the kind and resource typed as strings.\n\n## What it does not cover\n\nRecords the gateway wrote after the last publish before the change are on no retired chain in the mirror: for this change, steps 8172 to 8231 of `agent-workbench-shed`, written between 07:25 and about 10:30 UTC on 2026-12-19. Pull requests from that stretch stay unexplained until the window passes them.\n\n## Tests\n\n`test_a_retired_chain_in_the_mirror_still_counts_inside_the_window`: a pull request performed on a retired chain counts beside the live chain's one, nothing is unexplained, and a retired chain that ended 30 days ago is not read. It fails without the change.\n\nThe full suite is green (787), Pint passes, PHPStan reports 0 errors.\n",
+            "branch": "workbench/reconcile-retired-chains",
+            "title": "control-reconcile: count the effects of retired chains the mirror keeps"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261220075718-786047"
+}

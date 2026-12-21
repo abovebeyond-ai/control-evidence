@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Connected systems on the gate, key holders on phones, and receipts that say what a system answered.\n\n## What changes\n\n- **Decide by class of effect**: the grant may say who approves, and the policy decides by the class an effect declares.\n- **Connect a system in one change**: a wrapped system's version rides on the policy the key holders approve, so connecting one needs no new rule book.\n- **Key holders approve on their phones**: the council can move to phone passkeys; a security key is kept only to put in a new phone.\n- **Releases**: the gate holds a connected system to the version whoever set it up signed (`effects/release.go`), watches it every minute and tells the phones when it drifts (on, update, stopped) (`cmd/gateway/connected.go`, `cmd/relay/systems.go`).\n- **Approving in one's own name**: a person the grant names as approver no longer needs a kind on their registry entry when they sign in their own name, as they do under the rule book (`gateway/gateway.go`).\n- **Receipts carry `result`**: a write's receipt holds what the system answered (such as the record's link) beside the outcome, sealed and listed in the receipt's content.\n- **A connected system's icon**: an icon a system serves in describe (a small PNG data URI) travels to the phones; anything else is dropped.\n\n## Checked\n\n`go test ./...` passes. Run end to end on a workbench stack with a connected ERP: drift stops the system, a signed release and the key holders' yes turn it on, a capture is approved on a phone and its receipt carries the record's link.\n",
+            "branch": "workbench/connected-systems",
+            "title": "Connected systems: releases, drift, key holders on phones, receipts with the system's answer"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261220214632-292d22"
+}

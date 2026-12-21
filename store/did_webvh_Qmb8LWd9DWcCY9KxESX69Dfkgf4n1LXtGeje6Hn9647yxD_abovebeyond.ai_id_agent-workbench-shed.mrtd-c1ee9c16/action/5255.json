@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## The monitor reads the machine it runs on\n\n`measure()` in `packages/server/monitor.mjs` now carries `machine`:\n\n- `disks`: the filesystem that holds the database, and `/` when that is another one (free GB and share free)\n- `memory`: total, available, swap in use\n- `load`: cores and the load over 1, 5 and 15 minutes\n\n`assess()` judges the fullest disk: below `diskFreePctWeek` (20%) it is *deze week* \"The disk is filling\", below `diskFreePctNow` (10%) it is *nu* \"The disk is nearly full\", each with the figure. Memory and load are shown, not judged. A disk that cannot be read is a blind spot, never fine.\n\n### Why\n\nThe disk reached 93% in August 2026 and nothing said so (`routes-elixir.mjs` tells that story). `GET /elixir` has carried the free share since, but only Elixir's hourly scan reads it. `/monitor` is what the owner's agents and the voice read under the read mandate (`observatory_status`), and until now it had no disk figure, so a question about free space on the pipeline server had no answer there.\n\n### What does not change\n\nNo new route, and no change to what a mandate opens: `/monitor` was already in `MANDATE_ROUTES`. No personal data: the block holds sizes and loads only.\n\n### Checked\n\n- `node --test test/monitor.test.mjs`: 44 pass (4 new: reading the database's disk and the root once each; the two thresholds on the fullest disk; an unreadable disk as a blind spot; `measure()` reaching the real root)\n- full suite on the workbench: 1393 of 1399 pass; the 6 failures are `test/report-render.test.mjs`, which needs `pdftoppm` (poppler) and that is not installed on the workbench\n- the verdict test now passes its machine explicitly, like the deploy state in `HOME`: a box whose own disk is filling would otherwise fail that test and refuse its own deploys (the 15 October 2026 pattern)\n",
+            "branch": "workbench/monitor-machine",
+            "title": "The monitor reads the machine it runs on"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261028112453-eb2f2d"
+}

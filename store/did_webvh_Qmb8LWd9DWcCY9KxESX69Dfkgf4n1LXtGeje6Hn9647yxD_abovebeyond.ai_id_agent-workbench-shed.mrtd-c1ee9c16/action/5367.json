@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The hand side of the run lifecycle in control v0.44.0 (control#133, `docs/run-lifecycle.md`).\n\n- `hand.mjs run open|checkpoint|close` sends `run.open`, `run.checkpoint` and `run.close` on the repository the work is on. A refusal prints the gateway's reason, for example `not done: the run has no pull.open yet`, and exits 1. A `run open --continues <run>` prints the handover it received.\n- `hand.mjs runs [--waiting]` lists the runs from `GET /v1/runs`, one line each.\n- `propose --run <run>` proposes inside an open run, so the push and the pull request count toward its definition of done. Without `--run`, propose works as before.\n- `lib/runs.mjs` turns flags into the parameters the gateway's schema takes (`--next`, `--state k=v`, `--check name=result`) and refuses what cannot be meant before anything is signed. `lib/runs.test.mjs`: 7 tests.\n\nOn the workbench, `runs` goes through the door on the box, and the door does not have a `runs` verb yet. It refuses with its list of verbs until that verb is installed. `run` and `propose --run` go through `submit` and need nothing new on the box. Until the gateway runs v0.44.0 and a task carries a lifecycle, the gateway refuses `run` as a kind not in the grant.\n\n`node --test lib/runs.test.mjs` passes, and so does every other test file except `lib/stocklist-read.test.mjs`, which fails the same way on main (it does not yet expect `photos_sample`).\n",
+            "branch": "workbench/hand-runs",
+            "title": "Work in a run: open, checkpoint, close and take over through the gateway"
+        },
+        "resource": "abovebeyond-ai/portal-cli"
+    },
+    "run": "workbench-20261028142400-d4913b"
+}

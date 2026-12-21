@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-up to #133. In v0.44.0, `policy.Narrower` ignores the new `lifecycle` field. A policy version that drops a grant's lifecycle, takes `pull.open` out of its definition of done, or lifts `max_minutes` or `max_handovers` is therefore judged \"narrower\", and Elixir's narrowing key may sign it on its own. A lifecycle only ever restricts, so nothing reaches further through this. But loosening it removes the guardrails against loops, and that is a change the owner should sign.\n\n`lifecycleLooser` now holds a lifecycle to the one before it, both on the grant and per task. A task without a lifecycle of its own is compared under the grant's, as `ForTask` applies it.\n\n- **Narrower, so Elixir may sign:** adding a lifecycle where there was none (it admits only the run kinds, which reach nothing beyond the record), adding a kind to `done` or a required check, lowering a limit, or setting a limit that was 0.\n- **The owner's, so refused from a narrowing key with the reason:** dropping the lifecycle, dropping a kind from `done`, dropping a required check, or raising or lifting a limit.\n\n`RepairOnly` passes everything except the added kinds to `Narrower`, so the passkey path is held to the same rule.\n\n`TestALifecycleTightensAndLooseningItIsTheOwners` covers adding, tightening, each of the seven loosenings, and a task lifecycle compared against the grant's. `gofmt`, `go vet ./...` and `go test ./...` are green.\n\nElixir's port of the grant shape (`PolicyLog::grant`) does not carry `lifecycle` yet, and its port of `Narrower` needs this rule too. That change comes before any grant gets a lifecycle. The docs say \"since v0.45.0\", assuming the next tag.\n",
+            "branch": "workbench/lifecycle-narrower",
+            "title": "Loosening a run lifecycle is the owner's to sign"
+        },
+        "resource": "abovebeyond-ai/control"
+    },
+    "run": "workbench-20261028142601-8d1004"
+}

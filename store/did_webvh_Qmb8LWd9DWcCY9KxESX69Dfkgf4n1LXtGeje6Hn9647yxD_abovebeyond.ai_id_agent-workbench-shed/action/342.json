@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a3bbc4c49f08853f41e31e971b869ed7de18812c",
+            "branch": "workbench/trade-policies",
+            "files_sha256": "7818b67b46513def9877a3c2d1295b9650d9d7099d65b9e7da2e6d2b896cca58",
+            "message": "Record checks: offers, orders, rentals, contracts and biddings ask a policy\n\nOfferPolicy, OrderPolicy and RentalPolicy (the garage of the customer),\nOrderContractPolicy (via its order; Real Garant and the office read) and\nExportVehiclePolicy (the seller) replace the hand-written comparisons.\nThe order page now asks whose customer the order is for, like every\nother order action, instead of whose vehicle it names."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261220195247-94dcfe"
+}

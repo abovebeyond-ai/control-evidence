@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Members gets a chart of the new members per week, split by kind, above the list.\n\n## What it shows\nOne bar per week, from the week of the first account to this week. Empty weeks are kept, so gaps show. Each bar is stacked, bottom to top:\n\n- **Paying**: the account has a billing customer.\n- **On a trial**: `trial_ends_at` is in the future.\n- **Trial ended**: `trial_ends_at` is in the past and the account is not paying.\n- **Free**: no trial and not paying.\n- **Made by the team**: a test account or an invitation from Members (`created_by_editorial_at`). Those did not arrive by themselves, so they stand apart.\n\nThe legend gives the total per kind. Hovering or focusing a week shows its counts, and \"Show as a table\" gives every week as a row.\n\nThe site keeps what an account is now, not what it was on the day it was made. A trial that turned into a subscription therefore counts as paying; the line under the title says so.\n\n## Colours\n- The kinds are one green, from dark (paying) to light (trial ended), plus two greys for free and the team's.\n- Adjacent segments differ in OKLab lightness by 0.18 to 0.22, so the kinds stay apart without relying on hue.\n- The lighter steps are below 3:1 against white. That is why the legend, the tooltip and the table name every figure.\n\n## Data\nEverything comes from `/site/accounts`, which Members already loads. Nothing changes on the site or the pipeline.\n\n## Checks\n- `npm test`: 191 of 191 pass, including two new tests for `memberKind` and `memberWeeks`.\n- `npm run build` is clean.\n- Looked at with sample accounts at desk and phone widths: chart, tooltip and table.\n",
+            "branch": "workbench/studio-arrivals",
+            "title": "Members: new members per week, by kind"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261220193435-8751c7"
+}

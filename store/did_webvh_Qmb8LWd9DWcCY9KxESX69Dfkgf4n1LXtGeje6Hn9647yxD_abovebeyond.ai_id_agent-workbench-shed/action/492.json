@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An Odoo 19 addon that puts Odoo behind a Bextrust gate. It speaks `bextrust/0` (describe, preview, apply, state), and Odoo works out every effect itself.\n\n## What is in it\n\n- **Preview by rehearsal.** A preview runs the action inside a savepoint that is rolled back, including the cursor's precommit and postcommit hooks. What Odoo would change becomes the effect, and its digest is what the key holder approves. Apply runs it again and refuses if the effect differs.\n- **Mandate.** The gate writes as its own visible \"Assistant\" user. Each write is done for a linked person (`res.users.bextrust_person`), the mandator, and is checked against that person's own rights and company. The chatter note names the assistant, the mandator and who approved it. A plan that changes owner between preview and apply is refused.\n- **General verbs from a surface.** Kinds are generated per record type and verb (`create_`, `update_`, `note_`, `find_`) from a surface of models and fields. Some fields never enter the surface: stages, owners and teams, companies, archiving, VAT, credit and bank details, accounting properties, message and activity fields, and one2many lines, and readonly or related fields cannot be set. A few hand-written kinds stay where a sentence covers more than one record (`capture_conversation`, `move_opportunity`, `find_contacts`).\n- **Version.** The version covers the released code and the live surface. Any change to either stops the gate until the release is signed again.\n- **Guard.** An outward mail produced during a rehearsal is refused, and every apply leaves a `bextrust.applied` row with the mandator and the record it touched.\n\nThe README describes the kinds, the surface, the endpoints and how to set up the assistant's Odoo user.\n\n## Tests\n\n39 tests on Odoo 19 CE (`--test-tags /bextrust_odoo`), 0 failed. They cover the effect vectors, rehearsal rollback, the mandate checks (unlinked person, missing rights, owner change), the generated verbs and the version over the surface.\n",
+            "branch": "workbench/odoo-module",
+            "title": "Odoo speaking the Bextrust Action Protocol"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261221061754-79fdbd"
+}

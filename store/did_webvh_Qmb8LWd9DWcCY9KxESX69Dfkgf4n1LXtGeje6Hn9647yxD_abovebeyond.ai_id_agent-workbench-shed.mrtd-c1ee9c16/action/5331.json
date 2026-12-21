@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe gateway asks its configured reviewer (ShaneDeconinck) on every pull request it opens and writes the answer into the `pull.open` outcome: `review_requested`, and on failure `review_problem`. `propose` printed the url and the steps and dropped that answer. So when a review request failed, the session that opened the pull request reported it as proposed, and the owner did not find it in the GitHub app, which lists pull requests by review request because the App, not the owner, is their author.\n\nThat happened: in October 2026 about one in twenty-five pull requests the gateway opened carries no review request in its timeline (the numbers are in the companion control pull request, which makes the gateway ask again).\n\n## What\n\n- `lib/review.mjs`: `reviewOutcome(detail)` turns the outcome into one line. `review requested from <login>` (with the attempt when the gateway needed more than one), or `no review requested (<GitHub's answer> after N attempts): this pull request is not in the owner's review list; say so in your report`. A gateway that names no reviewer, or an older one that says nothing, is not taken for a request.\n- `hand.mjs propose` prints that line after the url: stdout when the request holds, stderr when it does not. The exit code does not change: the pull request exists, and proposing again would open a second one.\n- README: a paragraph under the propose section.\n\n## Checks\n\n- `node --test lib/review.test.mjs`: 3/3.\n- All suites (`node --test lib/*.test.mjs test/*.test.mjs`): 64/65. The one failure is `lib/stocklist-read.test.mjs`, which expects five Stocklist read tools while main has six (`photos_sample`); it fails the same way on `origin/main` without this change.\n- `node --check hand.mjs`.\n",
+            "branch": "workbench/propose-shows-review",
+            "title": "propose says whether the owner was asked to review"
+        },
+        "resource": "abovebeyond-ai/portal-cli"
+    },
+    "run": "workbench-20261028121141-585cb7"
+}
