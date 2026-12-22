@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5c9ab2fb1e56733672be3ee7cd4665ea5669c8af",
+            "branch": "workbench/copy-starts-off-stock",
+            "files_sha256": "3394359f6a9ad4ecdfe813d3e818eceee4ff049bf01651eb79192500c15803f8",
+            "message": "A copy starts off stock, and the repair takes old concepts off stock\n\nA copy took on_stock, is_in_option, available_on_stocklist and the\nStocklist date along from the original, so a copy of a car on the\nStocklist was a concept marked in stock and shared, and finishing it put\nit on the Stocklist with the original's date. A copy now starts off all\nfour, like a new sheet.\n\nstocklist:vehicle-lifecycle --repair also clears concept_but_on_stock:\non_stock and available_on_stocklist to 0 and the Stocklist date empty,\nwritten on the row with a repair event; the state stays concept. Empty\nrepair tables are no longer printed."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221132103-f100a0"
+}

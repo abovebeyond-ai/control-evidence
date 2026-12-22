@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"brace-expansion\",\"to\":\"2.1.7\",\"lock\":\"package-lock.json\"},{\"pkg\":\"brace-expansion\",\"to\":\"5.0.12\",\"lock\":\"package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"6.3.2\",\"lock\":\"package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"7.8.6\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 4,
+            "plan_sha256": "7e088508dfc94b5841bcf279c0d487c9e73792c9454ee4e5e0b1f14307c92b01",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/vlamingdam-frituur"
+    },
+    "run": "01MAC3HXM6V6QVTT3K1JS71MSW"
+}

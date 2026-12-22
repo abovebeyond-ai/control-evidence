@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7fec924b0e9c09da6d3f8623b79f30bd94996f00",
+            "branch": "workbench/transfer-visible-schools",
+            "files_sha256": "1b3a7b71edbdd83591cc7e06e8ed52d757e21fd79db220b081be1a9f2e291d4a",
+            "message": "Keep the campus score transfer to the admin's own schools\n\nThe search, the pick, the preview and the transfer now know only pupils\nof the schools the admin sees (VisibleSchools: their own school group).\nA pupil of another group is not found, a pick of one by id is a 404,\nand the picked pupils are locked against the browser. Before, the\nsearch without a school found pupils of every school, and any user id\ncould be previewed and written to.\n\nRule R S3-7.5. The walk's six transfer cases come off OPEN."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221135044-c627d4"
+}

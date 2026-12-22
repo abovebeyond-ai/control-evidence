@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "19396e824d205000afd81aff2a8c6326bbf4b203",
+            "branch": "workbench/npm-advisories",
+            "files_sha256": "ad1297f9cbedbfec2c0e2c15e60ecaacff7cac49efc4a4309d3f534953b9d66c",
+            "message": "npm: parse5, undici and cross-spawn to their fixed releases, ceiling to zero\n\nparse5 8.0.1 (under jsdom, tests only) got a high advisory today\n(GHSA-wp8c-jm64-5g84, denial of service on a crafted surrogate pair), which\ntook the count to three against a ceiling of two and failed the audit job\non every pull request. parse5 moves to 8.1.1 (with its entities 9.0.0),\nundici to 7.30.5 and cross-spawn to 7.1.2, all inside their ranges: a\nlock-file change only. No high or critical advisory is left, so the\nceiling goes to zero as the audit script asks."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221214356-8a2a5c"
+}

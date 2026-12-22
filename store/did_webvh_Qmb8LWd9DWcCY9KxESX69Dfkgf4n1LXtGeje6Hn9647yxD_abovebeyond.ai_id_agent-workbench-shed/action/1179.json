@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The login page offered \"Inloggen met een passkey\" as a second large button under the form. It was as heavy as logging in itself, for a word most customers of a ceramics shop do not know, and for a feature almost none of them has set up. Logging in without a password stays: it is the end of forgotten passwords, and it cannot be phished. Only how it is offered changes.\n\n## Changes\n\n- **Login page.** The \"of\" divider and the outlined button are replaced by one quiet link under the form: \"Inloggen met je vingerafdruk of gezicht\". A device that already has a passkey still offers it in the e-mail field's suggestions (`autocomplete=\"username webauthn\"`).\n- **Account page.** The section is now \"inloggen zonder wachtwoord\", with the anchor `#zonder-wachtwoord`. The button reads \"Instellen op dit toestel\", and the messages speak of the device, not of a passkey.\n- **Error messages and mail.** The error messages in the browser (`passkey.js`) and on the server (`App\\Auth\\Passkeys`) use the same words. So does the mail sent when a device is added; its subject is now \"Een nieuw toestel kan inloggen op je account\".\n- **Unchanged.** Code and route names keep `passkey`.\n\n## Checks\n\n- Pint, PHPStan (0 errors) and all 163 tests pass. `PasskeyTest` now checks that the login and account pages show no \"passkey\" text.\n- Chromium at 375 px: login, then the account section. Both fit on a phone, with no console errors.\n",
+            "branch": "workbench/passkey-wording",
+            "title": "Logging in without a password, in words customers know"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221203409-4d7e03"
+}

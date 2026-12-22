@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Livewire walk (#330) found two places where a teacher of another school is linked to a project or a class:\n\n- **the team of a project**: `SearchDropdownTeacher::toggleTeamMember` added any teacher the browser named;\n- **the klascoach of a class**: `Klascoach::addCoach` looked the teacher up with a plain `User::find`.\n\nBoth searches offer only teachers of the school. The server did not check this when the browser sent another id itself. The *Klascoach* card also never asked who was using it. Its neighbour card, *Leerkrachten* (`Offering\\Teachers`), already did both.\n\nNothing of the other school is shown. But a link to a teacher of another school was written into the caller's project or class, and that teacher then belongs to a team or a class they should not.\n\n## What changes\n\n- **`SearchDropdownTeacher::toggleTeamMember`** adds a teacher only when they work at the project's school. Anyone else is passed over, as on the class's teachers card. A teacher already in the team, who got there before this change, is taken out as before.\n- **`Klascoach::addCoach`** takes only a teacher of the class's school, with the same query as `Teachers::addTeacher`.\n- **`Klascoach`** asks who uses it when it opens, on adding and on removing: an admin of the class's school, or the superadmin. These are the same terms as the class's teachers card (R B9-2.2).\n\nNew rules:\n\n- **R S1-1.4**: only a teacher of the project's school joins its team.\n- **R B9-2.3**: the klascoach follows the rules of the class's other teachers.\n\nBoth rules state the date until which they did not hold.\n\n## Tests\n\n- `WhoMayChangeAProjectTest`: a teacher of another school does not join the team, and one who got in before can still be taken out.\n- `OfferingKlascoachTest`:\n  - a teacher of another school is not made klascoach;\n  - a teacher, and an admin of another school, do not get the card.\n- **The Livewire walk:** the three cases come off `OPEN`, which goes from 23 to 20. No case of a teacher of another school being linked is left.\n\n## Checked\n\n- **Mutation check:** 4 mutants, 4 killed. Each of these, taken away, makes the walk or the component tests fail:\n  - the school check on the team;\n  - the school check on the coach;\n  - the card's actor check;\n  - the \"of this school\" part of that check.\n- **Full suite, serially:** 1852 tests, only `BuildStampTest` and `PrintCheckTest` fail, as they do in any worktree.\n- Larastan and Pint pass.\n",
+            "branch": "workbench/teacher-of-own-school",
+            "title": "Link only a teacher of the own school to a team or as klascoach"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221142006-01242c"
+}

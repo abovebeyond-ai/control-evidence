@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`POST /internal/accounts/{user}` (Members in the Studio) wrote any plan onto any account. On a plan paid through Mollie that left billing and access apart. Moving a Signal member to Explore kept Mollie charging for Signal. Moving them to Intelligence, which is what \"Give Observatory access\" does, opened Intelligence while Mollie went on charging for Signal. Nothing asked first.\n\nDeleting such an account was already refused while it still pays. This does the same for a plan change.\n\n## What changes\n\n- **A plan change on a plan paid through Mollie answers 409.** The answer says the plan changes on the member's own account page, where the payments change with it. A refused change leaves no line in `account_changes`.\n  - \"Paid through Mollie\" is the existing `billed()`: a Mollie customer and a plan other than Explore. It covers a cancelled plan that still runs.\n- **The same request still does what is allowed.** Sending the plan an account already has is no change, and a block in the same request goes through.\n- **Each account row gains `billed`.** Members uses it to show the plan as text instead of a choice.\n\nAccounts without Mollie keep working as before: invoiced plans, test accounts, and a plan that lapsed to Explore.\n\n## Tests\n\n- `InternalAccountsTest::test_a_plan_paid_through_mollie_is_shown_as_billed_and_not_changed_here` covers:\n  - `billed` on a paying account, a cancelled account, a lapsed account and an invoiced account;\n  - a refused change, for both a running and a cancelled plan, that logs nothing;\n  - the same plan plus a block going through;\n  - changes without Mollie still being made.\n\n  It fails without the change.\n- The full suite passes 982 of 982, and Pint is clean.\n\nGoes with the Studio PR on `workbench/members-billed`. Either can be merged first: until this one is live, the Studio reads a plan as billed when it pays or was cancelled and still runs.\n",
+            "branch": "workbench/members-billed",
+            "title": "Refuse a plan change from Members on a plan paid through Mollie"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261221163728-4a6ca5"
+}

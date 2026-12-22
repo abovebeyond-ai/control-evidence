@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe previous change split the Visitors page at `origin_since`, which is a date. The origin started at 20:47 UTC on 20 December, so most of that day's 28,758 pages came before it and were still counted as machines. That is also why the Networks table (about 12,700 requests) looks far smaller than the total: the pages it misses have no address, because they come from before the site kept one.\n\n## What changes\n\n- **The site now counts the untold pages itself** (`untold_views` per day and in `traffic`, plus `origin_at`; see the companion site PR). The Studio reads them:\n  - `clientStack` takes a day's untold pages from `untold_views`;\n  - `toldApart` takes the period's split from `traffic`.\n- **The summary names the minute**, for example \"Since Sun 20 Dec, 21:47: \u2026 Before that, \u2026 pages that could not be told apart.\" The time is shown in the browser's own time zone.\n- **A reply without these fields** (the site before its PR is deployed) still splits by date, as it does now.\n\n## Tests\n\n- `visitors.test.js` covers a half-told day, the exact split and the moment in words.\n- `npm test` passes 209 of 209, and `vite build` succeeds.\n",
+            "branch": "workbench/untold-exact",
+            "title": "Visitors: read the untold pages the site counts, so 20 December splits at the minute"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221201558-ee34c7"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 1 of 3 of phase 1 of the Atelier Mau webshop. Merge the three in order (foundation, design, shop); main builds and passes its tests once all three are in.\n\nThe full branch was too large for one proposal (274 files), so it is split by layer. Each file appears in exactly one of the three pull requests, in its final form.\n\n## What is in this part\n\n- Laravel 13 application skeleton (PHP 8.5, Livewire 4, Tailwind 4, Vite 8), timezone Europe/Brussels, locale nl.\n- `config/shop.php`: owner mail address and the order number offset (order number = id + 1000).\n- Migrations for products, photos, settings, carts, orders, order lines and payments. Orders carry `expires_at` (a pending order holds its stock for 60 minutes) and an `attention` flag for cases the owner has to look at.\n- Models, the app service provider (settings singleton, cart repository, payment gateway binding) and the `money()` helper.\n- Catalog seeders: the colour palettes and one file per product with its photos. A local-only demo seeder adds placeholder shipping rates, one stock piece and a test user.\n- Routes for the pages, shop, cart, checkout, Mollie webhook (CSRF exempt) and accounts; `shop:expire-orders` scheduled every five minutes.\n- Dutch translations for validation, auth and password mails.\n- `README.md` and `CLAUDE.md` with setup and project notes.\n\nLicensed fonts are not in the repository: `public/fonts/licensed/` is ignored until the web licence is confirmed. Without them the site falls back to Nunito and DynaPuff.\n\n## Checks\n\nOn the full branch: `php artisan test` 74 passed (262 assertions), Pint clean, `npm run build` OK.\n",
+            "branch": "workbench/phase-1-foundation",
+            "title": "Phase 1 (1/3): Laravel foundation, schema and catalog seeders"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221074049-fa6e90"
+}

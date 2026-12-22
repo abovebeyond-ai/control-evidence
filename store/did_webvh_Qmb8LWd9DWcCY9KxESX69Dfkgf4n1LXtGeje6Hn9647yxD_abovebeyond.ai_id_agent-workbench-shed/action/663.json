@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "547d4205bb56406982ca51f2b7dd06dd25341829",
+            "branch": "workbench/cross-school-doors-2",
+            "files_sha256": "d7b371899ed880283cecedd1179644acf8835ac098e2c65dcb91831986d36148",
+            "message": "Close staff and terms to admins of another school\n\nStaffMember and Term carry no school scope, so their routes resolved for\nevery school and nothing checked whose record it was: an admin of one\nschool group could change another group's staff and terms, and put any\nschool on their own record.\n\nStaffMemberPolicy and TermPolicy decide it now, asked by the controllers\nand form requests. The staff form adds only schools the caller sees, an\nadmin adds none to their own record, and a school outside the caller's\nview stays on the record. Deleting a staff member or a pupil no longer\nhappens through a GET. Rule book chapter B11."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221082927-b38d97"
+}

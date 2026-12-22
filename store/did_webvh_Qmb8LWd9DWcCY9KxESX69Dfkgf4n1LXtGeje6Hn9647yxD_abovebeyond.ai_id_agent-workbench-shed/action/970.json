@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b0f373b70e2bfc50b8e73bdb96a11f94d8e1af12",
+            "branch": "workbench/report-term-of-own-school",
+            "files_sha256": "c9969eda1ab4459f977529b32d80cbd7d7c69a90aae1382a29f9788ff689aacc",
+            "message": "Draw a report only against a term of the own school\n\nTerm has no school scope, so every {term} resolves the terms of every\nschool, while the pupil and class next to it are scoped. The report\npolicy looked at the dates alone. StudentTermReportPolicy::reach now\nrequires a term of the selected school, and a pupil reaches only their\nown report. Refusals are 404s. The pupil report routes, the feedback\nroute and the four preparation reads ask it via can(), the class PDF\nasks it in its controller, and view() and print() ask it first.\n\nRule R B11-2.2. The route walk's OPEN goes from 19 to 5."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221173200-90fa8c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ba86213eeb45460aacdfc4eb2b578696efb3fd3d",
+            "branch": "workbench/teacher-of-own-school",
+            "files_sha256": "af93f35a4490294dd27370c690a37a5e085e07116129897e17a887fa72646adb",
+            "message": "Link only a teacher of the own school to a team or as klascoach\n\nThe project team and the klascoach card took any teacher id the browser\nsent, so a teacher of another school could be put in a project team or\nmade klascoach of a class. Both now take only a teacher of the school of\nthe project or class, as the class's teachers card already did, and the\nklascoach card asks for an admin of the class's school, like that card.\n\nRules R S1-1.4 and R B9-2.3. Three cases come off the Livewire walk's OPEN."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221142006-01242c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Principal AI told the person its own history (an earlier draft that lapsed, a version the gateway refused), asked them to report what they saw or to create the record themselves, and repeated what the draft card already shows, down to how long it waits.\n\nBoth loops (built-in and harness) now share `voiceRules`:\n\n- say where things stand now, never the machinery (earlier attempts, versions, the gateway, other people's approvals) unless asked;\n- never hand the work back: no asking the person to check, report or do it themselves; when something cannot be done, one sentence with what can be done instead;\n- nothing the draft under the answer already shows: not that it waits for a yes, not by when;\n- at most one question, about the next step in the business.\n\nA proposing answer now says what was drafted instead of \"it waits for your yes\", and the built-in loop's example follows the rules.\n\nChecked with `company principal try` against a running conversation: the answer to adding a contact went from a paragraph about a lapsed draft, a deadline and asking the person to report errors, to what is ready and one question about the next step.\n",
+            "branch": "workbench/assistant-voice",
+            "title": "Speak as an assistant to someone who runs a business"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261221185949-d3205b"
+}

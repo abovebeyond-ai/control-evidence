@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 3 of 3 of phase 1 of the Atelier Mau webshop. Merge last; after it main is the complete phase 1.\n\n## What is in this part\n\n- Catalog: one product type class per product (bowl, letters, mug, alphabet mug, candle, urn, vase, stock piece). Each validates the options it receives and computes the price on the server; the browser never sets a price.\n- Cart, checkout (guest or account, shipping or pickup, company with VAT number) and the thanks and retry pages behind signed URLs.\n- Payments through Mollie (`mollie/laravel-mollie`). Without `MOLLIE_KEY`, local and testing use a fake gateway with its own payment page.\n- Order handling:\n  - `PlaceOrder` runs under a cache lock and a transaction, prices every line again, reserves stock and holds the order for 60 minutes. The monthly limit counts paid orders and unexpired pending ones.\n  - `SettlePayment` asks the gateway for the status, locks the order row and sends mails and the `OrderPaid` event after commit. A double or late payment is flagged for the owner; an expired order paid late takes its stock back, or is flagged when the piece is gone.\n  - `ExpireOrders` asks the gateway first, then expires the order and frees its stock.\n- Mails: order confirmation, contact message, and an attention mail to the owner.\n- Accounts: register, login, password reset, account page with progress per order. Guest orders are attached to an account only once its address is proven (for now by a password reset); changing the address asks for proof again.\n- Product photos in `public/media/`.\n- Feature tests for catalog, order flow and auth.\n\n## Not in phase 1\n\nDPD rates and product weights (production has no shipping rate until they are set), a separate email verification mail, backoffice, step mails, Zenfactuur invoices, DPD export, workshops and the English version.\n\n## Checks\n\n`php artisan test` 74 passed (262 assertions), Pint clean, `npm run build` OK. Browser run on a fresh database: add to cart tried on every product page (the urn sends guests to login, as designed), full checkout with the fake payment to the thanks page, confirmation mail rendered.\n",
+            "branch": "workbench/phase-1-shop",
+            "title": "Phase 1 (3/3): catalog, cart, checkout with Mollie, orders and accounts"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221074723-669160"
+}

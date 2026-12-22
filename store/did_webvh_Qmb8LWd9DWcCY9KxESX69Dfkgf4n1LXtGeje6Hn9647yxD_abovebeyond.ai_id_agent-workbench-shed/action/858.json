@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nSince 2 December, each new account and each newsletter subscription keeps its `arrival`: the campaign tags of the link, the site that sent the person, and the page they landed on. None of it reached Attio or Clay, where people are followed up. A new account arrived there as `source: gentells.com`, with nothing about the campaign, so a lemlist lead and a Google visitor looked the same in the CRM.\n\n## What changes\n\n- **The events carry the arrival.** `account.created` (register and Google) and `newsletter.confirmed` now include `arrival` in their payload, and so does `gentells:clay-backfill`.\n- **`Arrival::words()`** turns an arrival into one line a person reads in a CRM:\n  - `Link tagged lemlist, email, campaign launch; landed on /pricing`\n  - `A lemlist mail without tags; landed on /register`, for the two lemlist link-tracking domains\n  - `A link on google.com; landed on /trends`\n  - `No link or site to go by; landed on /`\n- **Attio** gets a new person attribute, `gentells_came_via` (text, \"Gentells came via\"). It is set on a new account and on a confirmed newsletter address, and repeated in the timeline note. Without an arrival, it is left out.\n- **Clay** leads always carry six new keys, null when unknown: `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `landing` and `came_via`. Rows already in Clay lack these columns, and only new leads fill them.\n\n## After the deploy\n\nRun `php artisan gentells:attio-setup` once, if `ATTIO_API_KEY` is set. It makes the new attribute and leaves the existing ones alone. Until it has run, Attio refuses a person with the unknown attribute. The outbox then retries with backoff (up to 12 attempts) and delivers once the attribute exists.\n\n## Tests\n\n- `AttioTest`:\n  - an account from a lemlist mail and a newsletter address from a tagged link get `gentells_came_via` and the line in their note;\n  - an account without an arrival gets neither;\n  - setup makes the new attribute.\n- `ClayLeadsTest`:\n  - the key set grows by the six keys and stays the same for every lead;\n  - a registration after a tagged link sends the tags, the landing and the line.\n- `UsageAndArrivalTest`: `Arrival::words()` covers tags, the lemlist domains, a referring site, none, and null.\n- The full suite passes 981 of 981, and Pint is clean.\n",
+            "branch": "workbench/arrival-crm",
+            "title": "Tell Attio and Clay where a new person came from"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261221161824-af90a5"
+}

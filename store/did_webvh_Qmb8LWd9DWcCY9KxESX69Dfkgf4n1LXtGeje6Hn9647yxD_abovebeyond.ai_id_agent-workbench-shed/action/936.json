@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shop sends its mail through Resend instead of an SMTP login on the owner's mailbox.\n\n- `resend/resend-php` is added, so Laravel's built-in `resend` mailer works. Production sets `MAIL_MAILER=resend` and `RESEND_API_KEY`; the sender stays `info@ateliermau.com`.\n- Why: every message is logged with its delivery result (delivered, bounced, marked as spam), the shop no longer depends on the mailbox password, and HTTPS avoids the ports Hetzner blocks. The mailbox itself stays at Combell: the domain's MX and SPF records are unchanged, and Resend's records sit on `send` and `resend._domainkey`.\n- `.env.example` and the README describe the settings. A test checks that the `resend` mailer builds.\n- The privacy page (design source and its generated view) now lists an e-mail service and the hosting next to payment providers and shipping services, since both receive customers' personal data.\n\n127 tests pass, PHPStan 0 errors.\n",
+            "branch": "workbench/resend",
+            "title": "Send mail through Resend"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221170402-43159b"
+}

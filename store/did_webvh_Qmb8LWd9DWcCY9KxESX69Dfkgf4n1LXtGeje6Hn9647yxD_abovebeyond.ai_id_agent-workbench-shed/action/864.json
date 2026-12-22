@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shop's pages now name the payment methods that the Mollie account offers: Bancontact, Visa, Mastercard, Apple Pay, Google Pay and iDEAL.\n\n- Klarna is dropped from the footer, the cover, the cart and the checkout. A Klarna payment is authorised first and captured later, and the shop only counts a payment once it is paid, so a Klarna order would wait and expire.\n- iDEAL is added; it is paid at once, like Bancontact, so the existing webhook handling covers it.\n- The design boards and the owner's overview keep their wording; they are the design source and are not shown on the site.\n\nNo code changes. 126 tests pass.\n",
+            "branch": "workbench/payment-methods",
+            "title": "Name the payment methods the shop offers: iDEAL instead of Klarna"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221161957-7a5a4d"
+}

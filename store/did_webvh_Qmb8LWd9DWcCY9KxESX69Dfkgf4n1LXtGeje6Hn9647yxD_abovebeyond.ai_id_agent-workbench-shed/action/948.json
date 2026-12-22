@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn the live Members table, a member's row read as \"Decode / no access / 0 / 12 by agents / 14 Dec 2026, 1 sign-in in 30 days (over three lines) / no\".\n\n- **The reads column misled.** It was called \"Opened, 30 days\", so the 0 read as \"read nothing\" while agents had read 12 times.\n- **Seven columns were too many.** Last seen got so little room that its sign-in line wrapped over three lines. Below the table's minimum width the person's name scrolled out of view.\n- **Two columns said nothing on most rows.** Observatory said \"no access\" and Newsletter said \"no\". Observatory access matters only on Intelligence.\n- **The plan did not say how it was given.** A Decode on its own did not say whether Mollie bills it or the team set it.\n\n## What changes\n\n- **Five columns:** Person, Plan, Reads, Last seen, and the \"\u22ef\".\n- **Observatory moves under the plan**, as a line that shows only when there is something to say, for example \"Observatory: may read, not signed in yet\". The panel keeps the Observatory line it had.\n- **The newsletter moves into the panel**, as its own line.\n- **\"Reads, 30 days\" gives each count a label:** \"0 on the site\" and \"12 by agents\". The agents line shows only when agents read.\n- **A line under the plan says how it was given:**\n  - \"paid through Mollie\", or \"paid through Mollie, cancelled, runs until \u2026\";\n  - \"set by the team\" for a paid plan without Mollie.\n\n  Explore, the team's own accounts and test accounts get no line, because the plan or the name already says it.\n- **The minimum width drops** from 860 to 720 px.\n\nThe table was checked in a browser at 1300 and 900 px, using a throwaway harness that was not committed. It showed a member read only by agents, a free member with the panel open, an Intelligence member, and a paying one.\n\n## Tests\n\n- `members.test.js` covers `planHow` (Mollie, cancelled, set by the team, test account, team, Explore) and `readsLines` (site and agents, site only, and a site from before `opened_30d`).\n- `npm test` passes 205 of 205, and `vite build` succeeds.\n",
+            "branch": "workbench/members-table",
+            "title": "Members: five columns, reads by where they were made, and how each plan was given"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221170730-cbbea1"
+}

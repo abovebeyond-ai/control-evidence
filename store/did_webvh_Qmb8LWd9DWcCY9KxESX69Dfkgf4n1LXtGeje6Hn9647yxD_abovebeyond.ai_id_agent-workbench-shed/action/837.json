@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2b3efa3822334b3ee1a22e8d334ff8163bb94259",
+            "branch": "workbench/lifecycle-readers-ownstock",
+            "files_sha256": "4b3c5877bd04acff1d4f05f7f51b01b7d125ef52970d534b9ce232b70774f908",
+            "message": "Vehicle state, step 4c: the own stock list and the sheet read the state\n\nThe own stock list reads the state from the lifecycle column: the\nfunnel step (FunnelStep::of), the status chips (sold, draft), the\n\"take off stock\" menu item, the publish lock and the \"On stock\" filter\n(Vehicle::scopeInStock). Vehicle::state() gives the state of a car.\n\nThe sheet's own question, \"was this sheet saved once\", stays on\nis_complete but is asked in one place, Vehicle::sheetIsSaved(): form\nmode, new-vehicle defaults, empty price fields, the chassis lookup,\nthe form name for photos. A car sold before its sheet was finished is\nsold, and its sheet is still not saved; the two questions differ there.\n\nThe \"On stock\" filter no longer counts a concept or a sold car marked\non stock. Production has none left since the repairs of 21 December.\n\nThe ratchet lifecycle_flag_mentions goes from 129 to 97."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221154400-c6b6b2"
+}

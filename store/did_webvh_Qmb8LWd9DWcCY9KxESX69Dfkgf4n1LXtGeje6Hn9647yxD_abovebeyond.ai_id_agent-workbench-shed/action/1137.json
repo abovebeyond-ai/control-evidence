@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nPage views began keeping their origin (address, network, response time, script) on 20 December at 20:47 UTC. A row from before that has `ms` null and no address, so nothing can tell whether a person or a machine asked for it. `machine_views` counted those rows as machines anyway.\n\nIn the 30-day view that is 63,000 \"machine\" pages, of which 23,474 fall on 16 to 19 December. Most of 20 December's 28,758 pages also come from before 20:47. As a result, the Networks table, which only sees rows with a network, adds up to about 12,700 requests and looks as if it is missing most of the traffic. The pages it does not show are exactly these untold ones.\n\n## What changes\n\n`/internal/visitors` reports the untold pages on their own:\n- **`traffic.untold_views`** counts the 200s with `ms` null. `traffic.machine_views` now leaves those rows out.\n- **every `daily` row gains `untold_views`**, and its `machine_views` leaves them out in the same way;\n- **`origin_at`** gives the exact moment as well as the date in `origin_since`, because the day it falls on is half untold.\n\nThe Studio reads these fields in the companion PR. Without them, it falls back to splitting by date as it does now.\n\n## Tests\n\n- `InternalVisitorsTest` covers a day with rows before and after the origin, and the two existing assertions now include `untold_views`.\n- The full suite passes 983 of 983, and Pint passes.\n",
+            "branch": "workbench/untold-views",
+            "title": "Visitors: pages from before the origin are counted apart, not as machines"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261221201540-b4e39e"
+}

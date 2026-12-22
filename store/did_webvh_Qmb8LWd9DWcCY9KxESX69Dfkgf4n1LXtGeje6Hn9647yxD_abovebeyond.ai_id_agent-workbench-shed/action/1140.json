@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "80f411a02ed48811dc9998e7cb2f0cba74d3dc3a",
+            "branch": "workbench/lifecycle-other-writers",
+            "files_sha256": "33d640241cc398ab7263b91ba740d517a1e9ea019e9dc4b975f53813f2661065",
+            "message": "Vehicle state, step 5d: the other writers name their state\n\nThe writers outside the sheet and the list name the state they bring\na car to, through ChangeState.\n\n- Partner API: a new car comes in in stock when onStock is on and\n  incoming otherwise. An update with onStock moves an incoming car to\n  in stock and leaves a concept, a sold car and a car in stock as they\n  are; until now it set the flag on any car, a sold one included. A\n  partner still cannot take a car off stock: a 0 is never read.\n- Sale::unsell undoes a sale to the state from before it. A concept\n  that was sold comes back as a concept, recorded as not allowed.\n- A copy is a concept, the buyer's copy at a buy-over is sold, and a\n  car from the temporary import is a concept.\n- ImportVehicle::doImport goes: the Modix XML import has had no entry\n  since the Modix command and the XML button went. The partner API\n  still uses fillDataArr and prepareForApi. R P3-6.2 and R P3-6.3 are\n  marked expired.\n\nThe lifecycle report's repair keeps writing around the model on\npurpose. Rule R S1-11.6. The ratchet on flag mentions goes from 43 to\n42."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221201533-ad743d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "19396e824d205000afd81aff2a8c6326bbf4b203",
+            "branch": "workbench/app-ink",
+            "files_sha256": "9c2ab79c5f1e66725955df19320d3deef6bceaf0d979b79862d99313e516fff2",
+            "message": "Top bar: keep the profile on screen, one hairline, ranked items\n\nFrom 1200 to 1520px wide the menu asked 1030px and pushed the profile, with\nits sign-out, up to 271px past the right edge of a page that does not scroll\nsideways: at 1280, 1366 and 1440 the user name was cut off. As the existing\nrule below 1250px already does for the second row, the icons go there (they\nrepeat their word) and below 1300px the items close up and the logo header\ntakes its own width; at every width from 1200 up the profile now ends 16px\nfrom the edge.\n\nThe hairline sat on .topbar, .top-navbar and .navbar-header alike; the\nheader is 220px wide, so a brighter stub ran under the logo. One line now.\nMenu items and the bell rest at 72% white and turn white on hover and when\ncurrent, so the page you are on reads first; icons, where they stay, are\nquieter. Between 768 and 1199px the header was a plain block and the logo\nsat 8px above the bell and the profile; it is centred now.\n\nText is antialiased; its colours stay as they are. refresh.css is three\nlines shorter and its budget follows."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221213926-adaa34"
+}

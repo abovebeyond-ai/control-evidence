@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The dependency audit fails on every branch since advisories published on 21 December, including #323:\n\n- **Composer:** `guzzlehttp/guzzle` (high, fixed in 7.19.1) and `phpseclib/phpseclib` (critical, high, two medium and low, fixed in 3.0.60).\n- **npm:** `vite` (critical, 8.3.0 to 8.3.6) and `semver` (moderate).\n\n## What changes\n\nLock files only. Nothing in `composer.json` or `package.json` moves, and each package stays within its own line:\n\n- `guzzlehttp/guzzle` 7.18.0 to 7.19.1, with `guzzlehttp/psr7` 2.13.7 to 2.13.8, which 7.19.1 requires;\n- `phpseclib/phpseclib` 3.0.59 to 3.0.60;\n- `npm audit fix`: `vite` 8.3.5 to 8.4.4, which brings `rolldown` 1.2.14 to 1.5.1, plus `postcss` 8.5.35, `semver` 7.8.6 and `source-map-js` 1.3.0.\n\n`--with-all-dependencies` was not used, as in #290 and #312.\n\n## Checked\n\n- `composer audit --locked`: no advisories.\n- `npm audit --audit-level=high`: 0 vulnerabilities.\n- `npm run build` and eslint pass.\n- **Full suite, serially, on the new build:** 1512 tests, only `BuildStampTest` and `PrintCheckTest` fail, as they do in any worktree. The PDF report tests run with Chromium and pass.\n",
+            "branch": "workbench/audit-2026-12-21",
+            "title": "Clear the dependency audit of 21 December"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221075653-adb7a9"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three changes for the conversation between a person and their agent, seen from the phone.\n\n**A changed draft takes the place of the one that waits.** When the person changes what they asked, the agent proposes again in full and names the waiting write it replaces (`replaces` in the submission). Once the new write waits, the gate withdraws the old one if it is the same agent's and still waits: a refusal on the record by the agent (`refused`: `{by: agent, cause: replaced, replaced_by}`), state `replaced`, and a word for it answers 409. Before this, both drafts stayed approvable, so a yes on each could write the same thing twice. The relay closes the old request for every phone and links the two (`replaces`, `replaced_by`); facts count replaced drafts apart.\n\n**A wrapped system that cannot be reached at start is asked again.** A system restarting or busy when the gateway started kept all its kinds out until the next start, so every read and write was refused as having no schema. The gateway now asks again a few times, about a minute in all; a system that answered and refused is not asked again.\n\n**The steps an agent takes reach the person who asked.** Through the gate's doing route an agent tells what it is about to do and why, and each read or draft, done or not yet. The relay keeps them on the ask beside the helpers; a list left out of a call stays as it was.\n\nDocs: `the-gate.md`, `relay.md`, `evidence.md`. Tests: `TestAReplacedDraftAsksNobody`, the replace section of the word test, `TestASystemBusyAtStartIsAskedAgain`, steps in `TestAnAskIsThePhonesPerson`.\n",
+            "branch": "workbench/replace-draft-and-steps",
+            "title": "Replace a waiting draft, ask a busy system again, carry an agent's steps"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261221162544-9b2336"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A package line can now carry `\"lockOnly\": true`. The runner then updates inside the constraint the project already names:\n\n- composer: `composer update -W <pkg>` instead of `composer require -W <pkg>:^<to>`, so composer.json keeps its floors;\n- npm, direct dependency: `npm update <pkg>` instead of `npm install <pkg>@<to>`, so package.json keeps its ranges.\n\nThe read-back proves it: composer as before (at least `to`), npm lock-only lines on the top-level copy, where a newer release in range counts as done. A constraint that stops short of `to` lands in `unproven` with the version the lockfile carries, so it is named and never claimed. Lines without the flag behave exactly as before; the security hand does not send it.\n\nWhy: Elixir's maintenance hand goes on a weekly clock (elixir companion PR) and proposes patch and minor updates. Those versions already sit inside the ranges, so moving the lockfile is the whole update; raising every floor each week made the diff larger than the change.\n\nTests: `test/lock-only.test.mjs` with a fake composer and npm on PATH that log the command they get. 17 green; the three lock-only tests fail on main. Merge before the elixir PR, so v1 knows the flag when the first round dispatches.\n",
+            "branch": "workbench/lock-only",
+            "title": "Lock-only package lines: update inside the project's own constraints"
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261221074255-58d4bc"
+}

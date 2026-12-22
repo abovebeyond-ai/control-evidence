@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 3 of 3 of the follow-up to phase 1. Merge last.\n\n## Letters and bowls follow the owner's colour card\n\n- The colour card of December 2026 has 33 glazes. Down to earth replaces Espresso; Purple haze, Tip taupe, Bluebeard and Hot tamale are gone. The bowl palette is the two beiges plus the same glazes, from one file.\n- The design boards draw their own copy of the colour list, so a customer could have picked a colour the server then refuses. The converter now sends a board's `COLORS` through `DCLogic.palette()`. When the page passes the shop's palette, the board uses that list instead, and its default indices are mapped to it by name, then by colour. The letters and bowl pages pass the glazes, so the list the owner will manage in the backoffice is the one customers see.\n\n## Shipping from the owner's DPD tariffs\n\n- `database/seeders/catalog/dpd-tariffs.php` holds her tariff card 2026/2027 (valid until 4 February 2027). Per country and weight bracket it gives DPD's price without VAT, for DPD Home (32 countries, up to 31.5 kg) and DPD Shop pickup points (26 countries, up to 20 kg). `ShippingSeeder` loads it.\n- A customer pays that price, plus DPD's monthly energy surcharge (`shipping_surcharge_percent`, 0 until it is known), plus 21% VAT.\n- Belgium is open, with free shipping from 175 euro. The other countries have their rates ready and open when the owner switches them on.\n- Checkout still offers home delivery only. Choosing a pickup point needs DPD's pickup point search, which comes with her DPD account.\n- Products have no weight yet. Until they do, an order is priced in the lowest bracket.\n\n## Checks\n\n`php artisan test` 81 passed (281 assertions). New tests cover the brackets, VAT, free shipping, closed countries, the 20 kg pickup point limit, the surcharge, the colour card, and the palette the letters page receives. Pint and PHPStan are clean. In the browser, both product pages load without errors, and the bowl page offers 35 colours with Java bean still the default.\n",
+            "branch": "workbench/colour-card-dpd-shipping",
+            "title": "Colour card for letters and bowls, shipping from the DPD tariffs"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221082331-785d04"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "22e6e55204169830ceb1c217affe3678d1448b90",
+            "branch": "workbench/vehicle-state-column",
+            "files_sha256": "7e363d08aa879887d75790dc1ba5f8c1166001fc8fa16ef4ca182ee30bb5dcf2",
+            "message": "Vehicle state, step 3: the state is a column and every change an event\n\nvehicles.lifecycle holds what Lifecycle::of reads from the flags.\nLifecycleRecorder, an observer after VehicleObserver, sets it on every\nsave and writes a vehicle_events row when a vehicle is created, changes\nstate, is removed or restored. A change outside Lifecycle::next() is\nwritten with allowed = 0, not refused. The migration fills the column\nand one backfill event per vehicle with its contradictions, in SQL that\nLifecycleBackfillTest holds against the PHP on every flag combination.\nstocklist:vehicle-lifecycle checks the column and the moves, and\n--repair --apply clears stale flags on sold vehicles and sets drifted\ncolumns, written around the model, each with a repair event."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221092046-8d4005"
+}

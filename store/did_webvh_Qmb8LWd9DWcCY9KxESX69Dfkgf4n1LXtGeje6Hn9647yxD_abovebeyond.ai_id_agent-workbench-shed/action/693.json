@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` fails the \"Dependencies carry no new advisory\" job on every pull request since two advisories on `laravel/fortify` 1.41.0 were published:\n\n- **medium**: login timing reveals whether an e-mail address is registered (GHSA-72pr-vgpx-x986, fixed in 1.44.0)\n- **low**: the login throttle can be bypassed with characters the database collation ignores (GHSA-j2hx-42rj-gx4f, fixed in 1.45.0)\n\nThis moves Fortify to 1.45.0. It requires `laravel/passkeys` ^0.3, so that goes from 0.2.1 to 0.3.1, with a few Symfony and WebAuthn patch releases. Lock file only: `composer.json` already allows both.\n\n## Passkeys\n\n0.3 encodes the WebAuthn user handle as hex instead of raw bytes, because some platforms treat it as UTF-8 and corrupt it. Passkeys registered before this keep working: verification compares against the handle stored with the credential at registration, and only new registrations get the hex handle. A handle that a platform had already corrupted now gives a clear message (remove and register the passkey again) instead of a 500.\n\n## Checked\n\n- `composer audit --locked`: only the two advisories already ignored (openai-php/client, tcpdf)\n- PHPStan on the whole app: no errors\n- every test touching login, passkeys, two-factor and Fortify: 1075 tests green\n\nOpen pull requests need to be rebased on main after this, or the up-to-date check stays red.\n",
+            "branch": "workbench/fortify-1-45",
+            "title": "Update Fortify to 1.45 for two login advisories"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221093918-554547"
+}

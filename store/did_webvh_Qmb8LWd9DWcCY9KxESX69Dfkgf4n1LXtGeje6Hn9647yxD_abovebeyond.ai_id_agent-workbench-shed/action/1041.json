@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "21819f635168540d11d096b45ebb9e0e6a8271ea",
+            "branch": "workbench/docs-guide",
+            "files_sha256": "9e1d8a81da24d296a980a5fe4b9844c5f92838a58a4c304acdc9652c8a7b6703",
+            "message": "Docs in the design system, partner page as a guide\n\nThe docs under /docs had their own palette and a bare text header. They now\nload type.css and ui.css and wear the app's frame: the dark top bar with the\nbrand logo and the three pages as tabs, the text on one card on the ground,\nthe page's sections on the left. The pieces (.ui-doc-bar, .ui-doc-contents,\n.ui-doc, .ui-doc-step) live in ui.css inside the design-system markers, so\nthe scale, role and corner tests hold them; they are shown on /huisstijl and\ndescribed in docs/design-system.md. A numbered h3 renders its number apart.\nThe reference page keeps the same bar, full width, with a strip that names\nthe reference and offers the file (header 92px). embed/_style keeps only what\nthe embed preview uses.\n\nThe partner page read as a reference dump: 300 lines with the create field\ntable, a 60-line JSON example and the update, sold and delete details. It is\nnow a guide of 150 lines: per step one sentence, one example and a grey note.\nThe field detail lives in the OpenAPI reference, which matches the code where\nthe old table did not: create does not read videos, sold, soldDate, soldPrice\nor has_damage (ImportVehicle::api_mapper), a standard partner needs six\nfields and not fifteen, and null on update leaves a field as it is. Facts\nonly the page held (Belgian time, 429 with Retry-After, 403 when a garage\nswitches the platform off, photo order, sandbox photo addresses, GPSR\ncontact, errors with status 200, webhooks) stay on the page."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221185803-bf136e"
+}

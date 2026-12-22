@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "92b67365710c99d2b7055755788e12fe796700eb",
+            "branch": "workbench/lifecycle-readers-jobs",
+            "files_sha256": "aae830db040736d7bfafbc1b6a51d14216026598ff7a4eb4873dba6126e0693a",
+            "message": "Vehicle state, step 4d: commands, jobs and mails\n\nThree commands asked \"complete and not sold\" and now ask the states\nincoming and in stock from the lifecycle column: resending swallowed\nupdates to partners, resending the accident\nflag to Nederland Mobiel, and the platform photo backlog. Same set of\nvehicles on every combination of flags.\n\nThe rest of these readers ask whether the sheet is complete enough to\nsend to someone: the partner webhooks (R S2-10.5), the Nederland\nMobiel listing, the Flexlease price, the bidding mails, the removal\nresend. That is a question about the sheet, not the state: a car sold\nbefore its sheet was finished is sold, and the partner never knew it.\nThey keep their behaviour and ask it in one place,\nVehicle::sheetIsSaved() and its query scope sheetSaved().\n\nThe ratchet lifecycle_flag_mentions goes from 97 to 80."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221163542-54cda4"
+}

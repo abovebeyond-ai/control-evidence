@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "26bdc47494950046a04564a6d58a8a8191648118",
+            "branch": "workbench/docs-nav",
+            "files_sha256": "995823560bf26bb9b90d582d162f0f4cba293b55bfa8c47231c3534de420676a",
+            "message": "Docs: the three pages as tabs that say who they are for, and a page's sections on the left\n\nThe header showed the three pages as three grey words beside the name; the\nlast read as part of the one before, not as one of three choices. They are now\ntabs over the full width, each with one line on who it is for, the current one\nunderlined. The reference page shows the tabs without that line, in a header\nmade taller for them.\n\nA long page (more than three sections) lists its h2 and h3 on the left and\nmarks the one in view while scrolling; on a phone the list folds into \"Op deze\npagina\" above the text. Every h2 and h3 gets an id, so a section can be linked\n(DocsController::anchor). The script is a file, like the reference's.\n\nThe hub still described the partner API as a user token that sees the whole\nfleet; it now names the partner key, the user token and the sandbox."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221180308-71a68c"
+}

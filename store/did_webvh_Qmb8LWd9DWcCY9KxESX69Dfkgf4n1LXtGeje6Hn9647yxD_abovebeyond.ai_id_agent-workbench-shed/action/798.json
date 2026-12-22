@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe Visitors page lists the addresses that answered 404. Our own checks fill that list: Elixir's measurements and the uptime monitor try `/telescope/requests`, `/horizon/api/stats`, `/_debugbar/open`, `/server-status` and `/elixir-control-\u2026` on purpose. On 21 December they were six of the top ten, and they read as a scanner or as broken links to fix.\n\n## What changes\n\n- `not_found` in `/internal/visitors` leaves out requests whose client is named `Elixir` or `uptime` (`OWN_CHECKS`).\n- The counts of every request (`traffic`, `statuses`) still include them.\n\n## Tests\n\n- `InternalVisitorsTest::test_our_own_checks_are_left_out_of_what_was_not_found`: an Elixir miss and an uptime miss drop out of the list, while a scanner and a request without a browser stay. The traffic count still holds all four. This test fails without the change.\n- The full suite passes 978 of 978, and Pint is clean.\n\nGoes with the Studio PR on `workbench/visitors-polish`, which says on the page that our own checks are left out. Either can be merged first.\n",
+            "branch": "workbench/visitors-polish",
+            "title": "Leave our own checks out of the addresses not found"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261221141731-d10563"
+}

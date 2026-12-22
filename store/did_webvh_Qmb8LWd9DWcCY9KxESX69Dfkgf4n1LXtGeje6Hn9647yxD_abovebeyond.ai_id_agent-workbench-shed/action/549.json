@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every Elixir fix and maintenance run on this repository has ended as failure since August, so no update came from Elixir here and the advisories were patched by hand.\n\nThe runner's baseline ran the suite without what `ci.yml` sets up before its tests:\n\n- the gitignored storage directories;\n- `npm run build`, because the report tests read the real Vite manifest;\n- `poppler-utils`, because the sheet tests read the printed PDF back with pdftotext.\n\nThe runner now prepares the same three before its baseline. The tests keep running on the sqlite database from `phpunit.xml` there; MariaDB stays the CI's job.\n\nNot provable without a run (the old run logs have expired): the first Elixir maintenance run after merge is the test.\n",
+            "branch": "workbench/elixir-fix-like-ci",
+            "title": "Prepare the Elixir fix runner the way ci.yml prepares its tests"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221074406-bd5919"
+}

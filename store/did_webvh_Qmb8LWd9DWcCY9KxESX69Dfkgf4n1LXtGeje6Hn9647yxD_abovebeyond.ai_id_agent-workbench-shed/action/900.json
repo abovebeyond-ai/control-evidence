@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Step 4 of the vehicle state (phase 3), fourth part. #1275, #1278 and #1281 moved the insights, the Stocklist, the website and the own stock list to the `vehicles.lifecycle` column. This PR moves the commands, jobs and mails.\n\n## To the column\n\nThese three commands asked \"complete and not sold\". That is exactly the states incoming and in stock, so they select the same vehicles on every combination of the flags:\n\n| Command | Asked | Asks now |\n|---|---|---|\n| `ResendSwallowedUpdates` | `is_complete = 1` and `Sold::isNot()` | `Lifecycle::open()` |\n| `ResendAccidentFlag` (Nederland Mobiel) | `is_complete = 1` and `Sold::isNot()` | `Lifecycle::open()` |\n| `PlatformPhotos` (the photo copy backlog) | `Sold::isNot()` and `is_complete = 1` | `Lifecycle::open()` |\n\n## A question about the sheet, in one place\n\nThe other readers here ask whether the sheet is complete enough to send to a partner, or to mention in a mail:\n\n- the webhooks in `VehiclePublisher` and `VehicleObserver`, and `forceUpdateWebhooks`;\n- the Nederland Mobiel listing (`ListOnNederlandMobiel::whyNot`);\n- the Flexlease starting price;\n- the bidding mails (`MailHelper`);\n- the removals resend (`ResendRemovals`).\n\nThat is not the state. R S2-10.5 says an incomplete car sends nothing, \"also not on a sale\". A car sold before its sheet was finished is sold in the column, but the partner never knew it. So these readers keep their behaviour, and now ask it through `Vehicle::sheetIsSaved()` (from #1281) or its new query scope `sheetSaved()`. R S2-10.5 now says this in so many words.\n\n`stocklist:duplicates` keeps reading the raw flags: it reports where duplicate rows differ field by field.\n\n## Tests\n\n- **New:** `PlatformPhotosOnShareTest::test_the_backlog_command_leaves_a_sold_car_and_a_concept_alone`. Before it, nothing failed when the backlog let every state in.\n- **Mutation checks:** letting every state into each of the three commands, or dropping `sheetSaved()` from the removals resend, fails a test.\n\n## Ratchet\n\n`lifecycle_flag_mentions` goes from 97 to 80.\n\n## Checks\n\nFull suite: 4127 tests green, apart from the two `ListPageHeadersTest` cases that need seeded tables and fail the same way on main locally. PHPStan clean on the changed files, `bin/rules-sources` clean.\n",
+            "branch": "workbench/lifecycle-readers-jobs",
+            "title": "Vehicle state, step 4d: commands, jobs and mails"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221163542-54cda4"
+}

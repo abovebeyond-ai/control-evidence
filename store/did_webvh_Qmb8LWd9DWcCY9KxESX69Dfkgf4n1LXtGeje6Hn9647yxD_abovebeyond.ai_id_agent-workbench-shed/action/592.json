@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Give an outside platform (a classifieds site, another stock platform) its own read-only key for the Partner API, so it can list a garage's cars without getting that garage's purchase and trade prices or the right to change its stock.\n\nSource: Portal mail:108, follow-up of #1262.\n\n## Why\n\nToday the only way into the Partner API is a token of a user of the dealer. That token:\n\n- returns `prices.purchasePrice`, `prices.tradePrice`, `prices.repairsPrice`, `main.soldPrice` and the trade condition notes under `extras` for every car;\n- can create cars, update them and mark them sold;\n- sees every car of the dealer, also the ones the dealer keeps off the portals (`type=private`);\n- is valid for ten years and is tied to a person, not to the platform that holds it;\n- is needed even to read the reference tables (makes, models, fuel types, options), so a platform cannot prepare its mapping before a garage joins.\n\nThat suits a stock system the dealer uses to manage its own stock. It does not suit a platform that only shows the cars. Two such platforms asked in the last month (one of them in mail:108), and the existing workaround is to hand over a garage's own token.\n\n## What is asked\n\nA second kind of key next to the user token, on the same routes, with the same documented answers:\n\n1. **Per partner, issued by an administrator**, with a name, an optional garage, an optional portal, an expiry date, and revocable per key or per partner. The secret is shown once and stored as a hash.\n2. **Read only**: `connected`, `GET /api/vehicles`, `GET /api/vehicles/{id}` and the reference tables. Every route that writes answers 403.\n3. **No internal figures**: purchase, trade, repair and sold prices and the `extras` block are left out of the answer. The retail price stays.\n4. **Only cars meant for the portals**: with a portal on the key, only cars that have that portal ticked; without one, any car marked for the portals. `type=private` and `type=unsold` are refused.\n5. **Reference tables without a garage**: a key without a garage can read the shared tables (not `portals`), so a platform can map before the first garage joins.\n6. Calls are logged in `api_log` like today, with the key recognisable, and the key keeps when it was last used.\n7. Issuing, listing and revoking are commands with a preview and a digest the apply must repeat, and `--json`. The page in the settings can come later.\n\nUser tokens keep working exactly as they do.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Partner API: a read-only key per partner, without internal prices"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221080431-122940"
+}

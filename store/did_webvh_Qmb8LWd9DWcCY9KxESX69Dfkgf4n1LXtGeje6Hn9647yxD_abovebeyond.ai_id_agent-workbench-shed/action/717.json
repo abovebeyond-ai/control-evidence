@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOn 21 Dec 2026 around 10:35 CET, gentells.com stopped answering. nginx served static files, but every PHP request timed out, and nginx logged `768 worker_connections are not enough`.\n\nThe error log shows the cause: a crawl of `/posts` and `/trends` filter combinations such as `?generation=gen-genz&region=region-dach&sector=government-ngo&topic=identity`. Two crawlers were walking them:\n- Googlebot;\n- a scraper rotating through home connections in India, France and Mexico.\n\nEvery listing page links every filter value. Every filtered page does the same, with a self canonical and no noindex. Five or six axes with about a dozen values each, in any order, make tens of thousands of addresses. Each costs about 0.4 s of PHP on a 2 vCPU box, so a few requests per second saturate it.\n\n## What changes\n\nOne filter stays a page: it has its own audience and title, and it is in the sitemap. A combination is a reader's narrowing (`App\\Http\\ListingFilters`):\n\n- **One order.** Filters given in another order, or given empty, redirect (301) to the one order. Anything else in the query, such as campaign tags or `?q=`, is kept after the filters.\n- **Not for search.**\n  - A combination carries `noindex, nofollow`.\n  - The filter links on an already filtered page carry `rel=\"nofollow\"`.\n  - `robots.txt` disallows `/posts?*&` and `/trends?*&`.\n  - A crawler that listens never starts down the tree.\n- **A budget.** Combinations requested by signed-out visitors share 120 per minute across the site; beyond that they get a 429 with `Retry-After: 60`. This stops a crawler that does not listen from taking the server down. Members are never counted, and one-filter and unfiltered pages are never limited.\n\nTrade-off: two-filter pages such as \"Gen Z trends in Fashion\" keep their title, but they are no longer indexed.\n\n## Tests\n\n- `ListingFiltersTest` covers the order redirect, noindex and nofollow, robots.txt, and the budget, including that members and one-filter pages are exempt. All four tests fail without the change.\n- `SeoTagsTest` now asks the sector-and-generation page in the one order.\n- Full suite: 974/974.\n- `pint --test`, `npm run lint` and `bin/lint-tailwind` are clean.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+            "branch": "workbench/site-filter-crawl",
+            "title": "Keep crawlers out of the listing filter combinations"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261221101252-7f39d7"
+}

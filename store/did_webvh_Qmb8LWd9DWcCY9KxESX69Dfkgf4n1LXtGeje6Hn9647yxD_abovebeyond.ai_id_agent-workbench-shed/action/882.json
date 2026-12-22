@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The agent side of three changes to the conversation on the phone.\n\n- **It replaces a draft it changes.** The agent keeps the gate's id of every proposal that waits and sees it in the conversation. When the person changes a proposal or gives what was missing, it proposes again in full naming the draft it replaces, so the person is asked only once. Write tools of the MCP door take `replaces` beside the system's input.\n- **It tells its steps while it works.** One sentence of its own on what it does next and why (`thought` in the built-in loop's step; its text between tools in the Claude harness), and each read or draft in plain words (\"Odoo, find contacts: Demuynck\"), through the gate's doing route.\n- **It keeps a proposing answer short.** The person reads the answer first and the draft right under it, so the answer says what was drafted and what is still needed, without listing the fields again or saying how long it waits.\n\nNeeds the gate and relay of the matching control change (`replaces`, steps on the doing route). Tests: `TestAWriteToolTakesTheDraftItReplaces`, `TestAStepReadsAsWords`.\n",
+            "branch": "workbench/replace-steps-short-answer",
+            "title": "Agent: replace a changed draft, tell its steps, keep a proposing answer short"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261221162627-72da54"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"semver\",\"to\":\"7.8.6\",\"lock\":\"package-lock.json\"},{\"pkg\":\"brace-expansion\",\"to\":\"2.1.7\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"nanoid\",\"to\":\"5.1.16\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"brace-expansion\",\"to\":\"5.0.12\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"7.30.1\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"6.29.1\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"6.3.2\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"5.7.3\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"7.8.6\",\"lock\":\"studio\\/package-lock.json\"}]"
+            },
+            "packages": 9,
+            "plan_sha256": "967f6bf8c67f53f0e48aad895776592b5b065bbd185510bf8e4cb5eedd931c9c",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "01MAC3EBPQK7AKZEM3A668D6WN"
+}

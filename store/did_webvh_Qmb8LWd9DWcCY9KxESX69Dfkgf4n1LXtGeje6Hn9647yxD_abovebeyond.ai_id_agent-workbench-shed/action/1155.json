@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The mails named Outfit and DynaPuff in their styles but never loaded them, so every mail app showed its own fallback, mostly Arial and Trebuchet. The logo in the mail header also had the page's beige background, so it stood as a box on the lighter card.\n\n## Fonts\n\nEvery mail now loads Outfit (400, 500, 600) and DynaPuff (700) with `@font-face`.\n\n- **Where they come from.** The fonts are served at `/mail-fonts/<name>` through Laravel (`MailFontController`), with `Access-Control-Allow-Origin: *`. The files are in `resources/fonts/mail`, from the `@fontsource` packages (open licence).\n- **Why through Laravel.** A mail read in a browser (Proton, Outlook on the web, Yahoo) has another origin than the shop. A browser only loads a font from another origin when the response allows it, and the static files nginx serves carry no such header. The route names have no file extension, so no nginx rule for font files answers them first. The route passes the cover.\n- **Which apps show them.**\n  - Apple Mail, iOS Mail, Thunderbird and Samsung Mail show the shop's fonts.\n  - Gmail and Outlook on Windows never load outside fonts. There the fallbacks are closer than before: Avenir Next, Segoe UI or Helvetica for text, and Arial Rounded for headings.\n\n## Logo\n\nThe mail header uses `media/logo-mail.png`: 300 px wide, with a transparent background. It weighs 24 KB instead of the 70 KB full logo.\n\n## Checks\n\n- Pint, PHPStan (0 errors) and all 163 tests pass. `MailFontsTest` is new:\n  - the fonts are served with the CORS and cache headers, also under the cover;\n  - an unknown name gives 404;\n  - every mail carries the `@font-face` rules and the new logo.\n- A rendered mail, opened in Chromium from another origin, loaded all four fonts. The logo shows without the box.\n",
+            "branch": "workbench/mail-fonts",
+            "title": "Mails in the shop's own fonts, logo without a box"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221202620-315c8b"
+}

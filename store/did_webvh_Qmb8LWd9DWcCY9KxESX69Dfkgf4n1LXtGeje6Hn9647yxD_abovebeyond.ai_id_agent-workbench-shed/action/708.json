@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8e04eaf862c668d95b2d9da5cbb964959337c6ec",
+            "branch": "workbench/attestation-own-class",
+            "files_sha256": "03aa3b3c0f250a50481a07ef02ae408a559d83d651b862abd42946c568557d70",
+            "message": "Set an attestation only for a pupil of the class\n\nThe attestation route bound any account as the pupil and never checked\nthe class: with their own class and another pupil's id, staff of any\nschool set that pupil's attestation for the year. The pupil is now bound\nwithin the selected school and must be enrolled in the class, and the\nattestation type must exist. Rule B9-3.1; the walk no longer lists it\nas open."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221101015-8d10d3"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b2733c6a2d5bbcf629bde67cd5a5174a43a1556d",
+            "branch": "workbench/partner-demo",
+            "files_sha256": "e74da3de19cf59cdac310677d55fba76bac649c1ab0d8023ece302d2615bd29a",
+            "message": "Give every partner a demo garage to build its import against\n\nA partner key reads only the garages that switched the partner on, so a\nnew partner saw nothing until a real garage said yes. Every partner key\nnow also reads a demo garage, identifier 5, with seven cars built in\nmemory through the same vehicle resource as a real garage's: petrol,\ndiesel, hybrid, electric, a van, a sold car and a deleted car, with the\ninstall's own makes, models and options. Nothing of it is in the\ndatabase, so no feed, figure or nightly job ever sees it. GET\n/api/dealers lists it only with ?demo=1, marked demo: true.\nstocklist:partner-demo shows which reference names an install lacks."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221134806-1a464e"
+}

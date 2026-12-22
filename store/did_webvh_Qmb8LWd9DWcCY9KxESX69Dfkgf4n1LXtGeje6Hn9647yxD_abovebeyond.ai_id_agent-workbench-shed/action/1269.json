@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three faults around a payment, each reproduced before the fix.\n\n**A mail that fails no longer breaks a paid order.** The confirmation was sent right after the payment was settled, and an error from the mail service went through to the customer: a 500 on the thank-you page after paying. Mollie's next call found the order already paid, so the confirmation never went out and `OrderPaid` was never dispatched. Now a failure is reported and the order goes on. `shop:confirm-orders` runs every ten minutes and sends what is missing. After 24 hours it stops and flags the order for the owner. Orders that already carry a flag are left alone.\n\n**A double payment is flagged once.** Mollie calls the webhook again when a refund on a payment moves, and each call flagged the order and mailed the owner again, also after the double payment was refunded. The flag now only follows a payment that was not known as paid yet, read under the order lock.\n\n**An unreadable answer to a refund counts as uncertain.** Any other Mollie SDK error left the refund on \"requested\" with an error page. It now ends as \"unknown\": still counted as paid back, order flagged, nothing retried.\n\n## After the deploy\n\nNo migration. The scheduler that already runs `shop:expire-orders` picks up the new command. Paid orders older than a day without a confirmation get a flag in the backoffice on the first run.\n\n## Checks\n\n187 tests pass, PHPStan and Pint are clean. New tests are in `tests/Feature/Shop/PaymentRobustnessTest.php`.\n",
+            "branch": "workbench/payment-fixes",
+            "title": "Keep a paid order paid when a mail fails, and flag a double payment once"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222071046-195085"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e0b2cdba672e9e3c2e739f56beffaa6e6609d780",
+            "branch": "workbench/quality-ratchet",
+            "files_sha256": "7cb2332a1ec44b4d70e844fce4112443bf3f7a2a70356f8f7c727689cc63aedc",
+            "message": "Add a quality ratchet and PHPat layer rules\n\nQualityRatchetTest holds eight counts that may only go down against\nbudgets in tests/quality-ratchet.json: scope escapes, school_id written\nto the session outside the middleware, DB:: in Livewire, services that\nknow App\\Http, @php in views, files over 500 lines, PHPStan baseline\nentries and dd()/dump(). A count below its budget fails too, so a gain\nis locked in by the change that made it.\n\nTwo PHPat rules run inside PHPStan: App\\Http does not use the DB facade,\nand models, policies, scopes, support, DTOs and enums do not know the\nscreens. ArchitectureRulesAreRegisteredTest keeps phpstan.neon loading\nthe extension and every rule class. phpat/phpat 0.12.5 as a dev\ndependency. CLAUDE.md: level 5, the rules and the ratchet."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221193231-ef42e4"
+}

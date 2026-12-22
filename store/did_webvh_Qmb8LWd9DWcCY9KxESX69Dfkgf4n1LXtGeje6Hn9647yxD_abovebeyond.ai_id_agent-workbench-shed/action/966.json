@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two more tabs of the owner's backoffice (board Backoffice), both saving through one settings operation that a command can drive too.\n\n## Mails\n\nSubject and text of each mail customers get: the confirmation, the eight steps (steps 7 and 8 with their own pickup text, picked with Levering/Ophaling), back in stock, delay and payment link.\n\n- A text may only use the fields its mail fills in (`MailTexts::EDITABLE`); `{product}` in a step mail is refused with a message.\n- \"Standaardtekst terugzetten\" puts the default back; the setting then keeps only what differs from the defaults.\n- The confirmation mail now takes its subject and opening text from `MailTexts` (key `confirmation`). The lead time, the order and the address still follow automatically.\n\n## Instellingen\n\nOne card per subject, each with its own save: open or closed with a preview of the bar, the monthly limit (\u00b15, with this month's paid orders), the lead time, shipping per country with the free-shipping threshold, and pickup with its hours and address.\n\n## One operation, with receipts\n\n`App\\Operations\\ShopSettings` checks every value, previews the effect (per key: from, to) with a sha256 digest, and applies only with that digest, recomputed against the current state. Every apply writes a row in the new `operation_receipts` table: the effect, who, the approval reference, and the door (`backoffice` or `command`). The tabs and the command use it the same way.\n\n```bash\nphp artisan shop:setting                                  # every key and its value\nphp artisan shop:setting monthly_limit 60                 # preview\nphp artisan shop:setting monthly_limit 60 --apply --digest=<digest> --by=<who> [--approval=<ref>]\n```\n\n`--json` for tools; exit codes 0 done, 1 not allowed, 2 the state changed since the preview.\n\nNot in this change: the refund and shop-reopened mails, workshops, English and the accounting card from the design. The actions in Bestellingen and Producten are still backoffice-only.\n\n## Checks\n\n- Pint, PHPStan (0 errors), `npm run build`, 137 tests; 8 new in `tests/Feature/Backoffice/SettingsTest.php` (access, each card, mail fields refused and restored, pickup texts, the command's preview/apply/digest/exit codes, a stale digest, the confirmation's edited text).\n- In Chromium at desktop and phone width: the limit saved with \u00b15, the pickup text of step 7 loaded, a wrong field refused, no console errors.\n",
+            "branch": "workbench/mails-settings",
+            "title": "Backoffice: Mails and Instellingen, through one settings operation"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221172335-265327"
+}

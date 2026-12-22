@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a wide screen the live preview scrolled away while the colours were chosen. The name field sat just below the first screen, and the options ran 1,300 to 1,600 px. Every choice meant scrolling back up to see it.\n\n## Change\n\n- **Sticky preview column.** The preview column of a product with a live design is now sticky, as on phones (CSS only, `resources/css/app.css`).\n- **Always fits the window.** The preview is never taller than the window minus the thumbnails and the note under it: `width: min(100%, calc(100vh - 240px))`. That keeps the whole column visible.\n- **Unchanged.** Products with photos only (urn, candle) and windows under 560 px high keep the page as designed.\n\n## Checks\n\nAll 163 tests pass. In Chromium, scrolled to the last option of each live product (letters, food bowl, mug, vase, alphabet mug):\n\n| Window | Preview | Column bottom |\n|---|---|---|\n| 1440\u00d7900 | 600 px, as designed | 799 px |\n| 1366\u00d7768 | 528 px | 727 px |\n| 1024\u00d7700 | 432 px | 654 px |\n\nAt every size the preview top stays at 24 px and the column bottom stays inside the window. The urn page is unchanged. No console errors.\n",
+            "branch": "workbench/desktop-preview",
+            "title": "Wide screens: the live preview stays in view beside the options"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221204038-0547b1"
+}

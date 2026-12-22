@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dee91f577c5f3d8ddc104d9419b47c6aad7b7448",
+            "branch": "workbench/one-sold",
+            "files_sha256": "58a2821c8147e808b05b67bd6db3d18c90d35e852202497667753af82d9d3aec",
+            "message": "Vehicle state, step 2: \"sold\" is asked one way\n\nApp\\Domain\\Vehicles\\Sold is the one definition of sold in a query: the\nflag is 1. Every condition on the flag (written as = 0, != 1 and\nIS NULL OR = 0), the 8 that asked through sold_at IS NULL and the\nrepository arrays now go through it; the queries that ask whether a\nvehicle was still in stock on a given day keep reading the date.\nvehicles.sold becomes NOT NULL DEFAULT 0, a NULL set to 0 and logged.\nSoldIsAskedOneWayTest fails when a query spells it out by hand again.\nMomentum's sales ask the flag too, so a removed car with a date but\nnot the flag (one on production) counts once, as gone without a sale."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221074246-539e47"
+}

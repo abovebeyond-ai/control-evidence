@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bc28149d1a943eda8fcdacc760d6bc66d8296a01",
+            "branch": "workbench/partner-sandbox",
+            "files_sha256": "90be5407238652306d260225ddd38615abed3099649811113a078d3d6065108d",
+            "message": "Add a partner sandbox: production catalogue, made-up garages and cars\n\nA partner or integrator builds its connection on its own site (APP_ENV=sandbox)\nbefore it touches a real garage. stocklist:sandbox-build copies the structure and\nthe catalogue rows from production through the preview's read-only user, the\nfeature flags by key and stage, and runs SandboxSeeder: six made-up garages and\nabout a hundred realistic cars with photos, the same on every build.\nstocklist:sandbox-catalogue refreshes the catalogue nightly.\n\nPartner photo addresses open one at a time through allowUrl when partnerphotos\nis in OUTBOUND_IMPACT. A partner added on the sandbox reads every sandbox garage\nand gets its key link printed. The API links photos through the app route when\nthe vehicles disk cannot sign (it answered 500 with VEHICLES_DISK=local).\n\nR P3-1.19, docs/sandbox.md."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221145259-6ef2da"
+}

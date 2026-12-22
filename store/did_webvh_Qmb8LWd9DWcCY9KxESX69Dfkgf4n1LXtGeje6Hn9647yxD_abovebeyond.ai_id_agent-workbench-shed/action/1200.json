@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6c1ff00bf4f6666ecc69d740babfd9bf62ceaed8",
+            "branch": "workbench/school-context",
+            "files_sha256": "ba45f5bb54e2af25defab52c42a11392c4271c8164fb5a91069bc6ecf81e3f00",
+            "message": "Give the scopes one place to ask which school code works in\n\nSchoolContext answers it: the session's school in a request, or the\nschool a piece of code runs within. The report archive, the archive\ncommand and the report snapshot used to write school_id into the\nsession to make their queries work, and the snapshot never put the old\none back. They now run within the school, and the ratchet holds session\nwrites outside the middleware and picker at 0.\n\nNo change in what a query returns: the scope characterization is\nuntouched."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221211443-9778c6"
+}

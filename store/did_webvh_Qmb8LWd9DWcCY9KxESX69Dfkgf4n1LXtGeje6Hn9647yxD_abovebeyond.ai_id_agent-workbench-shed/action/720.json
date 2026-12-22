@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3a3e489cd437d2ed3253419640aff821c4f4a380",
+            "branch": "workbench/heic-depth",
+            "files_sha256": "8a7cdaad831aecd86ef1b8c6109ee0d0bb4d3bb711110b0ca2ed51cbf86eb947",
+            "message": "Convert iPhone portrait HEICs that libheif 1.17 refuses\n\nAn iPhone portrait photo keeps its depth map as an auxiliary image. Since\niOS 18 the depth map's 'auxl' reference can point at the HDR gain map\nitem ('tmap'), which libheif before 1.18 does not count as an image, and\nlibheif 1.17 (Ubuntu 24.04) then refuses the whole file: \"Non-existing\ndepth image referenced\". imagick, heif-convert and ImageMagick all sit on\nthat library, so every converter failed the same way.\n\nWhen no driver can read a HEIC, HeicConverter now tries once more on a\ncopy in which HeifAuxDetacher unties the auxiliary images: each 'auxl'\nreference gets a type no reader acts on, and its source item is marked\nhidden so it does not surface as a second picture. Same length, so no\noffset moves and the coded picture is untouched. Checked against libheif\n1.17.6 and ImageMagick 6.9.12-98 from Ubuntu 24.04: the fixture fails\nwith the production message, the detached copy becomes a 64x64 JPEG.\n\nIf even that fails, the message no longer says \"try again\" (it would\nfail again) but to send the photo as a JPG or set the camera to Most\nCompatible.\n\nNightwatch: 98"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221104340-b720f2"
+}

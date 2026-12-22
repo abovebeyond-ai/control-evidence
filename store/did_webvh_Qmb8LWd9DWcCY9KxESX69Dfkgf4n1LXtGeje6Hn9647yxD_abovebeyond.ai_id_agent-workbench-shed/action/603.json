@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Summary\n\nPart of the 21 Dec 2026 security audit of Gentells.\n\n- **Model output never loads images.** The writing assistant (`Writing.jsx`) and the suggested Opportunity (`Studio.jsx`) render what a model wrote with react-markdown, which renders `<img>` from any https address. The page CSP allows `img-src https:`, so an image is fetched the moment the answer appears.\n  - A model steered by injected text in a scraped source could write a draft paragraph into an image URL and send it out with no click.\n  - `NO_IMAGES` (in `src/model-markdown.js`) renders such an image as its alt text.\n  - The editor's own piece and Opportunity previews keep their images.\n\n## Tests\n\n- `model-markdown.test.js` checks the guard, and scans every `<Markdown>` in `src/*.jsx` so a new one cannot skip it.\n  - The scan fails on `Studio.jsx` and `Writing.jsx` without the fix.\n- `npm test`: 199/199 pass.\n- `vite build` passes.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+            "branch": "workbench/security-audit",
+            "title": "Security audit: model output never loads images"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221080444-548e0e"
+}

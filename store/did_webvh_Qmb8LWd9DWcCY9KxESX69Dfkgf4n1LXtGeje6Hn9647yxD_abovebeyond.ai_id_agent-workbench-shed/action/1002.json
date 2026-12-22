@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Refs #1279\n\nThe docs header showed the three pages as three grey words beside the name. The last one, \"Partner-API\", read as part of \"Publieke API\" rather than as one of three choices. Long pages such as the partner API had no way to see or jump to their sections.\n\n## Changes\n\n- **Tabs.** `docs/_nav` shows the three pages as tabs over the full width. Each has one line on who it is for, taken from the third element of `DocsController::PAGES`, and the current tab is underlined. The reference page passes `compact` and shows the tabs without that line. Its fixed header grows from 104 to 128 px, so nothing overlaps the viewer's search box.\n- **Contents on the left.** A page with more than three sections lists its h2 and h3 on the left, sticky. `resources/js/docs/contents.js` marks the section in view; the build copies it next to `reference.js`, and without script the list still links. On a phone the list folds into \"Op deze pagina\" above the text.\n- **Section links.** `DocsController::anchor` gives every h2 and h3 an id, deduplicated, so a section can be linked, for example `#6-je-aanbod-gelijk-houden`.\n- **Hub text.** `/docs` described the partner API as a user token that sees the whole fleet. It now names the partner key, the user token and the sandbox.\n\n## Checked\n\n- New tests in `DocsPagesTest`:\n  - each tab carries its label and its line, and the current one is marked;\n  - the reference shows the tabs without the line;\n  - the partner page lists its sections and links them;\n  - `anchor` deduplicates ids.\n- Updated expectations: headings now carry an id, and the hub's review date is new.\n- Docs, frame header, OpenAPI and quality ratchet tests pass. PHPStan is clean.\n- Rendered locally on desktop (partner page, scrolled, reference, hub, website page) and on a phone.\n",
+            "branch": "workbench/docs-nav",
+            "title": "Docs: the three pages as tabs that say who they are for, and a page's sections on the left"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221180308-71a68c"
+}

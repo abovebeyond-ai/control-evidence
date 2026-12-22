@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/framework\",\"to\":\"13.44.1\",\"lock\":\"composer.lock\"},{\"pkg\":\"league\\/commonmark\",\"to\":\"2.10.2\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/http-foundation\",\"to\":\"8.1.7\",\"lock\":\"composer.lock\"},{\"pkg\":\"livewire\\/livewire\",\"to\":\"4.4.8\",\"lock\":\"composer.lock\"},{\"pkg\":\"nesbot\\/carbon\",\"to\":\"3.15.2\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/routing\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"symfony\\/http-kernel\",\"to\":\"8.1.11\",\"lock\":\"composer.lock\"},{\"pkg\":\"shell-quote\",\"to\":\"1.11.0\",\"lock\":\"package-lock.json\"},{\"pkg\":\"vite\",\"to\":\"8.2.5\",\"lock\":\"package-lock.json\"},{\"pkg\":\"source-map-js\",\"to\":\"1.2.2\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 10,
+            "plan_sha256": "fcb514815cf508cd3dca787c6dada0a1c58be78fd470e99fcd2b4b7876547902",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "01MABWWQ2J9X6TGQAMKKMCVGNM"
+}

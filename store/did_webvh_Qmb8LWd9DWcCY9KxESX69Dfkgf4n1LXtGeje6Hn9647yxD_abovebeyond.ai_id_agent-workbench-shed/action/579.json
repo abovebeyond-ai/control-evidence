@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dee91f577c5f3d8ddc104d9419b47c6aad7b7448",
+            "branch": "workbench/deps-phpseclib-jmespath",
+            "files_sha256": "8dab39856c2be62baa86c0bd5b233a9215dfbd26e38b546d7e307c550c7c3c0d",
+            "message": "Dependencies: phpseclib 4.0.5 and jmespath.php 2.11.0\n\ncomposer audit --locked fails on every branch: phpseclib 4.0.4 has\nnew advisories (two high, the SFTP one reported 21 December 2026) and\njmespath.php 2.9.2 one high. Lock-only update of those two packages."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221075705-853334"
+}

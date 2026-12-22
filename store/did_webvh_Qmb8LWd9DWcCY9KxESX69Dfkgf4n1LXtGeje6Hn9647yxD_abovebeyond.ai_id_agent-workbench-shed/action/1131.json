@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a phone the footer had two problems:\n- **The same handle twice.** Instagram and TikTok were two pills under each other, both reading \"@mau_ceramics\".\n- **An unstable layout.** Whether the links stood next to the logo or under it depended on a few pixels of width.\n\n## Changes\n\n- **One social row on phones.** The handle is written once, followed by the Instagram and TikTok icons as round 48 px buttons on one row. Each link keeps its name for screen readers (`aria-label=\"Instagram @mau_ceramics\"`). Wide screens keep the two pills.\n- **A grid for the phone footer.** Logo and tagline sit in a column as wide as the logo, with the links next to it. The social row and the payment line run across the full width below.\n- **Header padding.** The header's side padding on a phone is now 24 px, like the content and the footer (it was 20 px).\n\n## Checks\n\n- **Tests.** All 161 tests pass. `MobileTest` now also checks the screen-reader names of the social links.\n- **Phones (Chromium).** At 375 px the links fit next to the logo. At 320 px \"Algemene voorwaarden\" wraps to two lines. No sideways scrolling at either width.\n- **Wide screen.** At 1280 px nothing changed.\n",
+            "branch": "workbench/footer",
+            "title": "Footer on phones: one social row, a fixed two-column grid"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221200942-79afb0"
+}

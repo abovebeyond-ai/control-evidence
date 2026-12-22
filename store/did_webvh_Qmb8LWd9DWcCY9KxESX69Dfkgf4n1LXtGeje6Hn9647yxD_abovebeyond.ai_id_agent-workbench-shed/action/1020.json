@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n\"New members per week\" shows how many joined each week, but not on which days, nor who. A launch, a mailing or a batch of test accounts shows up as one tall bar. The next question is always which days those were, and who joined.\n\n## What changes\n\n- **A week opens.** Click a bar, press Enter or Space on a focused bar, or click a week in the table view. The section \"Week of 14 Dec 2026: 5 new\" then opens below the chart.\n  - It shows seven bars, Monday to Sunday, in the kinds' colours, each with its count above it.\n  - Under them is the list of who joined that week, in the order they came: name, day and kind.\n  - Clicking the week again, or \"Close\", shuts it.\n- **The picked week is marked in the chart.** It gets an ink rule under its bar and its date in ink. A date label too close to it steps aside, so the two never overlap.\n- **A name opens that member.** Members clears the search, opens the member's row, and scrolls it into view (`onPick`, `data-member` on each row).\n- **No new data is needed.** The weeks are built from the account list the page already has, and `created_at` gives the day.\n\nThe chart was checked in a browser at 1300 and 420 px, using a throwaway harness that was not committed. It showed a week with free, paying and trial members, and a name click that opens the right row.\n\n## Tests\n\n- `members.test.js` covers `weekDays`: the seven dates from the Monday, the counts per day and kind, the people in the order they came (with the address standing in for a missing name), and an empty week.\n- `npm test` passes 206 of 206, and `vite build` succeeds.\n",
+            "branch": "workbench/member-days",
+            "title": "Members per week: open a week into its days and who joined"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221184100-1447ce"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Lighter WebP copies of the shop's photos, made by `tools/image-variants.mjs` with sharp (that script, and the code that puts the copies in each page's `srcset`, come in the pull request \"Lighter photos and a preview that stays in view on phones\").\n\nThe copies are 400, 800, 1200 and 1600 px wide, plus one at the original width, never wider, named `<hash>-<width>.webp` next to the original. The logo gets copies at 200, 400 and 600 px.\n\nFiles only. Nothing reads these copies until the code pull request is merged. The work is split into three pull requests because the gateway times out on 144 files at once.\n\nMerge this one first, then part 2, then the code.\n",
+            "branch": "workbench/mobile-photos-1",
+            "title": "Lighter photo copies, part 1 of 2"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221194143-a2caf5"
+}

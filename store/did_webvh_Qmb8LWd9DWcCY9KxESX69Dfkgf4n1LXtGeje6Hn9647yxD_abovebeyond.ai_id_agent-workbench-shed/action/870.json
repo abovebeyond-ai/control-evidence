@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Refs #1279\n\nThe first `stocklist:sandbox-build` on the server stopped with `Column 'body_style_id' cannot be null`. The seeder looked catalogue rows up by names guessed from a stand-in catalogue. Production uses other names: `Terreinwagen / SUV`, `Break/Stationwagon` and `Berline` for body styles, and `Bedrijfswagen onder de 3,5T` for vans. It also has no `Airconditioning`, `Trekhaak` or `Zetelverwarming` checkbox.\n\n## Changes\n\n- **Production's names.** The seeder asks for the names production has: categories, body styles, paint types (`Vast`, `Metaal`), and twenty checkbox options that exist (navigation, adaptive cruise control, CarPlay, Android Auto, LED lights, and others).\n- **Portals.** Portals are picked by exact name, top-level first: AutoScout24, 2dehands, Gocar, Autovlan, marktplaats. Before, the lookup was `LIKE` and found the `autoscout24.be` sub-portal.\n- **No stop on a missing name.** A name the catalogue lacks no longer stops the build. The first row of the table stands in, within the category for a body style, and the build's receipt names what stood in. The build still stops when a category or body style table is empty.\n- **`docs/sandbox.md`.** The Forge steps as they went on the server:\n  - storage folders before the install;\n  - `AWS_*` required, because a sealed S3 disk without a bucket name stops the boot;\n  - cache and sessions on `file` with their own prefix, because the server has one Redis;\n  - the build before the first deploy.\n\n## Checked\n\n- The test catalogue now carries production's names. A new test leaves the SUV body style out and checks:\n  - the build goes on;\n  - `body suv` is reported;\n  - no car is without a body style;\n  - cars get options.\n- `APartnerBuildsOnTheSandboxTest` (10 tests) and `RulesSourcesTest` pass.\n- PHPStan clean; pint passes.\n",
+            "branch": "workbench/sandbox-catalogue-names",
+            "title": "Sandbox: look catalogue rows up by production's names, fall back instead of stopping"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221162246-48655c"
+}

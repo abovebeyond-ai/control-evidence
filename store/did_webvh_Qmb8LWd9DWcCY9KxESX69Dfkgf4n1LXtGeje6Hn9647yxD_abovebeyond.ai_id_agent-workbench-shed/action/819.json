@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "A classifieds site that wants to show our garages' cars, and an integrator that wants to push cars from a dealer management system into Stocklist, both need somewhere to build and test their connection before they touch a real garage.\n\nToday there is no such place:\n\n- a test garage in the production database would publish its cars to the real portals on save (`VehiclePublisher`);\n- staging and the preview are copies of production, with real garages, customers and prices;\n- the in-memory demo garage of #1276 only covered the read-only partner key, not an integrator that writes.\n\n## Triage\n\n- **Kind:** feature, partner API\n- **Priority:** P2. Two outside parties are waiting to start building.\n- **Scope:** one sandbox site for every partner and integrator. It holds the production catalogue (so every `identifier` of the reference tables matches production) and about a hundred made-up, realistic cars in six made-up garages. Nothing of a garage or a person is in it.\n\n## What is needed\n\n- `APP_ENV=sandbox`: its own site and database, sealed like staging.\n- Catalogue rows copied from production through the preview's read-only user, nightly.\n- Made-up garages, users and cars with photos; the same cars on every build.\n- Partner photo URLs and webhooks open on the sandbox, nothing else.\n- A partner added there reads every sandbox garage; its key link is printed, not mailed.\n- Docs for partners and a Forge checklist.\n\nSupersedes #1276.\n",
+            "labels": [
+                "mail",
+                "feature",
+                "priority:P2"
+            ],
+            "title": "Partner sandbox: production catalogue, made-up garages and cars"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221145250-e9b95d"
+}

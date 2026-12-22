@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe site PR (`workbench/conversion-funnel` in gentells-site) changes two things in its visitor figures:\n- the road to an account now ends at `joined`, an account made in the visit, and the register step carries `left`, the visits that left it without an account;\n- the figures include a new `conversion` block: accounts made and how many paid since, members who began to pay and the median days from joining, plans cancelled, and members and paying members now.\n\n`shapeJourneys` only lets the old step names through. Without this change, the `site_figures` tool would silently drop `joined`, `left` and `conversion`.\n\n## What changes\n\n- `shapeJourneys` lets `joined` through, keeps `signed_in` for the old answer, and keeps `left` on the register step.\n- `shapeConversion` passes the conversion block as counts only. Any other field the site might add is dropped.\n- The tool's `counting` text describes the new steps and the block.\n\n## Tests\n\n- `test/site-figures.test.mjs`: the new steps pass, a stray field on a step is dropped, `conversion` passes as counts without anything else, and a null `days_to_pay` stays null.\n- The full suite passes 2459 of 2459, the typecheck is clean, and the crontab is unchanged.\n\nCan be merged in any order with the site and Studio PRs.\n",
+            "branch": "workbench/conversion-funnel",
+            "title": "Site figures pass the account made in a visit and what happens after it"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261221133914-5085c3"
+}

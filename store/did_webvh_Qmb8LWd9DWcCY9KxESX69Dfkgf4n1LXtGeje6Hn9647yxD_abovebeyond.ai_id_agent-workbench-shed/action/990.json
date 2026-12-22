@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Anyone could register with any address, and `shop:admin` would then hand the backoffice to whoever registered the owner's address first. This makes an account prove it owns its mailbox.\n\n## The link\n\n- Registering, or changing the address in the account, sends \"Bevestig je e-mailadres\" in the shop's own mail template (`App\\Notifications\\VerifyEmail`, `App\\Mail\\VerifyEmailLink`).\n- The link is signed, works 48 hours, and works without being logged in: the mail is often opened on another device. It carries a hash of the address it was sent to, so an older link stops working once the address changes.\n- A password reset already counted as proof and still does.\n\n## Until the address is confirmed\n\n- The account page asks for it, with \"Stuur de mail opnieuw\" (three per ten minutes, said on the page rather than as an error page).\n- `shop:admin` refuses the account and names the command that sends the mail again.\n- The backoffice routes send it to its account page (`verified:account`), and the `backoffice` gate also asks for a confirmed address, which covers the Livewire requests.\n- Guest orders with that address do not join the account, as before.\n\nOrdering is not blocked: the order mails go to the address in the checkout form, so an unconfirmed account gains nothing there, and blocking it would only cost sales.\n\n## Command\n\n```bash\nphp artisan shop:verification owner@example.com          # confirmed or not\nphp artisan shop:verification owner@example.com --send   # mail the link again; --json for tools\n```\n\nExit code 1 when there is no such account.\n\nAccounts registered before this deploy got no mail yet: the account button or `shop:verification --send` sends it.\n\n## Checks\n\n- Pint, PHPStan (0 errors), `npm run build`, 147 tests; 9 new in `tests/Feature/Auth/VerifyEmailTest.php` (mail sent on register and on a new address, link without login, older address and tampered or expired link refused, guest orders join after confirming, resend limit, backoffice redirect, `shop:admin` refusal, the command).\n- In Chromium at phone width with mail to the log: register, the account card, resend, the backoffice redirect, the link from the logged mail, the card gone; no console errors.\n",
+            "branch": "workbench/verify-email",
+            "title": "Confirm the e-mail address of an account"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221175140-6d9167"
+}

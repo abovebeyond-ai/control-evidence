@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "96c898b88202f2d0c42f7928bf52613217f975bb",
+            "branch": "workbench/lifecycle-tripwire",
+            "files_sha256": "a7ef434d90e01bc19766d271ddd03e7569db3f632463579014908c95a89abb82",
+            "message": "Vehicle state, step 5e: a tripwire for writes past ChangeState\n\nSince 5a to 5d every writer names the state it brings a car to. A test\nnow fails when new code in app/ changes the state another way: sold,\non_stock or lifecycle as a key in a write (update, create, fill,\nforceFill, insert, new Vehicle), the field set on a model, or the\nsale's field sets used outside the sale.\n\nThe places that write the state on purpose are named in the test: the\naction, the recorder, Sale, the lifecycle report's repair and the\nbuy-over's new copy.\n\nRule R S1-11.7."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221205818-08ff1d"
+}

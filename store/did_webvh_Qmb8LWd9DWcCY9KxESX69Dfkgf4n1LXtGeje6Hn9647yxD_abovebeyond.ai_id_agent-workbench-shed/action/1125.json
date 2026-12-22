@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe site has counted pages since 16 December, but it only tells people from machines since 20 December (`origin_since`), the day the page script started reporting back. Before that day no browser could count as a person, so every browser page landed on the machine side. That includes the real visitors on launch day and the people who clicked through from lemlist mails.\n\nIn the 30-day view, \"Who else asks\" said \"32 of them to people and 63,000 to machines\". Of those 63,000, 23,474 date from 16 to 19 December and were never judged. The \"Pages served per day\" chart filed the same days entirely under \"Browsers, not people\".\n\n## What changes\n\n- **The summary line splits at `origin_since` when the period reaches back before it.** It reads: \"Since Sun 20 Dec: 39,558 pages served, 32 to people and 39,526 to machines. Before that, 23,474 pages that could not be told apart.\" A period that starts on or after that day keeps the old sentence.\n- **The per-day chart has a hatched \"Browsers, not told apart yet\" part.** Browser pages from before `origin_since` are drawn there instead of under \"Browsers, not people\". AI assistants, crawlers and tools are known from the user agent, so they stay where they were. The legend, the tooltip and the table show the part only when the period has such days.\n- **The networks column reads \"Pages to people since 20 Dec\"** when the period starts earlier, because nothing before that day could count.\n\nNew helpers in `visitors.js`:\n- `toldApart(data)` splits the period's daily figures at `origin_since`;\n- `clientStack(d, toldFrom)` returns the extra `untold` key.\n\n## Tests\n\n- `visitors.test.js` covers the split and the untold stack.\n- `npm test` passes 208 of 208, and `vite build` succeeds.\n- Checked in a browser against the live 30-day figures, using a throwaway harness that was not committed.\n",
+            "branch": "workbench/told-apart",
+            "title": "Visitors: pages before people could be told apart are not machines"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221200918-48f389"
+}

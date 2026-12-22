@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a936fd5315facf3ed5d73aee3a6b6bf3b856bcb1",
+            "branch": "workbench/smartschool-login-campus",
+            "files_sha256": "70e6111fbf00d9ad8989a02ad3151cb339d7009e245c487305375504ed054c5a",
+            "message": "Let a pupil of CLW sign in through the Smartschool of Heule\n\nOne Smartschool platform feeds Heule and CLW. The login button of that\nplatform looked only in Heule, so the 337 pupil accounts of CLW could\nnot sign in at all, and a pupil who moved from Heule to CLW landed in\nthe old account.\n\nThe login now looks in every school synced from the platform. With more\nthan one account, the one in a class this school year opens; otherwise\nthe login school's, as before, or the newest when that has none. New\nrules book chapter K1."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221203044-5e1c1a"
+}

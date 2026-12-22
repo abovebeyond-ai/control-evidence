@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "be8155d13fb764c0b6eb6fabfde68d3b7298aaad",
+            "branch": "workbench/lifecycle-stock-moves",
+            "files_sha256": "1baecb4413af364bc8231665e4d8dd03ca5b33cb87864338eb611e83f16af198",
+            "message": "Vehicle state, step 5b: the stock moves name their state\n\n\"Put on stock\", \"Take off stock\" and the stock tick on a saved sheet\nare the move between incoming and in stock. They name it now, through\nChangeState, instead of writing the stock flag.\n\n- Stock::put and Stock::take move only that pair. A concept and a sold\n  car keep their state: the buttons set the flag on whatever car they\n  got, and on a concept that is the contradiction the lifecycle report\n  repairs. The row menu no longer offers \"Put on stock\" to a concept;\n  the funnel already tells it to finish its sheet.\n- The sheet's edit writes in one save through ChangeState. The flags\n  and the column are not fields of the sheet: a value for them in the\n  form is not written. A concept, which the classic sheet can post an\n  edit for, keeps its state.\n- ChangeState sets the flags and the column itself. A move with no\n  other field (a stock button) left the model clean, so Eloquent\n  skipped the save and the recorder never ran. A name the save did not\n  use is dropped.\n\nRule R S1-11.4. The ratchet goes down: flag mentions 48 to 47,\nbase64_decode 285 to 283."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221190732-68f2a6"
+}

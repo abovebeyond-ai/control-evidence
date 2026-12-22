@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThe last four cases on the Livewire walk's `OPEN` are closed, so every Livewire door now refuses another school. The four cases come from two doors, each for an admin and a teacher, and both doors were broken for every school, not only for another one:\n\n- **`Scoring\\Project\\Show::removeAttainmentLevelCluster` is removed.** It called `Project::removeAttainmentLevelCluster`, which does not exist, so it was a 500 for anyone. No screen calls it. A cluster leaves a project through its attainment levels. The exception only it caught, `ProjectCanNotDeleteAttainmentLevelClusterBecauseOfScores`, goes with it, and so does the PHPStan baseline entry for the missing method.\n- **The class filter of \"Leerling toevoegen\" on a pupil group is repaired.** `SchoolManagement\\StudentGroup\\SearchDropdownStudent` filtered on `offeringsForCurrentSchoolyear.id`, the relation's name used as a table. Choosing any class in the filter was a 500 for every school. It filters on `offerings.id` now.\n  - A new `updatedSelectedOffering` hook looks the class up with `findOrFail`, so a class of another school is not found, as on the other class filters.\n  - The list loads each pupil's classes with the query (`with('offeringsForCurrentSchoolyear')`) instead of once per pupil in the view.\n\n## Rules and tests\n\n- R B3-1.4 (`33-b3-leerlingengroepen.md`): choosing a class shows only the pupils in that class this school year, \"Alle\" shows everyone again, and a class of another school is not found.\n- `AddingAPupilFiltersOnAClassTest` covers two classes with one pupil each: each choice shows only its own pupil, \"Alle\" shows both, and another school's class gives a 404.\n- `EveryLivewireDoorRefusesAnotherSchoolTest`: `OPEN` is empty. The removed door is gone from `tests/Support/LivewireDoors.php` and from the walk. All 104 tests pass, each with the owner's control.\n- CLAUDE.md says the Livewire walk's `OPEN` is empty and stays so, as the route walk's.\n\n## Checks\n\n- Mutation check: 4 mutants, all killed by the rule test (the first also by the walk):\n  - the relation name back in the filter;\n  - no filter at all;\n  - no `updated` guard;\n  - no eager load.\n- Pint, Larastan level 5 clean. The baseline is one entry shorter.\n- `php bin/rules-sources.php`; `bin/rules-coverage` gives B3 4 of 4.\n- Full suite: 1860 tests. On the workbench the only two failures are the build stamp in a worktree and the headless Chrome version string, the same two as on main there.\n",
+            "branch": "workbench/livewire-walk-closed",
+            "title": "Close the last open doors of the Livewire walk"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221191128-2eb748"
+}

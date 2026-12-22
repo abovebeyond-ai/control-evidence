@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The deliberation page of a class sets a pupil's attestation for the year, but the address took any account as the pupil. `DeliberationStudentAttestationController::update` bound `User $student`, which has no school scope, and never checked that the pupil is in the class. With their own class and another pupil's id, an admin or a teacher of any school set the attestation of a pupil of any other school. The route walk of #328 found it; it was the one case there that writes across schools.\n\n## What changes\n\n`DeliberationStudentAttestationController::update`:\n\n- **Binds `Student $student`**, as the deliberation page itself does. That finds a pupil only within the selected school; a teacher finds only pupils enrolled at the school this year.\n- **Answers 404 when the pupil is not enrolled in the class.** A class of the own school only holds pupils of that school, so this alone already refuses a pupil of another school. The `Student` binding is a second lock behind it, which also keeps out an account that is no pupil.\n- **Validates the attestation type** with `exists:attestation_types,id`. Before, only `required` applied, so an unknown or non-numeric value reached the save.\n\nWho may set an attestation is unchanged: the route's role middleware still admits teachers, admins and superadmins.\n\n## Rules\n\nNew section B9-3 with R B9-3.1: the attestation is set only for a pupil enrolled in the class, found within the selected school. Anyone else gives \"not found\" and nothing is stored, and an attestation type that does not exist is refused.\n\n## Tests\n\n- **`AnAttestationIsForAPupilOfTheClassTest`**, 5 tests:\n  - the class's own pupil gets the attestation;\n  - a pupil of another school, through an own class, is not found for the admin or the teacher;\n  - a pupil of the school outside the class is not found;\n  - an account that is no pupil is not found;\n  - an unknown attestation type is refused.\n\n  In every refused case, no attestation row exists afterwards.\n- **`EveryRecordRouteRefusesAnotherSchoolTest`:** the two attestation cases come off `OPEN`, so the walk now holds the route closed.\n- **Mutation check:** the class check removed is killed, and the `exists` rule removed is killed. The `Student` binding taken back to `User` survives on its own, because the class check refuses first.\n- **Full suite, serially:** 1739 tests, only `BuildStampTest` and `PrintCheckTest` fail, as they do in any worktree. PHPStan clean, Pint passes.\n\nFollows #328: it takes two cases off that PR's `OPEN` list.\n",
+            "branch": "workbench/attestation-own-class",
+            "title": "Set an attestation only for a pupil of the class"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221101015-8d10d3"
+}

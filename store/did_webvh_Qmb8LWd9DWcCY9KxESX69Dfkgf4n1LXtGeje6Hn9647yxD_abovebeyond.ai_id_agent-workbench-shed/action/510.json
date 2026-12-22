@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What Bextrust shows, and how agents report what they cannot do. Goes with the control pull request that counts the facts and keeps the gaps.\n\n## protocol/FACTS.md\n\n- The systems a company runs are where people see the work. Bextrust shows only what it alone knows, for three readers:\n  - the key holders: do the rules work?\n  - whoever wraps the systems: where does the wrapping fall short?\n  - an auditor: was everything approved?\n- The facts come in two parts:\n  - counted from the records, which anyone in the organisation can check against the proofs;\n  - signals: the gaps agents report, unjudged and unanchored.\n- It says what a gap may hold and why. It also says what the shape does not prevent: an agent could still spell a name as a record type. That is why a gap is kept apart from its ask, read only by the key holders and the operator, and shown only once two asks reported it.\n- It lists what is left out on purpose: no timeline per customer or colleague, no content of an act, no time to answer per person.\n- `WRAPPING.md` points to it: the surface grows from what people actually ask.\n\n## The agent reports gaps\n\n- `report_gap`, a tool of the MCP door. Its schema covers system, verb, record type, kind, up to three field names and why. Its description says when to report and when not: not for a question, not when the person can give what is missing, not when a rule or the system refused for a reason in the data.\n- The built-in loop gets a `gaps` field in its answer, with the same words in its prompt. The gaps go to the gate once the ask is answered.\n- Every gap is checked before it leaves, so the agent hears at once what is wrong: no digits, at most four words per name, a kind of the system named.\n- Never in the person's words.\n\n## company facts\n\n`company facts [days] [--json]` prints what the relay counts:\n- per system and kind, from the records;\n- the refusals and failures by status and rule;\n- the gaps two asks or more reported.\n\n## Tests\n\n`go test ./...` passes, with `TestAGapIsProtocolTermsOnly` new. Run on the phone simulation against its real records.\n",
+            "branch": "workbench/control-facts",
+            "title": "What Bextrust shows: facts of control, and gaps agents report"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261221074230-ee5198"
+}

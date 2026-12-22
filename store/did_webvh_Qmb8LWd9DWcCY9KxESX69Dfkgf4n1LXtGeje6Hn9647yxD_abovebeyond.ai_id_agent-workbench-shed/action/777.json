@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Give every partner a demo garage on the partner API, so a new partner can build and test its import before a real garage switches it on.\n\nSource: Portal mail:108, follow-up of #1269.\n\n## Why\n\nSince #1269, a partner key reads only the garages that switched the partner on. A new partner therefore sees nothing until a real garage says yes. A first test on a real garage's cars means asking that garage for consent to something that is not a sale, and the partner then tests on whatever the garage happens to have in stock.\n\n## What is asked\n\n1. **A demo garage.** Every partner key can read it, with a handful of example cars that cover what an import has to handle: each fuel type, a van, a sold car and a deleted car.\n2. **The same shape as a real garage.** The cars use the install's own reference values and the same response format as a real garage, so what the partner builds against the demo works on the real thing.\n3. **No risk of publishing it.** The demo garage must never reach portal feeds, figures or jobs. An import that walks the list of garages must never publish its cars by accident.\n4. **A check.** An administrator can see whether an install knows every reference value the demo uses.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Partner API: a demo garage every partner can build and test its import against"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221134739-e165c7"
+}

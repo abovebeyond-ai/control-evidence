@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "af13241333ce4c7922d3186b52fa7fb9dd6ae102",
+            "branch": "workbench/lifecycle-state-written",
+            "files_sha256": "a7a7c8af2b6b340a910582cba4fba150699f06717b2107b54fcb70ce6cd90c7f",
+            "message": "Vehicle state, step 5a: a sale names its state\n\nUntil now the flags were the truth and LifecycleRecorder read the\ncolumn from them. Step 5 turns that around one writer at a time, and\nthe sale goes first.\n\n- ChangeState::to($vehicle, $state, $fields) names the state for the\n  next save. The recorder writes it to the column and sets the flags it\n  implies (Lifecycle::flags). A move that Lifecycle::next() does not\n  list is recorded as not allowed and not refused.\n- Sale::sell($vehicle, $price, $extra) sells through it. The order\n  form, the own stock list, the sheet, the partner API and the\n  buy-over use it instead of writing Sale::sold() through a repository.\n- A concept can be sold: an allowed move now. The sheet keeps saying it\n  was never saved.\n- The state is named through the action, not through the lifecycle\n  field. A lifecycle value that comes in with the other fields (a form,\n  a mass assignment) is read from the flags again, also when no flag\n  moves; until now such a save kept it.\n\nRules S1-11 describe the lifecycle, with the decision on the moves."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221183008-24c225"
+}

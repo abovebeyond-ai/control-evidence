@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two small changes to what visitors see.\n\n## Cover\n\nThe cover now opens like the home page in the design: the photo of the named feeding bowl with \"niet perfect, wel echt\", and \"de webshop opent binnenkort\" as the line under it, instead of a large plain heading. The rest of the cover (prices, contact and company details, policy links) is unchanged. Checked at desktop and phone width.\n\n## Menu\n\nThe design had no marker for the page you are on. Its menu link is now plum, the design's hover colour, with a line under it, and carries `aria-current=\"page\"`. Product pages mark Shop; pages outside the menu mark nothing. A test covers each menu page.\n\n128 tests pass, PHPStan 0 errors, `npm run build` passes.\n",
+            "branch": "workbench/cover-and-menu",
+            "title": "Cover opens with the home photo; menu marks the current page"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221170432-f692c2"
+}

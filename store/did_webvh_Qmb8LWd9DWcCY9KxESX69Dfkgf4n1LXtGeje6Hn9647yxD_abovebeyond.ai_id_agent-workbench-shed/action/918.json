@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Asked to add a person without an organisation, the agent also proposed an opportunity from an earlier turn that was never finished, so the person got a draft for something they had not asked for in that turn.\n\n- **Propose what is asked now.** The agent proposes what the person asks for now, or what an earlier ask still needed once the missing part is given. Anything else left from earlier it may offer as a question, and proposes only after a yes to that. Both the built-in loop and the Claude harness get the rule.\n- **A try names no ask.** `company principal try` answered as the next thing said, but its reads named the try's own ask id, which the relay does not keep, so the gate refused every read. A try now names no ask; its reads go under the standing grant as before.\n\nChecked with three tries of the same ask against a conversation that held the unfinished opportunity: each proposed the contact only.\n",
+            "branch": "workbench/propose-what-is-asked",
+            "title": "Agent: propose what is asked now, offer the rest as a question"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261221164914-c03f0b"
+}

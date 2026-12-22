@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Shipping labels without typing addresses: the backoffice makes a file for DPD's own import tool. DPD's webservice needs a validation per customer first, so it is not used here.\n\n**The file.** In Bestellingen, select orders and choose \"Bestand voor DPD\". Paid orders to deliver go in, pick-ups stay out. The columns carry DPD's Shipper Online field names, semicolon-separated UTF-8 with a header row; the owner maps them once in an import profile. The order number is the reference on the label. Weight is given in decagrams and in kilograms, because DPD's two tools differ.\n\n**What needs a look first.** Before the download the backoffice lists:\n- a piece without a weight (the parcel then gets no weight, rather than a part of it)\n- a field longer than DPD allows\n- a parcel over 31.5 kg\n- an order that is paid back in full\n\nPhone numbers are written the international way, including `+32 (0)470`. A leading `=`, `+`, `-` or `@` is dropped from names and addresses, so opening the file in Excel runs nothing.\n\n**Weight per product.** Producten has a new field \"Gewicht met verpakking (gram)\". There was no place to enter it, while the shipping cost depends on it: without a weight the lowest bracket is charged.\n\n**Command.** `shop:dpd-file` makes the same file, by default for paid orders that are not on their way or paid back in full; `--json` gives the rows and the problems.\n\nNo migration. 192 tests pass, PHPStan and Pint are clean, and the download was checked in a browser before the last round of fixes, which the tests cover.\n",
+            "branch": "workbench/dpd-file",
+            "title": "Shipments file for DPD's import, and a packed weight per product"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222071007-60da1e"
+}

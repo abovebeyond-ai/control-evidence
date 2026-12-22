@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bc28149d1a943eda8fcdacc760d6bc66d8296a01",
+            "branch": "workbench/lifecycle-readers-stocklist",
+            "files_sha256": "c27f672aad8b95f5cdafc844140f57128abaa572883a804be4b3923b2b0f0678",
+            "message": "Vehicle state, step 4b: Stocklist, website, export and public API read the column\n\nEvery query that asked \"not sold and a finished sheet\" asks the states\nincoming and in stock from the lifecycle column instead: the Stocklist\n(VehicleRepository::extendedSearch and Vehicle::scopeOnStocklist), the\nwebsite embed and the public API, and the bidding offers. That is the\nsame set of vehicles on every combination of flags. The \"recently ended\"\nstrip of bidding offers asked only a finished sheet and now asks\nLifecycle::finished(), so a sold car whose sheet was never finished\ncounts there too.\n\nNew tests pin the doors that had none for this condition: the shared\nstock on a website, the bidding offer and the recently ended strip.\nTest fixtures that insert vehicles around the model go through\nTests\\WithState::row().\n\nThe ratchet lifecycle_flag_mentions goes from 140 to 129."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221145103-c222fc"
+}

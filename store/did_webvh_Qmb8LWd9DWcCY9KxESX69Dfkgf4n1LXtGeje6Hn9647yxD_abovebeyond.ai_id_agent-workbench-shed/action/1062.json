@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "Versions 0.9.10 and 0.9.11 (versionCode 56).\n\n**What a new record leaves empty.** A new record's card names the fields its system takes that this one leaves empty, from the gateway's `left_out`: the first four, then \"and N more\", tapped to show all. A change of an existing record names nothing, since what it leaves out stays as it was.\n\n**Until when a draft waits.** The folded line (\"Draft, waits for your yes until 17:58\") and the opened card say it, so the agent need not.\n\n**No draft or message dropped.**\n- A draft could stay off the phone when the relay's stream was down while the answer came in by polling. An answer that comes in now reads the lists again, from the stream and from polling.\n- Coming back to the app reads everything again quietly (`reload`) instead of holding the phone with \"Checking\u2026\".\n- A message sent while the phone is busy shows at once and goes as soon as it is free; before, it was dropped and stayed in the input.\n\nTests: `FieldsTest.whatANewRecordLeavesEmptyReadsAsOneLine`; screenshots `day-talk-opened-new`, `day-talk-folded`. `assembleSimDebug testSimDebugUnitTest` green.\n",
+            "branch": "workbench/left-empty",
+            "title": "What a new record leaves empty, until when a draft waits, and nothing dropped"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261221190005-0dee2d"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: question  Priority: P2\nSummary: A new classifieds site for cars in the Benelux wants to list the stock of garages that use Stocklist, and the operations team asks which of our two APIs to hand them and where its documentation is. The answer is the Partner API, but a dealer's partner token also exposes purchase, trade and repair prices and write access, which a classifieds site should not get.\n\nSource: Portal mail:108 (forwarded by the operations team, 2026-12-21).\n\n## What is asked\n\nThe platform asks for three things:\n\n1. The outgoing field names and structure, or an example vehicle in JSON, XML or CSV.\n2. The ID and code lists behind those fields: makes, models, fuel types, transmissions, body styles, colours, equipment options.\n3. A short end-to-end test with one vehicle before their launch.\n\nThe operations team asks which API that is and what they may forward.\n\n## What exists today\n\n- **Public API** (`/docs/api`, reference `/docs/api/reference`): for a web builder who shows one garage's cars on that garage's own website. Read-only, website price only, the dealer creates the token under Settings > Website. Not meant for a third-party platform.\n- **Partner API** (`/docs/partner`, reference `/docs/partner/reference`, `/docs/partner/openapi.yaml`): for platforms that create, update or read vehicles on behalf of a dealer, explicitly including classifieds sites. It covers the three asks:\n  1. field names and an example vehicle in the reference (`GET /api/vehicles`, also as XML with `Accept: application/xml`);\n  2. the code lists through `GET /api/{table}` (`manufacturers`, `models`, `fueltypes`, `transmissiontypes`, `bodystyles`, `vehiclecategories`, `colors`, `painttypes`, `options`);\n  3. a test needs one garage that agrees to it and creates a token for a user under Settings > Users. A push on create/update/sold/delete needs a webhook row that we add by hand (see #1068).\n\nAll six doc addresses answer 200 on production today.\n\n## What needs a decision before the platform gets a token\n\n- The partner token is a user token with that user's full rights: `GET /api/vehicles` returns `prices.purchasePrice`, `prices.tradePrice` and `prices.repairsPrice`, and the token can create vehicles and mark them sold. A classifieds site needs the retail price and read access only.\n- The code lists sit behind a token, so the platform cannot map anything before a garage gives them one.\n- `type=portals` returns every car with the portal checkbox, not only the cars meant for this platform; a car meant only for them would need this platform added as a portal in the portals list.\n\nOptions: a read-only partner key per platform with its own field set (the offer already made for another platform), or the public API per garage as a stopgap (read-only, no purchase prices, but only the cars on the garage's website and no push).\n",
+            "labels": [
+                "mail",
+                "question",
+                "priority:P2"
+            ],
+            "title": "Which API and docs to give a classifieds platform that wants to list dealer stock"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221074437-9f57ae"
+}

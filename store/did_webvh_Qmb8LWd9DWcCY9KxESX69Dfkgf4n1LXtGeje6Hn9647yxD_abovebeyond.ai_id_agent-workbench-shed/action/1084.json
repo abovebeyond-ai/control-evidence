@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bc1173baf0f2c8427207328f4dd3fcc0dd19d02c",
+            "branch": "workbench/lifecycle-sheet-first-save",
+            "files_sha256": "131b32ebb68dffe2125125b5311f595a6a7e37cb727ed3c24ed82eb5fd86d763",
+            "message": "Vehicle state, step 5c: the sheet's first save names its state\n\nA new draft is a concept, and the first save of its sheet says which\nstate the car goes to.\n\n- bootstrapDraft creates the draft through ChangeState, as a concept.\n- finalizeCreate names the state. An own car follows the stock tick:\n  ticked is in stock, unticked is incoming. Until now it went on stock\n  whatever the tick said; the sheet opens with the tick on, so nothing\n  changes for a dealer who leaves it. A bidding car and a\n  documents-only car are incoming. A concept that was sold before its\n  sheet was finished stays sold.\n- tempupdate (the classic draft save and the chassis lookups) no longer\n  writes the flags. It set on_stock to 1 on a draft whenever the\n  classic form carried a stocklist delay, which left a concept marked\n  on stock.\n- The classic create page opens a new car with the tick on, like the\n  Livewire sheet.\n- The flags and the state are not fields of the sheet: a value for\n  them in the form is not written.\n\nRules R S2-1.5 (changed, with the decision eerste-bewaring-volgt-vinkje)\nand R S1-11.5. The ratchet on flag mentions goes from 47 to 43."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221194006-bb6f09"
+}

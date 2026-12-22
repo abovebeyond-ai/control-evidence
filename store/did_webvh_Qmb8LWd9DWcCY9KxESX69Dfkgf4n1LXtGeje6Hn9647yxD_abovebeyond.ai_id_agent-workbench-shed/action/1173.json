@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nSite #458 and Studio #165 split the visitor figures at the minute the site began keeping each request's origin (20 December, 20:47 UTC). The site now sends `untold_views` (in `traffic` and per day) and `origin_at`. `shapeVisitors` passes only the fields it knows, so it drops them, and the Studio never receives them.\n\nThe site also no longer counts those pages in `machine_views`. With the fields dropped, the Studio's summary leaves out about 48,000 untold pages without a word.\n\n## What changes\n\n- `shapeVisitors` passes `origin_at`, `traffic.untold_views` and each day's `untold_views`.\n- The `counting` note for agents names `origin_at` and says what the untold pages are.\n\n## Tests\n\n- `site-figures.test.mjs` checks that the three fields come through.\n- The full suite passes 2460 of 2460.\n",
+            "branch": "workbench/untold-views",
+            "title": "Site figures: pass the untold pages and origin_at through to the Studio"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261221203244-3ef5c6"
+}

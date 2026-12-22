@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Step 5f of the vehicle state (phase 3), part 1 of 2. Tests only.\n\nThe next PR makes `vehicles.lifecycle` NOT NULL with a CHECK on the four states. 112 test files create a vehicle around the model (`DB::table('vehicles')->insert`, `Vehicle::withoutEvents(fn () => Vehicle::create(...))`). `LifecycleRecorder` never sees those rows, so they get no state, and the database would refuse them.\n\nThis PR wraps those rows in `Tests\\WithState::row([...])`, which sets `lifecycle` from the row's own flags. It covers the first 56 files, alphabetically; the other 56 come with the migration. The gateway takes a little under 100 files per PR.\n\n## How it was checked\n\n- **Each file only gains the wrap.** Stripping `WithState::row(` and the import from the new version gives back the file on main, ignoring brackets and whitespace.\n- **The full suite was run with the migration from the next PR applied:** NOT NULL plus the CHECK. With all 112 files wrapped, no fixture is refused.\n- **Without the migration nothing changes:** the rows only gain the state their flags already gave.\n\n## Checks\n\nFull suite green, apart from the two `ListPageHeadersTest` cases that need seeded tables and fail the same way on main locally.\n",
+            "branch": "workbench/lifecycle-fixtures-state",
+            "title": "Test fixtures give their vehicles a state (step 5f, part 1 of 2)"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221213921-1700aa"
+}

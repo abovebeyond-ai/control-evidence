@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe Visitors page did not show how many visitors become members, how many members go on to pay, or where the road to an account breaks.\n\nThe site PR (`workbench/conversion-funnel` in gentells-site) now counts the road to an account in whatever order and ends it at an account made in the visit. It also sends a new `conversion` block covering what happens after the account. This page shows both.\n\n## What changes\n\n**The road to an account** (`Funnel`, `funnelRows`):\n- Each step is a share of the visits that came in signed out. The \"lost X% here\" chain is gone, because the steps no longer follow each other.\n- The last step is \"Made an account\" instead of \"Then was signed in\".\n- The register page row adds \"N left without an account\".\n- If the site still sends the old `signed_in` step, it reads \"Was signed in\".\n\n**After the account**: a new section below how people move through the site (`AfterTheAccount`, `conversionTiles`). It has four figures for the period:\n- accounts made, and how many of them pay since;\n- began to pay, with the median days after joining;\n- cancelled;\n- paying now, out of all members.\n\nTested on a phone (390 px, two by two) and on a desktop (1300 px, one row), with sample data in a throwaway harness that was not committed.\n\n## Tests\n\n- `visitors.test.js`: the funnel rows (shares, the register note, the label for an account made) and the four figures, including a period with nobody and a missing block.\n- `npm test` passes 200 of 200, and `vite build` succeeds.\n\n## Merge order\n\nMerge after the site PR. If this one is merged first, the page shows the old steps and leaves the new section out until the site answers with `conversion`.\n",
+            "branch": "workbench/conversion-funnel",
+            "title": "Visitors: the road to an account in any order, and what happens after it"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221133855-9ad931"
+}

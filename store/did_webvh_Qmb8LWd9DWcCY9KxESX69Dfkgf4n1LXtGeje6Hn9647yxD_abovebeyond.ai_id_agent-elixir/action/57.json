@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"vite\",\"to\":\"8.2.5\",\"lock\":\"package-lock.json\"},{\"pkg\":\"undici\",\"to\":\"7.30.1\",\"lock\":\"package-lock.json\"},{\"pkg\":\"vite\",\"to\":\"8.2.5\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"6.3.2\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"5.7.3\",\"lock\":\"sanity\\/package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"7.8.6\",\"lock\":\"sanity\\/package-lock.json\"}]"
+            },
+            "packages": 6,
+            "plan_sha256": "16c53ad44c59dca4daa8d67cf8a90560f56cc2fbd38444474c6ff0cfc7c8bf07",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "01MADCG3ABY7CE18DT9A8VX197"
+}

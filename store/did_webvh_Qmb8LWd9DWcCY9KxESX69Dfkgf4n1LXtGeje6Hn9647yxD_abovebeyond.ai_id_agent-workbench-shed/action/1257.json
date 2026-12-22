@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #1300, which should not be merged: there the current page and the hover never turned white, because the resting rule outweighed them.\n\n## What was wrong\n\n- From 1200 to about 1500px the menu pushed the profile, with its sign-out, off a page that does not scroll sideways.\n- The logo stood 12px left of the page and the menu floated between two unequal gaps.\n- The name was larger than the menu, and the bar had three kinds of chevron.\n- The profile, language and notification panels each had their own offset and corners, and the profile panel stuck out past the page.\n- Keyboard focus was invisible.\n\n## What changes\n\nThe bar stays dark, keeps its height, and **every menu item keeps its place and order**.\n\n- **On the edges of the page.** The mark starts where the page title starts and the name ends where the content ends, also at 1920px where the page is centred.\n- **Words.** 94% white, one size for menu, language and name: 13px from 1200px, 15px from 1440px, both on the type ladder. The icons that repeated a word are gone from the top menu; the phone and side menus keep theirs.\n- **The current page** is white with a blue line on the lower edge of the bar.\n- **One panel shape** for every menu, hanging from the bar, with one kind of chevron that turns when it opens.\n- **The count on the bell** sits beside it; \"9+\" used to cover it.\n- **Keyboard focus** is a white outline. The bell and the language button now report `aria-expanded`.\n- **Smoothed text** app-wide; text colours on the page stay as they are.\n\nThe rules move from `refresh.css` to one block in `ui.css`. `refresh.css` loses 61 lines and 15 `!important`, and both budgets follow. The design docs describe the bar.\n\n## Checked\n\n- On the sandbox's real pages, with this build's CSS and the same markup changes applied to its responses: Dutch, French, English and German, ten widths from 1200 to 1920px, with a short name and with a fifteen-letter name plus \"9+\". In all 80 cases the menu, the bell and the profile fit, and both edges line up with the page.\n- The open panels, keyboard focus, the current page inside a submenu, and 1024, 768 and 390px, on screenshots.\n- A test holds the order of the resting and the current rule.\n- The full suite (4178 tests), run locally in four parallel parts. Eight test classes had a failure in that run, where the parts shared one storage folder; run again on their own, all eight pass.\n\nThe screenshots come from Chrome on Linux, so font smoothing on a Mac is not covered by them.\n",
+            "branch": "workbench/app-bar",
+            "title": "Top bar: one composition, on the edges of the page"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222070712-667e99"
+}

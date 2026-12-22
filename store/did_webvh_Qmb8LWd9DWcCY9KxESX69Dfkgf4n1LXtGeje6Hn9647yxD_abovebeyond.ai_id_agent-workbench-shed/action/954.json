@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A gate that restarted dropped every write still waiting for a yes, and they were later counted as unanswered. Two gaps caused it.\n\n- **No state key outside Confidential Space.** The gate keeps its waiting words and receipts outbox only once the organisation provisions a state key, and a deployment without an organisation root key has no way to. Outside Confidential Space, when none was provisioned, the gate now takes a `state-key` file from its secrets, as it already does the wrapper keys. In Confidential Space only a provisioned key counts, as before.\n- **The relay had no route for the gate's state.** The gate stored its sealed state at `PUT /api/gate/state` and read it at `GET /api/gate/state`, but only a test double implemented them; the real relay answered 404, so nothing was kept. The relay now keeps the last five blobs on the gate's door, refuses a seq that is not above the latest (409), gives the latest back (or 404), and cannot open them.\n\nChecked on a running deployment: the gate stored its first blob, and after a restart logged `restored blob 1`. Tests: `TestAStateKeyInTheSecrets`, `TestTheGatesStateIsKeptForTheGate`. Docs: `the-gate.md` (Durable state), `relay.md` (The gate's state).\n",
+            "branch": "workbench/state-key-from-secrets",
+            "title": "Keep what waits across a gate restart"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261221170756-7a9b29"
+}

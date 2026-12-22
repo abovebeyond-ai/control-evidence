@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shop on phones. At 390 px the header took about 340 px of the screen (logo, a two-row menu, account and cart stacked), a card title ran out of its card, and the backoffice tabs ran off the screen.\n\n## Header and menu\n\n- Below 820 px: a smaller logo, account and cart as icons beside it (their labels stay for screen readers), and a menu button.\n- The button opens the menu over the whole screen, large in the titles' typeface, with the current page underlined. The header row stays on top, so the same button (\"sluiten\") closes it; Escape closes it too, and the page behind does not scroll while it is open.\n- From 820 px up nothing changes. Emma's design had no phone menu; this follows its colours and type.\n\n## Smaller fixes\n\n- Long words in the design's card titles (\"gepersonaliseerde urne\") fit a phone: below 480 px those titles are smaller and split at a syllable.\n- Footer and cover logo smaller on phones, less padding.\n- Backoffice tabs wrap instead of running off the screen.\n- Login page: when the passkey autofill request failed on its own, the page showed the browser's English error. That request runs without anyone asking, so its failure is silent now; the button shows a Dutch message and passes the shop's own answers through as they are.\n\n## Checks\n\n- Pint, `npm run build`, 138 tests (new: the menu button controls the main menu).\n- In Chromium at 390 and 360 px: no page scrolls sideways, no clipped title, the menu opens, closes (button and Escape), locks the page and follows a link; at 1280 px the menu is unchanged and the button hidden; no console errors.\n",
+            "branch": "workbench/phone-layout",
+            "title": "Fit the shop to phones, with a full-screen menu"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221173201-88bf72"
+}

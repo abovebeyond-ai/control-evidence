@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe top bar stays dark and keeps its layout; this fixes what it got wrong.\n\n**The profile stays on screen.** From 1200 to 1520px wide, the menu asked 1030px and pushed the bell, the language and the profile, with its sign-out, up to 271px past the right edge. The page does not scroll sideways, so at 1280, 1366 and 1440px (common laptop widths) the user menu was out of reach. The existing rule below 1250px already drops the icons from the second menu row because they repeat their word; the top menu now does the same up to 1519px. Below 1300px the items close up (`--ui-top-pad`, 10px to 6px) and the logo header takes its own width instead of the theme's 220px. Measured on the sandbox at 1200, 1280, 1366, 1440, 1536, 1680 and 1920px, the profile now ends 16px from the edge at every width.\n\n**One hairline.** The bottom line sat on `.topbar`, `.top-navbar` and `.navbar-header` alike. The header is 220px wide, so a brighter stub ran under the logo. There is one line now, on the bar.\n\n**Items that rank.** Menu items and the bell rest at 72% white and turn white on hover and when current, so the page you are on reads first. Where the icons stay (from 1520px), they are quieter.\n\n**Logo aligned between 768 and 1199px.** No rule covered that range, so the header stayed a plain block and the logo sat 8px above the bell and the profile. It is centred now.\n\n**Smoothed text.** Nothing in the app turned on font smoothing, so text rendered heavy on a Mac. The body is antialiased now; every colour stays as it is. `refresh.css` is three lines shorter and its line budget follows.\n\nAll of this was checked on the sandbox's real screens, with the sandbox stylesheet swapped for this branch's build.\n\n## Tests\n\n- The design system, typography, menu and quality-ratchet tests pass (`refresh.css` within its line budget and its `!important` count).\n- The full suite was run locally before proposing.\n",
+            "branch": "workbench/app-ink",
+            "title": "Top bar: keep the profile on screen, one hairline, ranked items"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221213926-adaa34"
+}

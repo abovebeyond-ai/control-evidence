@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7fbb0c07e06a9732f9d86419f5f5ea8fd04e4615",
+            "branch": "workbench/partner-docs",
+            "files_sha256": "42d945fb0016b195e07f154315fe0b10a47aea9410743ecf49907a87a3e095ca",
+            "message": "Partner docs start where a partner starts; a partner key without a type gets cars for sale\n\nThe partner page opened with user tokens and OAuth; a platform that shows cars\nfound its key in the third block and had no steps, no way to keep its site in\nsync and no word on photo links. It now opens with the two kinds of\nintegration and the two servers (sandbox, production), then eight steps for a\npartner key: get the key, test, map the reference tables, the garages, the\ncars, keep the site in sync (the full list is the source; updatedFrom,\ntype=sold and deleteFrom between lists), photos (signed links expire after\ntwo hours on production: download them), moving to production. The user\ntoken part and the reference sections follow.\n\nCorrected, checked against the code and real answers from a sandbox build:\n- a partner key hides main.soldPrice, not the asking price (retailPrice);\n- deleteFrom/deleteTo give only deleted cars;\n- the list has no dealer block and no pagination; photo links are\n  {\"_cdata\": url}; isAccidentVehicle and isPublishedOnWebsite are strings;\n- one car comes under `vehicles`, with status in the error;\n- an unknown table answers 400 with text, not 500 JSON;\n- DELETE loses its internal history; webhooks are for user tokens.\n\nCode: without a type a partner key now gets `portals` (cars for sale meant\nfor the portals), as the docs promised; it got sold cars too, which a\nclassifieds site would list as for sale. A user's token keeps every complete\ncar. R P3-1.14 says so.\n\nReference: the sandbox is a second server, and the reference page may call\nthe servers its document names (connect-src) and no other. The sandbox's copy\nof the page keeps the production address instead of rewriting it to itself."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221174532-6c11e4"
+}

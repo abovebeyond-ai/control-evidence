@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nIn \"The road to an account\" a visit count and its share were written in one string, so \"9 100%\" read as \"9100%\" and \"3 33%\" as \"333%\". The table \"Where visits start\" had the same problem: \"80% 4\" put a rate and a count side by side with only a space between them.\n\n## What changes\n\n- **The funnel's count and share get their own columns.** The count carries its unit (\"9 visits\", \"1 visit\") and the share sits in a fixed column, both right-aligned, so they line up down the list.\n- **The note moves under its bar.** \"3 left without an account.\" now sits on its own line under the register bar instead of trailing the share.\n- **The bounce table splits its cell.** \"Where visits start\" now has two columns, Bounced (a count) and Bounce rate.\n\nThe page was checked in a browser with the live 30-day figures, at 1300 and 400 px, using a throwaway harness that was not committed.\n\n## Tests\n\n`npm test` passes 202 of 202, and `vite build` succeeds. No logic changed.\n",
+            "branch": "workbench/funnel-figures",
+            "title": "Visitors: give counts and shares their own columns"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261221161606-d0436b"
+}

@@ -1,0 +1,78 @@
+{
+    "certificate": "@[package:brace-expansion]{brace-expansion} moves from %[from]{2.1.1} to %[to]{2.1.7}, closing %[advisories]{6} advisories, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:brace-expansion-2]{brace-expansion} moves from %[from]{5.0.6} to %[to]{5.0.12}, closing %[advisories]{6} advisories, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:semver]{semver} moves from %[from]{6.3.1} to %[to]{6.3.2}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:semver-2]{semver} moves from %[from]{7.8.5} to %[to]{7.8.6}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:brace-expansion-2.advisories": "inferred",
+        "package:brace-expansion-2.from": "inferred",
+        "package:brace-expansion-2.name": "inferred",
+        "package:brace-expansion-2.semverSafe": "gateway",
+        "package:brace-expansion-2.to": "inferred",
+        "package:brace-expansion.advisories": "inferred",
+        "package:brace-expansion.from": "inferred",
+        "package:brace-expansion.name": "inferred",
+        "package:brace-expansion.semverSafe": "gateway",
+        "package:brace-expansion.to": "inferred",
+        "package:semver-2.advisories": "inferred",
+        "package:semver-2.from": "inferred",
+        "package:semver-2.name": "inferred",
+        "package:semver-2.semverSafe": "gateway",
+        "package:semver-2.to": "inferred",
+        "package:semver.advisories": "inferred",
+        "package:semver.from": "inferred",
+        "package:semver.name": "inferred",
+        "package:semver.semverSafe": "gateway",
+        "package:semver.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:brace-expansion-2.advisories": 6,
+        "package:brace-expansion-2.from": "5.0.6",
+        "package:brace-expansion-2.name": "brace-expansion",
+        "package:brace-expansion-2.semverSafe": 1,
+        "package:brace-expansion-2.to": "5.0.12",
+        "package:brace-expansion.advisories": 6,
+        "package:brace-expansion.from": "2.1.1",
+        "package:brace-expansion.name": "brace-expansion",
+        "package:brace-expansion.semverSafe": 1,
+        "package:brace-expansion.to": "2.1.7",
+        "package:semver-2.advisories": 1,
+        "package:semver-2.from": "7.8.5",
+        "package:semver-2.name": "semver",
+        "package:semver-2.semverSafe": 1,
+        "package:semver-2.to": "7.8.6",
+        "package:semver.advisories": 1,
+        "package:semver.from": "6.3.1",
+        "package:semver.name": "semver",
+        "package:semver.semverSafe": 1,
+        "package:semver.to": "6.3.2"
+    },
+    "verified": true
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shop overview asks for refunds from an order through Mollie: all or part of the amount, with a reason, and a mail to the customer. The Backoffice board draws the block \"Terugbetalen via Mollie\" in the order detail and the mail \"Je terugbetaling is onderweg\". Neither was built yet.\n\n## What changes\n\n- `App\\Operations\\RefundOrder` (`order.refund`): preview checks that the order is paid, the amount (at most what was paid and not yet paid back; empty means all of it) and the reason, and returns the effect with a digest. Apply first writes the refund down under a lock on the order, so it counts as paid back right away and a second click or a parallel call gets a different digest. Then it asks Mollie outside the transaction with an idempotency key, leaves an `OperationReceipt` and mails the customer.\n- Outcomes:\n  - Mollie refuses (4xx): the refund is kept as `failed`. Nothing is paid back and no mail goes out.\n  - No clear answer (time-out, 5xx): the refund is kept as `unknown` and still counts as paid back. The order is flagged and nothing is retried, as Mollie's refund guide advises; the owner checks the Mollie dashboard.\n- New table `refunds` (order, payment, Mollie id, amount, reason, status, actor, mailed_at).\n- `PaymentGateway::refund()` / `refundStatus()` in `MollieGateway` and `FakeGateway`.\n- The Mollie webhook also follows the payment's open refunds. Mollie calls it when a refund reaches processing, refunded or failed. A refund that fails later flags the order.\n- Bestellingen: the board's block, plus a check step (\"Je betaalt \u20ac 20 terug voor bestelling #1046 ...\", \"Ja, terugbetalen\"). Below it, the list of refunds with their status. A fully refunded order has no form.\n- `php artisan shop:refund <order> [--amount=] --reason= [--apply --digest= --by=] [--json]`. Exit codes: 0 done, 1 not allowed or refused, 2 changed since the preview, 3 no clear answer from Mollie.\n- Mail text `refund`, editable in the Mails tab, with `{bedrag}` and `{reden}`.\n\n## Not in this change\n\n- The credit note in the accounting, which comes with the Zenfactuur link.\n- Refunding a second payment on a double-paid order. That case is already flagged and is handled in Mollie directly.\n\n## Checks\n\n- 181 tests pass (10 new in `tests/Feature/Backoffice/RefundTest.php`), PHPStan 0 errors, Pint clean.\n- Clicked through in the local backoffice against the fake gateway: the form, the check step and the list after the refund.\n- Deploy runs the migration.\n",
+            "branch": "workbench/refund",
+            "title": "Pay back an order through Mollie, with a mail to the customer"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221211446-0194e2"
+}

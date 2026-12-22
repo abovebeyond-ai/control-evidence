@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-ups to the e-mail confirmation (#17), from trying it on the live site.\n\n## The confirmation link works under the cover\n\nThe link is often opened on a phone without the preview cookie, and the cover answered it with the cover page, so the address was never confirmed. `verification.verify` is an open route now, like the password reset; it sends the visitor on to the login page.\n\n## Mails stay light in dark mode\n\nSome mail apps recolour a light mail in dark mode, which turned the beige design into a dark olive. The mail layout declares `color-scheme: light only` (meta tags and CSS). Apps that honour it show the design as it is; whether every app does (Proton Mail among them) still has to be seen on a real mail.\n\n## Typos in e-mail addresses\n\nA typo in the checkout address means no order mails, which is a more likely problem than an unconfirmed account. Under the e-mail field at checkout, registration, the account and the contact form, a domain that looks like a typo of a common provider (`gmial.com`, `telenet.bee`) gets \"Bedoel je jan@gmail.com?\"; one tap fixes it. A known provider name with a real top-level domain (`live.de`) is left alone. Browser only, nothing leaves the page (`resources/js/shop/email-hint.js`), tested with `node --test` (`npm run test:js`), now also a CI step.\n\nThe confirmation card in the account read like a gate while ordering works either way: it is one line now, with \"Stuur opnieuw\" and \"pas je adres aan\".\n\n## The licensed font outlives a deploy\n\nForge keeps only `storage` and `.env` between releases, and the release carried an empty `public/fonts/licensed` from the repository, so every deploy lost the font. The folder is out of git now (not even a `.gitkeep`), and the deploy script links it to `~/ateliermau.com/public/fonts/licensed` right after entering the release directory. The README shows the whole script. That line is already in Forge, and the font is served after the last deploy.\n\n## Checks\n\n- Pint, PHPStan (0 errors), `npm run build`, `npm run test:js` (2), 148 tests (new: the link under the cover, the colour-scheme tag in the mail).\n- In Chromium at phone width: the hint on the contact form and at registration, one tap fixes the address, nothing for `live.de`, \"Stuur opnieuw\" and \"pas je adres aan\" work; no console errors.\n",
+            "branch": "workbench/verify-link-cover",
+            "title": "Confirmation link under the cover, light mails, e-mail typo hint, font outlives a deploy"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221182950-3ee4ab"
+}

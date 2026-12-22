@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit --locked` fails in CI since 22 December 2026 on [GHSA-3jp3-hwvj-8g9p](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p) (medium): in `league/commonmark` 2.6.0 up to 2.11.1, about 32 KB of Markdown can exhaust a 128 MB memory limit.\n\nThis moves the package from 2.10.12 to 2.11.1, the first fixed release. Only `composer.lock` changes, and only this package. Laravel requires it (`^2.8.1`); the platform uses it for the documentation pages and the Markdown mails.\n\nThe npm advisories of the same days were fixed in #1298.\n\n## Checks\n\n- `composer audit --locked`: only the two advisories that `composer.json` already ignores with a reason (`openai-php/client`, `tecnickcom/tcpdf`).\n- Full suite on the new version: green, apart from the two `ListPageHeadersTest` cases that need seeded tables and fail the same way on main locally. It was run in four parts; four tests that failed only because of that split pass in the normal checkout.\n- PHPStan clean.\n",
+            "branch": "workbench/commonmark-advisory",
+            "title": "composer: league/commonmark to 2.11.1"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222071203-5c4e03"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Elixir fix runner still pinned PHP 8.4 after tests.yml and the lockfile moved to 8.5. Every Elixir maintenance and security run since then stopped in `composer install` (\"Your Composer dependencies require a PHP version >= 8.5.0\", run 48264084092 on 2026-12-09), before any test ran, so the dependency updates of the last weeks were all made by hand.\n\nThis sets the runner to 8.5, like tests.yml. One line. The next Elixir run on this repository is the proof.\n",
+            "branch": "workbench/elixir-fix-php-8-5",
+            "title": "Run the Elixir fix runner on PHP 8.5, like tests.yml"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221074352-49ef82"
+}

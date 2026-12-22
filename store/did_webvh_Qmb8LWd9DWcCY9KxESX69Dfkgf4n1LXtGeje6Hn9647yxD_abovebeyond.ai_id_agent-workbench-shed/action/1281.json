@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`league/commonmark` goes from 2.10.12 to 2.11.1. Only `composer.lock` changes, and no other package moves.\n\n## Why\n\nAn advisory published on 22 December 2026 (GHSA-3jp3-hwvj-8g9p, medium) covers versions from 2.6.0 up to 2.11.1: about 32 KB of crafted Markdown can exhaust a 128 MB memory limit. `composer audit` in CI fails on it, so every pull request is red until this is merged.\n\nThe package comes in through `laravel/framework`. A search of `app/`, `resources/views/` and `routes/` found no code that renders Markdown, so there is no known way for a user to reach it in this app.\n\n## Verification\n\n- `composer audit --locked` reports no advisories.\n- Full suite: 1895 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/commonmark-audit",
+            "title": "Update league/commonmark to 2.11.1"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222071705-d227ae"
+}

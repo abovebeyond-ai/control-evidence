@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d4dfc0bdcf0438f06332b910c7786293e0e1cf7f",
+            "branch": "workbench/backoffice",
+            "files_sha256": "aa65ac57ffce647788ded266582c22c7d1363310cc003af143a508d388df054a",
+            "message": "Backoffice: orders with step mails, and products; log in with a passkey\n\nThe owner moves each paid order through the eight production steps, with\nthe DPD tracking number at step 7, and step mails go out once per step to\ncustomers who want them. She reports delays, sends payment links for\nunpaid or expired orders, exports orders to a CSV that Excel opens, and\nprints packing slips. The products tab shows or hides products, marks\nstock pieces sold out, and edits titles, tile texts, prices and the\n\"Tijdelijk niet te bestellen\" month; reopening mails the customers who\nkept the piece. Product pages show the shop's prices instead of the ones\nfixed in the design boards. Access is for accounts marked with\n`php artisan shop:admin`, checked on every Livewire request.\n\nCustomers and the owner can add a passkey on the account page and log in\nwith the device alone; the device must verify the user, every new key\nsends a mail, and challenges are used once."
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221132941-f6b807"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e6cb605ef4e9a2eb87ffbf877af4543ca18692c3",
+            "branch": "workbench/audit-2026-12-21",
+            "files_sha256": "79ad1652cb00442651011eddb7f2019cc01b7dc0161bae91d96d1aa7271a5eb6",
+            "message": "Clear the dependency audit of 21 December\n\nAdvisories published on 21 December fail the audit on every branch:\nguzzlehttp/guzzle (high), phpseclib/phpseclib (critical, high, medium,\nlow) and vite (critical). Lock-only, each within its own line: guzzle\n7.18.0 -> 7.19.1 with psr7 2.13.8, phpseclib 3.0.59 -> 3.0.60, and npm\naudit fix (vite 8.3.5 -> 8.4.4 with rolldown 1.5.1, semver 7.8.6)."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221075653-adb7a9"
+}

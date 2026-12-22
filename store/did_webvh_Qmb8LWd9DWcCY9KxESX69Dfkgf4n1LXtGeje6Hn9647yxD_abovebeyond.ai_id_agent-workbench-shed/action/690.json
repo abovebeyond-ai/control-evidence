@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "22e6e55204169830ceb1c217affe3678d1448b90",
+            "branch": "workbench/fortify-1-45",
+            "files_sha256": "74c3b73c5dbed685955430a0e2cd8606cb6e47239634718d8c1992d673e70b70",
+            "message": "Update Fortify to 1.45 for two login advisories\n\ncomposer audit fails every pull request since two advisories on\nlaravel/fortify 1.41.0 were published: login timing reveals whether an\ne-mail address is registered (medium, fixed in 1.44.0), and the login\nthrottle can be bypassed with characters the database collation ignores\n(low, fixed in 1.45.0).\n\nFortify 1.45 needs laravel/passkeys 0.3, so that moves too. Passkeys\nregistered before keep working: verification compares against the user\nhandle stored at registration, and only new registrations get the new\nhex-encoded handle. A handle a platform already corrupted now gives a\nclear message instead of a 500.\n\nLock file only; composer.json allows both."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221093918-554547"
+}

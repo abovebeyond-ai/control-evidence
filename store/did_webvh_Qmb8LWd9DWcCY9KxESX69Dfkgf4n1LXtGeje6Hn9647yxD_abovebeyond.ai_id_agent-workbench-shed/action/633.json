@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 2 of 3 of the follow-up to phase 1. Merge after the CI part.\n\n## The owner's new design export\n\n- All boards in `design/` replaced by her latest export, with her developer overview as `design/00-OVERZICHT.md`. The boards are regenerated with `tools/dc2blade.mjs`.\n- On the shop itself only the text font changed: **Outfit instead of Agrandir**. Outfit is an open font (OFL), self-hosted through `@fontsource/outfit` like DynaPuff, so there are no requests to Google. Agrandir is no longer used anywhere.\n- The backoffice board gained a product creation form and an online and in-store figures block. The backoffice is not built yet; those are noted for that phase.\n\n## Checks\n\nPint clean, PHPStan 0 errors, `php artisan test` 81 passed, `npm run build` OK. A browser run through the shop and a full checkout shows no console errors, and the Outfit weights 400 to 700 load.\n",
+            "branch": "workbench/design-export-outfit",
+            "title": "The owner's new design export, with Outfit instead of Agrandir"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221081749-486be6"
+}

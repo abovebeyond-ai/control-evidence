@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9e4df9fa1c54ea3d82cc1801f229bd1520b8a94d",
+            "branch": "workbench/partner-consent",
+            "files_sha256": "925d0f99e28a01b7dcb101f7c285fa5e61eba04fc03a5398fce708c0960af337",
+            "message": "Let a garage switch a partner platform on itself\n\nUntil now a platform that only shows cars got a key per garage, issued\nby hand on an e-mail, without the garage seeing it or being able to stop\nit. A partner is now a record, and a garage decides.\n\n- partners and partner_grants: a garage switches a platform on or off\n  under Settings > Integrations, with who and when; switching off ends\n  access from the next call and revokes that partner's keys for the\n  garage. The garage sees when the platform last read, and can keep it\n  to the cars with the partner's own portal ticked (R P3-1.16).\n- One key per partner reads every garage that switched it on.\n  GET /api/dealers lists them; calls about cars name the garage with\n  ?dealer=<identifier>, and a garage that did not switch the partner on\n  answers 403 (R P3-1.17).\n- A new key is never printed. stocklist:partner-key-issue puts it behind\n  a link that works once and for seven days, mailed to the partner's\n  technical contact in their language. The page shows the key only after\n  a POST, so mail scanners cannot use the link up; opening it erases the\n  encrypted copy. --replaces keeps the old key for the week of the link\n  (R P3-1.18).\n- stocklist:partner-add and stocklist:partner-grant, both preview,\n  digest and --apply, like the key commands.\n\nRefs #1269"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221095517-c908c3"
+}

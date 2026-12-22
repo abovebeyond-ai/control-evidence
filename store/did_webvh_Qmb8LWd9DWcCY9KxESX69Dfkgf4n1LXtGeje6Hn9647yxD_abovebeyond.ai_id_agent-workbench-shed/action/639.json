@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 1 of 3 of the follow-up to phase 1. Merge in order (CI, design export, colour card and shipping).\n\nReplaces #4, whose CI failed on the empty `tests/Unit` suite: git keeps no empty folder, so the folder existed locally and not on GitHub. `phpunit.xml` no longer lists that suite.\n\n## CI like the other Laravel projects\n\n- `.github/workflows/ci.yml`: Pint, PHPStan (Larastan level 5, `phpstan.neon`), the Vite build, the test suite with coverage, and the quality report Elixir reads.\n- `evidence.yml`: checks the gateway's signed record on pull requests from `workbench/` and `elixir/` branches.\n- `elixir-fix.yml`: the runner for Elixir's security updates (PHP 8.5, Node 22, `npm run build`).\n- `elixir.json`: production at https://www.ateliermau.com.\n- README: how to run the same checks locally, and the Forge deploy script.\n\n## Fixes PHPStan found\n\n- **The Mollie key was read with `env('MOLLIE_KEY')` in the service provider.** Once Forge caches the config (`artisan optimize`), `env()` returns null outside `config/`. Every checkout in production would have failed with \"MOLLIE_KEY is not set\". The key now comes from `config/services.php`. Mollie's own config cannot be used for the check, since it falls back to a dummy test key.\n- Model relations carry their generic types, so collections of cart and order lines are typed.\n- Login narrows the attempted user to `User` before it adopts the guest cart.\n\n## Checks\n\nPint clean, PHPStan 0 errors, `php artisan test` 81 passed on the full follow-up branch.\n",
+            "branch": "workbench/ci-and-mollie-config-2",
+            "title": "CI like the other Laravel projects, and the Mollie key read from config"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221082231-730c38"
+}

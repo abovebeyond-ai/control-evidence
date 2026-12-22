@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9b080548d83f761ed46df727fb5a8dbff962900f",
+            "branch": "workbench/sandbox-catalogue-names",
+            "files_sha256": "af5e4331c3dc42483460cf394e7378cc592cb23461e7b837e65b9808389ef7e3",
+            "message": "Sandbox: look catalogue rows up by production's names, fall back instead of stopping\n\nThe first build on the server stopped on a null body_style_id: production names\nits body styles 'Terreinwagen / SUV', 'Break/Stationwagon' and 'Berline', its\ncommercial category 'Bedrijfswagen onder de 3,5T', and has none of the guessed\ncheckbox options. The seeder now asks for those names, picks top-level portals by\nexact name, and a name the catalogue lacks gets the first row of the table (of\nthe category, for a body style) with a line in the build's receipt.\n\ndocs/sandbox.md gets the setup as it went: storage folders before the install,\nAWS_* required, cache and sessions on file with their own prefix, build before\nthe first deploy."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221162246-48655c"
+}

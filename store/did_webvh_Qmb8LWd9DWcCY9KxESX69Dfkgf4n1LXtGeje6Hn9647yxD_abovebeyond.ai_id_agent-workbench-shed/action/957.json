@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0709af6d813ec0fa243d05f6cad0d7a835bb497f",
+            "branch": "workbench/lifecycle-sold-reads",
+            "files_sha256": "e2181584d5d9bb0c9ddf07606b293127c84aae409a3a247bf254e096cdd32ffd",
+            "message": "Vehicle state, step 4e: Sold reads the lifecycle column\n\nSold::is(), Sold::isNot() and their SQL forms ask the state sold in\nthe lifecycle column instead of the sold flag. LifecycleRecorder\nwrites the column from the flags on every save and sold wins over\nevery other flag, so this is the same answer on every combination.\nThe 32 callers move at once; the own stock count selects the column\nfor its subquery.\n\nA row whose column is empty (written around the model) is neither sold\nnor not sold. The lifecycle report names such a row, and the next save\nthrough the model fills it in. Test fixtures that insert vehicles\naround the model go through Tests\\WithState.\n\nThe ratchet lifecycle_flag_mentions stops counting Sold:: now that it\nreads the column: 80 to 48, is_complete and on_stock only."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221171623-c85e5e"
+}

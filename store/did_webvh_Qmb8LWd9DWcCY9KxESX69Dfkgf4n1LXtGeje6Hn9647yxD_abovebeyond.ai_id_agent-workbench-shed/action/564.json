@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 2 of 3 of phase 1 of the Atelier Mau webshop. Merge after the foundation part and before the shop part.\n\n## What is in this part\n\n- `design/`: the owner's design boards (`*.dc.html`) as delivered, the source of truth for the look of every page.\n- `tools/dc2blade.mjs`: converts each board into `resources/views/design/<Board>.blade.php` plus a logic class in `resources/js/dc/pages/<Board>.js`. Generated files are never edited by hand; change the board or the converter and run it again. The converter wraps the text part of an icon, text and link row in a `<span>`, so such sentences no longer fall apart into flex columns.\n- `resources/js/dc/runtime.js`: the small Alpine runtime the generated pages use (`Alpine.data('dc', ...)`).\n- `resources/js/products/`: wrappers for the seven product pages. They keep the live preview from the boards and send the chosen options to the cart in words; the server prices them again.\n- `resources/js/shop/`: cart helpers (add to cart, messages, guests sent to login for products that cannot be ordered yet) and the stock item component.\n- Page, contact, account, auth, mail and layout views around the generated boards.\n\nThe internal boards (backoffice, mail) are converted but not bundled; the bundle is 335 KB (106 KB gzip).\n\n## Checks\n\nOn the full branch: `php artisan test` 74 passed, `npm run build` OK, every page returns 200 in a browser run, with no console errors besides an expected 422 for an invalid option.\n",
+            "branch": "workbench/phase-1-design",
+            "title": "Phase 1 (2/3): design boards, Blade converter and product pages"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261221074402-d87790"
+}

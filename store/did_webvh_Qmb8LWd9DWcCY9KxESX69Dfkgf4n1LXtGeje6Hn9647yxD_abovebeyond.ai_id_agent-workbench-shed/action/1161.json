@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nTwo controls that did not look like the rest of the app.\n\n**The blank evaluation form.** On an evaluation's page, the blank form was a loose underlined link, right-aligned under the page title. It is now a page button in the header, next to *Exporteren naar Excel*: a secondary one, called *Blanco formulier afdrukken*. Like the *Afdrukken* button on a term report, it opens the PDF in its own tab.\n\n**Removing a pupil from a group.** On a pupil group's page, every row carried a red trash can, so the list read as a column of red. The button is now grey and turns red when pointed at.\n- On a wider screen it only shows when the row is hovered or the button has focus, as on a cluster page.\n- On a phone, where nothing hovers, it stays visible.\n\nThe confirmation question and what the button does are unchanged. The list row component gets the `group` class this needs; nothing else in it reacts to that.\n\n## Verification\n\n- A new test in `EvaluationControllerTest` checks three things: the print link sits in the header with `target=\"_blank\"`, it carries the new label, and the old link is gone. Against the old view the test fails.\n- Full suite: 1872 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n- Pint clean.\n",
+            "branch": "workbench/quieter-controls",
+            "title": "Quieter controls on the evaluation and pupil group pages"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261221203019-111ff3"
+}

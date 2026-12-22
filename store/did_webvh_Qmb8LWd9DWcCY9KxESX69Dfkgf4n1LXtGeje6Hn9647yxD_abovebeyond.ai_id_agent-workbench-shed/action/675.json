@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: request  Priority: P2\nSummary: Let a garage switch a partner platform on or off itself, and deliver a partner's key without anyone at Stocklist handling it, so connecting a classifieds site no longer depends on an administrator running a command and mailing a secret.\n\nSource: Portal mail:108, follow-up of #1264.\n\n## Why\n\nWith #1264 a partner key is issued by an administrator on the server, for one garage, and the secret is shown in that terminal. Someone then has to mail it to the partner. Three things are off:\n\n- **The wrong party decides.** Which platform gets a garage's cars is the garage's call, not an administrator's. Today the garage is not even asked.\n- **The secret travels by hand.** It passes through a terminal and an inbox before it reaches the partner's systems.\n- **It does not scale.** A partner with twenty garages needs twenty keys and twenty mails, and a garage cannot see who reads its stock or switch it off.\n\n## What is asked\n\n1. **Garage consent.** Under Settings > Integrations a garage sees the partner platforms, what each one gets, and when it last read. It switches a partner on or off. Switching on gives that partner read access to the garage's cars meant for the portals, under the rules of #1264. Switching off ends it from the next call.\n2. **One key per partner.** The partner names the garage on each call and can list the garages that switched it on. A garage that did not switch it on answers 403. Keys tied to one garage (#1264) keep working.\n3. **Key delivery.** The partner's technical contact receives a link from Stocklist that opens once and expires. The key is shown there once. Renewing goes the same way, with the old key valid for a short overlap.\n4. **A partner record.** Name, website, technical contact, optional portal, active or not. It is created by an administrator, with a command first and a screen later.\n5. **Commands.** Every step has a command with a preview, a digest and `--json`, like #1264.\n",
+            "labels": [
+                "mail",
+                "enhancement",
+                "priority:P2"
+            ],
+            "title": "Partner API: a garage switches a partner on itself, and the key reaches the partner without passing through anyone"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221090141-fd937a"
+}

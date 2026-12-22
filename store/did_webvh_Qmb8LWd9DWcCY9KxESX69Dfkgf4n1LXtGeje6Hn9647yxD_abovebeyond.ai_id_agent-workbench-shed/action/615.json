@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dee91f577c5f3d8ddc104d9419b47c6aad7b7448",
+            "branch": "workbench/partner-keys",
+            "files_sha256": "ab9904dd13aacf5f59413c106264666e70982dfb408cfe805c69452813aea2b2",
+            "message": "Partner API: a read-only key per partner, without internal prices\n\nA partner key (slp_...) on the same routes as a user's token: it reads\nand never writes, sees only the cars meant for the portals (and only its\nown portal when it names one), and never gets the purchase, trade,\nrepair or sold price or the extras block. A key without a garage reads\nthe reference tables only. Keys are issued, listed and revoked with\npreview/digest/apply commands; only the SHA-256 of the secret is kept.\n\nCloses #1264"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221081634-6b5379"
+}

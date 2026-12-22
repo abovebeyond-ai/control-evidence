@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "974dbba6c715de23430977dd0c23a5297bed94dd",
+            "branch": "workbench/commonmark-advisory",
+            "files_sha256": "e8c9892ae028156e6651b798c36bb8ca0ed511fe3470491b9f0de87dd933fcff",
+            "message": "composer: league/commonmark to 2.11.1\n\nCI's composer audit fails on GHSA-3jp3-hwvj-8g9p, reported on 22\nDecember 2026: about 32 KB of Markdown can exhaust a 128 MB memory\nlimit in versions 2.6.0 up to 2.11.1. Lock file only, one package."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222071203-5c4e03"
+}

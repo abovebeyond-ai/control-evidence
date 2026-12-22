@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b2733c6a2d5bbcf629bde67cd5a5174a43a1556d",
+            "branch": "workbench/lifecycle-readers",
+            "files_sha256": "752eeaa2c6f9b4d3cae4b0e3cc0714dbe8fb865a17b9e6f30646256ea2a11506",
+            "message": "Vehicle state, step 4a: an option is a reservation, and the insight counters read the column\n\nAn option no longer is a state: the car stays incoming or in stock while\nit runs, so \"in stock\" can be read from the lifecycle column. A migration\nmoves the column of vehicles still marked in_option to the state of their\nstock flag, with a repair event each.\n\nReaders get Lifecycle::in() and Lifecycle::sql(), with the sets finished()\nand open(). The insight counters move to the column: own stock\n(StockInsights::ownStock), the dealer insights, Momentum, garage health,\ndealer usage and the admin insight counts.\n\nLifecycleFlagsAreWrittenThroughTheModelTest fails when code writes sold,\nis_complete or on_stock around the model, and the quality ratchet gains\nlifecycle_flag_mentions (154 on main, 140 now)."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261221134129-8e4e84"
+}

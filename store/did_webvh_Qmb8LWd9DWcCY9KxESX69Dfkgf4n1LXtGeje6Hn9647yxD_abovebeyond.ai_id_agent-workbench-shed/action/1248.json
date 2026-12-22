@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ccb9a29d387b264e8e83edada315027d004fc934",
+            "branch": "workbench/belongs-to-school",
+            "files_sha256": "2ec9a404993614b2e50d61cec5ec1c3838df6ffaf77dd20ce8d5e32653a07fc6",
+            "message": "Give Project, Offering and StudentGroup one school trait\n\nBelongsToSchool sets the school scope and gives acrossSchools(). The\nthree models each did both themselves. Same scopes in the same order,\nso nothing a query returns changes; the scope characterization is\nuntouched.\n\nThe two places that still named the scope class use acrossSchools()\ntoo, and a test keeps the class behind the trait. The ratchet's escape\ncount drops from 57 to 54."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222070428-10444d"
+}
