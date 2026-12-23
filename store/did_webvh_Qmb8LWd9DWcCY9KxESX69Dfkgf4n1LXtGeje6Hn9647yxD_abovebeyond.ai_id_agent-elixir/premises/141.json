@@ -1,0 +1,54 @@
+{
+    "certificate": "@[package:_modelcontextprotocol_sdk]{@modelcontextprotocol/sdk} moves from %[from]{1.32.2} to %[to]{1.32.3}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:sharp]{sharp} moves from %[from]{0.35.5} to %[to]{0.35.6}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:_modelcontextprotocol_sdk.from": "inferred",
+        "package:_modelcontextprotocol_sdk.name": "inferred",
+        "package:_modelcontextprotocol_sdk.semverSafe": "gateway",
+        "package:_modelcontextprotocol_sdk.to": "inferred",
+        "package:sharp.from": "inferred",
+        "package:sharp.name": "inferred",
+        "package:sharp.semverSafe": "gateway",
+        "package:sharp.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:_modelcontextprotocol_sdk.from": "1.32.2",
+        "package:_modelcontextprotocol_sdk.name": "@modelcontextprotocol/sdk",
+        "package:_modelcontextprotocol_sdk.semverSafe": 1,
+        "package:_modelcontextprotocol_sdk.to": "1.32.3",
+        "package:sharp.from": "0.35.5",
+        "package:sharp.name": "sharp",
+        "package:sharp.semverSafe": 1,
+        "package:sharp.to": "0.35.6"
+    },
+    "verified": true
+}

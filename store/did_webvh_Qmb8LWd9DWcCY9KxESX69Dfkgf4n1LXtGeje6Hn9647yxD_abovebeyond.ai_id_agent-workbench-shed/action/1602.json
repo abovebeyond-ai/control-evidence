@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The docs know who is signed in since the widget configurator fills in the garage, but only that form said so. The head of every docs page now does.\n\n- Signed in: the name of the garage on the right of the head, which leads to Stocklist.\n- Not signed in: \"Inloggen\", which comes back to the same page. Each page has a small address for it (`/docs/<page>/login`) that only asks for a login and goes on to the page; #1317 had one for the widget page alone.\n- On a phone the head has no room, so it stands at the bottom of the menu. The two API reference pages have no menu on a phone and show nothing there.\n- The line under the garage in the configurator that said the same is gone. The login link next to the field stays, because it says what signing in does there.\n\n## Checked\n\n- A new test opens all six pages signed out and signed in, and follows the login address of each.\n- In a browser at 320, 390, 768, 1000 and 1440 pixels: no sideways scroll, and the head keeps its height.\n- Formatting, static analysis and the full suite. The suite ran in four parts; two tests errored there for reasons outside this branch and pass on their own: `TransportPaidByBankTransferTest` (depends on the order of loading) and `ACarHasATimelineTest` (the local build lacked `npm run theme`).\n\nNo migration.\n",
+            "branch": "workbench/docs-signed-in",
+            "title": "Docs: the head says whether you are signed in"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222130935-cbffa6"
+}

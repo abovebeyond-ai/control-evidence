@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Step 6c of the refactor (phase 3), part 2. `App\\Support\\Measures`, 1,001 lines, is split by what each part does. No figure and no screen changes, and there is no migration.\n\n| Class | Holds | Lines |\n|---|---|---|\n| `Measures` | what a measure is, what it can answer, which rows it counts | 196 |\n| `MeasureFigures` | those rows counted: total, against the period before, per step, weekday, hour and garage | 363 |\n| `MeasureYears` | the comparison with the same months a year earlier | 153 |\n| `MeasureCharts` | grouping, shares and the axis, without a query | 114 |\n| `CarViewChannels` | website, widget, platform, widget opens and buy-overs on one time axis | 230 |\n\n## How to read this\n\nThe methods were moved by a script and keep their text. The only lines that differ are:\n\n- calls that now name another class, such as `self::rows` that became `Measures::rows`;\n- `rows`, `rowsOf` and `perStep`, which are public because another class calls them;\n- one sentence in a docblock, and a docblock above each new class.\n\nIn the callers, the tests and the rules only the class name changes.\n\n## Checks\n\n- **Figures:** `TheFiguresStayWhatTheyAreTest` passes and `readers.json` is untouched.\n- **Size:** `app_files_over_500_lines` goes from 29 to 28 in `tests/quality-ratchet.json`.\n- **Full suite:** green, apart from the two `ListPageHeadersTest` cases that need seeded tables and fail the same way on main locally.\n- PHPStan on the whole app, `bin/rules-sources`, and Pint on the five classes are clean.\n",
+            "branch": "workbench/measures-split",
+            "title": "Measures is split by what each part does (step 6c, part 2)"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222111920-f455ad"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nThree small faults found during the phase 2 and 3 work.\n\n**1. Merging duplicate pupils lost the repeated year** (`students:consolidate-smartschool-duplicates`)\n- The command passed `repeating` to `create()`. The field is not fillable, so production dropped it silently and other environments failed after the scores had moved. It is set by name now.\n- One pair is one transaction: a failure halfway leaves both pupils as they were.\n- When both accounts were in the same class, the pupil keeps one enrolment instead of getting a second.\n\n**2. Feedback on a report checked neither the author nor the course** (rule B11-2.4)\n- An admin could save new feedback under any user's name. New feedback is now written in one's own name.\n- New feedback needs a course that can be on the pupil's report: a base course of the class, a course the class follows, or a philosophy of life course.\n- Existing feedback stays correctable and removable by an admin, also when its course left the report. The author's name stays on it.\n\nThe screen already worked this way: it sends another author only for feedback that exists.\n\n**3. Deleting a class that was used gave a server error** (rule B9-1.5)\n- The page now names the reason: pupils enrolled, pupils who were enrolled, archived reports, or a pupil group.\n- A class with only courses linked can go; the links go with it, the courses stay.\n\n## Verification\n\n- 19 mutants, all caught.\n- Larastan, Pint and `composer audit` clean.\n- Full suite: 1924 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/three-leftovers",
+            "title": "Fix three leftovers: merged pupils, feedback authors, class delete"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222125628-a8caca"
+}

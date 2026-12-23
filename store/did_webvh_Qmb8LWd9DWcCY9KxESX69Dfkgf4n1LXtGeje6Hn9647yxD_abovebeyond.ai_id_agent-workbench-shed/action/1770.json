@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Withdrawal.** Customers can withdraw from pieces from stock on `/herroepen`, without an account, or from the link in the confirmation mail, on the order page and in the account. Two steps, with the button texts of Directive 2011/83/EU article 11a, then an acknowledgement by mail with what was sent, the day and the time. The order gets a flag and the owner a mail with the amount and the last day to pay back; the refund form has that amount ready. No money moves by itself. `shop:withdraw` does the same for a statement that came in by mail or on paper.\n\n**Return texts.** Returns and terms now say that the purchase amount and the standard shipping costs are paid back, that sending back is free, and that pieces made to order are excluded unless there is a mistake or damage. The model withdrawal form is on the page.\n\n**Weights.** Filled in by a migration, only where none is known yet: mug with and without handle, alphabet mug, candle, both bowls, letter, vase. Mugs can now have a weight per handle. Still unknown: the urns and the box for letters.\n\n**Extra message.** No visible limit on the vase, and it no longer mentions the bottom. The mug takes 40 signs, as its page already said.\n\n**Also.** Headings in the bold font start with a capital, the shop calls itself Atelier Mau everywhere, and very long words break instead of widening the page.\n\nTwo migrations: `withdrawals`, and the weights and message limits.\n",
+            "branch": "workbench/returns",
+            "title": "Withdrawal for pieces from stock, new return texts, weights and capitals"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261223070513-f91885"
+}

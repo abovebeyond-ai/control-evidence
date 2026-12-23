@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "20a84cd2b98ff00f2b4dee960bfcdf767d3306e3",
+            "branch": "workbench/staff-scope",
+            "files_sha256": "6a652728e88cc80358d453783c7945d477b1ac2f228c36e4391f1c133ca77968",
+            "message": "Hide a removed staff member everywhere\n\nStaffMember replaced User::booted() and so lost the scope that hides\nremoved users. An old link to one gave a bare 403; it now says the\nperson was not found and leads to the list.\n\nA test checks that no model loses a global scope of its parent."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222114219-6f86e8"
+}

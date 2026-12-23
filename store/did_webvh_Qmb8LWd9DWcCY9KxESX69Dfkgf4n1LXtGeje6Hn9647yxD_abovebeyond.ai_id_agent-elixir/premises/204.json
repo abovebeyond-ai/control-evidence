@@ -1,0 +1,58 @@
+{
+    "certificate": "@[package:axios]{axios} moves from %[from]{1.20.0} to %[to]{1.21.0}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:postcss-selector-parser]{postcss-selector-parser} moves from %[from]{7.1.6} to %[to]{7.1.8}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:axios.advisories": "inferred",
+        "package:axios.from": "inferred",
+        "package:axios.name": "inferred",
+        "package:axios.semverSafe": "gateway",
+        "package:axios.to": "inferred",
+        "package:postcss-selector-parser.advisories": "inferred",
+        "package:postcss-selector-parser.from": "inferred",
+        "package:postcss-selector-parser.name": "inferred",
+        "package:postcss-selector-parser.semverSafe": "gateway",
+        "package:postcss-selector-parser.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:axios.advisories": 1,
+        "package:axios.from": "1.20.0",
+        "package:axios.name": "axios",
+        "package:axios.semverSafe": 1,
+        "package:axios.to": "1.21.0",
+        "package:postcss-selector-parser.advisories": 1,
+        "package:postcss-selector-parser.from": "7.1.6",
+        "package:postcss-selector-parser.name": "postcss-selector-parser",
+        "package:postcss-selector-parser.semverSafe": 1,
+        "package:postcss-selector-parser.to": "7.1.8"
+    },
+    "verified": true
+}

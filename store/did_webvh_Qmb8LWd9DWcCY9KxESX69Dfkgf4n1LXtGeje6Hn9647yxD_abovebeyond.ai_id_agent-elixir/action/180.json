@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- laravel/tinker to 3.2.0\n- laravel/pail to 1.3.0\n- laravel/pao to 1.1.7\n- laravel/pint to 1.33.0\n- nunomaduro/collision to 8.10.0\n- vite to 8.4.5\n\n## Moved along\n\nUpdating the packages above moved 27 more in the lockfiles of this pull request.\n\nAcross a semver line, so worth a look at their changelog:\n\n- **@oxc-project/types** 0.142.0 to 0.163.0\n\n<details><summary>26 within semver, added or removed</summary>\n\n- **filp/whoops** 2.18.4 to 2.19.5\n- **laravel/agent-detector** 2.0.2 to 2.0.5\n- **league/commonmark** 2.10.15 to 2.11.1\n- **nesbot/carbon** 3.16.0 to 3.16.1\n- **nikic/php-parser** 5.8.0 to 5.10.0\n- **@rolldown/binding-android-arm-eabi** new at 1.5.1\n- **@rolldown/binding-android-arm64** 1.2.2 to 1.5.1\n- **@rolldown/binding-darwin-arm64** 1.2.2 to 1.5.1\n- **@rolldown/binding-darwin-x64** 1.2.2 to 1.5.1\n- **@rolldown/binding-freebsd-x64** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-arm-gnueabihf** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-arm64-gnu** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-arm64-musl** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-ppc64-gnu** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-s390x-gnu** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-x64-gnu** 1.2.2 to 1.5.1\n- **@rolldown/binding-linux-x64-musl** 1.2.2 to 1.5.1\n- **@rolldown/binding-openharmony-arm64** 1.2.2 to 1.5.1\n- **@rolldown/binding-wasm32-wasi** new at 1.5.1\n- **@rolldown/binding-win32-arm64-msvc** 1.2.2 to 1.5.1\n- **@rolldown/binding-win32-x64-msvc** 1.2.2 to 1.5.1\n- **@rolldown/pluginutils** 1.0.1 to 1.1.2\n- **napi-windows-process-start-time** new at 0.1.0\n- **picomatch** 2.3.2, 4.0.5 to 2.3.2, 4.0.7\n- **postcss** 8.5.25 to 8.5.35\n- **rolldown** 1.2.2 to 1.5.1\n\n</details>\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `php artisan test`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-22-0857",
+            "packages": 6,
+            "title": "Maintenance: update 6 package(s) within semver"
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "01MAEFCRRQQ37NR7XM0441G392"
+}

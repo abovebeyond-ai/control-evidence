@@ -1,0 +1,62 @@
+{
+    "certificate": "@[package:_astrojs_sitemap]{@astrojs/sitemap} moves from %[from]{3.7.4} to %[to]{3.7.8}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:_sanity_image-url]{@sanity/image-url} moves from %[from]{2.1.1} to %[to]{2.2.0}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:astro]{astro} moves from %[from]{7.3.2} to %[to]{7.5.3}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:_astrojs_sitemap.from": "inferred",
+        "package:_astrojs_sitemap.name": "inferred",
+        "package:_astrojs_sitemap.semverSafe": "gateway",
+        "package:_astrojs_sitemap.to": "inferred",
+        "package:_sanity_image-url.from": "inferred",
+        "package:_sanity_image-url.name": "inferred",
+        "package:_sanity_image-url.semverSafe": "gateway",
+        "package:_sanity_image-url.to": "inferred",
+        "package:astro.from": "inferred",
+        "package:astro.name": "inferred",
+        "package:astro.semverSafe": "gateway",
+        "package:astro.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:_astrojs_sitemap.from": "3.7.4",
+        "package:_astrojs_sitemap.name": "@astrojs/sitemap",
+        "package:_astrojs_sitemap.semverSafe": 1,
+        "package:_astrojs_sitemap.to": "3.7.8",
+        "package:_sanity_image-url.from": "2.1.1",
+        "package:_sanity_image-url.name": "@sanity/image-url",
+        "package:_sanity_image-url.semverSafe": 1,
+        "package:_sanity_image-url.to": "2.2.0",
+        "package:astro.from": "7.3.2",
+        "package:astro.name": "astro",
+        "package:astro.semverSafe": 1,
+        "package:astro.to": "7.5.3"
+    },
+    "verified": true
+}

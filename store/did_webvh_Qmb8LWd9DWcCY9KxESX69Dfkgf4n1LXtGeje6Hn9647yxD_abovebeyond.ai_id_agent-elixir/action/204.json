@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"axios\",\"to\":\"1.21.0\",\"lock\":\"package-lock.json\"},{\"pkg\":\"postcss-selector-parser\",\"to\":\"7.1.8\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 2,
+            "plan_sha256": "be62a6e6301fe14aa686a1e2a1e3e278a4c5e653afde2b2ca763b1c413d754ab",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "01MAFMJVJHNFKBX8VJ4XHAXKF0"
+}

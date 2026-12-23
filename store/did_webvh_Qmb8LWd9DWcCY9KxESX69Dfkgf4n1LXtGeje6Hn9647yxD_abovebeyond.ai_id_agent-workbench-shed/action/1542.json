@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #1314, which brought the timeline of a car.\n\n## What changes\n\nThe window was a table of dates: every line weighed the same, and the weekly views stood between the events and pushed them apart. Views are a measure and the rest is history, so each gets its own form in one window, now called \"Interesse en geschiedenis\".\n\n- **One sentence first:** \"115 keer bekeken, 3 aanvragen en 1 offerte.\"\n- **Views as a bar per week,** split between the garage's own website and the platform, up to half a year back. A dot under a week marks a price change, so a garage can see whether it brought more views. An empty week keeps its place, and a car nobody looked at has no chart.\n- **History as a line of days,** newest first, with an icon per step. Interest from outside is blue, a sale green, the steps of the car itself stay quiet.\n- **Price changes say their direction:** \"Verkoopprijs verlaagd naar \u20ac 17 950\", with \"Was \u20ac 18 450\" under it.\n\n## Who did it\n\nA step names the person who did it, from the user that the events, price changes, offers and orders already carry. Only people of the garage itself are named: a buyer of another garage or somebody of the platform is not. Being offered for takeover, bids and customer questions carry no name.\n\n## The view count on the sheet\n\nThe count under the title covers the last thirty days, but said \"geteld sinds\" with the first day of counting. Beside the full count in the window that read as a contradiction. It now says \"in de laatste 30 dagen\" once counting has run longer than that.\n\n## How\n\n`CarTimeline` still reads what happened and now also who did it; `App\\Support\\CarStory` puts it into words and bars. The styles are two small pieces in `ui.css`. No new table, no migration, and access is unchanged.\n\nR S2-5.32 and R S2-5.27 are updated, covered by `ACarHasATimelineTest` and `ADealerSeesWhoLookedTest`.\n",
+            "branch": "workbench/car-history",
+            "title": "Interest and history of a car: one sentence, a bar per week, a line of days"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222123126-f42225"
+}

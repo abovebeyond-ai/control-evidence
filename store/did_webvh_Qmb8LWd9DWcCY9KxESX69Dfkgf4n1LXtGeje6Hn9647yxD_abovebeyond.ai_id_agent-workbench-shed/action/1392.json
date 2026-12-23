@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d1a2226a04100af51d52890b07dade0c8fad4003",
+            "branch": "workbench/events-module",
+            "files_sha256": "d6e1dc76bcef2e47fa5b801fb134c50a30f85b71b8b03ced7addca658ec61bc0",
+            "message": "The counters move into one module (step 6b)\n\nVehicleViews, VehicleLookups, EmbedViews, PageViews and ActivityEvents\nmove from App\\Support to App\\Domain\\Events\\Counters. Seven queries in\nDealerInsights, GarageHealth and RightsDryRun that read their tables\ndirectly become methods on the counter that owns the table.\n\nA test fails when code outside the module names one of these tables.\n\nNo table, figure or screen changes: the pinned figures of step 6a pass\nwith their file untouched."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222101736-10616b"
+}

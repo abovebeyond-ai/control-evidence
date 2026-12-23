@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The page of the website widget (`/docs/website`) gets a configurator over the embed line.\n\n## Why\n\nThe line on the page was an example with a placeholder. A web builder had to read a table of attributes to turn it into the right one, and could not see the result before placing it.\n\n## What changes\n\n- **Three fields over the code:** the code of the garage, the language, and all, used or new cars. The line under them follows each choice and is copied as it stands.\n- **Paste the whole line.** The first field also takes the full line from Settings > Website, and takes over its language and cars.\n- **Preview.** With a valid code, \"Voorbeeld bekijken\" opens the existing preview page. That page now also reads `?usage=used|new`; any other value is ignored.\n- **The page** has two titled parts under it, \"Attributen\" and \"Werking\", so they are in the menu.\n\nOnly text shaped like a garage code reaches the line or the preview address, and it is written as text, never as HTML. The script sends and stores nothing. Without JavaScript the fields stay hidden and the page is the plain line with the table; the markdown version has no configurator.\n\n`data-params`, `data-title` and `data-min-height` are left to the table.\n\n## Checked\n\n- Tests: the page works without the script, every value offered is one the embed script and the preview accept, and the preview follows the choice of cars.\n- In headless Chromium at 320, 390, 1024 and 1440 wide: a pasted line, an invalid code, copying, and the page without JavaScript. No sideways scroll, no script errors. Not tried on a physical phone.\n- The full suite passes.\n\nNo migration and no change to `embed/v1.js`.\n",
+            "branch": "workbench/docs-widget",
+            "title": "Docs: a configurator for the website widget"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222103037-d6d20a"
+}

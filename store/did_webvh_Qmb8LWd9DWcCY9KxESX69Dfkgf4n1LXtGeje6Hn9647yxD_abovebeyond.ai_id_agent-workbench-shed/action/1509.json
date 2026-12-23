@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "78989e9012f533c91d36d2a68478b2c0ba3a44fa",
+            "branch": "workbench/widget-choices",
+            "files_sha256": "1a4b66f553d4c441ecf4561502e77be24fbdbc3e4acbec1554a2d911d0b8908c",
+            "message": "Docs: the widget configurator filters on the stock of the garage\n\nWith the code of a garage filled in, the configurator on /docs/website lists the makes, models,\ncategories, body styles, fuels and transmissions its widget shows, with counts, and writes them as\ndata-params. Those filters take internal ids, so until now nobody outside could write one. The\npreview runs the same filters. Somebody signed in finds the code of the own garage filled in."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222120451-437694"
+}

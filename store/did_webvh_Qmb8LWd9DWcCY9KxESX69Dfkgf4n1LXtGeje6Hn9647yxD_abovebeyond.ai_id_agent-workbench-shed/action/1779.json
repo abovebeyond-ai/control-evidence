@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2acf4a62546c66d25510a181718f61df1f9826b2",
+            "branch": "workbench/openspout-5-16-1",
+            "files_sha256": "11bac589066bdd074752d1fa76d53bbb1f5e96e271eb6454d031c4e0d301ab80",
+            "message": "Bump openspout to 5.16.1 for a security advisory\n\nGHSA-84qc-g7hh-cwgg: a crafted ODS or XLSX file exhausts memory when it\nis read. The app only writes XLSX, but the audit in CI refuses it."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223071018-ec1e22"
+}

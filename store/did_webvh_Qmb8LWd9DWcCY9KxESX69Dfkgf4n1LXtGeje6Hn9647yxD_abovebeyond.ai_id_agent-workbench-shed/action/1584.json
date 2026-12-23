@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Tone of voice page shows which version stands and what changed in each one.\n\n**Now**\n\n- The version number stands beside the title, with since when, by whom and what changed.\n- Saving asks what changed and offers the next number or the next whole one.\n- Earlier versions are listed by number. Each can be read in full and put back, which makes a new version.\n- When someone else saved in the meantime, the page says so and keeps the text that was typed.\n\n**Order**\n\nMerge after the pull request in gentells-pipeline with the same branch name, which keeps the numbers.\n\n**Checked**\n\n- 220 tests and the build pass.\n- Clicked through in a browser against the real version code: v0.1 to v0.2, a whole number, a save that came too late, reading v0.1 and putting it back.\n",
+            "branch": "workbench/tone-versions",
+            "title": "Tone of voice: numbered versions with what changed"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261222130228-424f8d"
+}

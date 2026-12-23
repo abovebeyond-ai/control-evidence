@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe sheet of an own vehicle gets a link, \"Tijdlijn van deze wagen\". It opens a window with what happened to that car, newest first:\n\n- its life: added or bought from a colleague, on its way, in stock, sold, a sale undone, removed, restored\n- changes of the retail price and the colleague price\n- views per week, split between the garage's own website and the platform\n- questions, offers, orders, being offered for takeover, and bids\n\nThe last line says since when views, prices and states have been recorded, because an older car has a shorter story than its age suggests.\n\n## Where it comes from\n\nEverything is read from existing rows by `App\\Domain\\Events\\ReadModels\\CarTimeline`. There is no new table and no migration. The kinds that `CarEvent` already defines are read through it, so the timeline and the usage figures share one definition. `CarEvent` rows now also carry the vehicle.\n\nSeveral events of one kind on one day are one line with a count. Two price saves on one day are one change, and a price that ends the day where it began is not shown.\n\n## What it leaves out\n\n- An offer or order that another garage made for a car on the shared stock. That is between that garage and its customer.\n- The purchase price and the repairs.\n- Who placed a bid, and the amount.\n- The garage's own opens of the car.\n\n## Access\n\nThe route resolves the car with `OwnVehicle::fromKeyOrFail`, like the other routes of the sheet: another garage gets a 404, also when it can see the car on the shared stock. The route is listed in `tests/Support/RecordRoutes.php`.\n\n## Rule\n\nR S2-5.32 in `docs/bedrijfsregels/12-s2-eigen-wagenpark-publiceren.md`, covered by `ACarHasATimelineTest`.\n",
+            "branch": "workbench/car-timeline",
+            "title": "Show a garage what happened to one of its cars"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222120457-e87e98"
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"@astrojs\\/node\",\"to\":\"11.2.2\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"@mollie\\/api-client\",\"to\":\"4.7.0\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"@sanity\\/client\",\"to\":\"8.18.0\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"@sanity\\/image-url\",\"to\":\"2.2.0\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"astro\",\"to\":\"7.5.3\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"react\",\"to\":\"19.3.1\",\"lock\":\"sanity\\/package-lock.json\",\"lockOnly\":true},{\"pkg\":\"react-dom\",\"to\":\"19.3.1\",\"lock\":\"sanity\\/package-lock.json\",\"lockOnly\":true},{\"pkg\":\"styled-components\",\"to\":\"6.7.0\",\"lock\":\"sanity\\/package-lock.json\",\"lockOnly\":true},{\"pkg\":\"typescript\",\"to\":\"7.1.2\",\"lock\":\"sanity\\/package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 9,
+            "plan_sha256": "b66e30396922d9ba2bd666afc089e4f159042792efcd072071d4d1d3c1306cc5",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "01MAEC7S5GBTKZ0NJEXNAAC7E7"
+}

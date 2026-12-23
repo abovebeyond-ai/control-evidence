@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"larastan\\/larastan\",\"to\":\"3.16.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.48.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/nightwatch\",\"to\":\"1.30.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pao\",\"to\":\"1.1.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pint\",\"to\":\"1.33.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/tinker\",\"to\":\"3.2.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpoffice\\/phpspreadsheet\",\"to\":\"5.13.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpunit\\/phpunit\",\"to\":\"13.5.4\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"web-auth\\/webauthn-lib\",\"to\":\"5.3.19\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pail\",\"to\":\"1.3.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"nunomaduro\\/collision\",\"to\":\"8.10.0\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 11,
+            "plan_sha256": "c6538444e03d3f5d1167e3e537d1794172b9e00ac15ea3f9c452b932f0d11847",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "01MAEF4JGE404EK6NGV295KXFH"
+}

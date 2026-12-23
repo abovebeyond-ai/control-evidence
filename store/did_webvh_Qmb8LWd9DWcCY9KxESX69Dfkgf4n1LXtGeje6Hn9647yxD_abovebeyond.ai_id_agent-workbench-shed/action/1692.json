@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The overview of the docs and the partner guide went straight to keys and calls, while access to the partner API starts with a request to Stocklist. A partner who read them could not tell how to begin.\n\n- The partner guide opens with \"Onboarding\", in three steps: the request to contact@stocklistdealer.eu (platform or software, purpose, technical contact), access to the sandbox, and production after testing.\n- The overview says that an integration requires an onboarding and links to those steps.\n- The description of the page, which a search engine and `/llms.txt` show, names it as well.\n\nText only, no change in the API.\n\n## Checked\n\n- The docs test follows the link from the overview to the section and checks its place before the steps.\n- In a browser at 390 and 1280 pixels: no sideways scroll.\n- Static analysis and the full suite, in four parts; `TransportPaidByBankTransferTest` errors in that split (order of loading) and passes on its own.\n",
+            "branch": "workbench/docs-partner-onboarding",
+            "title": "Docs: say that a partner starts with an onboarding"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222142137-fcb09b"
+}

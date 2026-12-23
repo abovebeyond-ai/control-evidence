@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "78989e9012f533c91d36d2a68478b2c0ba3a44fa",
+            "branch": "workbench/car-timeline",
+            "files_sha256": "6603d36797e1b543d88c07669e57a3219d98d0988f7be29d7ded2a5ec91be510",
+            "message": "Show a garage what happened to one of its cars\n\nThe vehicle sheet gets a timeline: added or bought, on its way, in stock,\nprice changes, views per week, questions, offers, orders, bids and the\nsale, newest first. It is read from the rows that already exist, so there\nis no new table.\n\nOnly the garage that owns the car can open it. An offer or order that\nanother garage made for a shared car is left out, and so are the purchase\nprice, the repairs, and who placed a bid or for how much."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222120457-e87e98"
+}

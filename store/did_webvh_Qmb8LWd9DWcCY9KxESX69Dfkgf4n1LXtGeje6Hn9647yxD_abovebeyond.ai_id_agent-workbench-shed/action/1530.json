@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every five minutes gentells.com fetches what it shows from the Observatory. Two of those answers, the showcase graph and the cited sources, were made on the thread that answers every request, so the Studio, Ask Gen and sign-in waited until they were done. On 22 December a light request that normally takes 0.02 s took 1.4 s and 2.4 s just after the five-minute mark, and the monitor found the server 2 s late or more in every sample of two days.\n\n**Now**\n\n- `showcase-graph` and `cited-sources` are jobs on the heavy thread (`heavy.mjs`), next to `projection-trends`.\n- The graph no longer reads the text of its signals. It carries layers and lines only, so the text of 28,066 signals was read to be dropped.\n- The three answers are written out as JSON on the heavy thread (`runHeavyJson`), so the request thread neither copies nor writes a large payload.\n- `insightSubgraph` moves to a module of its own, so the heavy thread does not load the operations routes.\n\nThe site gets the same answers. No change is needed there.\n\n**Checked**\n\n- The old and the new code on the same made-up database (60,000 signals, 55 trends): the same length and hash for trends, graph and cited sources, with timestamps left out of the hash. That database holds no cited sources; `cited-pages.test.mjs` covers those through the same route.\n- Graph on that database: other requests waited 1.6 s, now 5 ms. The answer itself takes 0.4 s instead of 1.6 s.\n- 2,488 tests pass, two of them new, and so does the type check.\n\n**Still open**\n\nWhich answer caused which live stall is read from the order in which the site asks for them, not measured on the server. The stalls of 5 to 17 s on 20 and 21 December have no confirmed cause; the monitor's figures after this change will show whether they were the same work.\n",
+            "branch": "workbench/projection-off-request-thread",
+            "title": "Projection: make the graph and the cited sources off the request thread"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222122257-6286bf"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A product had one packed weight, so a name of twelve letters weighed as much as one letter, and a large urn as much as a small one. Shipping costs and the file for DPD are based on that weight, so both could be wrong.\n\n- **Letters:** a weight per letter or number, plus one for the box and packaging, which counts once per name.\n- **Bowls and urns:** a weight per size, next to the price per size.\n- **Everything else** keeps its one weight.\n- The checkout, the order and the DPD file all use the same calculation, based on what the customer chose.\n- The owner fills the weights in on the product page in the backoffice. The same change is available as `php artisan shop:product-weight` (preview, digest, apply, receipt).\n\nNothing changes until weights are filled in: a weight entered earlier still counts for the whole product. Once sizes are filled in, a size without a weight is reported before the DPD download instead of borrowing another one. No migration: the weights sit next to the prices in the product's configuration.\n",
+            "branch": "workbench/weights",
+            "title": "Weigh letters per piece, and bowls and urns per size"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222140854-ea3754"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3b7aee04cd45c26305d8d3a41b6718ce8dc491fb",
+            "branch": "workbench/three-leftovers",
+            "files_sha256": "893ce0e9a68c29d94739b6468b2ea09e570cbec4e6f99fdae30bf14a76ced33a",
+            "message": "Fix three leftovers: merged pupils, feedback authors, class delete\n\n- Merging duplicate pupils keeps the repeated year, makes no second\n  enrolment for one class, and leaves nothing half done on a failure.\n- New feedback is written in one's own name, on a course of the report.\n- Deleting a class that was used says why it stays, not a server error."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222125628-a8caca"
+}

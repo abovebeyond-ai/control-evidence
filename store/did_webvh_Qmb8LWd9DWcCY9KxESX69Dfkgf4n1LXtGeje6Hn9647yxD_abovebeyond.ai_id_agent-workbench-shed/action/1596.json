@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A new newsletter starts with the fixed sections of Gentells This Week, in their order.\n\n**Now**\n\n- Filled in: a report from the past week as The big read, the five newest posts not sent before (four beside a report), three rising trends, and what paid plans got according to the offer.\n- To write: the subject, the opening and Your Monday move. Save the date is added when there is one.\n- Each post and the report have their own text for the letter, starting from the standfirst or the summary.\n- A section added later goes to its own place instead of the end.\n- The page says how many sentences a section takes and when a text is off that length. It never stops a save.\n- It names a section that is still empty before a send, and a subject that repeats the name of the newsletter.\n\n**Order**\n\nMerge after the pull request in gentells-site with the same branch name: the site has to know the new sections first.\n\n**Checked**\n\n- 224 tests and the build pass.\n- Tried in a browser with made-up data: a week with a report, the refused subject, adding Save the date and saving.\n",
+            "branch": "workbench/letter-sections",
+            "title": "Newsletter: the fixed sections of Gentells This Week"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261222130317-148de2"
+}

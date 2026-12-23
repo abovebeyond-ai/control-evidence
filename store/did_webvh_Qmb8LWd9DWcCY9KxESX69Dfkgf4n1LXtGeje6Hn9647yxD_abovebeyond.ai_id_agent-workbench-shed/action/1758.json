@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\n`TheBiddingCardReadsAtAGlanceTest` checks that a bidding card says the year once. It counted \"2017\" in the markup of the card, and the ids in there can hold those digits as well, so the test failed on some runs without anything being wrong. It failed that way on #1326, which does not touch the card.\n\nIt now counts in the visible text. Only the test changes.\n\n## Checks\n\n- With a bidding id that holds 2017 the old test fails with the same message as in CI, and the new one passes.\n- With the year shown twice the new test still fails.\n",
+            "branch": "workbench/bidding-card-test",
+            "title": "Bidding card test: count the year in what the reader sees"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223065201-872e7f"
+}

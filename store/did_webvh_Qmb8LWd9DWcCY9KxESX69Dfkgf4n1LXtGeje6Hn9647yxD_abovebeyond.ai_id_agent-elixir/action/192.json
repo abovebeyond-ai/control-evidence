@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"@fontsource-variable\\/newsreader\",\"to\":\"5.3.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"@fontsource\\/lato\",\"to\":\"5.3.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"@fontsource\\/spline-sans-mono\",\"to\":\"5.3.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"astro\",\"to\":\"7.5.3\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"sharp\",\"to\":\"0.35.6\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"@fontsource\\/newsreader\",\"to\":\"5.3.1\",\"lock\":\"print\\/klantmap\\/package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 6,
+            "plan_sha256": "89af05329cfe39100109a8495303d7ff82161376d5f02a649854643abfd0299b",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "abovebeyond-ai/abovebeyond"
+    },
+    "run": "01MAEFTJAK6XZ6B3KGER9V2YHZ"
+}

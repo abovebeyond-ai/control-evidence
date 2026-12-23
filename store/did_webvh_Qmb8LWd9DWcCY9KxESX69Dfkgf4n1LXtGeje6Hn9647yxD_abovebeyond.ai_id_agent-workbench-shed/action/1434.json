@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "182e23929ba1f8f228ed6ae6dee10137d4df2c7e",
+            "branch": "workbench/events-one-definition",
+            "files_sha256": "4b81f095011dbaf125d7f661c4c2cd6c4147049eee5b0b43cef5c58f1e299179",
+            "message": "One definition of a question, offer, order, bid and sale (step 6c, part 1)\n\nApp\\Domain\\Events\\Enums\\CarEvent says what each of these is and which\ngarage it belongs to. Activiteit, the Garages tab and the insights of a\ngarage read it instead of each spelling out the tables.\n\nAn offer or order form now counts for the garage of the customer, and\nwhen that record is gone for the garage of the user who made it, on\nActiviteit and the Garages tab alike (R P3-16.4). Everything else counts\nas before."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222105539-90001c"
+}

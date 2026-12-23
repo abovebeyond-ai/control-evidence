@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- @stablelib/ed25519 to 2.1.2\n- multiformats to 14.0.8\n- playwright to 1.66.1\n- smol-toml to 1.9.1\n- yaml to 2.9.1\n\n## Moved along\n\nUpdating the packages above moved 2 more in the lockfiles of this pull request.\n\n<details><summary>2 within semver, added or removed</summary>\n\n- **@stablelib/sha512** 2.0.1 to 2.0.3\n- **playwright-core** 1.63.0 to 1.66.1\n\n</details>\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `npm test`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-22-0850",
+            "packages": 5,
+            "title": "Maintenance: update 5 package(s) within semver"
+        },
+        "resource": "ShaneDeconinck/shanedeconinck.be"
+    },
+    "run": "01MAEF1ACG9RP3HS4FFZJEAFWW"
+}

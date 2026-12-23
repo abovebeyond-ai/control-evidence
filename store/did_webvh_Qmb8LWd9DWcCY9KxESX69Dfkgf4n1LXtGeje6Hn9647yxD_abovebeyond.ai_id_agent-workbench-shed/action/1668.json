@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The newsletter could only be written in the fields on the left, and a report seemed to have no text or picture: the preview opened as Explore, whose readers do not get the report.\n\n**Now**\n\n- Every text in the preview can be edited where it stands: the opening, titles, summaries, the Opportunity, trends, figures and the sections. The fields on the left follow, and the other way round.\n- Emptying a title or a summary brings the original back. The section names stay fixed.\n- A new drawing of the newsletter waits while someone is typing, and keeps the place they had scrolled to.\n- The preview opens on the version that holds the most, and says what a version leaves out (\"Not in this version: The big read\").\n- A report shows its cover. Another preview page can be chosen, or the picture removed.\n\n**Good to know**\n\n- Merge the gentells-site pull request with the editable preview first. Without it the preview stays readable but not editable, and own titles are not kept.\n- The preview moved from a sandboxed frame to a shadow root, because some browsers do not report typing in a frame without scripts. Scripts, frames, event attributes and script links are taken out before it is shown, and the Studio's own policy blocks inline scripts.\n\n**Checked**\n\n- 233 tests pass, five of them new, and the build passes.\n- In Chromium against a local site: typing in titles, the opening, sections and figures, saving, reopening, the report picture, each version, and a phone width. Not tried in Safari.\n\n## A first version\n\n- \"Write a first version\" fills in the subject, preview line, opening and every section from what the newsletter names. \"Only the subject and the opening\" writes those again with another angle.\n- Three subject lines to pick from, a list of what to look at before sending, and a button that puts back what stood there. The list stays after the first save.\n- Word count against 500, and a note when a subject or preview line is longer than an inbox shows.\n- Nothing is saved or sent by it.\n\nNeeds the pipeline change with `/site/letters/write` and the site change with the new sections. Merge last.\n",
+            "branch": "workbench/letter-edit",
+            "title": "Newsletter: edit every text where it stands, choose the report picture, and start from a first version"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261222135152-bc1783"
+}

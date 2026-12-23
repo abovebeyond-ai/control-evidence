@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nPhase 4, step 1: who changed the settings of a school. Until now nobody could tell who switched on a school rule or moved a term, while both change marks and reports.\n\n- **A new table `changes`:** who, when, by screen or by which command, the school, the old values and the new ones. Only the fields that changed.\n- **Followed so far:** terms, school rules, value rules, and of a school its name, whether it is active, its school group and its Smartschool connection.\n- **`LeavesATrace`** on a model names the fields to follow. `ChangeLog` is the one place that writes.\n- **Both or neither:** the change and its trace share a transaction. Without its trace a change is not saved.\n- **Never rewritten:** the model refuses an update or a delete. `model:prune` removes rows after five years, every night at 4:15.\n- **Rule book:** new chapter B12.\n\nNot recorded: reading, logins, network addresses, names of pupils.\n\nThere is no screen yet; that is step 3. The trace starts when this goes live, nothing earlier can be reconstructed. Staff, scores, transfers and deletes follow in later steps.\n\n## Deploy\n\nOne migration that adds a table; the deploy script runs it. Between the new code and the migration, saving one of these settings fails.\n\n## Verification\n\n- 19 mutants, all caught.\n- `NoWriteGoesPastTheTraceTest` reads the source and refuses a write to a followed table that goes past its model.\n- Larastan, Pint and `composer audit` clean.\n- Full suite: 1934 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/changes-settings",
+            "title": "Leave a trace when the settings of a school change"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222131838-d7d957"
+}

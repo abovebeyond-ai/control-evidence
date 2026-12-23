@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four changes to the weekly newsletter, after the first real test mail:\n\n- The bullets under the opening are set smaller than the opening itself.\n- No Opportunity line under a post. A paying reader still reads the Opportunity on the post the link opens. Explore and Signal now get the same newsletter when it has no figures or report difference, so a test sends one mail fewer.\n- \"For paid readers\" is now \"Want more Gentells?\". The last \"paid plans\" in its text is the link to the plans; without those words \"See plans\" follows, as before.\n- The foot links to LinkedIn, with an icon in the style of the other two. Instagram shows as soon as `GENTELLS_INSTAGRAM_URL` is set.\n\nNo migration. Newsletters already saved still draw; an Opportunity line kept in one is ignored. All 994 tests pass. Merge before the Studio pull request.\n",
+            "branch": "workbench/letter-notes",
+            "title": "Newsletter: smaller bullets, no Opportunity line, Want more Gentells?, and LinkedIn in the foot"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261222142819-c990c8"
+}

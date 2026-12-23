@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "42f0949e7cb71ddd04f70187ddbcf5eaba809064",
+            "branch": "workbench/partners-page",
+            "files_sha256": "72ac8ae6442842adf6b69bdf7ce1b1a490699be261dbf9812136b594bc93c7e5",
+            "message": "Beheer > Partners: the office manages the platforms of the partner API\n\nAdding a platform, sending or renewing its key and revoking one took someone with access to the server. An administrator now does it on a page: each platform with its technical contact, the garages that switched it on and the keys that work today.\n\nIn production the key goes by mail to the technical contact, behind its link; the page shows neither. On the sandbox it shows the key once, with a copy button. Letting a platform deliver cars stays a command.\n\nThe page and the commands share the same operations, and the log names the user."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223072331-53cafc"
+}

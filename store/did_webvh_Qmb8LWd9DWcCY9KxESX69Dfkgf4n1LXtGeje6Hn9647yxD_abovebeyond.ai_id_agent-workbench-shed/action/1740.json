@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nSince #1324 a partner with its own key may change only the cars it sent (R P3-1.20). A partner that works with user tokens today already has cars on the platform, and those rows do not say which partner sent them. After moving to its key it would get a 403 on every one of them.\n\n`stocklist:partner-claim \"<partner>\" --dealer=<id> --dealer=<id>` gives those cars the partner's name (R P3-1.21, new).\n\n- **Which cars.** Everything that came in through the API at the named garages and names no partner yet, sold and deleted cars included, because a partner keeps using their id. A car typed in Stocklist, sent by another partner or bought over from a colleague stays out.\n- **A person confirms.** Nothing stored proves who sent such a car, so garages are named one by one. The preview shows per garage how many cars there are, from when, and which addresses wrote there according to the call log.\n- **Preview first.** It writes only with `--apply=<digest>`. A car that came in after the preview asks for a new preview.\n- **Nothing else moves.** Only `partner_id` is written. The modification date stays, so nobody fetches these cars again.\n\nThe preview of `stocklist:partner-key-issue` now also says whether the key writes; it only named what the key reads.\n\nThe partner documentation now says \"gerealiseerde verkoopprijs\" for `main.soldPrice`, so it is not taken for the asking price, which a partner does get.\n\nNothing happens on deploy: the command runs only when someone runs it.\n\n## Checks\n\n- `APartnerClaimsTheCarsItSentBeforeTest` (5 tests) and one case added to `APartnerDeliversCarsTest`.\n- Full suite: only two `ListPageHeadersTest` cases fail, on the workbench, and they failed there before this change. After it one loop in the command was rewritten; the partner, documentation and ratchet tests ran again.\n- PHPStan without errors, `rules-sources` without problems.\n",
+            "branch": "workbench/partner-claim",
+            "title": "Partner API: name the partner that sent the cars a garage already has"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223054835-1f0c0b"
+}

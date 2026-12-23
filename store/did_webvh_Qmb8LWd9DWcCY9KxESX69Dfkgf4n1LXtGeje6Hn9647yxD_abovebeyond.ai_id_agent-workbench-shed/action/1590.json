@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gentells This Week gets sections with fixed names, so a reader finds the same parts in the same place every week.\n\n**The sections, in order**\n\n1. Opening, without a heading\n2. The big read: a report, in weeks that have one\n3. New this week: the posts\n4. Rising now: replaces \"Is it trending?\"\n5. Your Monday move\n6. For paid readers, with a link to the plans\n7. Save the date, when there is one\n\n**Now**\n\n- The mail prints the section names itself; an editor cannot rename them.\n- Under the header stands: \"What moved, read by the Trendwolves editors.\" The sign-up forms and the archive say the same.\n- A post and a report can carry their own sentences for the letter. Without them they show the standfirst or the summary, as before.\n- A subject with \"Gentells This Week\" in it is refused, because the sender already says it.\n- Your Monday move, For paid readers and Save the date may wait empty in a draft. The letter does not go out until they are written or removed.\n- With For paid readers in the letter, the automatic line about what other plans get is left out.\n\nWho gets The big read does not change: it follows the plan setting for reports.\n\n**Good to know**\n\nA letter that was sent earlier shows the new section names above its posts and report in the archive.\n\n**Order**\n\nMerge before the pull request in gentells-studio with the same branch name. No migration.\n\n**Checked**\n\n- 990 tests pass, three of them new.\n- The mail was drawn with made-up content for a free and a paid reader and looked at; it does not overflow at phone width. It was not opened in a mail program.\n",
+            "branch": "workbench/letter-sections",
+            "title": "Newsletter: the fixed sections of Gentells This Week"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261222130247-197962"
+}

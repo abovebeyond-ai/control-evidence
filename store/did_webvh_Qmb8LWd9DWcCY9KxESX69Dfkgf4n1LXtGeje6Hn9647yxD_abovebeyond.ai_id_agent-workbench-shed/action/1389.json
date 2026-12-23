@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The product pages open with a large photo since #38, but the design part below still had the row of thumbnails from the old layout: the live design was one of three pictures, next to the colour chart and the same photo as above.\n\n**Now**\n\n- The design part shows only the live design.\n- Photos are all at the top. Koffietas and alphabet mug have two: small ones under the large photo swap it. Products with one photo show no row.\n- The colour chart (letters and voederbak) opens from a button under the preview, \"Bekijk de kleurkaart\". It takes the place of the preview and closes with a cross or with \"Terug naar je ontwerp\".\n- The word \"foto's\" in the note under the preview leads to the photo at the top.\n\n**How it is built**\n\n- The change is in the design files; the Blade views and scripts are generated from them with `tools/dc2blade.mjs`.\n- The label \"Live ontwerp\", which the stylesheet uses to keep the preview in view, moved from the removed thumbnail to the preview itself.\n- The new texts have their English in `lang/shop-en.json`.\n\n**Checked**\n\n- All tests, PHPStan and Pint pass, with a new test that the design part has no photos and that only products with more photos show a row at the top.\n- In a browser on phone and desktop widths: opening and closing the chart, swapping photos, the link to the photo, the preview following the typed name and staying in view while scrolling.\n",
+            "branch": "workbench/live-preview-alone",
+            "title": "The design part shows only the live design, photos stand at the top"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222101731-8c95e6"
+}

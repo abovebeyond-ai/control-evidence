@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The nightly backup of the database ran from a script that existed only on the server. It wrote its log outside `~/logs`, the folder `/elixir` reads, so the job was reported without a last run and Elixir could never call it late or failed.\n\n**What changes**\n- `bin/backup-db` is that script, in the repository. It still takes a consistent snapshot, sends it to the backup machine, keeps fourteen copies and mirrors `store/archive`.\n- It now also checks the snapshot before sending, and compares checksums after. The copy gets its real name only once it has arrived whole.\n- A copy less than half the size of the previous one is sent, reported as failed, and no older copy is removed that night. The next night compares with the new size, so a deliberate shrink reports once.\n- It leaves `ok` or `failed` in `~/logs/backup-db.log.status`, the way `bin/auto-deploy` does. Elixir already judges late and failed jobs, so nothing changes there.\n- A failed run removes its temporary copy of the database. Before, it stayed on the disk the live database needs.\n- `bin/backup-db --restore-test` fetches the newest copy, checks every page and index, and counts the main tables beside the live ones. It writes only in a temporary folder.\n\n**After merging**\n\nThe merge does not change the schedule. Until the crontab is installed, the old script keeps running. On the server, in `~/app`:\n\n```\nbin/crontab-install            # what would change\nbin/crontab-install --apply\nbin/backup-db >> ~/logs/backup-db.log 2>&1\nbin/backup-db --restore-test\n```\n\nThe third line makes the first copy with the new script, so the job does not wait until 03:40 UTC to be reported.\n\n**Tests**\n\nThe script runs in the tests against a folder that plays the other machine, with stand-ins for `ssh`, `scp`, `rsync` and `sqlite3`: a good run, retention, no connection, a damaged arrival, a small copy, and a restore test that passes and one that fails. Full suite: 2,476 pass, type check passes. It has not run against the real backup machine yet; the last two commands above do that.\n",
+            "branch": "workbench/backup-watch",
+            "title": "Keep the nightly database backup in the repository, checked and watched"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222105335-acafc7"
+}

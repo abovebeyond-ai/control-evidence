@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #1319, which counts a colleague clicking the phone number on the platform. This does the same for a customer on the garage's own website.\n\n## What changes\n\n- **`POST /api/v1/public/vehicles/{id}/contact`** with `{ \"kind\": \"phone\" | \"email\" | \"whatsapp\" | \"messenger\" }`, answer `204`. The token decides the garage. Only a car of the garage itself: on a colleague's car the visitor reaches the owner of the site, so that is a 404.\n- **Nothing about the visitor is kept**: no ip, no cookie, no id. The user agent only leaves crawlers out, with the same test as a view.\n- **\"Interest and history\"** shows these clicks on their own line, with the channels under it. The sentence at the top adds them to the clicks of colleagues. The window names a first day for website clicks only once that garage's site has sent one, so a site that sends none never reads as zero.\n- A migration widens the CHECK on `kind` with `whatsapp` and `messenger`.\n- The guide and the OpenAPI document describe the route.\n\n## A bug this would have made worse\n\nThe limit of 20 questions per minute shared its count with every other request from the same address. After 20 searches in a minute from one web server, a customer's question got a 429. Questions now have a count of their own. `PublicLeadApiTest` covers it.\n\n## Order\n\nThis goes live first. The StockCars site starts sending clicks with its own pull request.\n\nRules: R P3-16.30 (new), R P1-3.6, R S2-5.32.\n",
+            "branch": "workbench/site-contact",
+            "title": "Count the contact clicks on a garage's own website"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222134048-e380cf"
+}

@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- laravel/framework to 13.48.0\n- laravel/nightwatch to 1.30.7\n- laravel/tinker to 3.2.0\n- laravel/ui to 4.6.4\n- spatie/laravel-permission to 8.6.5\n- laravel/pail to 1.3.0\n- laravel/pint to 1.33.0\n- nunomaduro/collision to 8.10.0\n\n## Moved along\n\nUpdating the packages above moved 30 more in the lockfiles of this pull request.\n\n<details><summary>30 within semver, added or removed</summary>\n\n- **filp/whoops** 2.18.4 to 2.19.5\n- **guzzlehttp/guzzle** 8.6.1 to 8.8.1\n- **guzzlehttp/psr7** 3.6.0 to 3.7.0\n- **laravel/prompts** 0.3.28 to 0.3.29\n- **league/commonmark** 2.10.11 to 2.11.1\n- **monolog/monolog** 3.13.0 to 3.14.0\n- **nesbot/carbon** 3.15.1 to 3.16.1\n- **nikic/php-parser** 5.8.0 to 5.10.0\n- **spatie/laravel-package-tools** 1.93.2 to 1.93.3\n- **symfony/console** 8.2.0 to 8.2.2\n- **symfony/css-selector** 8.2.0 to 8.2.1\n- **symfony/error-handler** 8.2.0 to 8.2.2\n- **symfony/event-dispatcher** 8.2.0 to 8.2.1\n- **symfony/finder** 8.2.0 to 8.2.2\n- **symfony/http-foundation** 8.2.0 to 8.2.2\n- **symfony/http-kernel** 8.2.0 to 8.2.2\n- **symfony/mailer** 8.2.0 to 8.2.2\n- **symfony/mime** 8.2.0 to 8.2.2\n- **symfony/polyfill-deepclone** 1.43.2 to 1.44.1\n- **symfony/polyfill-intl-grapheme** 1.43.3 to 1.44.1\n- **symfony/polyfill-mbstring** 1.43.3 to 1.44.1\n- **symfony/polyfill-php83** 1.43.0 to 1.44.1\n- **symfony/polyfill-php86** 1.43.0 to 1.44.1\n- **symfony/process** 8.2.0 to 8.2.2\n- **symfony/routing** 8.2.0 to 8.2.2\n- **symfony/string** 8.2.0 to 8.2.2\n- **symfony/translation** 8.2.0 to 8.2.2\n- **symfony/uid** 8.2.0 to 8.2.1\n- **symfony/var-dumper** 8.2.0 to 8.2.1\n- **webmozart/assert** 2.5.1 to 2.6.0\n\n</details>\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `./vendor/bin/pest`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-22-0839",
+            "packages": 8,
+            "title": "Maintenance: update 8 package(s) within semver"
+        },
+        "resource": "ShaneDeconinck/good-governance"
+    },
+    "run": "01MAEEAZVBFEGFKY2NM5JZNVKW"
+}

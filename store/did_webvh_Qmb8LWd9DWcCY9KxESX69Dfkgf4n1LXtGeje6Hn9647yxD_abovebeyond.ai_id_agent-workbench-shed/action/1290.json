@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "43efaebc8702977cf2785fa54394c9fa794915b2",
+            "branch": "workbench/lifecycle-fixtures-state-v2",
+            "files_sha256": "aa76eca19ad4c0b65958c8daff5012861d559b3c425fe93773f8ab0318ac523a",
+            "message": "Test fixtures give their vehicles a state (step 5f, part 1 of 2)\n\nFixtures that create a vehicle around the model (DB::table inserts,\nVehicle::withoutEvents) now wrap the row in Tests\\WithState::row, which\nsets lifecycle from the row's flags. The next step makes the column NOT\nNULL with a CHECK on the four states, and these fixtures would then be\nrefused. This is the first half of the sweep; tests only."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222073917-ea96ef"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The newsletter preview in the Studio could be read but not written in, and the titles of posts, trends and reports could not be changed for the newsletter at all. The picture of a report was a webp, which Outlook does not show.\n\n**Now**\n\n- The preview of a newsletter being written marks every text an editor may change, with a hint where one is still empty. Only that preview carries the marks; the mail and the kept letters do not.\n- A post, a trend and a report can have a title and a summary of their own in the newsletter, and a post its own Opportunity line. Left empty, the original is used. The post, trend or report itself does not change.\n- A report comes with its cover. Another preview page can be chosen, or no picture.\n- The picture is a jpg, drawn from the report's file by the renderer the reading room already uses, at `/reports/{slug}/preview/{page}.jpg`. Only pages that are public as a preview are served; where no jpg can be drawn, the kept webp is.\n- A block that only misses its words, or has too many, stays in the preview so it can be finished there. Saving still refuses it with the reason.\n\n**Good to know**\n\nNo migration: the new fields live in the letter's blocks. Merge this before the Studio pull request that uses it.\n\n**Checked**\n\n- All 993 tests pass, three of them new.\n- With the Studio in a browser: writing, saving and reopening a newsletter, and changing and removing the report picture. Not opened in a real mail program.\n\n## The format of the newsletter\n\n- Section names: The big read, This week's posts, Signals on the rise, Your Monday move, For paid readers, Save the date, In their words. Two of them carry a fixed line under the name.\n- A line of the opening that starts with a dash is a bullet. Posts are numbered.\n- A signal is one line: a name, who does what, and how many signals carry it, counted from the trend's record. One link at the end goes to all of them.\n- New: a quote with its speaker, and a credit under the report picture.\n- Newsletters already saved still draw; their sections take the new names.\n\n`letters-content` also gives the id of each trend, which the pipeline needs to read what stands behind it. Merge this one before the pipeline and the Studio.\n",
+            "branch": "workbench/letter-edit",
+            "title": "Newsletter: every text editable in the Studio, the weekly format, and a report picture that shows in Outlook"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261222135102-4cd0d2"
+}

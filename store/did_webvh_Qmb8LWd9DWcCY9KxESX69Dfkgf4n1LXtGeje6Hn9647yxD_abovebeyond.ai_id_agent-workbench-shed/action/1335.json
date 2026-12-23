@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What the module stores in Odoo was always English, whatever language the company works in: \"Note with Lena Maes: ...\" in the chatter, \"Follow up the call with ...\" as an activity, and the line on who approved. A person reads those texts, and they stay in the record.\n\n## What changes\n\n- **Stored texts follow the language of the assistant's Odoo user**, through Odoo's own translations (`i18n/nl.po`). The field labels in a preview already did.\n- **Why an approved change did not go through** is in that language too. What the agent is told to correct in a request (`invalid-input`) stays English.\n- **A plain note no longer starts with the word note.** Odoo marks it as one already; only who it was with leads it. This also changes the English text.\n- **Fields a person sees as left empty have a title** (Country, Website, Follow-up, Text). Without one, the phone fell back on the description written for the agent, such as \"YYYY-MM-DD\".\n- Messages about a changed record no longer carry its technical id.\n\n## What it means for a running Odoo\n\nThe version is the digest of the code, so this is a new version: whoever set up the Odoo signs a new release, and the key holders approve it. Until then the gate refuses this Odoo, reads included. Notes already stored keep their text.\n\n## Checked\n\nAll 41 tests pass in a throwaway Odoo 19 with its own database. Two are new: one runs a capture, its apply and a refusal in Dutch, one checks that every translatable text has Dutch words. Not yet tried behind a running gate.\n",
+            "branch": "workbench/dutch",
+            "title": "Keep notes in the language of Odoo's user"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261222091042-6a6664"
+}

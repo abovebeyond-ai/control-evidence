@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A conversation captured in one change could open an opportunity, but not give its priority or expected closing date. That took a second change, with a second approval.\n\n- **`capture_conversation` takes `opportunity_priority` and `opportunity_deadline`** for a new opportunity. The priorities and their names come from Odoo itself. Both are refused without a new opportunity, like the expected revenue already was, and a date that is not a date is refused.\n- **Fields a person may still fill in have a readable name**, in the language of the gate's user: the opportunity, its revenue, priority and closing date, what the follow-up is about, and the email, phone and job of each person.\n- **`dependentRequired` says which field needs which**: no priority without an opportunity, no country without a new organisation. A gateway can then offer only the fields that fit the act.\n- **The preview shows a priority only when one was set.** Odoo's lowest priority is what every record starts with.\n\nThe module's code is its rules version, so installing this needs a signed release and the approval of the key holders.\n\nTests: `tools/test.sh`, 43 tests on a fresh Odoo 19, one of them new: a capture with a priority and a closing date is previewed, applied and read back, and the inputs that do not fit are refused.\n",
+            "branch": "workbench/one-draft",
+            "title": "Take an opportunity's priority and closing date in one capture"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261222131224-4bc125"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adding a platform to the partner API, sending or renewing its key and revoking one took someone with access to the server. Revoking in particular should not wait for that. Beheer > Partners lets an administrator do it on a page.\n\n**What it shows.** Each platform with its technical contact, the number of garages that switched it on, and the keys that work today: last four characters, expiry, and whether it is in use, waiting behind its link, or was never picked up.\n\n**What it does.** Add a platform, change its website, contact and language, send or renew a key, revoke a key. Sending and revoking ask first. The name is fixed once added, because keys, logs and garages know the platform by it. Renewing leaves the previous key working for a week at most.\n\n**Who sees the key.** In production the link goes by mail to the technical contact, and the page shows neither the key nor the link; without a contact nothing can be sent. On the sandbox the page shows the key once, with a copy button. That key is in the answer to that one click and not in the state Livewire keeps in the page.\n\n**What stays a command.** Letting a platform deliver cars or get internal figures (R P3-1.22), taking it out of the offer, and a key for a single garage. The page shows them.\n\nAdministrators only: the route sits behind a new `partners` menu right, and the component checks on every request. An administrator can change the contact address, and so decide where a key goes; the log names the user for every change, key and revocation.\n\nThe page and the commands now share the operations (`PartnerKeys::issue`, `PartnerKeys::revoke`, `PartnerRecords::save`). The log of `stocklist:partner-add` names the changed fields and no longer their values, so no contact address ends up in it.\n\nOne migration: the menu item under Beheer with the right for the administrator role. Rule R P3-1.23, four languages.\n\n## Checked\n\n- Tests: access, adding and editing with validation, sending with and without a contact, renewing, revoking, and the sandbox key shown once and absent from the stored state.\n- In a browser at 1440 and 390 wide, as production and as sandbox: no script errors, nothing scrolls sideways.\n- Static analysis and the full suite, in four parts; `TransportPaidByBankTransferTest` errors in that split (order of loading) and passes on its own.\n",
+            "branch": "workbench/partners-page",
+            "title": "Beheer > Partners: the office manages the platforms of the partner API"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223072331-53cafc"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The product list in the backoffice had no photos, and two mails to customers went out as a side effect of saving something else.\n\n**Photos in the product list**\n\n- Each row shows the photo of the shop tile; clicking it opens the product. On a phone the product gets a row of its own, so name and price no longer share a narrow column.\n\n**Mails go out only after the owner has seen them**\n\n- Saving a product as orderable, or opening the shop, mails nobody any more. The two checkboxes (both on by default) are gone.\n- \"You can order it again\": when a product can be ordered again and customers wait for it, the tab Producten shows the card \"wachtende klanten\". The owner looks at the names and the text, and then sends it or not.\n- \"The shop is open again\": the same step in Instellingen, in the card where the shop opens.\n- Only customers who kept a product while it could not be ordered count as waiting. Before, everyone with it in the basket did.\n- Neither mail can go out while the shop is closed or the cover is on, since the link would lead to a page where nobody can order. If the recipients or the text changed since the preview, it is shown again first.\n- The product mail is now an operation (`App\\Operations\\AnnounceProduct`) with a preview, a digest and a receipt, also as `shop:announce-product <slug>`. A mail that fails is logged and that customer keeps waiting.\n\n**Migration**\n\n`products.reopened_at` is added and `products.mail_on_reopen` is dropped; the deploy runs it. The setting `mail_on_open` is no longer read.\n\n**Checks**\n\nPHPStan, Pint and the PHP and JS tests pass. Both mail steps and the list were tried in a browser on desktop and phone.\n",
+            "branch": "workbench/products-desk",
+            "title": "Photos in the product list, and mails to customers as a step of their own"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222092907-db0dd9"
+}

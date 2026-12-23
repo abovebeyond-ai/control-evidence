@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "349dcb20849556cbe1f1c711b49210b3777a50cd",
+            "branch": "workbench/widget-fixes",
+            "files_sha256": "9e009bd38daf07543091a975c0bd17082d9ed939f8c9f2d6fa455e81f28a1731",
+            "message": "Widget: power in the visitor's language; docs on the sandbox name the sandbox\n\nThe card and the detail page of the website widget had the Dutch unit \"pk\" in the view, and the\ndetail page its label too, so a French visitor read \"136 pk\". Both now use the translations the\nstocklist already had: pk, ch, hp, PS.\n\nThe docs pages on the sandbox kept the production address, so the embed line from the\nconfigurator did not work with a sandbox code. Only the partner page, which names both hosts,\nstill does."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222112058-343829"
+}

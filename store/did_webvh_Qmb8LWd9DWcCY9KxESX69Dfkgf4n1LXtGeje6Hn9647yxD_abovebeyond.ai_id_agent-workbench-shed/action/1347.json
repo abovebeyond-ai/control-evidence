@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The report on open pull requests (`elixir:control-pulls`) read only the GitHub Actions runs. A pull request whose Netlify deploy preview was red therefore reached Portal as ready to merge.\n\n## What changes\n\n- `App\\Support\\NetlifyPreview` reads the comment Netlify's bot keeps on a pull request. It answers `not-started`, `failed`, `building` or `ready` for the current head, with the address of the deploy log, or null when Netlify says nothing about this head.\n- `control-pulls` adds that as `preview` per pull request: one extra read per open pull request, with the read token it already has.\n\n## Why `not-started` is separate\n\nOn 22 December 2026 two previews (stockcars-website #56, cafe-t-hoekske #13) failed with `git ref pull/<n>/head does not exist`, seconds after the pull request opened. The build never ran, and a retry made both green without a code change. The bot's comment turned to failed within 1 and 2 seconds, where the good previews compared took 18 seconds or more. A failure within 15 seconds of the first comment is read as `not-started`.\n\n## Limits\n\n- It is a reading of the clock, not of the deploy log, which needs a Netlify login.\n- Netlify edits one comment and keeps its first timestamp, so a quick failure after a retry or a push reads as `failed`.\n\n## Evidence\n\n821 tests, Pint and PHPStan pass. The reader was also run on the live comments of both pull requests.\n\nPortal shows the new field in its own pull request; the two can be merged in either order.\n",
+            "branch": "workbench/preview-never-started",
+            "title": "Read the Netlify preview with the open pull requests"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261222092630-f67e84"
+}

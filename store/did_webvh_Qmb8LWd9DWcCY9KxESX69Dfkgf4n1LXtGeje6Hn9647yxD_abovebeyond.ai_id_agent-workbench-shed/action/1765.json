@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nA partner key gets a car with the retail price and without the garage's internal figures (R P3-1.15). That fits a classifieds site. Software a garage works in may need what a car cost and sold for, and could not move from a user's token to its own key without losing that.\n\n`may_read_figures` is a second right beside `may_write` (R P3-1.22, new). With it a partner also gets `purchasePrice`, `tradePrice`, `repairsPrice` and `soldPrice`.\n\n- **Two yeses.** The office allows it for a partner (`stocklist:partner-add --figures`), and the garage switches it on in Settings > Integrations. Support can do the latter with `stocklist:partner-grant --figures`. Preview, digest and `--apply` as before.\n- **Off for everybody.** A partner the office did not allow it for is never offered on the garage's screen. A garage that switches the partner off and on again starts without.\n- **Unchanged.** Which cars a partner sees, the notes for colleagues (`extras`, never sent), a key tied to one garage (never gets the figures), and every user's token.\n- **The partner can see it.** `GET /api/dealers` has a new field `mayReadFigures` per garage.\n\nThe text above the switches now names the asking price and says which amounts are shared only on a separate yes.\n\nThe migration adds columns with a default of off; existing answers keep their fields.\n\n## Checks\n\n- `APartnerGetsTheFiguresAGarageSharesTest` (9 tests), and a case in the sandbox test.\n- Full suite on the current `main`: only two `ListPageHeadersTest` cases fail, on the workbench, as before this change.\n- PHPStan without errors, `rules-sources` without problems.\n- The switch was clicked in a browser, on a desktop and a phone width.\n",
+            "branch": "workbench/partner-figures",
+            "title": "Partner API: a garage shares its internal figures with a partner it chooses"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223070757-b289cf"
+}

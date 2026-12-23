@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e8dfd311454dd0728b4cf1839951ea595dec7a15",
+            "branch": "workbench/campus-transfer-twice",
+            "files_sha256": "fa4ab23a89115ce8bd842859703d57311669b9d094c98ac79ddc24d7ce06e7cf",
+            "message": "Never copy a score twice in a campus transfer\n\nThe preview counts a score as copied when the new account has it in any\nproject of the school year. The transfer only looked in the project of\nthe same name, and the command and the screen use different names, so\nrunning both copied everything twice. The transfer now uses the rule of\nthe preview.\n\nIt also finds its project when the admin has the old school open: the\nschool scope hid the new account, and a second run made a second\nproject."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222101851-112d9d"
+}

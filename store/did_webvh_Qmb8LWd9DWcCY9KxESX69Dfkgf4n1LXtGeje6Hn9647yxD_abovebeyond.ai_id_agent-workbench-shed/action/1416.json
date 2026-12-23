@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "44564ce0ab2513a89a379dbc8f8a1b6a2226a394",
+            "branch": "workbench/query-without-a-school",
+            "files_sha256": "3c35bd493e45fbd4983e993510e1faaf385a7ac506d9d2948a164d3b38916adc",
+            "message": "Make a curriculum or pupil query without a school an error\n\nWithout a school, a query on attainment levels, clusters or pupils\nreturned every school and nothing said so. It now throws; production\nlogs the line that asked, once an hour, and returns what it did before,\nuntil two school weeks bring no warning.\n\nThe curriculum scope moves into a trait that the three courses get from\ntheir parent. For pupils, the school and the class of this year are two\nscopes, and acrossSchools() drops both. A level looks up its parent\nacross schools; an enrolment reaches every pupil only when there is no\nschool, as the hourly sync needs. A visitor who is not signed in goes to\nthe login page instead of a 500."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222103755-29c39d"
+}

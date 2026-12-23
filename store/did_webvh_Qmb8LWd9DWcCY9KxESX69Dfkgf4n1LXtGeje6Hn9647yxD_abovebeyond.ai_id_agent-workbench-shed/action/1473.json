@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A post with a line that has no source cannot go live. The Publish panel said \"Before it goes live, the review: 1 claim without a source\" and offered one button, Open the review. The review judges the sources a post already has, so the line that held the post back was not there, and nothing on that page could release it.\n\n**Now**\n\n- The panel shows the line itself (the first three when there are more, with the total) and says what closes it: a source, marking it as our view, or cutting it.\n- Go to this line closes the panel and brings the line's note in the margin on screen, lit for a moment, with its three existing actions. It also opens the notes that were folded behind \"more lines without a source\".\n- If the review of the citations is still to come, the panel says so, so the next step is no surprise.\n- A post held only by the review still gets Open the review. Links to another site still come first, as before.\n- The guide describes the new step.\n\nThe rule for going live is unchanged: it lives in the pipeline, and Publish now stays off until it is met.\n\n**Checked**\n\n- 210 tests pass, one of them new, and the build passes.\n- The built Studio in a browser with made-up data, for a post with one open line, with four, and with none but an open review: the right panel shows each time, and the button lands on the right note, on screen.\n",
+            "branch": "workbench/publish-shows-claim",
+            "title": "Publish: show the line that has no source and lead to it"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261222112432-067b64"
+}

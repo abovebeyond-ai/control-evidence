@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nPhase 4, step 2: who gave whom access.\n\n- **Followed:** the teacher and admin role, schools, school groups, and the removal of a staff member. Each row holds only what came and what went.\n- **Another login:** when the user name or an e-mail address someone logs in with changes, the row says that it changed and not what it was. Whoever changes it can hand the account to someone else, so it belongs here; a second copy of the address does not.\n- **`StaffTrace`** compares before and after. These are link tables, which fire no model event, so `StaffMemberService` leaves the trace itself, in the same transaction. It is the only place that writes them, and a source test keeps it so.\n- **Not recorded:** a new name, or whether someone counts as a teacher on the usage page. A role given on the server itself, such as superadmin, does not pass here either.\n- **Rule book:** B12-1.6.\n\n## Also fixed: the pseudonymised copy\n\n`naviskore:pseudonimize` skipped removed people, because the `User` scope hides them: their real names and addresses would stay in a copy that leaves production. They are replaced now, and so are the staff names in the trace of changes. The stagings that used the command are gone since November 2026, so nothing has to be repaired; this is for the next copy.\n\n## Verification\n\n- 16 mutants, all caught.\n- The pseudonymising test for a removed person fails on the old code.\n- Larastan, Pint and `composer audit` clean.\n- Full suite: 1943 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/changes-staff",
+            "title": "Leave a trace when a staff member gains or loses access"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222133942-cf1ade"
+}

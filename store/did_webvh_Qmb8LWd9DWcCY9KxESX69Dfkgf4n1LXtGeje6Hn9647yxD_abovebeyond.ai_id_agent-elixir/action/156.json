@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"@stablelib\\/ed25519\",\"to\":\"2.1.2\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"multiformats\",\"to\":\"14.0.8\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"playwright\",\"to\":\"1.66.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"smol-toml\",\"to\":\"1.9.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"yaml\",\"to\":\"2.9.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 5,
+            "plan_sha256": "214ec07dbc9b11d56882d932429e45752a8b5df8ef8b87251574dbc4cb3f7c26",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/shanedeconinck.be"
+    },
+    "run": "01MAEF1ACG9RP3HS4FFZJEAFWW"
+}

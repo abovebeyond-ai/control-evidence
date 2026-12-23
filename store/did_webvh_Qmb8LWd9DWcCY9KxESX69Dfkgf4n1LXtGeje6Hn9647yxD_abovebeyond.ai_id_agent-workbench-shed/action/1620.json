@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A view says that a car was looked at and a question says that somebody wrote. Nothing recorded the step in between: a colleague reaching for the phone.\n\n## What changes\n\n- **`vehicle_contacts`** (new table): one row per click on the garage's phone number on the page of a shared car. It holds the moment, the car, the garage that owns it, the garage that clicked, the side and the kind. No user, no ip, no visitor. CHECK constraints refuse a side or kind that does not exist, because the connection runs without strict mode. The `embed` and `site` sides and the `email` kind are allowed but nothing writes them yet.\n- **What counts** follows the rules of a view: a garage clicking its own number and platform staff are left out. The same garage clicking again for the same car on the same day stays one click.\n- **The click is sent beside the call** (`sendBeacon`), so the call never waits for it. The new route answers 404 for a car the garage may not see.\n- **\"Interest and history\"** of a car shows \"A colleague clicked your phone number\" and adds the number to the sentence at the top. It does not say which garage. In four languages.\n\nThe figure is a floor: somebody at a desk reads the number and dials it. Days before the release are not measured, and the window says from which day counting runs.\n\nRules: R P3-16.29 (new), R S2-5.32.\n\n## Checks\n\n- New test `AClickOnThePhoneNumberIsKeptTest`: once a day, owner and staff left out, a car that is not shared, a failing count, a click from the time of a previous owner, and no garage name on screen.\n- Clicked in a real browser as a colleague, then read in the owner's window.\n\nThe deploy runs the migration.\n",
+            "branch": "workbench/contact-clicks",
+            "title": "Count a click on the phone number of a garage"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222131703-29a9bb"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A tab left open kept the Studio it was opened with, so after a deploy people worked in an old version until they happened to reload.\n\n**Now**\n\n- Every build writes what it is to `version.json` and into the app. An open tab asks for that file every two minutes, and at once when someone comes back to the tab.\n- With nothing typed, nothing being saved and nothing clicked since the page opened, the tab reloads by itself. The address holds the page, so it opens in the same place.\n- Someone at work sees \"New version: reload\" in the bar. It reloads when they open another page, or when they click it.\n- The new version has to be there twice, ten seconds apart, so a build that is still being put in place settles first. A tab reloads by itself once for a version, never in a loop.\n- The menu under the name shows which version is open.\n- The newsletter, the tone of voice and the plan settings ask before a tab with unsaved changes closes or reloads, as a piece already did.\n\n**Good to know**\n\nTabs that are open when this goes live do not have it yet: they need one reload by hand. No change on the server; a missing `version.json` is ignored.\n\n**Checked**\n\n- 228 tests pass, four of them new, and the build passes.\n- In a browser, with a version that changes: an idle tab, someone typing, a save under way, moving to another page, reloading with unsaved text, and a version file that is missing.\n",
+            "branch": "workbench/studio-version",
+            "title": "Studio: an open tab moves to the version that is live"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261222131618-e08556"
+}

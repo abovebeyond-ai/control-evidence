@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Outlook on Windows shows no webp, so a post with a webp cover had no picture in the newsletter there. Such a cover now goes out as a jpg.\n\n- `App\\Letters\\PostCover` makes the jpg on the first request and keeps it, at most 1040 px wide (the mail shows 520). A 1.4 MB cover becomes 143 KB.\n- Only covers from the Observatory's own uploads are fetched, with a limit on time, size and dimensions. Other covers, and every jpg or png, stay as they are.\n- Where no jpg can be made (no GD with webp on the server, a broken file), the address sends the reader to the cover itself, as today. A failed cover is tried again after ten minutes, not by every reader.\n- The address changes with the cover, so a mail client does not keep an older picture.\n\nNo migration. All 997 tests pass, and two real covers were converted with this code.\n",
+            "branch": "workbench/post-cover-jpg",
+            "title": "Newsletter: a post's webp cover goes out as a jpg"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223071941-042142"
+}

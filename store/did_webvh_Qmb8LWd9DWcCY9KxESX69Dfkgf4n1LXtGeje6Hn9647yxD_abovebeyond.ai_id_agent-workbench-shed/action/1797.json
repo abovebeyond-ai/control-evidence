@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The newsletter mixed four faces, had no title of its own, and a test mail did not show how to unsubscribe.\n\n- Two faces: Newsreader italic for every title, Arial for every text. The opening, Your Monday move, the quote and the figures now follow that.\n- The subject also stands as the title above the opening, so every edition has one.\n- The bullets under the opening are smaller (13 px, the text is 15 px).\n- The foot says \"You get this email because you signed up for Gentells This Week. To unsubscribe, click here.\" A test and the Studio's draft show the line too, without a link, because there is no reader to take off the list.\n- A piece of text can be bold, italic, larger or smaller (`App\\Letters\\Words`): `<b>`, `<i>`, `<big>` and `<small>` in the editor's text. Anything else stays escaped, a mark ends with its line, the text version leaves the marks out, and they do not count towards a length. The buttons come with the Studio change.\n\nNo migration. All 996 tests pass, and the mail was looked at in a browser at desktop and phone width.\n",
+            "branch": "workbench/letter-type",
+            "title": "Newsletter: two faces, a title, smaller bullets and marked-up text"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223071259-6318b5"
+}

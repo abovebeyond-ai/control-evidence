@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things on the docs that sent a reader the wrong way.\n\n**A guide and a reference that said the same.** The guide of the public API described all five endpoints with every parameter, field and error, and the reference did so again, so it was unclear where to look and every change had to be made twice. \"Referentie\" stood in the menu as the last section of the guide, while it is a page of its own with another menu.\n\n- In the menu an API now has two pages side by side under its name: \"Handleiding\" and \"Endpoints en velden\".\n- The guide of the public API takes a website through the steps: access, showing vehicles, filtering, the lease price, questions from visitors, errors. Its table of endpoints links to the place of each on the other page.\n- What was only in the guide moved to the OpenAPI document first: the full example answers of the list, one vehicle and the facets, and what the two regional taxes are.\n- The page of endpoints has the way back on the left of its head, and no longer lists the shared types in its menu; every endpoint shows its own fields.\n- The partner guide was already a set of steps. Only the names and links change there.\n\n**A name that jumped to the app.** The name of the garage in the head was a link into Stocklist. It now opens a small menu: \"Naar Stocklist\" and \"Uitloggen\". Signing out is a POST with a token, runs the same logout as the app and stays on the page. For that form the policy of the reference allows `form-action 'self'`; it was `'none'`. On a phone both stand at the bottom of the menu; the pages of endpoints show neither there.\n\n## Checked\n\n- New tests: signing out from all six pages, and every endpoint in the OpenAPI document has a link in the guide that matches its place.\n- In a browser at 320, 390, 768, 1000 and 1440 pixels: no sideways scroll, no script errors, the links open at the right endpoint, the menu closes on a click beside it and on Escape, signing out works on both kinds of page.\n- Static analysis, lint, the JavaScript tests and the full suite. The suite ran in four parts; `TransportPaidByBankTransferTest` errors in that split (order of loading) and passes on its own.\n\nNo migration.\n",
+            "branch": "workbench/docs-guide-reference",
+            "title": "Docs: a guide and a page of endpoints per API, and a menu under the name"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222134513-f4e48d"
+}

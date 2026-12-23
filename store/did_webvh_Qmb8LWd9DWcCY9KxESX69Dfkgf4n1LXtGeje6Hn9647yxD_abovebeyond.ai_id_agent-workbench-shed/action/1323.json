@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Giving someone the backoffice needed a terminal on the server, and an account without access got a bare \"403 This action is unauthorized\".\n\n**Access**\n\n- Instellingen has a card \"wie heeft toegang\": the people with access, a form to add someone by first name and e-mail address, \"Mail opnieuw sturen\" for an open invitation and \"Toegang weghalen\". Nobody can remove their own access there, so somebody always keeps it.\n- Someone without a confirmed account gets a mail with a link to choose a password. The link works 7 days (its own password broker, `invitations`), proves the mailbox, and after logging in they land in the backoffice. A confirmed account gets access at once and keeps its password.\n- Anyone can register with any address. An invitation to an unconfirmed account therefore replaces its password, removes its passkeys and ends its sessions, so whoever registered it earlier gets nowhere.\n- The card and `shop:admin` share one operation, `App\\Operations\\BackofficeAccess`: preview with a digest, apply, receipt. The command gains `--name` (invite), `--preview`, `--digest`, `--by`, `--approval` and `--json`. Without a digest it still applies directly, as before. It now also sends the mail.\n\n**Error pages**\n\n- 403, 404, 419, 429 and 500 have the look of the shop, in Dutch and English. A logged-in account without access sees which address it is logged in with and a button to log out.\n\n**Checks**\n\nPHPStan, Pint and the PHP and JS tests pass. The invitation form and the 403 page were also tried in a browser. No migration.\n",
+            "branch": "workbench/backoffice-access",
+            "title": "Backoffice access by invitation, and error pages in the shop's look"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222090918-c506ef"
+}

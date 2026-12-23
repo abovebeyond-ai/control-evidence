@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "349dcb20849556cbe1f1c711b49210b3777a50cd",
+            "branch": "workbench/measures-split",
+            "files_sha256": "2bbc0315050c4df9d78879cc45610a65a233a45ef5eded232bff2fdbee4c199f",
+            "message": "Measures is split by what each part does (step 6c, part 2)\n\nMeasures keeps what a measure is and which rows it counts. Counting them\nmoves to MeasureFigures, the comparison with the year before to\nMeasureYears, the chart arithmetic without a query to MeasureCharts, and\nthe channels a car is looked at through to CarViewChannels.\n\nThe methods move as they are. No figure or screen changes. The budget\nfor files over 500 lines goes from 29 to 28."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222111920-f455ad"
+}

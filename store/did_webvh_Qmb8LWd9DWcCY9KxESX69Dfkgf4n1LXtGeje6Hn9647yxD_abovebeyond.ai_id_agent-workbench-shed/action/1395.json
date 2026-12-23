@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Step 6b of the refactor (phase 3). The five counters move into one module, `app/Domain/Events`. No table, figure or screen changes, and there is no migration.\n\n## What moves\n\nFrom `App\\Support` to `App\\Domain\\Events\\Counters`, with their tables as they are:\n\n| Counter | Table |\n|---|---|\n| `VehicleViews` | `vehicle_views` |\n| `VehicleLookups` | `vehicle_lookups` |\n| `EmbedViews` | `embed_views` |\n| `PageViews` | `activity_page_views` |\n| `ActivityEvents` | `activity_events` |\n\nMost of the changed files only follow the new namespace.\n\n## What is new\n\n**Seven queries outside the counters became methods on them.** `DealerInsights`, `GarageHealth` and `RightsDryRun` read these tables with SQL of their own, and so repeated which sides count and whether staff does. They now ask:\n\n- `VehicleViews::ofGaragePerStep` and `ofGaragePerCar`;\n- `ActivityEvents::daysSignedIn`, `lastSignIns` and `since($kind)`;\n- `PageViews::perUser` and `since`.\n\n**`TheCountersAreReachedThroughTheirModuleTest`** fails when code in `app/`, `routes/` or the views names one of the five tables in a statement outside the module, for reading or writing.\n\n## Not in this PR\n\n- One definition for questions, offers, orders, bids and sales is the next step (6c). The counters still take their time window from `App\\Support\\Activity`, which moves then.\n\n## Checks\n\n- **Figures:** `TheFiguresStayWhatTheyAreTest` (#1306) passes and `readers.json` is untouched.\n- **Mutations:** seven changes to the moved queries, one at a time. Three survived at first (days signed in, last sign-in, start per kind), because nothing tested them before either. `test_sign_ins_are_read_as_days_and_as_the_last_one` now catches them.\n- **Full suite:** green, apart from the two `ListPageHeadersTest` cases that need seeded tables and fail the same way on main locally.\n- PHPStan on the whole app, `bin/rules-sources`, and Pint on the module and the new test are clean.\n",
+            "branch": "workbench/events-module",
+            "title": "The counters move into one module (step 6b)"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222101736-10616b"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A full walk through the shop on a copy of the local database (guest and account, shipping and pickup, paid, failed and abandoned payments, the order handling in the backoffice, a full month, and the same route in English) turned up a few mistakes. This fixes them.\n\n- **Every form has its own rate limit.** The limits had no name, so all of them shared one counter per visitor. Adding ten pieces to the basket within a minute blocked the checkout with \"too many attempts\", and could block registering or the contact form too.\n- **No technical messages for customers.** When the shop fails or refuses, the product pages and the passkey button showed the server's own message (\"Server Error\", \"Too Many Attempts.\"). They now show a sentence in the customer's language; a refused choice still says why.\n- **The urn gets the normal order button** once it can be ordered. It kept saying \"Bewaar in mijn winkelmandje\".\n- **Texts:** \"met een levertijd van 8 tot 10 weken\" in the basket, a doubled \"first\" in English, and \"cart\" everywhere in English instead of a mix with \"basket\".\n- **Header:** on a 1280 pixel screen the cart no longer drops to a second row when the language switch is on.\n- **Backoffice on a phone:** the order list shows number, name and step on the left, and amount, date and delivery on the right.\n\nTests: the limits do not affect each other and each one has a name, technical messages stay out of sight, and the label of the urn button.\n",
+            "branch": "workbench/rehearsal",
+            "title": "Fix what a full walk through the shop turned up"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222123445-c04e9f"
+}

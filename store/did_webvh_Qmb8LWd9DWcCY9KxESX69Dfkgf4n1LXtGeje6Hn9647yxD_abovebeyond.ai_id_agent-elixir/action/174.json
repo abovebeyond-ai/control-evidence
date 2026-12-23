@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/tinker\",\"to\":\"3.2.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pail\",\"to\":\"1.3.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pao\",\"to\":\"1.1.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pint\",\"to\":\"1.33.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"nunomaduro\\/collision\",\"to\":\"8.10.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"vite\",\"to\":\"8.4.5\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 6,
+            "plan_sha256": "8b5a61c8a73d2be73e6a0b0c9a78fde2e7b68d22fd2bcc5d3df74ee8578043a9",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "01MAEFCRRQQ37NR7XM0441G392"
+}

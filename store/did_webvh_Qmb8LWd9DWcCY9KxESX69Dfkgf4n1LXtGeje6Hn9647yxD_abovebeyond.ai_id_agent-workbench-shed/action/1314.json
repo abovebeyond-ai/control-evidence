@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d05361d8f0d910560727ba67cdcb7dfe618881d3",
+            "branch": "workbench/lifecycle-not-null",
+            "files_sha256": "b5ed7aab7a05839205ca5cac0b7197ca01c6565fa6ada3820d225ea7f2c2d2e0",
+            "message": "Every vehicle has a state: lifecycle NOT NULL with a CHECK (step 5f, part 2 of 2)\n\nA migration gives any vehicle whose column holds no state the one its\nflags give (written on the row, with a repair event), then makes\nvehicles.lifecycle NOT NULL and adds a CHECK that it is one of concept,\nincoming, in_stock, sold.\n\nNOT NULL alone would not refuse a row: the connection runs without\nstrict mode, and MariaDB then stores an empty string for a column an\ninsert leaves out. The CHECK refuses that whatever the mode.\n\nThe second half of the fixture sweep comes along, plus the two seeders\nthat insert vehicles directly (the sandbox's sold cars are no longer\nalso on stock). The backfill tests now start from a stale state instead\nof an empty one. Two recorder tests that built rows which can no longer\nexist (a NULL column, an in_option column) are removed.\n\nRule R S1-11.1 says the column is never empty."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222082537-9e8ecf"
+}

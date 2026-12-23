@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The header showed the number of pieces in the basket as plain text, \"( 1 )\", in the same weight as the menu. It read as part of the label, and an empty basket showed \"( 0 )\".\n\n**Now** the number is a filled badge on the bag icon:\n\n- It appears only when something is in the basket.\n- It grows for a moment when a piece is added. Visitors who ask their device for less motion do not get the animation.\n- It is the same on a phone, where the header shows only the icon.\n- Screen readers still hear the number, through the label of the link: \"Winkelwagen (1)\".\n\n**Checked**\n\n- All tests, PHPStan and Pint pass, with a new test for the empty and the filled basket.\n- In a browser on phone and desktop widths with an empty basket, a few pieces and a number of two digits: no sideways scrolling and the header keeps its height.\n",
+            "branch": "workbench/cart-badge",
+            "title": "The header shows the number of pieces as a badge on the bag"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222110936-16e31b"
+}

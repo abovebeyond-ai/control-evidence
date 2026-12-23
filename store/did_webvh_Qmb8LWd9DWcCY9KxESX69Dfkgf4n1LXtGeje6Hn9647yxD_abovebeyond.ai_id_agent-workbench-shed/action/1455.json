@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On 22 December the Studio read a post's tags twice in a row, in 52 and 10 seconds. The server answered nothing else during that minute, and gentells.com gave up on the post it was fetching.\n\n`callModel` is async, but on the Claude CLI it waited with `spawnSync`, which stops the whole process until the model has answered.\n\n**What changes**\n- `callModel` on the Claude CLI now leaves the process free while it waits. That covers every Studio action that uses it: drafting, finding evidence, suggesting tags and elements, another version of a suggestion, shaping a trend, and the atlas explanation.\n- Which account is asked, what counts as a refusal and when the next account gets its turn is written once (`cliAttempts`) and used by both ways of waiting. Models, prompts, time limits and the usage log stay the same.\n- `callLLM` still waits, for the pipeline's scripts. A test keeps it out of the server.\n- Reading tags compares with the post as it is after the wait, because a writer can now save tags in the meantime.\n\n**What stays the same**\n- A slow model is still slow for the person who asked.\n- The two-second stalls every five minutes have another cause and are not touched here.\n\n**Good to know**\n- Two people asking at once now run two calls side by side. Before, the second one waited for the first.\n\n**Tests**\n\nWith a stand-in for the CLI: other work goes on during a call, both ways run the same command and read the same answer, a refused login moves on to the next account, and a late, broken or missing CLI is an error. The first of these fails on the old code. Full suite and type check pass.\n",
+            "branch": "workbench/studio-model-calls",
+            "title": "A model call from the server no longer holds the server"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222111635-d4dd39"
+}

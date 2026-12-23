@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2acf4a62546c66d25510a181718f61df1f9826b2",
+            "branch": "workbench/dependency-audit",
+            "files_sha256": "e67c4f140cea6a0dc396de26e0ab55c35465fdaa7ff3925005944c34ce105130",
+            "message": "Bump openspout and axios for security advisories\n\nopenspout 5.16.1 (GHSA-84qc-g7hh-cwgg) and axios 1.23.0\n(GHSA-6746-99mh-37fc), with postcss-selector-parser 7.2.1 along. Lock\nfiles only: the audits in CI refuse the old versions."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223071535-676a2e"
+}

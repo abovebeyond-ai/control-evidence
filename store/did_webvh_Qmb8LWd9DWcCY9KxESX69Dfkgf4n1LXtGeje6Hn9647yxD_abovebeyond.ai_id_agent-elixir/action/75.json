@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- react to 19.3.1\n- react-dom to 19.3.1\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `npm test --workspace web`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-22-0806",
+            "packages": 2,
+            "title": "Maintenance: update 2 package(s) within semver"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "01MAECC1NKP93V433CMA69RW19"
+}

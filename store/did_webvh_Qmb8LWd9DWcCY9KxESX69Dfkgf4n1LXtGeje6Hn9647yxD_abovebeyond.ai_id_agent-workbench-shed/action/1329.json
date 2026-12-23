@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "New trends were written from evidence that was too old for gentells.com, so few could go online.\n\n**What went wrong**\n\n`suggest` picked the signals of a concept by relevance alone, over all time, so a concept with years of signals brought the same old ones every time. gentells.com asks for at least five posts seen on a platform, one of them in the last 30 days, and nothing checked that before a model was paid to write. Of the 375 trends written in 90 days, 32 were online. Of the 50 most recent that missed the editors' queue, 29 were last seen on a platform more than 30 days ago.\n\n**What changes**\n\n- **Recent posts first.** Per concept, `getConceptEvidence` takes up to five posts seen on a platform in the last 30 days, with a relevance of at least 50, and fills up with the most relevant of all time. The writer reads the recent ones first.\n- **No model call for a trend the site could not show.** `siteReach` asks the site's own numbers (`siteMinObserved`, `siteFreshDays`) of the signals before writing, for the pattern clusters and for the clusters made from single signals.\n- **The next cluster takes the place of one passed over.** Up to 40 clusters are looked at, and still at most three go on to the writer. Patterns nobody posted about lately are left out before the clustering, and patterns of equal status keep the order by recent activity. Otherwise the same large, quiet patterns would fill every run.\n\n**Effect to expect**\n\n- Fewer drafts at first, on newer evidence. Passing this check is no promise: the verdicts on the evidence come after the writing and can still leave a trend under the rule.\n- A cluster of three or four single signals that matches no existing trend is no longer written, nor used to refine one.\n\n`deepen` still reads its sample by relevance. Existing drafts are not touched.\n\n**Checks:** new `test/fresh-evidence.test.mjs`, which includes a run of `suggest.mjs` with a stand-in for the model; full suite and typecheck. Not run against the live database, so how many clusters pass there is not known. The run log now says how many patterns were seen lately and why a cluster was passed over.\n",
+            "branch": "workbench/fresh-evidence",
+            "title": "Write new trends from recent posts, and only when gentells.com could show them"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222091030-4a5cb1"
+}

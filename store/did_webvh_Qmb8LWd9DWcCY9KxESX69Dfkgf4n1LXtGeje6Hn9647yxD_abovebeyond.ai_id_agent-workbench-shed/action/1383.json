@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The product pages with a live design opened with the drawn preview. The photo of a finished piece was a small thumbnail below it, and the first price on the page was the total for an example word (\u20ac 105 for \"Hello\").\n\n**The page now has two parts**, for letters, voederbak, koffietas, vaas and alphabet mug:\n\n- At the top a large photo of the result, beside the name, lead time, price and description. A button leads to the design part.\n- Below it \"ontwerp jouw ...\": the live preview beside the choices. The preview still stays in view while choosing, on a phone and on a wide screen.\n\n**Prices**\n\n- Beside the photo: what the product costs before anything is chosen. That is \"vanaf \u20ac 60\" where the choices differ in price, and \"\u20ac 21 per letter of nummer\" with the lower price from 7 pieces for letters.\n- Just above the order button: the price of what is chosen, which follows every choice.\n\nBoth come from the shop's own prices, as the cart charges them.\n\n**How it is built**\n\n- The change is in the design files; the Blade views and scripts are generated from them with `tools/dc2blade.mjs`.\n- The new texts have their English in `lang/shop-en.json`.\n- Geurkaars and urne already show photos and are unchanged.\n\n**Checked**\n\n- All tests, PHPStan and Pint pass, with two new tests for the order of the page.\n- In a browser on phone and desktop widths: no sideways scrolling, the button lands on the title of the design part, prices follow the choices, and the English pages show English. A letters design saved to the basket kept its text, colours and price.\n",
+            "branch": "workbench/photo-first",
+            "title": "Product pages with a live design open with a photo of the result"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222095143-2a96b4"
+}

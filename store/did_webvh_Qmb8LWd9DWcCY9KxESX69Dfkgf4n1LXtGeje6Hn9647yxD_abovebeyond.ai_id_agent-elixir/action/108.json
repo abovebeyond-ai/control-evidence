@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"larastan\\/larastan\",\"to\":\"3.16.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.48.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/nightwatch\",\"to\":\"1.30.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pao\",\"to\":\"1.1.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pint\",\"to\":\"1.33.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/tinker\",\"to\":\"3.2.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"nunomaduro\\/collision\",\"to\":\"8.10.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpunit\\/phpunit\",\"to\":\"13.5.4\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"resend\\/resend-php\",\"to\":\"1.22.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"symfony\\/http-client\",\"to\":\"8.2.2\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pail\",\"to\":\"1.3.0\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 11,
+            "plan_sha256": "984972612842a32177c040fa813d644ebda2491c37d9765cba2d24ee297c6690",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Hoet-design/cabrio-eyewear"
+    },
+    "run": "01MAEDPA21TRWK30TTM45DY7A1"
+}

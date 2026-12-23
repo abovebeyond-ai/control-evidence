@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The widget can already be narrowed with `data-params`, but its filters take internal ids (`manufacturer_id=2240`), so nobody outside could write one. The configurator on `/docs/website` now does that.\n\n**For the reader**\n\n- With the code of a garage filled in, six lists open: make, model, category, body style, fuel and transmission. They hold only what the widget of that garage shows today, with counts, and each list follows the other choices.\n- The name of the garage appears under the code, and the number of cars that remain next to the preview link. The preview runs the same filters.\n- Somebody signed in to Stocklist finds the code of the own garage filled in. A web builder without a login pastes it, as before. An account belongs to one garage, so there is nothing to pick.\n- A pasted line keeps all its choices, including a title or a minimum height, which have no field of their own.\n\n**Behind it**\n\n- `GET /embed/choices/<hash>` returns the name of the garage, the names per filter and the combinations that occur with their counts. No price and no single vehicle. It is public, like the widget itself: the hash is in the source of every site that has one. It answers 410 for a garage without own stock, like the other embed addresses, and takes 30 requests a minute.\n- The preview accepts only the filters the configurator writes, each with one id.\n- Price stays impossible through this line, as rule S2-5.30 says.\n\n## Checked\n\n- New tests: only the published cars of that garage are counted, the filters narrow the widget and the preview, other values are refused, and the code is filled in only for somebody signed in whose garage has a widget.\n- In a browser at 320, 390, 920 and 1440 pixels: choosing, changing make, pasting a line back, an unknown code, the preview. No script errors and no sideways scroll.\n- Formatting, static analysis, the front-end lint and tests, and the full suite pass. The suite ran in four parts; `TransportPaidByBankTransferTest` errors in that split and passes on its own, and this branch does not touch it.\n\nNo migration.\n",
+            "branch": "workbench/widget-choices",
+            "title": "Docs: the widget configurator filters on the stock of the garage"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222120451-437694"
+}

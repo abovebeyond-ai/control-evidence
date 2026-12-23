@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`openspout/openspout` 5.12.0 to 5.16.1, in `composer.lock` only.\n\nAn advisory published on 23 December ([GHSA-84qc-g7hh-cwgg](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg), high) says a crafted ODS or XLSX file can exhaust memory when it is read. Naviskore only writes XLSX, in the export of an evaluation, so it does not read such a file. `composer audit` in CI refuses the old version all the same, on every pull request.\n\nThe new version also requires `ext-mbstring` and `ext-openssl`, which Laravel already requires.\n\n## Verification\n\n- `composer audit --locked`: no advisories.\n- `EvaluationExportTest` passes with the new version.\n- Larastan clean.\n- Full suite: 1955 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/openspout-5-16-1",
+            "title": "Bump openspout to 5.16.1 for a security advisory"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223071018-ec1e22"
+}

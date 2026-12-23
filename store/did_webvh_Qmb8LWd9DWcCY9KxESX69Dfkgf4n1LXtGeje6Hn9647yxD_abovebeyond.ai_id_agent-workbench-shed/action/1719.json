@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "333c8b8a9ab489760b8a8b6b220d71fa25fcebb1",
+            "branch": "workbench/partner-key-writes",
+            "files_sha256": "2419ebd2575d927da314b8184fb63ce1637850ee01798de3fff5491d8cd86db4",
+            "message": "Partner API: a partner delivers cars with its own key, where the garage lets it\n\nA partner key could only read, so a stock system that delivers cars worked with the token of a\nuser of every garage, with all the rights of that user on every car.\n\n- Two yeses: partners.may_write (stocklist:partner-add --writes) and partner_grants.may_write, a\n  separate switch in the garage's settings. Both start off; switching a partner off and on again\n  starts with reading.\n- The partner creates, updates and marks as sold, only cars it sent itself (vehicles.partner_id).\n  Any other car answers one and the same 403. Deleting stays switched off.\n- vehicle_events and vehicle_price_changes keep the partner; the history of the car names it.\n- A copy and a bought-over car do not carry partner_id.\n- GET /dealers answers mayWrite, GET /connected a computed readOnly.\n- A loose value in the body or the query (?dealer=) no longer breaks reading the car's fields.\n\nPortal: Partners kunnen wagens aanleveren met hun eigen sleutel, bij garages die dat zelf aanzetten."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222144837-f0647f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The engine replaced or lapsed trends an editor had already decided about.\n\n**What went wrong**\n\n- `consolidate` offers every fresh live trend for merging. The merged trend is a new row: it inherits the editor's check, but not that the trend was taken off gentells.com, nor its picture, tags and judged evidence. Reproduced on a scratch database: a trend that was taken off came back as listed, and an approved one stayed listed with 0 observations instead of 6. Merging an approved trend with one declined later took the approved one offline.\n- `suggest` replaces a trend in the same way when it refines it.\n- The daily life cycle lapsed approved trends once they were untouched for 45 days with evidence older than 60 days. Approving in the Studio sets neither `showcase_status` nor `updated_at`, and besides a citation in a post those were what the life cycle looked at.\n\n**What changes**\n\n- `decidedInsights()` in `insight-check.mjs` answers in one place whether a person decided about a trend: approved, declined or carried, approved for or taken off the showcase, also when the decision reached it through an earlier merge.\n- Those trends are no longer in the consolidation pool. The pool is read again right before a merge is written, because an editor may decide while the model is thinking.\n- A refinement of such a trend adds its signals to it. The text and the decision stay.\n- An approved trend no longer lapses. Declined ones still do.\n\nEditors can still merge by hand, with an undo.\n\n**Effect to expect:** a new draft that overlaps an approved trend now stays beside it until an editor merges them, and overlap among drafts is still merged.\n\n**Not in here:** trends already affected are not repaired. The Standard's `rules/trend.json` still says a trend lapses unless it is showcased or cited; \"or approved\" belongs there too.\n\n**Checks:** new `test/editor-decisions.test.mjs` (three of its four tests fail without the change), full suite and typecheck. The two pipeline scripts were syntax checked; the branches in them that follow a model call were not run.\n",
+            "branch": "workbench/keep-editor-decisions",
+            "title": "Keep the engine from replacing or lapsing trends an editor decided about"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222081842-3e7a45"
+}

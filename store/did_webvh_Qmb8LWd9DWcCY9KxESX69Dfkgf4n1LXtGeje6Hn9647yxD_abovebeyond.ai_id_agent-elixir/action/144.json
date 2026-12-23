@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- @modelcontextprotocol/sdk to 1.32.3\n- sharp to 0.35.6\n\n## Moved along\n\nUpdating the packages above moved 26 more in the lockfiles of this pull request.\n\n<details><summary>26 within semver, added or removed</summary>\n\n- **@img/sharp-darwin-arm64** 0.35.5 to 0.35.6\n- **@img/sharp-darwin-x64** 0.35.5 to 0.35.6\n- **@img/sharp-freebsd-wasm32** 0.35.5 to 0.35.6\n- **@img/sharp-libvips-darwin-arm64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-darwin-x64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linux-arm** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linux-arm64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linux-ppc64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linux-riscv64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linux-s390x** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linux-x64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linuxmusl-arm64** 1.3.4 to 1.3.5\n- **@img/sharp-libvips-linuxmusl-x64** 1.3.4 to 1.3.5\n- **@img/sharp-linux-arm** 0.35.5 to 0.35.6\n- **@img/sharp-linux-arm64** 0.35.5 to 0.35.6\n- **@img/sharp-linux-ppc64** 0.35.5 to 0.35.6\n- **@img/sharp-linux-riscv64** 0.35.5 to 0.35.6\n- **@img/sharp-linux-s390x** 0.35.5 to 0.35.6\n- **@img/sharp-linux-x64** 0.35.5 to 0.35.6\n- **@img/sharp-linuxmusl-arm64** 0.35.5 to 0.35.6\n- **@img/sharp-linuxmusl-x64** 0.35.5 to 0.35.6\n- **@img/sharp-wasm32** 0.35.5 to 0.35.6\n- **@img/sharp-webcontainers-wasm32** 0.35.5 to 0.35.6\n- **@img/sharp-win32-arm64** 0.35.5 to 0.35.6\n- **@img/sharp-win32-ia32** 0.35.5 to 0.35.6\n- **@img/sharp-win32-x64** 0.35.5 to 0.35.6\n\n</details>\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `node --test test/*.test.mjs`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-22-0845",
+            "packages": 2,
+            "title": "Maintenance: update 2 package(s) within semver"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "01MAEEFQWXSNFEQ5Z6QPRGGENG"
+}

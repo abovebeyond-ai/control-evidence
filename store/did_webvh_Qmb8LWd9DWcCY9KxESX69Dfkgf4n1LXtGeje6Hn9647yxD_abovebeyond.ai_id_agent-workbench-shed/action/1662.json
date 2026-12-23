@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`POST /site/letters/write` writes a first version of the weekly newsletter for the Studio to fill in. Editors and admins only; it answers with a job, since writing takes about a minute. Nothing is saved or sent.\n\n- It reads the full text of the posts with their evidence, the report's own PDF text and the newest signals behind each trend. Sources read for inspiration only stay out.\n- It writes in the current tone of voice plus the rules of the newsletter.\n- What can be counted is checked: lengths, words Gentells does not use, competitors, numbers that are in no source, and quotes that are not word for word in the evidence. A draft that fails is asked once more; what is left becomes a note for the editor, and an unfounded quote is dropped.\n\nThe number check only sees that a number occurs in the material, not that it belongs to that claim, so an editor still reads the draft.\n\nTried on five published posts without a report: 435 words, no rule broken after the second try. Merge after the site change and before the Studio change.\n",
+            "branch": "workbench/letter-write",
+            "title": "Newsletter: write a first version from the full posts, the report and the signals"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222135132-a679f0"
+}

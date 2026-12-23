@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "30e201f0c915cdfd699606ce99308beb068f1f01",
+            "branch": "workbench/partner-claim",
+            "files_sha256": "111f1cb6aa9547cf9ad149e1d733d2603a30ffd6ccca28c81066ff0bdedb5399",
+            "message": "Partner API: name the partner that sent the cars a garage already has\n\nWith its own key a partner may change only the cars it sent, and a car sent with a user's token\ndoes not say by whom. stocklist:partner-claim gives those cars the partner's name, for garages\nnamed one by one, with a preview, a digest and the addresses that wrote for each garage.\n\nThe preview of stocklist:partner-key-issue now also says whether the key writes.\n\nThe partner documentation calls main.soldPrice the realised price, so it is not taken for the\nasking price."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223054835-1f0c0b"
+}

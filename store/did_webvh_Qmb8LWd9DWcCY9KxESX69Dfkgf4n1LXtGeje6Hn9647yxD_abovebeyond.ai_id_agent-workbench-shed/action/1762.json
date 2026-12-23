@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "294808d624014acd9902022b6955bed438a10695",
+            "branch": "workbench/partner-figures",
+            "files_sha256": "c3f2391ff1ad2b7a3e7ef0ff1a6d70710560d78ad17377a6f168af95691f5be4",
+            "message": "Partner API: a garage shares its internal figures with a partner it chooses\n\nA partner key gets the retail price and nothing of what a car cost or sold for. That fits a\nclassifieds site; software a garage works in may need the rest. The office allows it per partner\n(stocklist:partner-add --figures) and the garage switches it on for itself, apart from delivering\ncars. Off for everybody by default; the notes for colleagues never go along.\n\nPortal: Een garage kan zelf kiezen of een gekoppeld softwarepakket ook haar interne cijfers krijgt."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223070757-b289cf"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nPhase 4: the trace of changes now also covers what is deleted and what moves between two accounts of a pupil. Both show on the page Wijzigingen.\n\n**Deletes.** A project, an evaluation, a cluster or course, a class, a pupil group and a school year leave a row with their name, school and school year, and who did it (`DeletingLeavesATrace`; `LeavesATrace` builds on it).\n\nFive of those deletes cleared their links first, outside any transaction: a failure halfway left a project without its pupils. They now run in one transaction with the trace, so either everything goes or nothing does.\n\n**Moves.** Copying scores to another campus and merging two accounts write one row per run (`PupilTrace`): from which account to which, from which schools, and how many scores, evaluations or classes. A run that moves nothing writes nothing.\n\n- The row holds no pupil name and no score. The page looks the name up when it is read.\n- An admin sees it at the school the scores went to and at the schools they came from.\n- After a merge, older rows about the second account count for the one that stays. That is the only thing in a row that ever changes.\n\n**Retention.** Rows about a pupil go once the school year after the one they were written in has ended. Everything else stays five years, as before.\n\n**Known limit.** Names of projects, evaluations and groups are kept as staff typed them, so a pupil's name that someone put in such a title stays in the trace too.\n\nRule book: B12-1.7, B12-1.8, B12-2.7; B12-1.3 to 1.5, 2.2 and 2.6 updated. No migration.\n\n## Verification\n\n- 31 mutants, all caught.\n- `NoWriteGoesPastTheTraceTest` now also refuses a delete on a query for these tables.\n- Larastan and Pint clean.\n- Full suite: 1969 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n- `composer audit` and `npm audit` report nothing.\n",
+            "branch": "workbench/changes-moves",
+            "title": "Leave a trace of what is deleted and of scores that move"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223073225-12ebcb"
+}

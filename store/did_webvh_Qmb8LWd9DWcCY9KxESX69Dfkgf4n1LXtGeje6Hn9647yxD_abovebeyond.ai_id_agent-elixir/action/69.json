@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"react\",\"to\":\"19.3.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"react-dom\",\"to\":\"19.3.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 2,
+            "plan_sha256": "0077278f5652890e3f5dd8a843d5a28edec9c5749295ef6dc1b44c599910e8f8",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/cides"
+    },
+    "run": "01MAECC1NKP93V433CMA69RW19"
+}

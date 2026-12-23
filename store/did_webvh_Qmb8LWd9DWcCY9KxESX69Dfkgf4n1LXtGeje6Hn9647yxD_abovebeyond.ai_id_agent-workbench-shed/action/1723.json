@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nPhase 4, step 3: the page \"Wijzigingen\" (`/wijzigingen`), in the menu for admins. It reads the trace that #350 and #351 write.\n\n- **Who:** an admin, for the school chosen at the top and only when they work there (`ChangePolicy`); a superadmin for any school. Teachers and pupils get a 403 and no link.\n- **Settings** show at the school they are about.\n- **Staff** follow the person, not the school the admin happened to be in: a role holds for every school of a person. Someone who left stays visible up to and including the change that took them away, and nothing after it.\n- **Names stay in:** a school or school group the reader does not see elsewhere is described, not named.\n- **Words:** each row reads in the terms of the form it was changed on, with who did it, also when that person was removed since, or the name of the command.\n- **Filters:** kind and days, fifty per page. A filter that makes no sense is ignored.\n- **Read only.** There is no way to change, remove or undo a row.\n\nA kind of row the page does not know is not shown, so scores will not appear here by accident in the next step. The labels of the school rules moved from the school form to `SchoolRule::LABELS`, which both screens now use.\n\nRule book: B12-2. No migration.\n\n## Verification\n\n- 28 mutants, all caught.\n- Looked at on a desktop and a phone width, with invented data.\n- Larastan, Pint and `composer audit` clean.\n- Full suite: 1955 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/changes-page",
+            "title": "Show an admin who changed what in their school"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261222144909-4084a0"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adding a person together with their new organisation goes through `odoo.capture_conversation`, the only kind that makes both in one change. It required a note, so every such change carried a sentence nobody asked for, and that sentence was stored in Odoo.\n\n## What changes\n\n- `note_kind` and `note_text` may be left out. The descriptions tell the assistant to leave the note out when there is nothing to note.\n- A text without a kind is a note. A kind without a text is refused.\n- A change that would write nothing (everyone is in Odoo already, no new opportunity, note or follow-up) is refused at preview.\n- Without a note, the summary of the change reads \"Record 1 person (1 new) at the new organisation ...\".\n\nWho did it and who approved it is still logged on the record, with or without a note. Input that worked before gives the same result.\n\n## Rollout\n\nThe addon's version is a digest of its code, so this is a new version: it needs a signed release and the approval of the key holders before the gateway accepts writes from it.\n\n## Tests\n\n42 tests pass on a fresh Odoo 19, one of them new: a person and their organisation added without a note, the three refusals, and a text alone.\n",
+            "branch": "workbench/note-optional",
+            "title": "Make the note of a captured conversation optional"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261222102820-b0648c"
+}

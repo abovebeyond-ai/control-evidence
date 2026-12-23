@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "After adding a piece, a message showed for six seconds at the bottom of the window, in the same colour as the buttons, and then nothing was left. The basket's count is in the header, which is scrolled out of view by the time someone reaches the order button.\n\n**Now** a card at the bottom of the window keeps the basket within reach:\n\n- Right after adding it confirms, with a check mark: \"Toegevoegd\", or \"Bewaard. We mailen je zodra je kan bestellen.\" for a product that cannot be ordered yet.\n- After that it stays for as long as something is in the basket: \"2 stukken in je winkelwagen\", with a button to the basket.\n- It stays on the home page, the shop, the product pages and the information pages. It is not on the basket itself, the checkout, the account pages or the contact form.\n- On a phone it takes the full width, on a wide screen it sits at the bottom right. The footer leaves room for it, and the open menu covers it.\n- Errors, such as a missing name, still show in the same place.\n\n**How it is built**\n\n- `partials/cart-bar.blade.php` replaces the message in the shop layout and listens to the same two browser events, so the product pages did not change.\n- The two confirmations are shorter, since the card names the basket itself. All new texts have their English.\n\n**Checked**\n\n- All tests, PHPStan and Pint pass, with two new tests for where the card stays and where it does not.\n- In a browser on phone and desktop widths with a product that cannot be ordered yet: the confirmation, the card that stays, the shop page, the basket page, and no sideways scrolling. The \"Toegevoegd\" confirmation is covered by a test of the text and count, not by a browser check.\n",
+            "branch": "workbench/cart-bar",
+            "title": "The basket stays within reach after adding a piece"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222110255-2395f5"
+}

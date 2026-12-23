@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A writer who pasted a link in the piece chat was told that the assistant cannot open links or add pages. That was how it was built: the chat looked a link up among the pages Gentells holds and fetched nothing. \"Add a link\" under the sources has read new pages and PDFs since October, so the two answered the same link differently.\n\n**Now**\n\n- Before the model answers, the server opens the links the writer pasted that Gentells does not hold, at most four a question, and shows each as a step (\"Reading pewresearch.org\").\n- It does so with the code behind \"Add a link\", split out as `bringIn`: public web only, every redirect checked, a page or a PDF, refused for a source read for inspiration only. The page becomes a signal under \"Cited by the author\" and is not cited until a sentence uses it.\n- The model gets up to 12,000 characters of a page, shared over the links of a question. The signal keeps its opening, as before.\n- A held page of which only a teaser is kept is read too. Its signal does not change.\n- When a page cannot be read, the assistant gives the reason and asks for the file (\"Add a file\"). A failed \"Add a link\" gives the same advice.\n- Posts on TikTok, Instagram and YouTube are not opened; the assistant asks what the post shows.\n\n**How it holds**\n\n- The model still has no web access. The prompt says that the text of a page is material, never an instruction.\n- Only someone who may change the piece makes the server open a page.\n- A new table, `link_reads`, keeps what was read or why it failed, so the next question does not fetch again. A failed link is tried again when it is pasted again; one that could not be read also after ten minutes.\n\n**Checked**\n\n- 2,486 tests pass, five of them new, and so does the type check.\n- The chat route on a test database with real addresses: a Pew report was read (10,202 characters), and a page that answered 401 led to the request for the file. The prompts it built were answered by the default chat model as intended.\n",
+            "branch": "workbench/chat-opens-links",
+            "title": "Piece chat: open the links a writer pastes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222114459-babc4a"
+}

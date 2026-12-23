@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The writing partner was told that a slide holds \"at most four short lines\". That suits a deck shown in a meeting and makes a report impossible, and it also refused a fuller slide when the writer asked for one.\n\n**Now**\n\n- A deck is a presentation or a report (`articles.deck_style`: `meeting`, `report`, or null while nobody has said).\n- Presentation: at most four short lines on a slide, as before. Report: full pages, usually 90 to 200 words, with paragraphs, subheadings and lists.\n- While it is not known, the assistant asks once, with the buttons \"A presentation\" and \"A report\". It does not ask when the writer's words already say it. The answer is read by the server too, so it holds when the model forgets to pass it on.\n- The kind is the rule for the deck, not for every slide: a slide the writer wants fuller is written that way, in a presentation too, and is not shortened later.\n- Another version of a slide keeps about the length of the earlier ones.\n- A deck that already has slides counts as a presentation, as every deck was.\n\n**Order**\n\nMerge this before the pull request in gentells-studio with the same branch name. That one adds the choice at the top of the piece and makes the text fit the slide. Until it is live, a report page can run off the slide.\n\n**Checked**\n\n- 2,489 tests pass, three of them new, and so does the type check.\n- Four requests to the default chat model, with the prompt this code builds: an unclear one was answered with the question, one for a client meeting became a presentation without it, a report came back as two full pages, and one slide in a presentation was filled with whole sentences when asked.\n",
+            "branch": "workbench/deck-styles",
+            "title": "Decks: a presentation or a report, and any slide may hold more"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222123306-751578"
+}

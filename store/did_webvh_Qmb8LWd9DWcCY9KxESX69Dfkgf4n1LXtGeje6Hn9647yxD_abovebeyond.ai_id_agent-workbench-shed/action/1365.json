@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In the backoffice, clicking a product or an order filled a form below the whole list. Nothing seemed to happen, and with many rows the form was far out of sight.\n\n**What changes**\n\n- A product is edited at `/beheer/producten/<slug>`, an order is handled at `/beheer/bestellingen/<number>`. Each has its own title and a link back to the list.\n- The whole row opens the page. Showing or hiding a product, \"Uitverkocht\" and the checkboxes for Excel, packing slips and DPD stay in the list.\n- The way back from an order keeps the part of the list it was opened from (`?toon=`).\n- The product page shows the photo and a link to the product in the shop, or that it is hidden.\n- On a phone the order page starts with the step, which changes most often.\n- After saving, the browser's back button showed a kept copy of the list with the old values. The list now asks the server again.\n\nIn code, `Products` and `Orders` keep the list; `ProductPage` and `OrderPage` take over the rest unchanged. An order that is not paid has no page (404), and both pages need backoffice access. The old `?product=` and `?bestelling=` addresses now open the list.\n\n**Checks**\n\nPHPStan, Pint and the PHP and JS tests pass. Both pages, the row links, the toggles and the back button were tried in a browser on desktop and phone. No migration.\n",
+            "branch": "workbench/edit-pages",
+            "title": "A page of its own for each product and order in the backoffice"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261222093753-28b11d"
+}

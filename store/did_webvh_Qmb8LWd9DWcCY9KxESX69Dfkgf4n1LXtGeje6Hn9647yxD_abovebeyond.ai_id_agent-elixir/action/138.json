@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"@modelcontextprotocol\\/sdk\",\"to\":\"1.32.3\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"sharp\",\"to\":\"0.35.6\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 2,
+            "plan_sha256": "74f2a660f1c86aea1477829e07698530e823d912abc1db48c0d87abb0fde9ebf",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "01MAEEFQWXSNFEQ5Z6QPRGGENG"
+}

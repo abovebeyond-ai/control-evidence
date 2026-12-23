@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gen on gentells.com found only what its first search returned. Every search or read after that failed, for trends and for posts, and Gen told the member so.\n\n**Cause.** Since #646 (21 December) a chat's CLI gets no secret of this server. Gen's MCP server, which the CLI starts, signed its own calls to the site with `GENTELLS_WEBHOOK_SECRET`, so it could no longer make one. The first search still worked because the server does that one itself.\n\n**Fix.** The secret stays out of the CLI. For each answer the server opens a socket in the run's own directory (mode 0700); the MCP server sends a tool's name and input over it, and this server signs the call for the member who asked. The MCP server no longer says which member it is for. The socket closes with the run. If it cannot open, the answer fails, so the question does not count for the member.\n\nA tool call the site refuses now leaves a line in the log.\n\n**Checked.** A new test starts the real MCP server with the environment the CLI passes on; it fails on the old code. A real run of the CLI called a tool over the socket and answered from it. All 2,501 tests and the type check pass.\n",
+            "branch": "workbench/gen-tools-key",
+            "title": "Gen on gentells.com can search again: its tools go through this server"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261222144150-1aa77f"
+}

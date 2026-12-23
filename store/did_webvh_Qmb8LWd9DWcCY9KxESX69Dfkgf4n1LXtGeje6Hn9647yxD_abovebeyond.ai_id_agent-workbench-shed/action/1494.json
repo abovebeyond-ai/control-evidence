@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every newsletter started empty, so the editor put the same edition together by hand each week. A new one now opens with the weekly layout filled in.\n\n**The layout**\n\n- The five newest posts that no earlier newsletter carried.\n- A report that came out in the past seven days takes the fifth place, once.\n- \"Is it trending?\" at the end: up to four rising trends, each with the first one or two sentences of its summary to rewrite. Without a new rising trend the section is left out.\n\nA line above the blocks says what was filled in, with Start empty beside it. Everything stays editable, and existing drafts are untouched.\n\n**The trend overview block**\n\n- Its own editor: the heading, a text field for each trend with its direction and when it was last seen, Up, Down, Remove, and Add a trend, which lists the rising ones first.\n- A trend can be in a newsletter once, as a block of its own or in the overview.\n\n**Merging**\n\nMerge the gentells.com pull request first: it draws the new block and sends what is rising. Until then the layout holds the five posts only.\n\n**Checked**\n\n- 215 tests pass, five of them new, and the build passes.\n- Run locally together with the site on sample data: a new newsletter fills in, saves and is drawn as the mail for Explore and Decode.\n",
+            "branch": "workbench/letter-weekly",
+            "title": "Newsletter: a new one starts from the weekly layout"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261222113802-f26bc9"
+}

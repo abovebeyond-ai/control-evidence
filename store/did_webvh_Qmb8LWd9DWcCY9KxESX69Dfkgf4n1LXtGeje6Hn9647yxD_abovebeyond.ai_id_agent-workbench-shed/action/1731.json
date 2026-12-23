@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "30e201f0c915cdfd699606ce99308beb068f1f01",
+            "branch": "workbench/partner-key-link",
+            "files_sha256": "c688239b4b46593d28b31ab6bc8644af217b04700f3315ce9122a76a1b4ee082",
+            "message": "Partner API: the key link works until the key is first used\n\nThe link to a new partner key showed the key once, so whoever closed the page too soon had to ask for a new key. It now shows the key until the first call with it succeeds, which is the proof that it was stored, and at most seven days. That call erases the encrypted copy. The link of a revoked key shows nothing.\n\nOn the sandbox, with only made-up garages, there is no link: stocklist:partner-key-issue prints the key itself."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261222153753-1ff91b"
+}

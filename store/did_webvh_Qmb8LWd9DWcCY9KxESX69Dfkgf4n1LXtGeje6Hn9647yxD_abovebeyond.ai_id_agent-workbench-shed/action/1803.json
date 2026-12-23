@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nSecurity updates, in the two lock files only. The audits in CI fail on every pull request without them. Replaces #353, which had openspout alone.\n\n| Package | From | To | Advisory |\n|---|---|---|---|\n| `openspout/openspout` | 5.12.0 | 5.16.1 | [GHSA-84qc-g7hh-cwgg](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg), high: a crafted ODS or XLSX file exhausts memory when it is read. Naviskore only writes XLSX. |\n| `axios` | 1.20.0 | 1.23.0 | [GHSA-6746-99mh-37fc](https://github.com/advisories/GHSA-6746-99mh-37fc), high: an uncaught exception in the clean-up of a fetch signal. |\n| `postcss-selector-parser` | 7.1.6 | 7.2.1 | [GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738), moderate: slow parsing of a selector. Lint tooling only. |\n\nTwo packages that nothing needs any more leave the lock file: `cssesc` and `proxy-from-env`.\n\n## Verification\n\n- `composer audit --locked` and `npm audit`: nothing left.\n- `EvaluationExportTest` writes an XLSX file and reads it back with the new version.\n- axios, used by the button that marks an attainment level as achieved, checked in headless Chrome: a post still sends the `X-XSRF-TOKEN` and `X-Requested-With` headers, and an error status still rejects.\n- Frontend build and lint pass, Larastan clean.\n- Full suite: 1955 tests. The only failures are two that fail on the workbench alone and pass in CI: `BuildStampTest` (worktree checkout) and `PrintCheckTest` (headless Chrome name).\n",
+            "branch": "workbench/dependency-audit",
+            "title": "Bump openspout and axios for security advisories"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223071535-676a2e"
+}

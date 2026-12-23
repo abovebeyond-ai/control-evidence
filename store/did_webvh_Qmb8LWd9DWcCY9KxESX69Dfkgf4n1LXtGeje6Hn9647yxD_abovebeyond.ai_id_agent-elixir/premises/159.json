@@ -1,0 +1,78 @@
+{
+    "certificate": "@[package:_stablelib_ed25519]{@stablelib/ed25519} moves from %[from]{2.1.0} to %[to]{2.1.2}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:multiformats]{multiformats} moves from %[from]{14.0.5} to %[to]{14.0.8}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:playwright]{playwright} moves from %[from]{1.63.0} to %[to]{1.66.1}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:smol-toml]{smol-toml} moves from %[from]{1.8.0} to %[to]{1.9.1}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:yaml]{yaml} moves from %[from]{2.9.0} to %[to]{2.9.1}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:_stablelib_ed25519.from": "inferred",
+        "package:_stablelib_ed25519.name": "inferred",
+        "package:_stablelib_ed25519.semverSafe": "gateway",
+        "package:_stablelib_ed25519.to": "inferred",
+        "package:multiformats.from": "inferred",
+        "package:multiformats.name": "inferred",
+        "package:multiformats.semverSafe": "gateway",
+        "package:multiformats.to": "inferred",
+        "package:playwright.from": "inferred",
+        "package:playwright.name": "inferred",
+        "package:playwright.semverSafe": "gateway",
+        "package:playwright.to": "inferred",
+        "package:smol-toml.from": "inferred",
+        "package:smol-toml.name": "inferred",
+        "package:smol-toml.semverSafe": "gateway",
+        "package:smol-toml.to": "inferred",
+        "package:yaml.from": "inferred",
+        "package:yaml.name": "inferred",
+        "package:yaml.semverSafe": "gateway",
+        "package:yaml.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:_stablelib_ed25519.from": "2.1.0",
+        "package:_stablelib_ed25519.name": "@stablelib/ed25519",
+        "package:_stablelib_ed25519.semverSafe": 1,
+        "package:_stablelib_ed25519.to": "2.1.2",
+        "package:multiformats.from": "14.0.5",
+        "package:multiformats.name": "multiformats",
+        "package:multiformats.semverSafe": 1,
+        "package:multiformats.to": "14.0.8",
+        "package:playwright.from": "1.63.0",
+        "package:playwright.name": "playwright",
+        "package:playwright.semverSafe": 1,
+        "package:playwright.to": "1.66.1",
+        "package:smol-toml.from": "1.8.0",
+        "package:smol-toml.name": "smol-toml",
+        "package:smol-toml.semverSafe": 1,
+        "package:smol-toml.to": "1.9.1",
+        "package:yaml.from": "2.9.0",
+        "package:yaml.name": "yaml",
+        "package:yaml.semverSafe": 1,
+        "package:yaml.to": "2.9.1"
+    },
+    "verified": true
+}
