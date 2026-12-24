@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0434d5a677ee05e834a93bf2f9bb2ac5afe12820",
+            "branch": "workbench/partner-docs-agent-test",
+            "files_sha256": "7cb7aec8c2e7543851ddda1ad1cd0e53105e1c70da2f3f87a8bd3f616804ed37",
+            "message": "Partner API: the answers and the guide say what an agent had to guess\n\nAn agent that got only the link to the documentation and a sandbox key\nbuilt a working page of 126 cars. What it had to guess, or found wrong:\n\n- Nothing said whether a price includes VAT. It does, also for a VAT\n  vehicle; the guide and the OpenAPI document now say so.\n- The guide's example codes did not exist or named another car, and its\n  garage gave 403. They are now a real car of the sandbox.\n- /api/connected now says in `environment` whether the sandbox or\n  production answers; the key itself does not show it.\n- The garage's country had identifier null for everyone: the column is\n  `ID`, not `id`.\n- Road tax, registration tax, consumption, the battery fields, \"Onbepaald\"\n  as Euro norm and `hybrid_type` have a description. The values of\n  `hybrid_type` stay as they are.\n- /docs/<api>/reference.md leads to the OpenAPI document, like every\n  other page that has a .md."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223175308-3225a4"
+}

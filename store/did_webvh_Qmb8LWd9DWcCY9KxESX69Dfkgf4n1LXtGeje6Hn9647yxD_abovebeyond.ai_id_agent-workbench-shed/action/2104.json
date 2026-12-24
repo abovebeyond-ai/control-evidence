@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## The card\n\nThe card on Beheer > Partners set everything in one size and one grey on one white surface, so nothing stood out.\n\n- The sandbox and production each have a ground of their own inside the card.\n- The name of the platform is larger, and the last four characters of a key carry its row (\"Sleutel \u2026AB12\"). A screen reader still hears the full sentence.\n- \"Partner toevoegen\" is the primary action of the page.\n\n## Adding and changing a platform\n\nThe form lay open over the width of the card. It is now a small window with one column.\n\n- Adding asks for the name, the technical contact and the language. The website, which the first key does not need, comes with editing.\n- The language is a choice of four in sight instead of a list to open.\n- The first field has the focus and Escape closes the window. A click beside it does not, because that would lose what was typed.\n- The keys stay on the page while a platform is being changed.\n\n## Checks\n\n- The full suite ran in four parts. It showed one failure from this change, a budget on the heaviest font weight; it is fixed and the affected tests pass. `TransportPaidByBankTransferTest` errors only when the suite is split this way and passes on its own.\n- phpstan, lint and the JavaScript tests pass.\n- Clicked through in a browser on desktop, tablet and phone: adding, a missing name, the language kept after an error, editing, Escape.\n\nNo migration.\n",
+            "branch": "workbench/partner-window",
+            "title": "Beheer > Partners: a card with depth, and a small window to add or change a platform"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223153635-ed4da4"
+}

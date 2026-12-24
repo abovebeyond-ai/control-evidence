@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` fails on every pull request since 23 December 2026: `spomky-labs/pki-framework` 1.6.4 falls under GHSA-p4fv-3wh4-fgcj (medium, versions 1.6.2 up to 1.6.5). The fix is in 1.6.5.\n\nThe package comes in through `web-auth/webauthn-lib`, which the passkey login uses. Only `composer.lock` changes, and only this package.\n\nChecked: `composer audit --locked` passes with the new lock file, and the 74 login tests (passkey, second factor) pass with 1.6.5 installed.\n",
+            "branch": "workbench/pki-framework-1-6-5",
+            "title": "Update spomky-labs/pki-framework to 1.6.5 (security advisory)"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223202615-1741ad"
+}

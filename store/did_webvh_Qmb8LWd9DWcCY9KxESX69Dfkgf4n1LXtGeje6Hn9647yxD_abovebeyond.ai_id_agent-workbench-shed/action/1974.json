@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c38c2e229785d7a932145217040b24d66a891369",
+            "branch": "workbench/api-name",
+            "files_sha256": "6123add6a4d8cd9939bdb568d6e6eb358c9115a931f2141fdf766531f3b3cb4f",
+            "message": "Name the APIs as products and make confirmations softer and clearer\n\nThe documentation, the key mail and page, and the admin pages wrote the API names in several ways. They now read Stocklist Dealer Partner API and Publieke API. Addresses, endpoints and keys do not change. The documentation no longer offers a sandbox garage login to make a token with: an integrator tests with a partner key.\n\nui.confirm takes the text of its button and an icon. The destructive answer is red on a light red ground, and the page behind is dimmed less, for every confirmation.\n\nOn Beheer > Partners an unused key that a newer one took the place of is marked as replaced, with the day it stops working."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223125520-297eba"
+}

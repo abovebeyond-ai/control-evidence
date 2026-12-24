@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The kubo installer made an ssh key without asking when it found none. That suits a new user, but someone who keeps their key elsewhere got one they did not want.\n\nIt now asks first, with yes as the default:\n\n```\nYou have no ssh key yet. kubo needs one to reach a school's server.\nCreate a new ssh key? [Y/n]\n```\n\n- **Yes** makes the key and asks for a passphrase, as before.\n- **No** makes no key and installs the rest. The closing lines then say that a key is still needed, and that running the installer again offers to make one.\n- Someone who has a key, on disk or in the ssh agent, sees no question.\n- Without a terminal there is nobody to ask, so it still makes the key.\n\n## Tested\n\n- `KuboInstallScriptTest` has a new test for the answer no, and passes on bash 5 and on bash 3.2.57.\n- Both answers by hand in a terminal on Linux with bash 3.2.57, through a pipe.\n- Not tested on a real Mac.\n",
+            "branch": "workbench/installer-key-prompt",
+            "title": "kubo installer: ask before making an ssh key"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261223133610-3282b7"
+}

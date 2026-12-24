@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe showroom is the last public door that handed whole vehicles to its pages, including the purchase price, the price between dealers and the repair costs, and relied on the page to leave them out. The public API (#1337) and the widget (#1339) already read through `VisitorVehicle`.\n\n## What\n\n- The showroom on the screen, its later batches of slides and the slide download read `VisitorVehicle`. `forShowroomQuery()` and `getForShowroom()` take the read to narrow as an optional argument; the count and the list of ids stay as they were.\n- The slide prints the price that came with the car. The page no longer receives the margin of the garage.\n- `CustomerModePrice::showroomPrice()` had no caller left and is gone. Its tests now ask `PublicWebsitePrice` and the read model.\n\n## A photo in the download\n\nThe showroom on the screen shows the finished platform copy, and falls back to the garage's own photo only for its own cars. The downloaded slide did neither: it also took a copy that was still being processed, and for a colleague's car without a copy it took the colleague's original, which can show the number plate (R S1-6.39). Both now ask one method, `ShowroomSlide::photoOf()`. A test covers it, and the test that lists the screens showing copies now includes the download.\n\n## What changes for a garage\n\nThe showroom, its address and its settings stay the same. Downloaded slides that are already right keep their fingerprint and are not drawn again. A colleague's car without a finished photo gets the silhouette in the download, as it does on the screen.\n\n## Checks\n\n- `WhatAVisitorSeesStaysTheSameTest` gives the same text for the showroom as before, on fixtures this change does not touch.\n- A new test checks that the showroom is handed `VisitorVehicle` and nothing else.\n- Five PHPStan baseline entries for the download name `VisitorVehicle` where they named `Vehicle`; their number does not change.\n\nNo migration.\n",
+            "branch": "workbench/visitor-showroom",
+            "title": "Sites: the showroom reads its cars through the visitor's read model"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223134829-080dd8"
+}

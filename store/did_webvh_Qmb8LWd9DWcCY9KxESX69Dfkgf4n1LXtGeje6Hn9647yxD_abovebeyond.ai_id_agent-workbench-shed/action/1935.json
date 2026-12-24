@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Installing `kubo` took a clone, two folders, a symlink, a copied school list, a PATH line and an ssh key, each by hand. This makes it one line for someone who already has Ziti:\n\n```\ncurl -fsSL https://raw.githubusercontent.com/kubo-global/kubo-school-platform/main/tools/kubo/install.sh | bash\n```\n\n## What it does\n\n- Checks for macOS or Linux, git and ssh, and stops with the reason otherwise. On WSL it says kubo is untested there and continues.\n- Clones the repo to `~/.local/share/kubo`, or updates that clone, fast-forward only.\n- Links `kubo` in `~/bin` or `~/.local/bin`, and adds a PATH line to the shell file only when needed, and only once.\n- Asks for the school and adds one line to `~/.config/kubo/schools`. `| bash -s -- <name> <user@host> <app dir>` does it without questions.\n- Shows the public ssh key to send to whoever manages the server. It makes a key only when there is none, on disk or in the ssh agent.\n- Ends with what to do next.\n\n## What it leaves alone\n\n- An existing school list, a school already in it, local changes in the clone, an existing key, and another `kubo` that is already installed.\n- It gives no access to a server, and connects to GitHub only. The script holds no school's details.\n- The input is checked before anything is written, so a refused answer leaves the home folder as it was.\n- Everything runs from the last line of the script, so a download that was cut off runs nothing. Questions are read from the terminal, since stdin is the script. Without a terminal it says which arguments are missing.\n\n`kubo` itself is unchanged, so its version stays the same. The README has the one line first and the manual way after it.\n\n## Tested\n\n- `KuboInstallScriptTest` pipes the script into bash in throwaway home folders, with a local git repo in place of GitHub: first and second run, updates, local changes and commits, an existing list and key, no terminal, questions at a terminal, refused input, a cut-off download. It passes on bash 5 and on bash 3.2.57 built from source (`KUBO_TEST_BASH=/path/to/bash`).\n- By hand on Linux with bash 3.2.57: from `curl` through a pipe, with a real clone from GitHub and a new key with a passphrase.\n- Not tested on a real Mac: the tests only imitate its `uname`. Not tested on WSL.\n",
+            "branch": "workbench/kubo-installer",
+            "title": "Install kubo with one line"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261223121455-3e56a8"
+}

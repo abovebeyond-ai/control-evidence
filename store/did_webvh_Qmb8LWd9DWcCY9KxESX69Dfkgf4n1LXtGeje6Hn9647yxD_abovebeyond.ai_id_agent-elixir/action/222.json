@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"semver\",\"to\":\"6.3.2\",\"lock\":\"package-lock.json\"},{\"pkg\":\"semver\",\"to\":\"7.8.6\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 2,
+            "plan_sha256": "8ade62af18948276c13a0fd9d43f45948fab754934957be6782341dd306f3418",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/vlamingdam-frituur"
+    },
+    "run": "01MAH83114376PZ7ZD61355B6H"
+}

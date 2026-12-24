@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Reading a report and keeping its PDF were one right, and Decode had both. They are two now: Decode reads every report in full on gentells.com, and the PDF to download comes with Intelligence.\n\n- **A new ability, `download`**, beside `reports`. The download route asks for it and answers 404 without it, as before. The offer keeps it per plan, so an admin can change it in the Studio.\n- **The last page of the reader** offers the PDF to who may have it. For someone who may read but not download, it says which plan has it.\n- **The pricing table and the order summary** name it: \"Reports as a PDF to download\".\n- **Migration**: a saved offer lists a plan's abilities in full, so the default would not reach the live one. The migration adds `download` to Intelligence in a new version of the offer; prices, limits and the other plans stay as they are.\n- **MCP contract 4.4.0**: `whoami` can name `download`. `list_reports` answers as before, and its description now says that `deliverable` is about reading.\n\nMerge before the pull request of the same name in gentells-studio.\n\nTests: `ReportPreviewTest` (both plans, the migration), `McpContractTest`; seen in a browser as Decode and as Intelligence.\n",
+            "branch": "workbench/report-download-tier",
+            "title": "Reports: the PDF to download comes with Intelligence"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223143409-c66a9f"
+}

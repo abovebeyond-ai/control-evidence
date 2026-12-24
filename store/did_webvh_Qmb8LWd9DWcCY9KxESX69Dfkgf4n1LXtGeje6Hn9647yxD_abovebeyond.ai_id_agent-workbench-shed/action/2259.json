@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nFuels, gearboxes, colours, paint types and nearly all vehicle categories had no German name. The partner API answered `null`, and pages in German showed nothing where they print such a name.\n\n## What changes\n\nA migration fills in 58 German names. The terms follow mobile.de where it has one, such as `Schaltgetriebe` and `Autogas (LPG)`.\n\n## Backward compatible\n\n- Only an empty German name is filled in. A name that is there stays, and `down()` removes only what this migration wrote.\n- No Dutch, English or French name changes. The English name of petrol is still `Gas`: the Nederland Mobiel feed sends that text, and existing integrations may match on it. The documentation now tells partners to recognise a fuel by its `identifier` and show a name of their own.\n- The German names are part of the sheet a partner reads, so the next save of a car can send one update that would otherwise have been skipped as a repeat.\n\n## Not in here\n\n42 body styles, most of them for trailers and semi-trailers have no Dutch name. The vehicle form hides a body style without one, so filling them in would add choices to the form.\n\n## Tests\n\nEvery empty name lands, the other languages do not move, and a German name that was already there survives both `up()` and `down()`.\n",
+            "branch": "workbench/lookup-names",
+            "title": "Fuels, gearboxes, colours, paint types and categories have a German name"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223210004-7d281d"
+}

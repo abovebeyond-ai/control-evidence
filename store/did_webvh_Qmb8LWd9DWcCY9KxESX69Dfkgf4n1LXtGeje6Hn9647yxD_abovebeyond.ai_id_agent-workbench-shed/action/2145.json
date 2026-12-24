@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8e142d0f4c284bdcf99eb95b3cc2c4ad494dac09",
+            "branch": "workbench/site-garage-details-v2",
+            "files_sha256": "1dd688e33a31eab5c14b2b7c643b3e7799b1e712f6b0aedab84de59159d7d9c8",
+            "message": "A rented website reads who its garage is from Stocklist\n\nGET /api/v1/public/site gives a website the platform rents out the name,\ncontact details, locations with their hours, social media and legal texts\nof its garage. The garage fills them in once under Settings > Website and\nSettings > Locations. Only a garage with the new right `rented_website`\nsees or gets any of this; no plan carries it, so nothing changes for\ntoday's garages."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223161450-1e3670"
+}

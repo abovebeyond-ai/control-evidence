@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gentells This Week could be asked for on the home page, the members page and at the foot of the reports. Someone who made an account was never asked, and the trends page promised \"in your inbox\" with a button to an account instead.\n\n- **The account form** has a box for the newsletter, not ticked beforehand. It sends the usual confirmation mail; the address counts only after that click.\n- **Trends, a trend, posts, a post and a report** end with the same newsletter block as the reports page. A signed-in reader who already gets the letter does not see it.\n- **The answer is shown where the form is.** After sending, the page opened at the top, so \"check your inbox\", or a typo in the address, stood out of sight at the foot. It now returns to the form.\n- **No mail to strangers**: the account form carries the Turnstile check too. When it fails the account is made as before, and no newsletter mail goes out.\n\nEach place has its own `source`, so the figures show which one works.\n\nTests: `NewsletterPlacesTest`; seen in a browser at desktop and phone width.\n",
+            "branch": "workbench/newsletter-signup",
+            "title": "Newsletter: ask where people read and when they join"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223161446-2e7134"
+}

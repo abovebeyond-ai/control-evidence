@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8e142d0f4c284bdcf99eb95b3cc2c4ad494dac09",
+            "branch": "workbench/site-garage-details",
+            "files_sha256": "045d7d525e02ce3de1e980c2784676c97b62a2b4893cec3cd1e01e52ba6afccc",
+            "message": "A website reads who its garage is from Stocklist\n\nGET /api/v1/public/site gives a website the name, contact details,\nlocations with their hours, social media and legal texts of its garage.\nThe garage fills them in once under Settings > Website and Settings >\nLocations; what the company sheet already holds is not asked again.\n\nPortal: Een garage beheert de gegevens voor haar website (contact, openingsuren, sociale media, privacyverklaring) nu op \u00e9\u00e9n plaats in Stocklist."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223160725-0ae760"
+}

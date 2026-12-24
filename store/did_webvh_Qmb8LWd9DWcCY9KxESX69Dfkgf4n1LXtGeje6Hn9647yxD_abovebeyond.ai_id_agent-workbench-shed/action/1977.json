@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Names\n\nThe documentation, the key mail and page, Beheer > Partners and Beheer > Werking wrote the name of the APIs in several ways. They now read **Stocklist Dealer Partner API** at first mention and **Partner API** after that, and **Publieke API** for the public one. Addresses, endpoints and keys do not change.\n\nThe documentation also stops offering a sandbox garage login to make a token with. The sandbox garages are plain garages, so an integrator tests with a partner key.\n\n## Confirmations\n\n`ui.confirm` always said \"Bevestig\" next to a bin, also where nothing is deleted.\n\n- `yes` names the button after what it does, `icon` replaces the bin. Without them the window reads as before.\n- The destructive answer is red on a light red ground instead of filled red, and the page behind is dimmed less. **This holds for every confirmation on the platform.**\n- On Beheer > Partners the buttons read \"Sleutel intrekken\" and \"Sleutel maken\", and the text names the platform that loses access.\n\n## Replaced keys\n\nAfter a renewal, the previous and the new key both read \"gemaakt\". An unused key that a newer one took the place of now reads \"vervangen\". The line under a replaced key says until when it still works, also when it is in use.\n\n\"Oude sleutels\" is set in the size of the other row actions.\n\n## Checks\n\n- The full suite ran in six parts. It showed three failures from this change (a stylesheet budget, a label test, an assertion in a new test). They are fixed and the affected tests pass. `TransportPaidByBankTransferTest` errors only when the suite is split this way and passes on its own.\n- phpstan passes on the current main. Lint and the JavaScript tests pass; they ran before the last fixes, which touched a view, stylesheets and a test.\n- Looked at on desktop and phone, with a second local site as the sandbox.\n\nNo migration.\n",
+            "branch": "workbench/api-name",
+            "title": "Name the APIs as products and make confirmations softer and clearer"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223125520-297eba"
+}

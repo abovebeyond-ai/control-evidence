@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Each source in a report's list has \"change number\" beside \"take off\": type the new number, and the sources between move along. A line above the list says why it matters: the source page of the report prints these numbers, and they have to match the ones in its text.\n\nOn a phone the actions now stand under the source, where they used to squeeze its text into a narrow column. The guide mentions the new action.\n\nMerge after the pull request of the same name in gentells-pipeline.\n\nTests: `src/report-sources.test.js`; tried in a browser at desktop and phone width.\n",
+            "branch": "workbench/source-order",
+            "title": "Report sources: give a source another number"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261223133107-ef6be2"
+}

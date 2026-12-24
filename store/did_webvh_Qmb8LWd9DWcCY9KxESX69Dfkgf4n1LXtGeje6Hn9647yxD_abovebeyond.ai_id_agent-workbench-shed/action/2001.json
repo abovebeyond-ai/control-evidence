@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A report's text cites its sources by number, and the source page Gentells sets at the back of the file prints the numbers of the list. A source added later always landed at the end, so one late source left every number after it pointing at the wrong entry, and the only way back was taking the rest off one by one.\n\n- **Another place for a source**: `PATCH /reports/:slug/source-list/:n` with `{to}`. The ones between move along, and the outgoing file gets its source page again in the new order.\n- **The same as a command**: `reports move-source <slug> <number> <new number>`, with a plan, a receipt and an undo that is refused once the list has changed.\n- **Cookie walls**: a page that redirects to a consent host (consent.yahoo.com, consent.google.com) counts as unreadable. Until now that page was held in its place, with \"Ihre Datenschutzeinstellungen\" as the title and an address with one visit's session in it. The writer now names the publisher and title, and the source keeps the address that was given.\n\nMerge before the pull request of the same name in gentells-studio.\n\nTests: `test/report-source-list.test.mjs`; the full suite and the type check pass.\n",
+            "branch": "workbench/source-order",
+            "title": "Report sources: give a source another number, and leave cookie walls out"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261223133043-641d6b"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A policy version Elixir drafts carries the kinds the served version defines. A kind without optional parameters is served as `\"optional\": {}`. Read into PHP that is an empty array, and it was written back as `\"optional\": []`. The gateway decodes strictly and refuses it (`cannot unmarshal array into ... map[string]string`), and a refused version blocks every later one.\n\nIt showed with the first kind defined in a policy: version 2 was approved in Portal, and the gateway stayed on version 1.\n\n## What changes\n\n- `KindTable::defined()` gives `required` and `optional` as maps, also when they are empty.\n- A draft or a narrowing is sent again when only the defined kinds changed. Until now that waited up to an hour.\n\n## Checked\n\n- The existing test read the version back as arrays, which hid the difference. It now looks at the bytes, and a second test does so for a draft. Both fail without the change.\n- The same empty map through PHP and into control's own `decodeStrict` gives the refusal above.\n- Pint, PHPStan and the full suite pass.\n\n## After the merge\n\nElixir drafts version 2 again. The one Portal holds is not applied, so only the owner's key can replace it: `hand.mjs policy sign` on the laptop.\n",
+            "branch": "workbench/kinds-empty-map",
+            "title": "Keep an empty map a map in the kinds a policy version carries"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261223173801-181a7b"
+}

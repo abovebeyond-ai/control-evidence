@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A new action on a running system needs no gateway release: the policy may define it (`docs/kinds.md` in control). But nothing could make such a version. Elixir copies the kinds that are served and defines none, and `policy sign` only signs what Elixir drafted. The first kind that needs it is `observatory.source_ceiling`: the monthly ceiling of one paid source, already on Gentells' side.\n\n## What changes\n\n- **`hand.mjs policy define <file.json>`** takes the version the gateway serves exactly as it is, adds the definition, and shows the version it becomes and the definition in words. Nothing is signed.\n- **`--sign`** signs that version on the YubiKey and hands it to Portal, along the same path as `policy sign`.\n- **`kinds/observatory.source_ceiling.json`**, the first definition. A test holds every file in `kinds/` to the gateway's rules.\n\n## Bounds\n\n- Defining gives the kind to nobody. Elixir drafts that on the next version, for the passkey on the Grants page or the token.\n- Everything the gateway checks in a definition is checked here first, since a refused version blocks the chain.\n- It refuses while another draft waits. Elixir would draft that one again from the kind table it kept, without the new kind.\n- Laptop only: the workbench's door does not pass the policy on whole.\n\n## Checked\n\n- New tests for the version, every refusal, and the definition file.\n- A version made by this code was judged by control's own `policy.Next` on its current main: accepted from an owner key, refused from Portal's repair key.\n- Full suite: everything passes but one test on the Stocklist snapshot, which fails on main too.\n- Not run against the live gateway: that takes the laptop.\n",
+            "branch": "workbench/policy-define",
+            "title": "Define a kind on a running system in the policy"
+        },
+        "resource": "abovebeyond-ai/portal-cli"
+    },
+    "run": "workbench-20261223172153-1a4797"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Signing in: say why it failed\n\nWhoever Smartschool or Microsoft sent back to the login page saw nothing. The controllers put a message in the session, in English, and the login page never showed it. Since 22 December Smartschool answers our server with a 503 during its holiday maintenance, so pupils landed on \"Kies je school\" again without a word.\n\n- The login page shows the message, once, with `role=\"alert\"`.\n- All messages of both login controllers are in Dutch.\n- When Smartschool does not answer (a 5xx or no connection), the message says so, so nobody looks for the fault in their own account. Any other failure keeps a general message.\n- Rule K1-2.1 records this.\n\n## Deploying: a build without a gap\n\n`vite build` empties `public/build` before it fills it. Production deploys in place, so every page that asked for the manifest in that moment was a 500 (\"Vite manifest not found\", seen on 23 December).\n\n- `npm run build` now builds in `public/build-next`; `bin/publish-build.js` copies the assets next to the old ones and puts the manifest in place last, by a rename.\n- Files the manifest no longer names stay a week, for tabs that were open.\n- The deploy script on the server does not change.\n\nMeasured by checking the manifest and its files about every millisecond during a build: missing for 72 to 104 ms before, never in three runs after.\n\n## Checked\n\n- New test for a 503, a timeout, a 400 and an exception of our own; six mutants, all killed.\n- Full suite, Larastan, Pint, ESLint, `composer audit` and `npm audit`. Two tests fail on the workbench only (`BuildStampTest` in a worktree, `PrintCheckTest` with Chrome) and do so without this change too.\n",
+            "branch": "workbench/login-message-and-gapless-build",
+            "title": "Say why signing in failed, and publish a build without a gap"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223091715-0b9802"
+}

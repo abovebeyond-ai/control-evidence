@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## The page\n\nBeheer > Partners stopped at 896 pixels, so about a third of a laptop screen stayed empty, while everything inside the card was stacked with long blank strips between a key and its action.\n\n- Each platform is a card over the full width: who it is, its sandbox keys, its production keys side by side. On a tablet the two places stand under the name, on a phone everything is one column.\n- \"Partner toevoegen\" and a link to the documentation stand beside the title. The form for a new platform opens at the top of the list.\n- Editing and sending a key open inside the card.\n\n## Garages by name\n\nThe page showed how many garages switched a platform on. It now names them: up to three in full, from four on two of them, how many more, and the whole list to open.\n\n## Also\n\nThe note under the contact address (\"Naar dit adres gaat de link met de sleutel\") vanished from the form once the sandbox had answered. It stays now.\n\n## Checks\n\n- Full suite in four parts, phpstan, lint and the JavaScript tests pass. `TransportPaidByBankTransferTest` errors only when the suite is split this way and passes on its own. After the rebase on the current main, the affected tests and phpstan ran again.\n- Looked at on desktop, tablet and phone, with a second local site as the sandbox.\n\nNo migration.\n",
+            "branch": "workbench/partners-wide",
+            "title": "Beheer > Partners uses the width of the page and names the garages"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223144928-9864c9"
+}

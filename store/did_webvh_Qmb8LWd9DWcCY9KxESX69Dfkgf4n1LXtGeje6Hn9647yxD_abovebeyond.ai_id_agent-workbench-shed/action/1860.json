@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On Beheer > Partners a key could only leave by mail, and sending always made a new key. Someone who wants to pass the link on in their own mail had no way to, and a key that was never picked up had to be replaced.\n\n**Sending asks how.** \"Sleutel versturen\" opens a choice: mail the link to the technical contact, or show it once to copy. Without a contact only the copy is offered.\n\n**An unused key gets another link.** When nobody used the latest key yet, sending makes a new link to that same key. Earlier links keep working until they expire, and the first use of the key closes them all. A key in use is still replaced by a new one, with a week to switch.\n\n**Each key says where it stands.** Created, link created, sent, opened, in use, link expired, expired or revoked, with the date of each step and the address the link was mailed to. Keys that no longer work are folded under one line. A link counts as sent only once the mail left: when mailing fails, the page says so and trying again reuses the key.\n\n**On the server.** `stocklist:partner-key-link <key> [--mail]` makes another link, with a preview and a digest like the other partner commands.\n\n## What this gives up\n\nIn production the page now shows a link to an administrator who asks for it, and whoever has the link can read the key. The page says so, the log names the user who made the link, and the link is in the answer to that one click, not in the state Livewire keeps in the page. The key itself is still not shown in production.\n\nNo migration. Rules R P3-1.18 and R P3-1.23 are adjusted; four languages.\n\n## Checked\n\n- Tests: mailing and copying, another link for an unused key, both links closing at the first use, every state, the command, and access.\n- In a browser at 1200 and 390 wide: no script errors, nothing scrolls sideways.\n- Static analysis and the full suite, in four parts; `TransportPaidByBankTransferTest` errors in that split (order of loading) and passes on its own.\n",
+            "branch": "workbench/partner-send",
+            "title": "Beheer > Partners: send a key by mail or copy its link, with a status per key"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223082121-25a3cd"
+}

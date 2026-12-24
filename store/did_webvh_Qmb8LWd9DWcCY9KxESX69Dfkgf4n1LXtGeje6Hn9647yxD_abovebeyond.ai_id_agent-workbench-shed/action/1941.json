@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four small changes to the reports and the newsletter.\n\n- **Large report titles.** What follows a colon starts on a line of its own, in the featured report (reports page and home page) and on the report's own page: \"The Big Overlap:\" and under it \"Winter Break\", where the break fell inside the subtitle before. The small cards keep the title as one run.\n- **Instagram.** Gentells has an account now, https://www.instagram.com/gentells_com/. It is in the site's footer, in `sameAs` of the Organization schema, and in the newsletter's foot. The address is a default in `config/gentells.php` (`company.instagram`), so nothing has to be set on the server; `GENTELLS_INSTAGRAM_URL` still overrides it.\n- **Bullets in the newsletter's opening** are in the dark green of the header (#285858), the dot and the words.\n- **The quote in the newsletter** is set in the face of the titles, 22 px; who said it stays in the text face.\n\nTests: the title on two lines on both pages, both accounts in the footer, the schema and the newsletter's foot.\n",
+            "branch": "workbench/instagram-letter-look",
+            "title": "Reports and newsletter: titles break at the colon, Instagram, bullets and quote"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223121607-728d9b"
+}

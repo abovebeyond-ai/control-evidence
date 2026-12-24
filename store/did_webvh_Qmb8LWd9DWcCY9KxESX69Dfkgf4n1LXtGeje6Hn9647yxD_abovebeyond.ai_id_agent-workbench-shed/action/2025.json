@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things for people who use kubo from a shell every day.\n\n## A line kubo cannot read\n\nThe help for an unknown command stopped after its first line, so `kubo nonsense` printed only what kubo is. It now shows every command, and ends with what was wrong, where it is still on the screen:\n\n```\nkubo: there is no command 'nonsense'.\n```\n\nWith `--json` the same sentence is in `error`. The exit code stays 2.\n\n## Completion for zsh and bash\n\n`kubo completion zsh` and `kubo completion bash` print a completion script.\n\n```\neval \"$(kubo completion zsh)\"      # in ~/.zshrc, after compinit\neval \"$(kubo completion bash)\"     # in ~/.bashrc, on a Mac in ~/.bash_profile\n```\n\nIn zsh it can also be a file in a folder of the `fpath`: `kubo completion zsh > ~/.config/zsh/completions/_kubo`.\n\n- Tab completes commands, the schools in the list, flags, and what comes after a command, such as `cards` or `sheets` after `kubo reports <school>`. It completes files where a command takes one.\n- The scripts are small. They ask `kubo completion words` what can come next, which reads the command catalog and the school list on this computer. So a new command or school shows up without a new script.\n- It never connects to a school.\n\nkubo goes to 0.21.0.\n\n## Tested\n\n- `KuboCliScriptTest` covers the unknown command and the completion of a line in bash. It passes on bash 5 and on bash 3.2.57, and the full suite is green.\n- By hand on Linux, pressing tab in zsh 5.9, bash 5 and bash 3.2.57, and in zsh also with the script as a file in the `fpath`.\n- Not tested on a real Mac.\n",
+            "branch": "workbench/kubo-unknown-command",
+            "title": "kubo: completion for zsh and bash, and help for an unknown command"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261223134736-f78f24"
+}

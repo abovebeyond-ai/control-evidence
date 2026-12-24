@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A school list with the same line in it twice showed that school twice in `kubo list`, `kubo ping` and the menu, and counted it twice in \"6 of 6 up\". A line that missed a column was dropped without a word.\n\n**What changes (kubo 0.23.0)**\n\n- A school that is listed twice counts once, by its first line. Commands for one school already used the first line; the overviews now agree with them.\n- Every command that reads the list checks it first and warns on stderr, with the line number, about:\n  - a school that is in it twice\n  - a line without a name, `user@host` and app directory\n  - two schools with the same server and app directory\n  - a server that is not `user@host`, an app directory that is not a full path, a web address without `http(s)://`\n  - more than four columns, usually two lines stuck together\n- It only warns. The list is never changed, the command goes on, and exit codes stay as they were.\n- `kubo list --json` gives the same warnings as `problems`. With `--json`, stdout stays one answer.\n- `help`, `version`, `commands`, `update` and completion do not warn.\n\n**Checks**\n\n- The full test suite passes (814 tests, 2 skipped).\n- The kubo script tests also pass on bash 3.2.57, the version macOS ships, on Linux. The warnings are the same with gawk and mawk. Not tried on a Mac itself.\n",
+            "branch": "workbench/kubo-lint-schools",
+            "title": "kubo: check the school list and warn, and use each school once"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261223151911-1f72aa"
+}

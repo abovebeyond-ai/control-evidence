@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe public API loaded whole vehicles, including the purchase price, the price between dealers and the repair costs, and relied on the output resource to leave them out. The shown price was computed in PHP while the filter and the sort used the SQL form of the same rule. The price columns are FLOAT, which PHP reads back with six digits, so a car of 19,999.99 went out as 20,000.\n\n## What\n\n- `App\\Domain\\Sites\\ReadModels\\VisitorVehicle`: a car as a visitor of one garage's website may know it. It selects a named list of columns without any amount of the garage, plus `customer_price` from `PublicWebsitePrice::sql()`. A colleague's own-stock text is not read either.\n- Asking it for a column it was not given throws. In production it answers null and is reported, so a site stays up. It refuses to be saved or deleted.\n- The list and the detail of the public API read through it. The colleague's dealer record is no longer loaded with every car.\n- Facets, filters and the lease calculation are unchanged. The widget and the showroom are unchanged and move to the same read model later, each on its own.\n\n## What changes for a website\n\nAddresses, fields and answers stay the same. The one intended difference: a price with cents keeps them where they were rounded away before.\n\n## Checks\n\n- `WhatAVisitorSeesStaysTheSameTest` pins what the API, the widget and the showroom give for a fixed stock of eleven cars. The fixtures were recorded on the code before this change.\n- `AVisitorsCarCarriesNoAmountOfTheGarageTest` covers the hidden columns, the behaviour in production, the cents and the refusal to write.\n- On 3,000 test cars the median of a list request went from 22-35 ms to 19-31 ms.\n\nNo migration.\n",
+            "branch": "workbench/visitor-read-model",
+            "title": "Sites: the public API reads a car through a read model for the visitor"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223103659-2665be"
+}

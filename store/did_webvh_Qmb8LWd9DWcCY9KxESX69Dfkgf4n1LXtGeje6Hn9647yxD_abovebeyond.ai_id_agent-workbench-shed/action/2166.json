@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A source that reaches its monthly ceiling stands still until the month is over. The ceiling sat in the adapter's code, so raising it by a few dollars took a pull request and a deploy. And nowhere did the cost of a paid source stand beside what it brought, so there was no good way to decide whether it deserved more.\n\n## What changes\n\n- **A ceiling can be set.** `source_ceilings` keeps every change; the latest goes before the one the adapter declares, and 0 goes back to it. The collector asks `ceilingOf` in place of reading the declaration. Nothing changes until somebody sets one.\n- **A read, `apify`**, in the Observatory's own tools: the Apify account (used, limit, cycle), and per paid source this month: cost, ceiling, whether it stopped, runs, and signals in, kept and cited. The key goes to Apify in a header, never in an address, and never in an answer.\n- **One kind on `/control/act`, `observatory.source_ceiling`** (`source`, `usd`, `was`). It only works with the gateway's record and the owner's mandate, as the trend kinds do. `was` is the ceiling the person saw: when it is another one by now, nothing is written.\n\n## Bounds\n\n- At most 50 dollars a month for one source, held in the code.\n- Only sources that pay per run at Apify.\n- The limit of the Apify account is read, never changed. It still stops everything when a ceiling is set too high.\n\n## Needed before the write works\n\nThe kind has to be defined in a signed policy version (`kinds`, see `docs/kinds.md` in control) and granted to the hand. Until then the gateway refuses it. The read works after the deploy.\n\n## Checked\n\n- 7 new tests, among them a whole collect round: skipped at the ceiling, run again after it is raised.\n- Full suite: 2,512 passed. Type check clean.\n",
+            "branch": "workbench/apify-ceilings",
+            "title": "Set a paid source's monthly ceiling without a deploy"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261223170739-0f1e17"
+}

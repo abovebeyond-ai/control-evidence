@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The filters above the trends had no box and no arrow, only a line under the word that bent at the corners, so they read as text and not as something to open. Other dropdowns used the browser's own arrow, which looks different in every browser.\n\nEvery visible dropdown in the Studio now has one style, `selectStyle`: a box, an arrow drawn by the Studio, and a green outline when reached by keyboard. It is used in Trends, Posts, Front page, Reports, Newsletter, Members, tone of voice and sharing a piece. The search field beside the trend filters is a box too, so the row reads as one.\n\nLooks only: no option or default changed. Seen in a browser at desktop and phone width (Trends, Posts and the front page's number).\n",
+            "branch": "workbench/select-look",
+            "title": "Dropdowns look like dropdowns, one style everywhere"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261223143514-aba4ae"
+}

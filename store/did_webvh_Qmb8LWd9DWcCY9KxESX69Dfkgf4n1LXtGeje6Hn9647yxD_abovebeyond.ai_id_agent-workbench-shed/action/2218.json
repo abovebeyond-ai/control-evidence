@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "67c5de8f1bffa83f6705b373496c00f80e0547b6",
+            "branch": "workbench/serializable-closure-2-0-16",
+            "files_sha256": "11b97304bbc7c3d2286ae381d292b61d2b00894d5a3626ee5334e7f5e3fcc7aa",
+            "message": "Update laravel/serializable-closure to 2.0.16\n\nVersions before 2.0.16 have an insecure deserialization path when APP_KEY\nis empty or leaked (GHSA-m597-c24f-qfh7). Lock file only."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223202618-b2d969"
+}

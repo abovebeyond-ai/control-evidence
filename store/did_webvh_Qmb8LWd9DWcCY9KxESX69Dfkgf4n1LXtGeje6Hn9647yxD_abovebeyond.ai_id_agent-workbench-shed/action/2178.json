@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe stock page opened with 24 cars and loaded the rest on scrolling. Only a small grey line said so, and the button for the online stock stood right below it. A car at place 25 of 48 was reported as missing from the site, while it was there.\n\n## What\n\n- **Every own car at once.** A page now holds 96 cars, so the whole own stock (48 today) is in the list from the start, and the browser's own search finds each car.\n- **The online stock says how far it is.** Placeholder cards take the place of the cars on their way, with a line such as \"96 van 736 wagens getoond, meer wagens laden\u2026\".\n- **A page that does not come is not silent.** It used to be asked again at once, without end. Now the list says so and shows \"Opnieuw proberen\".\n- The block \"Nog meer stockwagens bekijken?\" waits until all own cars are shown.\n\n## Speed\n\nPhotos still load only near the screen: 28 on opening instead of 24, and none missing in view while scrolling normally. The API answered a page of 96 as fast as one of 24 (0.6 to 0.9 s).\n\n## Checked\n\n- `npm test` (75 tests) and `astro build` pass.\n- In headless Chromium at desktop and phone width: the full own list, slow loading, a failed page and the retry, the make filter, reduced motion, and coming back from a car to the same place.\n- `astro check` still reports the errors in `src` and `test` that this change did not touch.\n",
+            "branch": "workbench/list-loading",
+            "title": "Every own car is on the stock page at once"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261223173043-9dec1a"
+}

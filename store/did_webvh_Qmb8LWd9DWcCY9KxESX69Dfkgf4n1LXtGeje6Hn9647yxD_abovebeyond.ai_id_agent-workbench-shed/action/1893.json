@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b7dd5b7a088db68724d58f32efb5f695b0d3cb75",
+            "branch": "workbench/sandbox-desk",
+            "files_sha256": "1ef9ea240687e90e1197d4ccb4ca1c61690a3479c381057982b08c34746263e8",
+            "message": "Production manages the sandbox's partner keys, and sandbox garages are plain garages\n\nBeheer > Partners shows, makes and revokes the keys of a platform on the sandbox, above its keys in production. stocklist:partner-sandbox-key does the same. The sandbox answers at one address, for a request signed with a secret both sites hold, valid for five minutes and once; it gets no contact.\n\nThe page is gone from the sandbox itself. Every login of a sandbox garage was a platform administrator there, so whoever had one saw the contacts of all partners and could revoke their keys. A migration that runs on the sandbox only makes them garage users and clears the contacts; partners and keys stay."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223091729-beaaa7"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The code that decides which partner may read or change which garage's cars was spread over `app/Support` and `app/Models/Api`, between unrelated helpers. It now has its own module, like Car-Pass, Entitlements, Billing, Events and Vehicles.\n\n## What moves to `app/Domain/Partners`\n\n- `Models`: `Partner`, `PartnerGrant`, `PartnerKey`, `PartnerKeyHandover`\n- `Policies`: `PartnerAccess`, `PartnerWrites`\n- `Actions`: `PartnerGrants`, `PartnerKeys`, `PartnerRecords`\n\nA move only: class names, tables and behaviour stay as they are. The other changed files only follow the new names in their imports, and the rules in `33-p3-integraties.md` point to the new places. The module now falls under the existing layer rule, so it cannot depend on controllers or Livewire components.\n\n## What stays\n\nThe code that sends cars to portals (`PartnerDelivery`, `PartnerLog`, `PartnerSheet`, the photo download) is a different subject and does not move.\n\n## Checks\n\n- Full suite: only two `ListPageHeadersTest` cases fail, on the workbench, as before this change.\n- PHPStan, with the layer rules, and `rules-sources`: no errors.\n",
+            "branch": "workbench/partners-module",
+            "title": "Partners: the partner access code moves to its own domain module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223084114-eecd32"
+}

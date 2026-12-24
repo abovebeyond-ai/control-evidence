@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nAn agent that got only the link to the documentation and a sandbox key built a working page of 126 cars, and its first API call succeeded. This change fixes what it had to guess or found wrong on the way.\n\n## What\n\n- **Prices include VAT, and the documentation says so.** `prices.retailPrice` is the asking price including VAT, also for a VAT vehicle. The input screen (`vehicle.all_prices_VAT`) and `PublicWebsitePrice` already work that way; the guide and the OpenAPI document did not say it.\n- **The guide's examples are real.** Manufacturer 6326 does not exist, model 13730 is another car than the Golf it was called, and garage 2342 gave 403. The examples now use a car and a garage of the sandbox.\n- **`GET /api/connected` says where it answers**, in a new field `environment`: `sandbox` or `production`. The key itself does not show it.\n- **The garage's country has its identifier.** It was `null` for every garage, because the resource read `id` and the column is `ID`.\n- **Descriptions** for road tax, registration tax, consumption, the battery fields, \"Onbepaald\" as Euro norm, and `hybrid_type`.\n- **`/docs/<api>/reference.md`** redirects to the OpenAPI document instead of giving 404.\n\n## For existing partners\n\nTwo answers change, both in `/api/connected`: the new field, and the country's identifier that is no longer null. The values of `hybrid_type` stay: `FULL` for a plug-in hybrid and `null` for a full hybrid without a plug is confusing, but an integration may rely on it, so it is documented instead.\n\n## Checked\n\n- The full suite in four parallel parts. Eleven tests failed there because the parts share one temporary photo folder; run on their own, all their classes pass (69 tests). `TransportPaidByBankTransferTest` needs the whole suite loaded and passes that way.\n- New assertions for `environment` on both sides, the country's identifier and the redirect. The API tests hold each answer against the OpenAPI document.\n- PHPStan: no errors.\n",
+            "branch": "workbench/partner-docs-agent-test",
+            "title": "Partner API: the answers and the guide say what an agent had to guess"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223175308-3225a4"
+}

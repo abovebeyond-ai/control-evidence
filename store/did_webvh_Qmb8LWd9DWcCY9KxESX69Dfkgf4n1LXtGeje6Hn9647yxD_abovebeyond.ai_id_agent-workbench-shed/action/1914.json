@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Open the PDF\" on the Reports page opens a tab first and fetches the file after. Only an error answer from the server put text in that tab. When the connection failed, or the browser is set to download PDFs instead of showing them, the tab stayed blank.\n\nNow the tab always says something:\n\n- \"Opening ...\" while the file is on its way\n- the reason when it does not come: the file is gone, the session has ended, a server error with its number, or no connection\n- the file itself inside the page, with its name and a Download link above it, so there is a way to the file whatever the browser does with PDFs\n- Word, PowerPoint and Excel reports have no viewer in the browser: their button now reads \"Download the file\" and downloads it\n\nIf the browser blocks the new tab, the file downloads from the page itself.\n\nThe code moved from `Reports.jsx` to `src/open-report-file.js`. `e2e/reports-open-file.spec.js` covers the waiting text, a missing file, a server error, a lost connection and a deck.\n\nNo change in the pipeline.\n",
+            "branch": "workbench/open-report-file",
+            "title": "Reports: the tab for an uploaded file is never blank"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261223104749-a25726"
+}

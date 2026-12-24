@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0434d5a677ee05e834a93bf2f9bb2ac5afe12820",
+            "branch": "workbench/site-forms-v2",
+            "files_sha256": "ef42d22c06c6fce39d746e474a5e9a2a988f4524afc9ffdde53337fbeac55e00",
+            "message": "A form of a rented website is a lead with a kind\n\nPOST /api/v1/public/site/forms turns the contact, appointment, test drive\nand damage forms of a website the platform rents out into leads of its\ngarage, with their own fields and, for a damage report, photos. The mail\nand the leads list say what each request is about.\n\nOnly a garage with the right `rented_website` has the address, so nothing\nchanges for today's garages. The lead endpoint for questions about a car\nstays as it is."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223175432-b17257"
+}

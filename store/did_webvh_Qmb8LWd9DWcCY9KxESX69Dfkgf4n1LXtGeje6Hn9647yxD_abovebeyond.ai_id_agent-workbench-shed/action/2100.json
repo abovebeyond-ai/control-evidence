@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b291af85811db55a058cb709c718a48e6c1fe2ac",
+            "branch": "workbench/site-records",
+            "files_sha256": "4b04c2b693126a436b658cab64f71435de5078c82662ca186bc8d512f0a73127",
+            "message": "A garage's website is a record with keys of its own\n\nThe one key per garage stood readable in dealers.public_api_token. Sites\nand site_keys take over: only a hash is stored, a site can have several\nkeys, and a new key leaves the others working. Existing keys are carried\nover and keep working; the readable column goes in a later step.\n\nPortal: Een garage beheert de sleutels van haar website nu zelf per naam, en een nieuwe sleutel legt de website niet meer stil."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223153610-4b54cb"
+}

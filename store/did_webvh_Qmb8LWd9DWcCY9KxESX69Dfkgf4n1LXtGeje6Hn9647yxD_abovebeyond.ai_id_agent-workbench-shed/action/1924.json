@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bef670584f4a56001ab139f82d0923da7dedeb47",
+            "branch": "workbench/visitor-read-model-v2",
+            "files_sha256": "a59c420575099f5a7811bbf3d99557a6bb20a9a3e01534d1f9188fc39eb395df",
+            "message": "Sites: the public API reads a car through a read model for the visitor\n\nThe list and the detail of the public API read VisitorVehicle: a named list of\ncolumns without the garage's amounts, plus the price the visitor pays,\ncomputed by the database. A price column that is asked for anyway fails in the\ntests; in production it answers null and is reported. Prices keep their cents.\nA golden test pins what the API, the widget and the showroom give for a fixed\nstock."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223112405-35ee55"
+}

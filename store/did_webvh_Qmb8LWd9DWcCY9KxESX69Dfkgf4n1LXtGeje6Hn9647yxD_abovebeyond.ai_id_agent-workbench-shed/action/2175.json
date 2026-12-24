@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4ff221bb107f419fd2c38c1c80a84fc1e8e2448b",
+            "branch": "workbench/list-loading",
+            "files_sha256": "2ea3b46a15c0b48465da9ca97178483891160c726e2a3136a1fcdba950096ff9",
+            "message": "Every own car is on the stock page at once\n\nThe list opened with 24 cars and loaded the rest on scrolling, with only a\nsmall grey line to say so and the online stock's button right below it. A\ncar at place 25 looked as if it was not on the site.\n\nOne page now holds 96 cars, so the whole own stock (about 50) is there\nfrom the start and the browser's own search finds every car. The photos\nstill load only when they come into view, and the API answers a page of 96\nas fast as one of 24.\n\nThe online stock keeps loading on scrolling, with placeholder cards and a\nline that says how far the list is. A page that does not come used to be\nasked again at once, without end and without a word; it now says so and\nwaits for the visitor to try again. The online stock's button waits until\nall own cars are shown."
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261223173043-9dec1a"
+}

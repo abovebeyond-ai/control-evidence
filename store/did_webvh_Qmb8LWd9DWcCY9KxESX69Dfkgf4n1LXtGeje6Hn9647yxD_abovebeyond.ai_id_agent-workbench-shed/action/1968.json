@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fbf0d84353c29b757ebc06e5110db550aed8b4ac",
+            "branch": "workbench/trace-of-scores",
+            "files_sha256": "dd11fa4cf2a32f197e92b4ca26e8c9c7d2776473054bd9cc74c5fe52c9306bc4",
+            "message": "Keep what a score was before it changed\n\nOverwriting a score, clearing it or marking a pupil absent left nothing,\nand another maximum changes the percentage of every pupil. Each now\nleaves a row in the trace of changes: what stood there, what came in its\nplace, who and when. A first entry leaves nothing. Of feedback only that\nit changed is kept, never the text.\n\nWhoever may edit the evaluation sees \"Gewijzigd\" at a cell with a history\nand reads it there. The rows go once the next school year has ended."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223123517-3ab180"
+}

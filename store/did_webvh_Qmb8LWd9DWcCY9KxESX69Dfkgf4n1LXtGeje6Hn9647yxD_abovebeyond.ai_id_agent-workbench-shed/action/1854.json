@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A car has one state (R S1-11.1), but a few screens still asked the old `on_stock` flag beside it. When the two disagree, a sold car with the flag left on could be put on Stocklist from the list or the classic route.\n\n## What changes\n\n- `Vehicle::canBeOnStocklist` asks the state: in stock, technically ready, a trade price. The list action, the row button and the classic route all go through it.\n- The stock box follows the state on both sheets. The classic sheet used its own copy of the gate and now calls `canBeOnStocklist`.\n- The transport icon asks `sheetIsSaved()` instead of reading the flag itself. The answer is the same.\n- `lifecycle_flag_mentions` goes from 42 to 35.\n\nGarages should see no difference: a car whose flag and state agree gets the same answer as before.\n\n## What stays on the flags, on purpose\n\nThe stock tick as a field of the sheet and of the partner API, the writers, the lifecycle report, and `is_complete` where the question is whether the sheet was ever saved. A sold car can have a sheet that was never finished, so the state does not answer that. The XML export and `stocklist:forceUpdateWebhook` are in that last group and are unchanged.\n\n## Checks\n\n- `TheStocklistGateHoldsOutsideTheSheetTest` has a new case, a sold car with the stock flag left on, for the list action and the classic route. Both fail on the old code.\n- Full suite: only two `ListPageHeadersTest` cases fail, on the workbench, as before this change.\n- PHPStan and `rules-sources`: no errors.\n",
+            "branch": "workbench/old-flags",
+            "title": "Vehicles: the Stocklist gate and the sheet read the car's state, not the old stock flag"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223081024-89edc3"
+}

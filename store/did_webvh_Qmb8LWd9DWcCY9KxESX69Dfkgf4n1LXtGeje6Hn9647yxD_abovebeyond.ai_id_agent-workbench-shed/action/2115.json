@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The menu of a bare `kubo` had 11 of the commands. Reports, pupils, class lists, teachers, the school's structure, staff, roles, curriculum, photo and crest, changing a setting and `kubo update` could only be typed.\n\n**What changes (kubo 0.25.0)**\n\n- Every command for a school is in the menu. What belongs together shares one line that opens a list of its own, so the menu still fits a window of 24 rows: reports, pupils, settings, school and support. Each list ends with \"back\".\n- **reports** shows how ready each class is, then asks which files (term cards, term sheets, report books, blank books), which class and which term. The classes come from the overview, without those whose marks are kept outside KUBO.\n- Where a command needs a name, a value or a file, the menu asks. Tab completes a file name, an empty line goes back.\n- The structure, staff, roles, content mapping and new school year are saved in `~/kubo-files/<school>/`, readable only by the user, and a changed file is applied from the same place in the menu.\n- \"Which school?\" also has usage and the labs of every school, and `kubo update`.\n- The menu runs the same commands as before: a change to a school's data still previews and asks first, and role permissions still need an approval, which the menu asks for.\n- A pupil's name typed in the menu is not repeated in what stays in the terminal.\n\nTyped commands work as they did.\n\n**Checks**\n\n- The full test suite passes (824 tests, 2 skipped).\n- `KuboMenuTest` is new. It runs the menu in a terminal with a stand-in for ssh, and fails when a command is missing from the menu or a line is too long for 80 columns. It also passes on bash 3.2.57, the version macOS ships, on Linux.\n- Settings, crest, roles, readiness, class lists, pupils, support and update were also walked through by hand at 80x24 with the stand-in. Not run on a Mac or against a real server.\n",
+            "branch": "workbench/kubo-menu-reports",
+            "title": "kubo menu: every command, reports included"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261223155842-fd2ab4"
+}

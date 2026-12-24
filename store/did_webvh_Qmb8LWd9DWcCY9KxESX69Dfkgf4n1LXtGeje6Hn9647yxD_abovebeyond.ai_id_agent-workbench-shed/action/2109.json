@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage had one key for the public API, stored readable in `dealers.public_api_token`. Anyone who could read that table could read every key, a second website or web builder had to share the same key, and renewing it cut off the running website at once.\n\n## What changes\n\n- **`sites`**: a website of a garage is a record (garage, name, domain, languages, on or off). One per garage for now, made on the first need.\n- **`site_keys`**: the keys of a site, following the pattern of the partner keys. Only the SHA-256 and the last four characters are stored, with the last use (written at most once a minute) and when it was stopped.\n- **Settings > Website > Public API** is now a Livewire block below the form. A garage makes a key with a name of its choice, sees it in full once, and stops it after a confirmation. A new key leaves the others working, so a website can change over without going dark. At most ten working keys.\n- The \"show\" button is gone: a stored key can no longer be read back. A garage that lost its key makes a new one.\n- `public-api:token` makes a key (`--name`) without stopping the others; `--revoke` stops all of them.\n\n## Existing websites keep working\n\n- The migration makes a site for every garage with a key and copies that key as a hash. `X-Api-Key`, `?api_key=`, the 401 answers, the limits and `/api/v1/public` keep their shape.\n- The readable column stays in this step. A key that is only there, for example one renewed while the release goes out, is carried over on its first call.\n- Nothing new is written to the column. Stopping a key empties it, and a stopped key does not come back through it.\n- The column is emptied and dropped in a later pull request.\n\nAfter a rollback, keys that existed before keep working, unless they were stopped in the meantime. Keys made with this version do not work on the previous one.\n\n## Tests\n\n`AWebsiteHasItsOwnKeysTest` covers the carry-over, stopping, a site that is off and the last use. `SettingsApiTokenTest` covers the right to the block, showing a key once and keeping garages apart. The migration was run forward and back on a separate database.\n\nRules: P3-3.14 (new), P3-3.10, P2-10.24.\n",
+            "branch": "workbench/site-records",
+            "title": "A garage's website is a record with keys of its own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223153610-4b54cb"
+}

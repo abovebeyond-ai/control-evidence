@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "370ac743b7b61e1162d32cc79a51b5bea3989755",
+            "branch": "workbench/old-flags",
+            "files_sha256": "7c2210e1a9fb6f570e54c3ca9829063d91e808af754feaa7ce38497b3b1dff81",
+            "message": "Vehicles: the Stocklist gate and the sheet read the car's state, not the old stock flag\n\nWhether a car may go on Stocklist, and whether the stock box on the sheet is\nticked, now follows the lifecycle column. A sold car or a concept does not\npass the gate, whatever its old stock flag says."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223081024-89edc3"
+}

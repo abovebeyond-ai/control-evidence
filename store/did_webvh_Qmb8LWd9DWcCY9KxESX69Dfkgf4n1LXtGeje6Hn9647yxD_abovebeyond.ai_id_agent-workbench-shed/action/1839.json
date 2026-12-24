@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9c3d624a87ac5d1dc43c3f038b37ca6630a83061",
+            "branch": "workbench/changes-moves-2",
+            "files_sha256": "14a304b04e53ca6c03da55f5be239b801f5f1485c0b23af88c70ba0ca363ebba",
+            "message": "Leave a trace of what is deleted and of scores that move\n\nDeleting a project, an evaluation, a cluster or course, a class, a pupil\ngroup or a school year leaves a row, in one transaction with the links\nthat are cleared first. Copying scores to another campus and merging two\naccounts of a pupil leave one row per run, with ids and counts only.\n\nEvery test now starts with the pagination links of a page: Livewire left\nits own behind after a 403, which broke a test depending on the order."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223080256-e58160"
+}

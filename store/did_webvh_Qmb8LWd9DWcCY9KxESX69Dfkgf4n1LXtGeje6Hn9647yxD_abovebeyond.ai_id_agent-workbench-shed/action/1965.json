@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The newsletter desk asks two things before the text.\n\n1. **Who gets this newsletter**: everyone, paid subscribers, or the groups you choose (Explore, Signal, Decode, Intelligence), each with its number of readers today.\n2. **What they get**: all the same newsletter, or one that differs by group. Where it differs, every block has a tick per group; the ticks start from what the plan has. \"Want more Gentells?\" stays for Explore readers.\n\nA new newsletter starts as the same one for everyone. Going from one that differs to one for all asks whose version stays, because blocks outside that version are removed.\n\nThe preview shows the choice per group only where the newsletter differs. The send button and its confirmation count the readers of the chosen groups. The list says which newsletters are for some groups only.\n\nMerge last, after the pull requests of the same name in gentells-site and gentells-pipeline.\n",
+            "branch": "workbench/letter-groups",
+            "title": "Newsletter: choose who gets it, and whether they all get the same one"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261223123518-90bf7f"
+}

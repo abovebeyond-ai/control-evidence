@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "370ac743b7b61e1162d32cc79a51b5bea3989755",
+            "branch": "workbench/partner-send",
+            "files_sha256": "849ca2b6671cad502dd00b565c648c6fc51d98cfe6547763d43ec95afdb7798c",
+            "message": "Beheer > Partners: send a key by mail or copy its link, and see what happened to each key\n\nSending a key only went by mail, and always made a new key. The office now chooses: mail the link to the technical contact, or show it once to copy and pass on. A key that nobody used yet gets another link instead of a replacement; earlier links keep working and the first use closes them all. stocklist:partner-key-link does the same on the server.\n\nEach key says where it stands (created, sent, opened, in use, link expired, expired, revoked) and what happened to it and when. Keys that no longer work are folded under one line.\n\nThe page now shows a link in production to an administrator who asks for it. Whoever has the link can read the key, and the page says so."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223082121-25a3cd"
+}

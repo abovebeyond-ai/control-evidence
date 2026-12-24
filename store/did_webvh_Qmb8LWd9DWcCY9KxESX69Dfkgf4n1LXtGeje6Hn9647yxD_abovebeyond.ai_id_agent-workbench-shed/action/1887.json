@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "24d2bddec4fb576b328e79d9db403b646983fb04",
+            "branch": "workbench/login-message-and-gapless-build",
+            "files_sha256": "396922e098cac45842fa0424f84ed26f679a571b95cda540428d24693a853d57",
+            "message": "Say why signing in failed, and publish a build without a gap\n\nWhoever Smartschool or Microsoft sent back to the login page saw nothing:\nthe message was put in the session and never shown. The login page now shows\nit, in Dutch, and says it when Smartschool itself does not answer.\n\nThe frontend build emptied public/build before filling it, so every page\nthat asked for the manifest during a deploy was a 500. The build now goes\nto public/build-next and is put in place with the manifest last, by a\nrename. Files of an earlier build stay a week for tabs that were open."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223091715-0b9802"
+}

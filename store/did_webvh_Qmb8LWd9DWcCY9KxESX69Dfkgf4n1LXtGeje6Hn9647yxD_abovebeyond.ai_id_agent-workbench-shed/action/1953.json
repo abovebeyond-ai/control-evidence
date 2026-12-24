@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A newsletter says who it is for, and whether those readers all get the same one. Until now every newsletter went to every confirmed reader, and the offer alone decided which plan saw which block.\n\n- **Who it is for** (`letters.audience`): null is every reader, `{\"plans\": [\"signal\", \"decode\"]}` names the plans. An object, so another way to choose readers can stand beside the plans later. The send, the count the editor confirms and the tests follow it. With nobody in the chosen plans, a send is refused.\n- **The same or not** (`letters.versions`): `same` gives every reader every block. `plans` works as before, and any block can now name the plans that get it; one that names none follows the offer. \"Want more Gentells?\" goes to Explore readers only, in both.\n- **The archive** on gentells.com lists and opens only newsletters that also went to Explore readers. One for paying readers stays theirs; their signed link keeps working.\n\n**The migration changes one draft.** Letters that went out keep `plans`. The draft edited last becomes `same`, for everyone, as Decode got it: a block that names plans without Decode is removed from it, and the other blocks no longer name plans. It asks for a new test before it can be sent.\n\nMerge order: this one, then the pipeline, then the Studio. A Studio that does not send the new fields yet keeps what a draft has.\n\nTests: `LetterGroupsTest`, the migration included.\n",
+            "branch": "workbench/letter-groups",
+            "title": "Newsletter: choose who gets it, and whether they all get the same one"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223123434-20814f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Second part of the designer for rented websites, on top of the canvas (#1358). For the office only; a garage without the right notices nothing.\n\n## Why\n\nOn the canvas every part could carry its own sizes and spaces. A person who is not a designer then repairs a site page by page, until it no longer holds together. And with many sites, somebody has to see at a glance which one waits for what, and no site may stay behind on older rules.\n\n## What changes\n\n**One design system per website (R P2-10.57).** From the house style follow nine letter sizes, ten spaces, readable tints, corners and shadows. A page may use nothing beside them; anything else is refused with the reason. Size of titles, room and shadow are choices for the whole site, next to colours and typefaces. A button looks the same everywhere.\n\n**Knobs and versions (R P2-10.58).** A part can carry up to four knobs, such as the height of a photo. The office turns them without the assistant and without cost. The assistant can lay two or three versions of a part next to the one there is; the page changes when a person takes one. Both can be undone.\n\n**Requests in line, questions with answers (R P2-10.59).** While an answer is being made, up to five more requests wait their turn. The assistant can ask up to three questions with answers to click.\n\n**Beheer > Websites (R P2-10.60).** The rented websites as projects: the home page as it stands, the first thing to do, and the garages where nothing was begun. All sites run on one version of the engine. Every saved design is stamped with it. A part saved under earlier rules is named and can be renewed on request, never by itself. A test fails when a file of the engine changes without a decision about its version.\n\n## Migrations\n\n- `site_turns.questions` and `site_design_versions.engine`, both nullable.\n- A menu item for the administrator role only.\n\n## Checked\n\nFull suite, PHPStan, Pint on added files and the rule sources. Tried in a browser on computer and phone width: turning a knob, taking a version, changing the style of the whole site, undoing, the overview. The assistant itself has not run against the real model yet; its tools were driven directly.\n",
+            "branch": "workbench/site-system",
+            "title": "Give rented websites one design system and one overview"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224072742-b76111"
+}

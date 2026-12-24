@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8e142d0f4c284bdcf99eb95b3cc2c4ad494dac09",
+            "branch": "workbench/sandbox-stock",
+            "files_sha256": "7fe16aa142145b292d00e353d46c81e105cc0e38def16e4d4cb68e4f3646c071",
+            "message": "The sandbox shows the cars of one garage's website\n\nThe sandbox had made-up cars with a coloured plane for a photo, so an\nintegrator could not see how a gallery, a long description or filled-in\noptions come through, nor a car that changes or disappears.\n\nOne extra sandbox garage now shows the cars StockCars has on its own public\nwebsite and also sends to portals, with their first twenty photos. Every night production sends the\nlist over the sealed connection the partner keys already use, and the\nsandbox brings the garage level with it: new cars are added, changed ones\nfollow, and one that left the site or the portals is deleted with its photos.\n\nThe source is the answer the public API gives that website, so nothing a\nvisitor cannot see goes along: no chassis number, no purchase or trade\nprice, no notes. Partners read this garage and cannot deliver to it. The\nmade-up garages, their cars and every partner key stay as they are."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223162645-c0d345"
+}

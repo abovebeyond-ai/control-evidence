@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe sandbox had made-up cars with a coloured plane for a photo. An integrator could not see how a gallery, a long description or filled-in options come through, nor a car that is added, changes or disappears.\n\n## What\n\nOne extra sandbox garage shows the cars StockCars has on its own public website and also sends to portals, with their first twenty photos, and is kept level with that website every night (R P3-1.25).\n\n- **04:40, production:** `stocklist:sandbox-stock` sends the list over the sealed connection the partner keys already use (R P3-1.24). No new secret.\n- **04:50, sandbox:** the same command levels the garage. New cars are added, changed ones follow, and a car that left the site or the portals is deleted with its photos. If it comes back, it is the same car.\n- `--dry-run` says what would happen on either side. The same list twice changes nothing.\n\n**Only what the website shows.** The source is the answer the public API gives that website, for the garage's own cars: no chassis number, no purchase or trade price, no notes, no cars of colleagues. The chassis number on the sandbox is made up (`SBXSTCK`), and so are the garage's contact details.\n\n**Only cars the garage already shares with platforms.** Partners outside read the sandbox, so a car goes along only when the garage ticked a portal for it, the condition under which a partner reads a car in production.\n\n**Read only for partners.** Nobody delivers cars to this garage or gets its figures, also not after a new key. The six made-up garages, their cars and every partner key stay as they are.\n\nFive relations on `Vehicle` got the return type their neighbours already had, which removes four entries from the PHPStan baseline.\n\n## After merging\n\nNothing to set up. To skip the wait, run `php artisan stocklist:sandbox-stock` on production and then on the sandbox; the first run is estimated at eight minutes at most (47 cars on the website). `SANDBOX_STOCK_DEALER=` empty on production takes the cars and photos away the next night.\n\n## Checked\n\n- `TheSandboxShowsAWebsitesCarsTest` runs both halves end to end: what goes along, what a partner reads, following changes, cars without a portal, a photo that does not come, and switching it off.\n- The full suite ran locally in parts. The one error, in `TransportPaidByBankTransferTest`, comes from splitting the suite; that file passes on its own once the `Eloquent` alias is loaded. PHPStan reports no errors.\n- The sandbox half ran locally on five cars and a hundred photos from the public site.\n",
+            "branch": "workbench/sandbox-stock",
+            "title": "The sandbox shows the cars of one garage's website"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223162645-c0d345"
+}

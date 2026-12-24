@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA score that was overwritten, cleared or replaced by an absence left nothing behind. Changing the maximum of an attainment level changes the percentage of every pupil, and that left nothing either. When a result was questioned, nobody could say what had stood there.\n\nThis is the last step of the trace of changes: scores now join the evaluations, attainment levels and other records that already leave one.\n\n## What changes\n\n- **Every change to a stored score leaves a row**: what stood there, what came in its place, who did it and when. This covers the score, the absence and clearing the cell.\n- **A first entry leaves nothing**, unless the cell already has a history, so that a cleared and refilled cell still reads as one story.\n- **A changed maximum leaves one row** for the whole group, once there are scores for that level.\n- **Of feedback only that it changed is kept**, never the text. No pupil names are stored in the trace.\n- **On the score sheet** a cell with a history shows \"Gewijzigd\". It opens a window with the changes, newest first. Only whoever may edit the evaluation can open it.\n- **Retention**: these rows go once the next school year has ended. Other changes keep their five years.\n- When a shared attainment level is split across streams, its history moves along.\n\nFor evaluations scored per question, the trace follows the total per attainment level, not each question.\n\nThe score and its trace are written in one transaction: either both are stored or neither is.\n\n## Limits\n\n- The trace starts at deploy. Earlier changes cannot be recovered.\n- A teacher who can no longer open a locked evaluation cannot see its history there; an administrator can.\n- Deleting an attainment level or removing a pupil still leaves no trace.\n\n## Checks\n\n- Full suite, Larastan and Pint. Two tests fail on the machine this was built on, with or without this change (`BuildStampTest` and `PrintCheckTest`); CI decides on those.\n- 31 deliberate faults in the new code, each caught by a test.\n- `NoWriteGoesPastTheTraceTest` now also guards scores: a new write that goes around the model fails the suite.\n- Changing one score on a sheet of 28 pupils and 20 levels takes 85 ms with the trace and 86 ms without; 99 ms with 1,120 rows of history on that sheet.\n- Checked in a browser on desktop and phone widths.\n\nThe business rules are in `docs/bedrijfsregels/`, B12-3.1 to B12-3.5. No migration and no new dependency.\n",
+            "branch": "workbench/trace-of-scores",
+            "title": "Keep what a score was before it changed"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223123517-3ab180"
+}

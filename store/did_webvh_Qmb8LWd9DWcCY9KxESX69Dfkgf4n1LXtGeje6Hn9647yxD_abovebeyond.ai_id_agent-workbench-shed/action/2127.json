@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "issue.open",
+        "params": {
+            "body": "**Triage proposal** (from the forwarded mail; change the labels if it is wrong)\nCategory: question  Priority: P3\nSummary: A garage reports that a Skoda Octavia (internal number RY145176) is missing from its website although \"op website\" is ticked. The car is on the site, further down the list, so this needs an answer and not a change.\n\nSource: Portal mail:110.\n\n## What was checked, 23 December 2026, on the live stockcars.be\n\n- The public API returns the car (vehicle 23274, 2024, 40,153 km) as own stock of the garage, and its detail page answers 200: https://stockcars.be/aanbod/23274-skoda-octavia/\n- The list opens on \"Nieuw binnen\" and draws 24 cars first. This car came in on 3 October and stands at place 25 of 48, so it is the first car that only loads on scrolling.\n- In a headless Chromium at desktop and phone width, scrolling loads the other 24 cars and the Skoda appears with its photo and price. With reduced motion switched on, the button \"Meer wagens\" does the same.\n- Choosing Skoda under \"Merk\" shows it as the only result.\n\nThe match is on make, model, year and mileage: the public API does not carry the internal number.\n\n## Not known\n\nWhether the car was visible at the moment of the report, and on which page the garage looked. No defect was found that would have hidden it.\n\n## To close\n\nThe garage confirms it sees the car through the link above. If not: which page, which device, and a screenshot.\n",
+            "labels": [
+                "mail",
+                "question",
+                "priority:P3"
+            ],
+            "title": "Skoda RY145176 is reported missing from the garage's website"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223161158-3f137f"
+}

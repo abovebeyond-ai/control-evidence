@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A report downloaded as a PDF now says at the foot of every page who downloaded it, for which company and on which day: \"Downloaded by An Peeters, Voorbeeld NV, 23 December 2026\".\n\n- **Made on request, never kept.** `App\\Reports\\PersonalCopy` writes the line with Ghostscript, which the server already uses for the pages of the reader. The temporary file goes once it is sent. A real report of 8 MB takes under two seconds, and keeps its pictures and all 99 link addresses.\n- **Readable on a photograph**: the line stands on a small white label in the bottom left corner.\n- **The company** is the legal name from the billing details, else the customer's name, else it is left out.\n- **Names are data**: everything but letters, digits and spaces reaches Ghostscript as an octal code. Letters outside Latin-1 are written with the nearest plain letter.\n- **If the line cannot be written**, the member still gets the report, without it, and the error is reported.\n- The last page of the reader says the line is there, before the download.\n\nTests: `ReportPersonalCopyTest`, with a name full of PostScript characters and a link that has to survive.\n",
+            "branch": "workbench/report-pdf-footer",
+            "title": "Reports: a downloaded PDF names who downloaded it"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261223161429-81eb1b"
+}

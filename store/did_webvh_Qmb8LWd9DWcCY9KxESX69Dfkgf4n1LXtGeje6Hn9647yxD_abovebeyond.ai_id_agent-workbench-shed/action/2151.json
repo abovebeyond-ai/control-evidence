@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f2d6e27411f102815617d4d9f54d03f2e3c73062",
+            "branch": "workbench/report-in-parts",
+            "files_sha256": "d1fcdbf07badd1e84f2ac326bedaf7f679cfa37dc9a64d79f215efdffd5292a1",
+            "message": "Split the report engine into cluster, level and score\n\nReportService fetched the curriculum and also decided what every cluster,\nlevel and score says, in two methods of 162 and 134 lines that each\nhandled five kinds of report. It now gathers a report; ClusterOnReport,\nLevelOnReport and ScoreOnReport each say one thing, and ReportContext\ncarries what holds for a whole section.\n\nNo report changes: every recorded report is the same to the byte. Four\nrules no test held now have one: basic literacy in a section of its own,\nthe term report the same for pupil and admin, a level declared achieved,\nand a deliberation of one year."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223161647-a39566"
+}

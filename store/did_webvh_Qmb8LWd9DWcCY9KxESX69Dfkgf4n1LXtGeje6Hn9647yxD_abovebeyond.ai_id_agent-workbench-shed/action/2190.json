@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage's website has more forms than the question about a car: contact, an appointment in the workshop, a test drive, a damage report with photos. Stocklist only accepted the first, because a lead needed a car. The others went to the website's host and never reached the leads list.\n\nThis is part of the groundwork for websites the platform rents out. It is not launched: only a garage with the right `rented_website` has the new address, and no garage has it today.\n\n## What changes\n\n- **`POST /api/v1/public/site/forms`** takes `kind` (`contact`, `appointment`, `test_drive`, `damage`), name, e-mail, optional phone, message, `vehicle_id` and the fields of that kind. The garage comes from the key. It has its own limit of 20 a minute per caller.\n- **`leads`** gains `kind` (default `question`, so every existing lead is what it was), `details` and `photos`.\n- **The leads list** shows the kind, the fields and the photos. A request without a car has no links to a car.\n- **The mail** names the kind (\"Schademelding via je website\") and does not open with good news for a damage report.\n- `RentedWebsiteOnly` answers 404 for any website that is not rented; `GET /site` uses it too.\n\n## Photos\n\nUp to ten photos of 10 MB (jpg, png, webp). They show number plates and places of a customer, so they are on a private disk and never on a public address. Only the garage of the lead opens them, after signing in. Deleting the lead erases them.\n\n## Spam\n\nThe hidden field and the time check need the page and stay with the website. The check on links in the text runs here as well, with the same rule as the widget's form.\n\n## Existing integrations\n\n`POST /api/v1/public/leads`, the widget and the proposal page send what they sent. Their car lookup moved to `PublicWebsiteStock::vehicle`, with the existing tests unchanged. The address is not in the public documentation until launch.\n\n## Tests\n\n`AFormOfARentedWebsiteIsALeadTest`: the garage of the key, unknown fields dropped, mail and list, photos (own garage only, erased with the lead), refused input leaves nothing, a website without the right, labels in four languages. The four forms were also sent over HTTP to a local copy and opened in a real browser, on desktop and phone width.\n\nRules: P1-3.15, P1-3.16 (new), P2-14.9.\n",
+            "branch": "workbench/site-forms",
+            "title": "A form of a rented website is a lead with a kind"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223173836-5a38cc"
+}

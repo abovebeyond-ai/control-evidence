@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` reports a high severity advisory for `laravel/serializable-closure` before 2.0.16: an insecure deserialization path when `APP_KEY` is empty or leaked ([GHSA-m597-c24f-qfh7](https://github.com/laravel/serializable-closure/security/advisories/GHSA-m597-c24f-qfh7)). It arrives through the framework; the code in `app`, `config` and `routes` does not use it directly.\n\nThis moves the lock from 2.0.15 to 2.0.16, the first fixed version. No other package changes.\n\n**Checked**\n\n- `composer audit --locked` and `npm audit --audit-level=high`: nothing reported.\n- Full suite: 2,013 tests. Two fail on the machine used (`BuildStampTest` in a git worktree, `PrintCheckTest` with its local Chrome), as they do without this change; both pass in CI.\n- Larastan: no errors.\n",
+            "branch": "workbench/serializable-closure-2-0-16",
+            "title": "Update laravel/serializable-closure to 2.0.16"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261223202618-b2d969"
+}

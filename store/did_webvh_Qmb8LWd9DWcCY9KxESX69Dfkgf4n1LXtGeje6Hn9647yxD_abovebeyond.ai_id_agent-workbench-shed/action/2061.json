@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things the owner gave: the font on the candle, and what a box weighs.\n\n- **Candle**: with a name or text the customer also chooses the font, \"Standaard drukletters\" or \"Chunky\", as on the mug. Without a text there is no font on the order. A migration adds the fonts to the candle that is already in the shop.\n- **Packaging**: the owner's weights are without packaging, while the shop used them as packed weights. A parcel now gets 100 g for the box and filling, once, in the shipping costs and in the DPD file. A parcel with only letters gets nothing extra: letters have the weight of their own box.\n- The 100 g is the setting `packaging_grams`, changed with `shop:setting` (preview, digest, apply, receipt).\n- The backoffice says \"Gewicht zonder verpakking\", and that the shop adds the box.\n\nThe candle (990 g) now falls in the bracket above 1 kg, as it will at DPD.\n\nChecked: PHPStan, Pint, all PHP and JS tests, and a walk on desktop and phone: a candle with a font in the cart, and the product page in the backoffice.\n",
+            "branch": "workbench/candle-font",
+            "title": "Let customers choose the font on the candle, and count the box in the parcel's weight"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261223140352-982817"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Names of options\n\nThe options and their choices came with names that were partly in the wrong language. Partners read them through the Partner API and visitors read them on the garages' websites.\n\n- German in the English column: `sehr gut`, `Klimaautomatik`, `Fahrer`.\n- Another meaning: \"Open dak\" was `Convertible top` in English and `Verdeck` in German.\n- Wrong or missing: `nein` for an absent radio in French, nothing at all for ventilated seats in English and German.\n\nThe migration corrects 107 names. The terms were compared with the lists AutoScout24 and mobile.de use in the same language: 32 are literally theirs, 16 are close to theirs, the rest are plain words or terms those sites do not have.\n\n- Ids and codes stay the same, so mappings that partners already made keep working.\n- A name is only replaced when it still is what this list expects. A correction made in the meantime stays.\n- `down()` puts the old names back.\n\nFour Dutch names change, which every garage sees: `k.A.` becomes `Niet opgegeven`, `Chrom` becomes `Chroom`, `Cylinder` becomes `Cilinders` and `Aantal vorige eigenaar` becomes `Aantal vorige eigenaars`.\n\nA website link that filters on the old text of one of these choices no longer finds cars; the filters themselves are built from the current names.\n\nNot in here: fuels, gearboxes and colours have no German name at all.\n\n## Partner API documentation\n\nThe guide and the OpenAPI document now say:\n\n- that `type=sold` and `type=all` also give sold cars, and how to recognise them;\n- when `0` means \"not filled in\";\n- that the code lists are only needed for mapping to your own values;\n- that a ticked option has no value;\n- that downloading photos does not count towards the rate limit;\n- which message a partner key gets on `type=private`.\n\n## Tests\n\nNew tests cover that every name lands and can be put back, that a changed name stays, that a missing name is filled in, and that a database without these options is left alone.\n",
+            "branch": "workbench/partner-docs-second-test",
+            "title": "Options speak their own language, and clearer partner API docs"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261223194925-3a60c9"
+}
