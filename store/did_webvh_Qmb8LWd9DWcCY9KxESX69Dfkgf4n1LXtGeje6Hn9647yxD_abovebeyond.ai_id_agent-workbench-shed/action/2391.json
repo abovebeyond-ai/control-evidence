@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a25b64ba80a7422896f3a595de9509c1b2efe25b",
+            "branch": "workbench/one-api-deliver",
+            "files_sha256": "ac921e17d847e2ecd1a946bc59e465432e74595c77ad32fdf2d58dabc5f0e91f",
+            "message": "Deliver cars and read the code lists on /api/v1\n\nA partner the garage lets deliver adds, changes and sells its cars on the\none API, in the field names of the sheet it reads back. A change names\nonly what changes, and a refusal has a status and a code.\n\nBoth addresses save through one action (DeliverCar) and read one set of\ncode lists (CodeLists); the older address answers as before. The guide\ntells delivering in the same story, and the partner page is left for the\nintegrations that exist."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224153812-e07dae"
+}

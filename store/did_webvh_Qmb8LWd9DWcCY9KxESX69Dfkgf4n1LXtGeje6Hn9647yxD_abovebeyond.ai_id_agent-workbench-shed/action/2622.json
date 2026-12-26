@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A website in a draft was passed on as it was given. A bare name such as `northwind.example` became an `http://` link in the system it was written to, and nobody looked at whether the site exists or is the one meant.\n\n## What changes\n\nBefore a draft is sent, `company principal` looks at each website field in it:\n\n- It is kept as a whole `https://` link.\n- The draft is held, and the model is told to ask the person, when the site does not exist, does not answer over https, has a certificate that is not right, or sends people on to another site; when the link has something before an `@`, a port or a number instead of a name; when its name is written in another alphabet; or when it is nearly, but not quite, the domain of the email beside it.\n- Once the person was asked about a site, a draft that holds it goes through.\n\nOnly a site named by the person or in what was read is visited, so an address the model makes up cannot carry anything out. The visit goes through the client the web look-up uses: public addresses, port 443, https redirects only. No outside list is consulted, so a real site with an unrelated name is not recognised as false.\n\n`golang.org/x/net` becomes a direct dependency, at the version already in use.\n\n## Also in here\n\nFourteen conversations for the assistant's trial set in which the listener got a word wrong (`h01` to `h14`). They change no behaviour.\n\n## Tests\n\n`go vet ./...` and `go test ./...` pass. New tests cover each reason to hold a link, a spoken address, a site the person confirmed, and a site nobody named, which is not visited. Tried without sending on a running assistant: three real sites came through as https, and one that does not exist was held and asked about.\n",
+            "branch": "workbench/true-links",
+            "title": "Look at a website before it is drafted, and keep it as an https link"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261226061042-a89589"
+}

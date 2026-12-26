@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the sandbox, a partner that delivers a car with a photo gets `503 not_saved`, and the car is not created. The log there says: `SealedMediaDisk refuses getDriver()`.\n\nOutside production the photo disk is sealed: writes land under `demo/`, and anything that would hand out the bucket itself is refused. `VehicleApiService::writePhoto` asked for the driver on purpose, because the driver's `write()` throws when the bucket refuses, while `put()` answers false. Behind the seal that request was refused, on `/api/v1` and on the older address alike.\n\n- `SealedMediaDisk::write()` writes under `demo/` and still throws when the bucket refuses. `getDriver()` stays refused.\n- `writePhoto` calls `write()` on the disk. In production that reaches the same driver method as before.\n\n## Checks\n\n- A new test delivers a car with a photo behind the seal and adds a second one: all six files are under `demo/`. Without the fix it gets the same 503.\n- The seal's own tests now cover `write()`: the real file stays as it was.\n- Full suite in four parts and phpstan pass, except `TransportPaidByBankTransferTest`: one error when its file is run apart from the rest, on `main` as well; it passes with `--filter`.\n\nAfter the deploy: deliver a car with photos on the sandbox with a real key. No migration.\n",
+            "branch": "workbench/sandbox-partner-photos",
+            "title": "Save a partner's photo behind the seal of the sandbox"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224160339-428e68"
+}

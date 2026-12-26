@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Pins the Odoo module at the merge of bextrust/odoo#8. With the version pinned now, the assistant can make tasks here but not change or finish them, because Odoo's Timesheets is installed.\n\nThe manual now also says that whoever asks for a new project needs the right to make one as well: the assistant never does more than that person may.\n\nNothing changes on a running server until someone runs `./odoo.sh update`. After that, Bextrust refuses Odoo until the key holders approve the new version.\n\nTested: `odoo/test/run.sh`, from nothing in a throwaway folder.\n",
+            "branch": "workbench/odoo-module",
+            "title": "Let the assistant change and finish tasks"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261225132347-2cce35"
+}

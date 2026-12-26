@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The marks overview and the report files are useful to whoever follows the schools on the ground, but Claude in this workspace could not make them, and The Swallow was not in the notes.\n\n- Claude may run every `kubo reports` command: the overview, cards, sheets and report books, for all classes or one. The command answers with classes, counts and file paths, never a pupil. The files stay in `~/kubo-reports`; Claude still does not open them.\n- `schools/theswallow`: where it stands, how it grades, and what to ask before the Term 1 reports: French in Grade 3 has one test, Reading has no marks in any grade.\n- The `status` skill makes the overview when someone asks about a school's reports, and turns its points into questions for the school.\n\nChecked: every kubo command and the ways around the guard, the check for pupil data on the notes, that `settings.json` no longer blocks what the guard allows, and two Claude sessions with a stand-in for the server.\n",
+            "branch": "workbench/the-swallow",
+            "title": "The Swallow in the notes, and kubo reports for Claude"
+        },
+        "resource": "kubo-global/kubo-schools"
+    },
+    "run": "workbench-20261225142824-817f06"
+}

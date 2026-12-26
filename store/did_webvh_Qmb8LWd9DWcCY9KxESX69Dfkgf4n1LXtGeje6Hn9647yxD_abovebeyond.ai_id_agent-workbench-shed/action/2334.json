@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`/api/v1` and the older partner API gave the same answer from two pieces of code: which cars a partner reads, which garages it reads with which rights, how a key gets in, and which options of a car count. Two copies of a rule about access drift apart. Each now lives in one place.\n\n## What changes\n\n| Question | One place | Asked by |\n|---|---|---|\n| Which cars does a partner read? | `PortalStock` | `/api/v1/vehicles`, `/api/vehicles`, the nightly feed to the sandbox |\n| Which garages does a key read, with which rights? | `KeyGarages` | `/api/v1/dealers`, `/api/dealers` |\n| How is a partner key let in? | `PartnerAccess::admit` | the middleware of both addresses |\n| Does the car have this option? | `Option::isChosen` | the sheet of both APIs |\n\n`PartnerAccess::mayShow`, which asked the first question of one loaded car, is gone. The partner API now selects in the database instead of loading every car and dropping some afterwards.\n\nThe older addresses keep their own format, ids and messages. Delivering cars is unchanged.\n\n## How it is held\n\n- `WhatAPartnerReadsStaysTheSameTest` and `WhatAVisitorSeesStaysTheSameTest`: the fixed answers of both older APIs did not change.\n- `OneApiForEveryKeyTest` reads the same cars through both addresses and compares the list, for four combinations of rights, and 21 facts per car.\n\nFull suite and phpstan pass. `TransportPaidByBankTransferTest` errors when the suite is split over four processes and passes on its own; it is unrelated to this change. No migration.\n\nRules R P3-1.14, R P3-1.20 and R P3-1.26.\n",
+            "branch": "workbench/one-core",
+            "title": "Both APIs read a partner's cars, garages and rights from one place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224084548-305c0e"
+}

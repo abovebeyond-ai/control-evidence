@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Which clients do we have\" came back with the clients, advice on one of them, open work at another and a question about that. The prompt asked for it: \"bring up what they did not ask but should know\" stood above \"one to three short sentences\".\n\nNow that holds for decisions and thinking along. A question gets its answer, first sentence first, and then it stops. Only what would make the answer itself wrong or incomplete goes with it. A long row of names is counted and the first few are named, unless all are asked for.\n\nMeasured with `company principal trial`, before (24 December) and after:\n\n| | Before | After |\n| --- | --- | --- |\n| Right | 163 of 164 | 83 of 84 |\n| A question, half within | 305 characters | 120 |\n| All answers, half within | 304 | 184 |\n| Within 350 characters | 61% | 86% |\n| Thinking along, half within | 1,212 | 1,089 |\n\nThe one wrong was a check of a new question that asked too much. With that check mended, questions, companies and corrections were had again: 49 of 49 right.\n\nTwo questions that ask for a list are added to the set.\n",
+            "branch": "workbench/short-answers",
+            "title": "Answer the question and stop"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261225140849-3d3b2f"
+}

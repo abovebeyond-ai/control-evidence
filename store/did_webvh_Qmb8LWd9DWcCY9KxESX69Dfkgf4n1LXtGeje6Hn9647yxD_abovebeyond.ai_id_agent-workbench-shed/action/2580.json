@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "Each time the app read the relay again it fetched everything: all receipts, all drafts, all changes. For one person that was over 1 MB, 758 kB of it receipts, at every answer and every return to the app. On weak reception that kept the line busy while the person was asking something.\n\n- **Receipts:** the app keeps those it has while it runs, and asks for what the relay got since.\n- **The other lists:** the app names what it has (`If-None-Match`). When nothing changed, the relay says so without sending it.\n\nOne new receipt is now about 7 kB. After the app starts, the first look still fetches everything.\n\nIt needs the relay of bextrust/control#20 to save anything. With an older relay it works as before.\n\nTested against a stand-in relay: receipts are added to the ones it has, a receipt that comes twice counts once, another person on the same phone starts from nothing, and an unchanged list is not sent again.\n",
+            "branch": "workbench/only-new",
+            "title": "Ask the relay only for what is new"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261225145440-6deb18"
+}

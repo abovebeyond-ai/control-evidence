@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds the third part of the server: `status/`, which keeps how every project is doing.\n\n**What it does**\n\n- Elixir reads which projects it measures and writes its measurements, through the same doors it uses today. Only its address and key change.\n- It keeps the last measurement of each kind, counts the open work by how pressing it is, and remembers what changed and since when.\n- What was never measured, could not be measured, or was measured too long ago is reported as not measured, never as in order. A measurement nobody judges is reported as such.\n- The Bextrust gate reads it over `bextrust/0`: `status.projects`, `status.project`, `status.changes` and `status.vulnerabilities`. Nothing can be changed from there, and requests to change something are refused with a pointer to Bextrust.\n- Goals, hours, tasks and people stay in Odoo. A project here only carries its number in Odoo.\n\n**How it is built**\n\nOne Python program on the standard library with SQLite, and Caddy in front for https. The images are held by digest. Elixir and the gate each have a key that opens only their own side. The program itself has no way out to the internet.\n\n`status.sh` follows the other two parts: `setup`, `check`, `backup`, `rehearse`, `restore`, `update`, `undo`, plus `project add | remove | list`. A new version of the folder changes nothing until `update` takes it. The manual is `status/README.md`.\n\n**Tested**\n\n- `status/test/run.sh` passes, 60 checks: the contract with Elixir and the gate, a lost server, a damaged backup, an update that breaks. The new workflow runs it on every pull request.\n- `bextrust protocol verify` passes, without the write checks, since there are no writes.\n- A separate copy of Elixir, unchanged, wrote real measurements into it.\n\n**Not in here**\n\n- It has not been connected to a running gate yet.\n- Nothing sends a message when `status.sh check` fails; the manual says so.\n- The verdicts on the domain and on the deep SEO review are not made by Elixir today, so those two read as measured without a verdict.\n",
+            "branch": "workbench/status",
+            "title": "Add the status of every project"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261224155025-0538e6"
+}

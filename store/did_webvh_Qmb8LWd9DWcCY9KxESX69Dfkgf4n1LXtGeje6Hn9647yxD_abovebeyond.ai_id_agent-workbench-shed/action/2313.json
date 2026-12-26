@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Sets up Odoo 19 on an empty server with one script, `odoo/odoo.sh`: Postgres, https through Caddy, Belgian accounts and the Bextrust module at a fixed commit. Images are held to their digest.\n\n- **Backups are proven.** `setup` and a monthly timer put the last backup back beside the real Odoo, without internet access, and compare the record counts and every stored file.\n- **A lost server** comes back with `restore`, from the backup and its password alone.\n- **A failed update** goes back with `undo`; the database of the failed update is kept.\n- **Setup and restore never write over an existing Odoo.**\n\n`odoo/test/run.sh` does all of this in a throwaway folder: 23 checks, all passing locally in under three minutes.\n\nNot in here yet:\n\n- The workflow reads the private `bextrust/odoo` with a read-only deploy key (secret `BEXTRUST_ODOO_KEY`); a server needs its own.\n- No alert goes out when a backup fails; `odoo.sh check` reports it with an exit code.\n- Not tried on a public server with a real certificate; https was tested with a local one.\n\nReplaces #2, whose last check failed because the disk of the CI machine itself is over 85% full. The limit is now a setting, and the test sets it.\n",
+            "branch": "workbench/odoo-server",
+            "title": "Install, back up, restore and update Odoo with one script"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261224080832-986f37"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Kolibri plugin now follows the recipe Learning Equality uses for its own plugins, so it can be read, tested and placed in Kolibri's repository without changes to the code.\n\n**Changed**\n- The package is named `kolibri-delegated-session-plugin`, like Kolibri's own plugins. The address of the endpoint is the same. Where an earlier version is installed, disable and uninstall `kolibri_delegated_session` first.\n- The answer no longer repeats the user id and the facility. The bridge never read them.\n- A session value that nothing in Kolibri reads is gone.\n- Tests moved to `test/`. README and proposal are rewritten and shorter.\n- CI also runs the tests inside Kolibri's `develop`, on each change and every week. On a pull request that job does not block.\n\nOn the PHP side only comments change, to use the new name.\n\n**Checked**\n- Tests pass on Kolibri 0.17.5 (Python 3.9), 0.18.4, 0.19.5 and 0.20.0 beta 1, and as a package in a copy of `develop`, with Kolibri's lint rules.\n- Running servers on those four releases, and `kolibri-server` 0.5.1 with 0.19.5: 40 learners at once, each session on the right account, sign-out ends only that session.\n- In a browser on 0.19.5: two learners after each other did an exercise, and each answer was saved on the right account.\n- The PHP client against the new version: right learner, sign-out, unknown pupil.\n\n**Not checked:** a real Raspberry Pi, and the full platform test suite.\n",
+            "branch": "workbench/plugin-0-3-0",
+            "title": "Kolibri plugin 0.3.0: follow the recipe of Kolibri's own plugins"
+        },
+        "resource": "kubo-global/kubo-kolibri"
+    },
+    "run": "workbench-20261226063651-c6d5f4"
+}

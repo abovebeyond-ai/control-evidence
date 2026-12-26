@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "With Odoo's Timesheets installed, every change to a task was refused for an assistant with the rights the manual names (Sales: User, Project: User). Making and finding tasks worked.\n\nTo show everything a change does, the module reads all fields of the record before and after. For a task that includes its list of timesheets, which takes the right to read timesheets. Odoo itself allows the same change without that right.\n\n- The module now leaves out a list of records of a type its user may not read. A field that was asked for is never left out.\n- A new test makes, changes, notes and finds a task with exactly the rights the manual names. The other tests read as the system user, which is why this was missed.\n- The tests now also run with Timesheets installed.\n\nTested: 46 tests pass without Project, with Project and with Timesheets. Without the fix, the new test fails with Timesheets. In a throwaway setup with a gate, an assistant finished a task after the yes of the person who asked.\n\nThe version changes, so key holders approve it before the gate accepts Odoo again.\n",
+            "branch": "workbench/unreadable-links",
+            "title": "Change a task without the right to read its timesheets"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261225131312-ee7fed"
+}

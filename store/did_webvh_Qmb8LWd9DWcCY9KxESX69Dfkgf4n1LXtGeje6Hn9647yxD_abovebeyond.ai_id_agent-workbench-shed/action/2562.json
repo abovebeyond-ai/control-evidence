@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An agent reads under one standing grant that names the reads of all its systems. When one of those systems was down, or ran a version the council had not signed, the gate did not know its kinds and refused the whole grant: \"a standing grant gives reads only, and it names odoo.find_contacts\". No system could be read any more.\n\nNow a kind the gate knows nothing of no longer refuses the grant. A request of such a kind is still refused, by name. A grant that names a kind the gate knows as a write is refused whole, as before.\n\nTested with a grant that names a system that is not described: the read of the other system goes through, its own does not. Without the change the first of these fails. The manual (`docs/council.md`) says how it works.\n",
+            "branch": "workbench/one-system-down",
+            "title": "One system that is down does not stop the reads of the others"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261225145110-d73c59"
+}

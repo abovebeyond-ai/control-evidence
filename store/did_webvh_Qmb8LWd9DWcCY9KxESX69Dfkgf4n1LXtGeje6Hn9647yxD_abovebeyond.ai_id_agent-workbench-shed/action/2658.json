@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When a step of `deploy.sh` failed, it opened the site again on whatever was half done: new code with old packages, or a database halfway its migrations. After a power cut, `kubo deploy` could call that server up to date.\n\n**Now an update finishes or goes back**\n\n- The download and a copy of the PHP packages are made while KUBO is still open. Without internet it never closes.\n- KUBO closes, and the data is copied and checked before anything changes.\n- When a step fails or the connection drops, the code, packages and data from before are put back and KUBO opens. Tables the failed update made are removed too, or the next try would stop on \"table already exists\".\n- When going back fails as well, KUBO stays closed. A half updated KUBO can damage marks.\n- After a power cut, the next `./deploy.sh` first goes back. `./deploy.sh --back` does only that, and can run at boot (see `docs/operations.md`).\n- Only one deploy runs at a time.\n- The \"being updated\" page now also shows while the PHP packages are swapped.\n- `kubo status` and `kubo deploy` see an update that stopped halfway, and `kubo` says whether the school can work after a failed one (0.30.0).\n\n**Good to know**\n\n- The first update to this version still runs the old script. The protection starts with the update after it.\n- It needs free space for one more `vendor` folder (about 95 MB with the development packages) and one copy of the data.\n- `deploy.sh` now asks for MySQL or MariaDB in `.env`.\n\n**Checked**\n\n- Full suite: 886 tests, 2 skipped, no failures. New tests cover each failing step, a power cut, no internet, and going back that fails.\n- A rehearsal with the real app on MariaDB 10.11 and an invented school. The test migration deleted 100 marks and then failed, lost its power, or lost its connection. Each time all 53 people and 360 marks were back. A page asked for all along only ever answered normally or \"being updated\".\n\n**Not checked:** a real Raspberry Pi, and the line that goes back at boot.\n",
+            "branch": "workbench/update-finishes-or-goes-back",
+            "title": "An update finishes or goes back"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226073431-f3f0c1"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "Adds `docs/voice-and-other-sound.md`: what happens to music, a podcast, the map or a call while a person talks with their assistant, and what is proposed for it. With it comes a log of sound events, off unless the app is built with `-PsoundLog=true`. The app behaves as before.\n\n**What the review finds**\n\nMost of the mode exists on Android: a live conversation asks the system for the sound for a while, and gives it back at the end. There are seven gaps. The ones that matter most:\n\n- A refusal is not read, so a conversation starts during a phone call.\n- When a headset drops, the answer goes on over the loudspeaker.\n- In the first 15 seconds the app takes the sound back every time a player takes it, also when the person pressed play.\n- The notification says \"listening\" when the microphone is off or a call has the sound.\n\nThe first three are shown by tests on a simulated phone, the fourth by reading the code. None was reproduced on a real phone.\n\n**What it proposes**\n\n- Borrow the sound and never operate another app, so nothing starts that was not playing.\n- One place that decides, with a table of states; screen and notification follow it.\n- Where the platform gives no control, talking works and the app says that the other sound keeps playing.\n- iOS, web and desktop have no voice of ours. Their limits are described, and nothing is planned for them.\n\nThe document also has the risks, the test plan, the definition of done and the stages.\n\n**What to look at**\n\n- \"To decide\": whether music may stay paused after a headset dropped, pausing without a choice for lowering, and the targets.\n- `Live.kt`, `SoundRoute`: the only existing code that is touched. With the setting off, the log is null.\n\n**What cannot be promised:** that a player resumes. That is up to the player on Android and iOS. Stage 0 measures it per player.\n\n**Tests:** `testSimDebugUnitTest`, 208 tests, all pass; 9 of them are new. The `acme` flavour compiles. Nothing was tried on a phone or in a car.\n\nMerging accepts the direction. Every stage is a pull request of its own.\n",
+            "branch": "workbench/voice-and-other-sound",
+            "title": "Proposal: voice and the other sound on the device, with a log behind a build setting"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261224150151-c21dc7"
+}

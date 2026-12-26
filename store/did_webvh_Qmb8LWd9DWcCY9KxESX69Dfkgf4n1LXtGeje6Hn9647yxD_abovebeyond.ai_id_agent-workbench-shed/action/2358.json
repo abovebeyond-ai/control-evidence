@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #30, which can be closed without merging. Adds `docs/conversation.md` and a pointer in the README. A document only: nothing changes in how the assistant works.\n\n**What the review finds**\n\n- An answer is complete before its first word leaves the machine. Spoken, that takes 4 to 6 seconds without a lookup and about 11 with one (calculated from the code and the assistant's log). From ask kept to answer kept, 56 asks took 10 s for half of them and 20 s for 90%.\n- The time is in the model's rounds and in our own fixed waits. Reading our systems takes 0.1 s or less.\n- 39% of the prompt comes from the provider's cache, because our knowledge is outside the part that is kept.\n- The assistant is never told that a question was spoken, so it answers with text for a screen. Half of the answers take over 20 seconds to listen to (estimated).\n\n**What it proposes**\n\nOne assistant that writes sentences and uses tools, in place of one JSON object. Each sentence goes through gate and relay to the screen or the voice as soon as it is finished. A turn can be corrected or broken off, and the assistant knows what was heard. The gate, the record and the signature under every write stay as they are.\n\n**How it differs from #30**\n\n- It covers typed questions as well as spoken ones.\n- It keeps one assistant. #30 adds a second, faster model that talks beside it, and stops if no such model is fast enough. Here every stage helps at any model speed, and that second model stays possible later.\n- Its speed target is 1.5 s (1.9 s for Flemish) for half of turns, against 0.9 s. The Flemish listener alone now waits 0.9 s for silence.\n- It names what streaming could break, with a rule in the program for each: claiming a draft before the gate answered, speaking about a company the person set aside, and acting on half a sentence.\n\n**What to look at**\n\n- \"Definition of done\": the targets are choices.\n- \"To decide\": a direct EU connection to a model, voice recordings, and the targets.\n\n**Not measured:** the time to a first sentence over a direct connection and the start time of the voice. The 1.5 s rests on assumptions for both. Stage 0 measures them first, and the targets are confirmed or set again on the result. Nothing was tried on a phone or in a car.\n\nMerging accepts the direction. Every stage comes as its own pull requests.\n\nTests: `go vet ./cmd/company` and `go test ./...` pass; no code changed.\n",
+            "branch": "workbench/conversation-proposal",
+            "title": "Proposal: one assistant that answers while it works (replaces #30)"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261224110230-a03a73"
+}

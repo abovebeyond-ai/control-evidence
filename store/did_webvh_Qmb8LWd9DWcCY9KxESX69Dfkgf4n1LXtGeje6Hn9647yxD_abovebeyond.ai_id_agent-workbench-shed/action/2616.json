@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was wrong\n\nThe preview of a new record showed a fixed list of fields per model. For a contact that list has no street, second address line, postcode, city or tags, although `create_contact` takes them. The record was written with fields the person approving it had not been shown.\n\nA country could only be set by its id in Odoo, and no kind looks that id up, so in practice it stayed empty.\n\n## What changes\n\n- The preview of every `create_<thing>` shows each field that was asked for, beside the fixed list. This holds for any surface a company configures.\n- `country_id` takes a two-letter code (ISO 3166), as `capture_conversation` already does. A code Odoo does not know is refused.\n- Version 19.0.1.4.0. The kinds and the code change, so key holders approve the new version before the gate uses it.\n\nAn approval given on a preview from before the update is not applied after it: preview it again.\n\n## Tests\n\nTwo new tests: a contact with every address field, a country and a tag shows all of them; a country is set by its code and an unknown code is refused. `tools/test.sh` and `tools/test.sh hr_timesheet`: 51 tests, 0 failed.\n",
+            "branch": "workbench/whole-card",
+            "title": "Show every field a new record is asked to hold, and take a country by its code"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261225225125-c8c5c1"
+}

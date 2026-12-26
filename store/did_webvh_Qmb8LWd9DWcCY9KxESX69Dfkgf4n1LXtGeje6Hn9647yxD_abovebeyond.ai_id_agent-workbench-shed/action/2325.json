@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "22b22d011685d32bd9e450f4a5080a613d1f961e",
+            "branch": "workbench/one-api-v2",
+            "files_sha256": "ff6cb39ce956e1b4f5008a7cf45ce43305996cf1b706f5b1ecac05d70b174981",
+            "message": "One API for every key: read cars on /api/v1\n\nA website's key and a partner's key read the same address, in the shape and\nwith the filters of the public API. The key decides which cars: those of the\ngarage's website, or those it means for the portals. A partner also gets the\nchassis number, who answers for the car in the EU, and the garage's figures\nwhere the garage shares them.\n\nvehicles/versions lists every car with a version, so a caller sees what\nchanged and what went offline without fetching the sheets. Every id has the\nidentifier of the partner API next to it, so stored code lists keep working.\n\nThe addresses that exist, /api/v1/public and /api, answer as they did; two\ntests with fixed answers hold them to it."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224083513-d4f70f"
+}

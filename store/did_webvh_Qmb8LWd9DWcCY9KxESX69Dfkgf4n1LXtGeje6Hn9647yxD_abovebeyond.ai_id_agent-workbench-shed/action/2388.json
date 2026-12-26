@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds the second part of the server: Bextrust, in the folder `bextrust`. Like `odoo`, it goes from an empty server to a working installation with one script and its README.\n\n**What it does**\n\n- `setup` makes the keys and an invite for each key holder. `connect` adds a system, `rights` asks the key holders, and `start` runs only after two of them said yes.\n- `backup` runs every night and `rehearse` every month: it puts the last backup back beside the real one, starts it and checks the whole record.\n- `restore` puts everything back on an empty server. `update` goes back with `undo` when it fails.\n- `check` says what is wrong and answers with an exit code.\n\n**Choices**\n\n- Bextrust gets a server of its own, so that whoever gets into Odoo does not reach the keys that guard it.\n- The assistant no longer shares a folder with the key that signs the record, and has no way to the relay's admin side.\n- Versions are held by commit and digest in `versions.env`. What runs keeps its version until `update` takes a new one. `odoo.sh` now does the same.\n\n**Tested**\n\n`bextrust/test/run.sh` installs it in a throwaway folder with invented people and software phones, and runs 45 checks: no start without two yeses, a waiting change that survives a restart, a lost server, a record that was changed, and a broken update. The Odoo test passes as well.\n\n**Not there yet**\n\n- The app is still signed with a test key.\n- No message goes out when `check` finds something wrong.\n- Not tried on a public server with a real certificate, nor with a real AI model.\n\nThe workflow reads the two private repositories with read-only deploy keys, in the secrets `BEXTRUST_KEY` and `BEXTRUST_CONTROL_KEY`.\n",
+            "branch": "workbench/bextrust",
+            "title": "Bextrust as an installation of its own, from an empty server to a proven backup"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261224150637-ba3ebe"
+}

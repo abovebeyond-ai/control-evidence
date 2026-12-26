@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "Closes the three gaps in `docs/voice-and-other-sound.md` that were seen on a virtual phone. All of it is behind `-PsoundSafe=true` and off in the ordinary app.\n\n**With the setting on**\n- **Calls.** A live conversation does not start during a phone call or while the phone rings, and says why. Before, Android refused the sound and the conversation started anyway.\n- **Someone presses play.** On the loudspeaker or a wired headset the player wins at once. On Bluetooth the sound is still taken back once in the first 15 seconds, because a car that starts its radio cannot be told apart from a person there; the second time the player wins.\n- **The headset or the car goes away.** The conversation ends and says so, where the answer went on over the loudspeaker. It acts on the warning Android sends before it moves the sound, and on the device being gone.\n\n**Without the setting**\n- The request for the sound now comes just before the switch to the call mode instead of just after it. Nothing else changes.\n- The sound log (`-PsoundLog=true`) also notes the move to the loudspeaker after a wired headset. Android does not report that one.\n\n**Document.** The results of the virtual phone, the two settled decisions, and stage 1 split in two: this part, and `SoundSession` with gaps 4 and 5. The state that held the sound for a minute after a headset dropped is gone: ending is simpler and closes the microphone at once.\n\n**Checked**\n- 221 tests pass, 8 of them new; the `acme` flavour compiles.\n- On an Android 16 emulator with the setting on: the three cases above, and music, a call during a conversation and a killed app as before. The Bluetooth rule and the log fix are held by tests only.\n\n**Not checked:** a real phone, Bluetooth, a car, the map, Spotify, a spoken answer. That is the gate before the setting goes on for people.\n",
+            "branch": "workbench/sound-fixes",
+            "title": "Careful with calls, players and headsets while talking, behind a build setting"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261225094100-31c830"
+}

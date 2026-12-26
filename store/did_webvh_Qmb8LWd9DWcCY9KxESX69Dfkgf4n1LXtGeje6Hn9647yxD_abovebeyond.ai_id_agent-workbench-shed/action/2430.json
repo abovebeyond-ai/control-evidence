@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "The phone's part of stage 0 in `docs/conversation.md` (repository `bextrust`): how long it takes from the end of what somebody says to the first words they hear. Until now that was calculated, never measured.\n\n## What it measures\n\nFrom the last sound the person made, or from the tap on send: words final, sent, kept by the relay, first step on screen and heard, answer on the phone, handed to the voice, first sound played, and the longest silence between two pieces of the answer. It is sent once, when the answer was read aloud or, for a typed ask, when it is on screen.\n\nOnly lengths of time and counts under fixed names go to the company's own relay, with how it was asked, the listener and the app's version. No words, and never when it was. The relay in `control` refuses anything else.\n\n## Behaviour\n\nNothing in a conversation changes: no wait, tone or sentence is different. A relay from before this has no such route; the app ignores that. While a live conversation is on, a typed ask is not measured.\n\n## Limits\n\n- The end of speech is judged from loudness against the room. In a loud car the road can count as speech, and the figure comes out too low.\n- A sound counts when the phone plays it; what a headset or a car adds is not seen.\n- How fast it is silent after an interruption is not in here.\n\n## Tested\n\nThe unit tests of the sim flavour, and its debug build. New tests cover the end of speech in a quiet room, with a fan and in a long sentence, gaps in the voice, reporting once, and exactly what is sent to a relay that does not know the route. It has not run on a real phone.\n\nThe version number is unchanged: the build that offers this to phones raises it.\n",
+            "branch": "workbench/measure",
+            "title": "Measure how long an answer takes, from the end of speech to the voice"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261224161602-db7b71"
+}

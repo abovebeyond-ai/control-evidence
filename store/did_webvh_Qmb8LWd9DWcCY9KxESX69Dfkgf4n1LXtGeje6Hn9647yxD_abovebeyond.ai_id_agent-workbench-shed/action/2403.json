@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "51f8c06e4e1c7520e27c1beaa4f2a5ea27ce1b1b",
+            "branch": "workbench/sandbox-partner-photos",
+            "files_sha256": "d4252223bc3d79895f2d9aea3749b8db44839a6950d63f834dfc48d31d464aac",
+            "message": "Save a partner's photo behind the seal of the sandbox\n\nThe write of a partner's photo went through getDriver(), which the sealed\ndisk refuses, so on the sandbox and staging every delivered car with a\nphoto was refused. The sealed disk now has the driver's write(), which\nlands under demo/ and still throws when the bucket refuses. In production\nthe call reaches the same driver as before."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224160339-428e68"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On 25 December 2026 the daily quota of the mail account was used up by Elixir's own alerts.\n\n## Cause\n\n`Watch` reads a job's previous run from Portal to see whether its state changed. Portal answers `{\"run\": {...}}` and `Portal::jobRun()` never unwrapped it, so every previous run looked fine. A broken job mailed on every run, and \"back to normal\" was never sent.\n\nPortal's alert log shows `control-service`, which runs every minute, broken from 07:31 to 09:39 UTC: about 129 runs, each trying to mail.\n\n## Change\n\n- `Alert` remembers what the owner was told. A problem mails once; a refused mail is offered again while the problem lasts.\n- A thing checked more often than every fifteen minutes has to hold for fifteen minutes before the recovery mail, so flapping is one problem.\n- The uptime watch uses the same memory, so an outage whose mail was refused is still told.\n- `Mail` stops at 20 recipients per UTC day, 30 in all for a site that is down or back. The account allows 100 and other mail may share it.\n- A 429 for the quota is not asked again until midnight UTC. A 429 for sending too fast is not treated as the quota.\n- Mail that is held back shows on `system-health` in Portal.\n- `Portal::jobRun()` is removed; nothing else used it.\n\n## After the merge\n\nThe memory starts empty, so a job that is broken at that moment mails once more.\n\n## Tests\n\n832 tests, PHPStan and Pint pass. `WatchMailTest` replays the 129 broken runs and expects two mails; it fails on the previous code.\n\nThe reason the gateway was out of reach is not part of this change.\n",
+            "branch": "workbench/elixir-mail",
+            "title": "Mail once when something breaks, and cap the mail of a day"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261225103448-3ba8f4"
+}

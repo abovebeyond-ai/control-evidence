@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Before a term's reports are made, a school had nothing to hold next to its own mark books. KUBO did warn about gaps, but only as short lines for staff on the Prepare reports screen.\n\nThe marks overview is a PDF with counts only, no names and no pupil's marks:\n\n- a first page with all classes side by side: how many tests and exams per subject;\n- a page per class: tests and exams with what they are out of, empty and absent marks, how many pupils get a term mark, and which subjects are in the total;\n- what to check: a subject without an exam, fewer or more tests than is usual in the class, empty marks, a test where every pupil is absent, and marks for a subject that is not on the class's list and so never reaches the report;\n- how this school makes the term mark, from its own settings.\n\nIt follows the rules of the report itself. A test compares its number of term marks with what the report gives, both with tests and exam weighted and with the exam alone.\n\nWhere:\n\n- Prepare reports and By term screens: \"Marks overview (PDF)\";\n- `php artisan kubo:reports --all --overview`, which also prints the checks as text;\n- `kubo reports <school> overview <class>|all [<term>]` (kubo 0.26.0). A server that does not have it yet gets a clear message to deploy first.\n\nIt warns and never blocks: a school can still make its reports.\n\nFull suite: 829 tests, 2 skipped, no failures.\n",
+            "branch": "workbench/marks-overview",
+            "title": "Marks overview: what a term's reports will be made of, for the school to check first"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261225140902-6673c2"
+}

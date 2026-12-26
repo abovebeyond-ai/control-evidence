@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Tests for the bridge changes in `kubo-kolibri` (plugin 0.2.0 and `kolibri:check-session`). Only tests change here.\n\n- The client reports why there is no session: plugin missing, Kolibri unreachable, unknown user, refused, or an unexpected answer.\n- An account Kolibri refuses because it is more than a learner does not fall back to the derived password.\n- A failed Kolibri sign-in and a KUBO sign-out clear the previous pupil's Kolibri cookies.\n- `kolibri:check-session` succeeds, fails and explains itself in the right cases.\n\nThe full suite passes against the `kubo-kolibri` branch.\n\n**Merge kubo-global/kubo-kolibri#10 first.** CI here clones that repo's `main`, so this one stays red until then and needs a re-run afterwards.\n",
+            "branch": "workbench/plugin-pro",
+            "title": "Tests for the stricter Kolibri sessions and their check"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261225154656-ba7b4f"
+}

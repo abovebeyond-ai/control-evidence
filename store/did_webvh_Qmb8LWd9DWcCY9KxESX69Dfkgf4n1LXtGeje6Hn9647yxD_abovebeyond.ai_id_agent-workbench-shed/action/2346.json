@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`/api/v1` reads cars for a garage's website and for a partner, and nobody can find it: the documentation still tells two stories about two older addresses. This gives it one guide and one OpenAPI document, and closes the gaps that would have sent a reader back to an older address.\n\n## Documentation\n\n- `/docs/api` is the guide of the Stocklist API. One table says which key reads which cars, one which rights a garage can give a partner. Then fetching, filtering, keeping a copy in step with `versions`, and errors.\n- `/docs/partner` keeps its address and is now about delivering cars, which still goes through the partner API. Its section on existing integrations says how the older reading addresses differ.\n- The older addresses keep working with no end date, and the guide says how to move.\n- The links in the key mail, the key page and the partners screen lead to the new guide.\n\n## The API\n\n- `POST /api/v1/vehicles/{id}/lease`, `/vehicles/{id}/contact` and `/leads` answer a website's key as on `/api/v1/public`, and share its limits. A partner's key gets 403 `website_key_required`.\n- `GET /api/v1/dealers` gives the contact details of each garage, which a platform shows next to its cars.\n- A partner's sheet also has damage, accident, videos, weight, engine capacity, battery, paint and the link to another ad. The older partner API already gave these to the same key.\n\nNothing changes on `/api/v1/public` and `/api`.\n\n## Checks\n\n- One document describes `/api/v1` and its older address for websites; the tests hold every answer of both to it. A partner's answer has exactly the documented fields.\n- `OneApiForEveryKeyTest` compares a car on both addresses field by field, with the new fields.\n- `DocsMatchRoutesTest` and `OpenApiMatchesRoutesTest` hold guide, document and routes to one list.\n- Full suite run once; its one real finding is fixed, and the related tests and phpstan pass after that. `TransportPaidByBankTransferTest` errors when the suite is split over four processes and passes on its own; it is unrelated. No migration.\n\nRules R S2-5.22, R P3-1.26 and R P3-1.28.\n",
+            "branch": "workbench/one-api-docs",
+            "title": "The documentation tells one story: the Stocklist API"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224094220-682baa"
+}

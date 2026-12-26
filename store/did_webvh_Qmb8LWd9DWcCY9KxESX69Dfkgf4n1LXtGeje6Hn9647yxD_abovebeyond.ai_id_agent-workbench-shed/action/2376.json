@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A proposal for letting an agent read websites that offer no API, such as marketplaces, with no way to order, fill in or confirm anything. Document only: `docs/web-reader.md`, and a pointer in the README. Nothing is built or connected.\n\n**The design**\n- One wrapped system per site, reads only, speaking `bextrust/0`. The agent asks for a read and never drives the browser.\n- A recipe, part of the approved version, lists the pages, elements, fields and requests. The code has no step that types, submits or confirms.\n- The browser's only way out is a proxy that refuses every request the recipe does not list.\n- A journal per visit records what was opened, followed, read and refused. Its digest goes into the gate's record.\n- Acting on a site stays out. The document says what it would take later: a separate system, the site's consent, and a passkey signature over one exact request that is sent once.\n- Frequent questions become watches: data, approved once, run under a standing grant for reads.\n\n**Why the proxy.** On a dummy shop that tries to place an order in sixteen ways, a guard inside the browser library (Playwright `route`) let two through, a WebSocket and a shared worker. With the library's WebSocket guard added it was one. A proxy outside the browser let none through, and the reads kept working. Three runs gave the same result. This was over plain HTTP; TLS, WebRTC, DNS and QUIC are left to stage 1.\n\n**What to weigh in review**\n- Some marketplaces forbid automated querying in their terms. Stage 0 is therefore permission, and only stage 1 (the cage and the hostile shop, no real site) can start without it.\n- Protections against bots are not worked around: a CAPTCHA or a block pauses the site.\n- `bextrust/0` says a preview writes nothing, not even to a log. Keeping evidence of a read needs a small change to the protocol, proposed for stage 1.\n- The legal part is what was found, not advice. One judgment (C-202/12) and Belgian criminal law were not checked at the source, and the document says so.\n",
+            "branch": "workbench/web-reader-proposal",
+            "title": "Proposal: read websites that offer no API, with no way to order"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261224144850-b9432d"
+}

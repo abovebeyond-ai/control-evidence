@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every change asked for the same `y`, whether it set one mark rule or moved a whole school to a new year, and only `deploy` made a backup first. A `y` is typed without reading after the tenth time, and it fits every school.\n\nkubo 0.28.0:\n\n- **A big change asks for the school's name**: `deploy`, `setup`, `structure`, `rollover` and `import`. Small changes still ask for `y`. For agents nothing changes: `--apply <digest>` and `--yes` work as before.\n- **Backup first** now also for `structure`, `rollover` and `import`. If it fails, nothing is changed, and class lists already copied to the server are removed. `setup` makes none: a new school has no data yet.\n- **Is the school at work?** Before a big change, kubo says so when marks or a register were saved in the last 30 minutes. It warns and does not block, and it is part of the preview an agent passes on. A server that cannot answer gives no warning.\n- **Docs**: `docs/working-safely.md`, one page on what kubo prevents, what you do yourself, and the way back with `kubo:restore`. Help and README are up to date, and a test fails when a command is missing from either.\n\nTests run each big command in a real terminal against a stand-in server and check the order of the steps (warning, backup, change), a wrong name, a failed backup and the agent path. The question about recent marks runs on KUBO's own tables. Full suite: 848 tests, 2 skipped, no failures. Not run on a school's server yet.\n\nNo server deploy is needed: it works after `kubo update`.\n",
+            "branch": "workbench/kubo-careful",
+            "title": "kubo: a big change asks for the school's name, backs up first and says when the school is at work"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261225150638-37911b"
+}

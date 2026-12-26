@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Lets a person log their hours through the assistant, where the company uses Odoo's Timesheets.\n\n- `odoo.log_hours`: time worked on a task or a project, in minutes, on a given day. It goes on the timesheet of the person who asked and of nobody else, after their yes. Who asked and who approved is kept on the task or the project.\n- `odoo.find_hours`: the time logged on a task, a project or in a period: the total, per person, and the latest entries. A person sees through the assistant what they may see in Odoo, for many only their own time.\n\nAlso: `find_contacts` and `find_opportunities` refused a find without a search word, while every other find lists. \"Which clients do we have\" then came back as \"Odoo cannot be read\". They now list as well, organisations first, and say how many there are in all when fewer are shown.\n\nOdoo keeps timesheets in the same model as the company's analytic costs and revenues. So the general verbs still cannot touch that model, and these two kinds handle timesheets only.\n\nWhat it needs in Odoo: Timesheets installed, an employee for each person who logs, and for the assistant's user the right \"User: all timesheets\", because it logs on someone else's timesheet. Without Timesheets the two kinds are not offered.\n\nTested: 49 tests, without Project, with Project, with Timesheets, and with Timesheets on sales orders; the last is new in the workflow. In a throwaway setup with a gate and a real model, time was logged only after a yes, the assistant asked how long when that was not said, and it refused to log for a colleague.\n\nNot included: changing or removing an entry. That is done in Odoo.\n\nThe version changes, so key holders approve it before the gate accepts Odoo again.\n",
+            "branch": "workbench/hours",
+            "title": "Log and find hours, and list contacts and opportunities without a search word"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261225134524-febd68"
+}

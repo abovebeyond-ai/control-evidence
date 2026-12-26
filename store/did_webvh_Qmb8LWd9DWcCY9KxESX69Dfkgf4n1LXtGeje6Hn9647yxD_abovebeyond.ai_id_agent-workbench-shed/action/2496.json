@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The notes on how far the KUBO setup is at each school, in one private place, with a Claude Code workspace around them to ask questions and write down visits.\n\n## What is in it\n\n- `schools/<school>/STATUS.md`: seven steps from \"server answers\" to \"first term report\", what is next and who does it, and the open questions. Bakoteh, Albreda and Njaba Kunda.\n- `schools/<school>/README.md`: how the school works, each fact with its source and date. `exercise.md` is the sheet a teacher fills in to settle the calculation rules.\n- Two skills: `status` (where is a school, what is next) and `visit` (write down a visit and share it).\n- `tools/get` and `tools/share`: get and send the notes. Offline, a note stays on the laptop. A change to the same line is never overwritten.\n- `SETUP.md`: one page to set up a laptop.\n\nWhat KUBO can count itself (version, classes, pupils, what is missing) stays on the school's server and is read with `kubo status` and `kubo readiness`.\n\n## Pupil data\n\nNo names, marks, birth dates or families of pupils belong here.\n\n- `.claude/hooks/guard.py` runs before every tool. Claude may run only the kubo commands that show counts and status. Everything else is refused, also in bypass mode and when the guard itself fails.\n- The same patterns are checked before a message is sent, before a note is written and before notes are shared.\n\nThe guard does not cover commands typed with `!`, photos pasted into the chat, a child's name on its own, or Claude started in another folder.\n\n## Tested\n\n- Every command in the kubo catalog (0.25.0) against the guard, plus attempts to get around it.\n- Real Claude Code sessions with a stubbed ssh: status questions, a visit note, sharing after a yes.\n- Sharing offline, with a conflict, with a class list in the folder and with a change outside `schools/`.\n\nNot tested on macOS or Windows.\n",
+            "branch": "workbench/school-notes",
+            "title": "School notes, with a guarded Claude Code workspace"
+        },
+        "resource": "kubo-global/kubo-schools"
+    },
+    "run": "workbench-20261225131153-d7b6ca"
+}

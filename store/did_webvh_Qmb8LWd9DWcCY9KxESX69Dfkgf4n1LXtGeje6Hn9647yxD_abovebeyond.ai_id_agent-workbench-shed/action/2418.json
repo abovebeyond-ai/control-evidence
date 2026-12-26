@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first part of stage 0 in `docs/conversation.md` (repository `bextrust`): find out where the time of an answer goes. Today the relay keeps whole seconds for an ask and its answer, and everything on the phone is an estimate.\n\n## What it does\n\n- `POST /api/asks/{id}/times`, for the phone of the person who asked and, on the gate's listener, for the agent the ask is for. `POST /v1/asks/{id}/times` on the gate passes on the agent's.\n- The relay adds its own part (keeping the ask, first step, answer) and writes one line per part to `times.jsonl`, beside its own file.\n- `RELAY_TIMES` names another place for the file, `off` keeps none.\n\n## What is kept\n\nLengths of time and counts under a fixed list of names, a random number that joins the parts, the day, how it was asked, the listener, the app's version and the model. No words, person, agent, ask or hour. Any other name or value is refused, so words cannot slip in as a field. The random number is tied to the ask in memory only, for an hour at most. Each side reports once. The file is held to four megabytes.\n\nOn the relay's own machine the order of the lines can still be laid beside the asks by whoever may read both; `docs/relay.md` says so.\n\n## Safe to roll out\n\nNothing existing changes shape. Older apps and assistants never call the route. A measurement that cannot be written is logged and never holds up an answer. It can go first; the pull requests in `bextrust` and `bextrust-android` need it before their figures are kept, and work without it.\n\n## Tested\n\nThe whole suite, and new tests for: another person's ask and another agent's, reporting twice, ten kinds of wrong input, that none of the words or ids reach the file, forgetting after an hour, and every name the phone and the assistant send being known here.\n",
+            "branch": "workbench/measure",
+            "title": "Keep how long each step of an answer takes, in figures only"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261224161432-b2b92b"
+}

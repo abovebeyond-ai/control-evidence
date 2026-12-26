@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The status notes said what is next, but not how to do it. \"Set up the PIN with each teacher\" left out that the accounts must exist first, who has to be signed in, and where to click.\n\n- `schools/steps.md`: for each of the 7 steps what must be ready first, who does it, how, and when it is done. Taken from KUBO's own screens and commands on 25 December 2026.\n- The `status` skill uses that page, so \"what are all the steps for Bakoteh?\" gets the steps that are left, in order.\n- Bakoteh: the class teachers to confirm, by name, and who at the school manages the accounts.\n- Bakoteh: the term dates are a guess and put the end of Term 1 on 24 December. KUBO locks a term for teachers after its end date, so the dates come before the marks.\n",
+            "branch": "workbench/setup-steps",
+            "title": "How to do each setup step, and Bakoteh's teacher accounts"
+        },
+        "resource": "kubo-global/kubo-schools"
+    },
+    "run": "workbench-20261225132402-f64ea3"
+}

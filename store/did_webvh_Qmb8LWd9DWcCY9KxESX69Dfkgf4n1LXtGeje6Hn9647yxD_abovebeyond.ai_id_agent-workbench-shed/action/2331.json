@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ddb457d51b2afe3cb43ea48720f24741ec78b4da",
+            "branch": "workbench/one-core",
+            "files_sha256": "d5bdbfb585c7d97655127ff0e45ad42c2232fa7f9d3ec904cefe8994c706779d",
+            "message": "Both APIs read a partner's cars, garages and rights from one place\n\nPortalStock selects the cars, KeyGarages lists the garages of a key with\nits rights, PartnerAccess::admit lets a key in, and Option::isChosen says\nwhich options count. The partner API and the sandbox feed ask the same\ncode as /api/v1 and keep only their own format; the fixed answers of the\nolder addresses did not change.\n\nA test compares both addresses field by field."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224084548-305c0e"
+}

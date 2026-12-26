@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two places where KUBO said something was safe while it was not.\n\n**Backups: a dump that stops halfway counted as good**\n\n\"Download backup now\" and the safety copy of `kubo:restore` run `mysqldump | gzip`, and that ends with gzip's exit code. A dump that died halfway was handed over and recorded as a good copy away from the school, which also hid the late-backup warning. `kubo:restore` did not look at the file it was given either.\n\n- A dump now only counts when its closing line, `-- Dump completed`, is there. `mysqldump` writes that line last.\n- `kubo:restore` checks the backup before it changes anything, and stops when it is not whole. If it is the only backup left, `--incomplete` restores what is in it. A dump made by another program needs that option too.\n\n**Marks grid: \"Saved\" was shown for marks that were not saved**\n\nWhen the server left out a column, for example because one mark is above the maximum, it answered with a redirect. The autosave followed it and showed \"Saved\". The same happened when the teacher was signed out in the meantime. With the connection gone, the time of the last good save stayed on screen and nothing tried again.\n\n- The autosave now gets a plain answer that names the refused columns, and shows them.\n- Without a connection, or after a server fault, it says so and tries again every 5 seconds by itself.\n- When the teacher is signed out, it says so.\n- The warning on leaving the page stays until everything is saved.\n\nThe Done button works as before.\n\n**Checked**\n- Full suite: 876 tests, 2 skipped, no failures.\n- Browser tests of the demo school, with two new ones: a refused column, and a connection that is lost and comes back.\n- On a real MariaDB 10.11 with 200,000 rows: a half backup and a safety copy that dies halfway are both refused with no row changed, and a whole backup restores.\n\n**Not checked:** backups that schools already have. A quick look at the end of the newest dump of each school shows whether it is whole: `zcat <file> | tail -1`.\n\nReplaces #123, where the new `DatabaseDumpTest` failed on a clean checkout: it asked for a database it does not need. Nothing else differs.\n",
+            "branch": "workbench/no-silent-loss-b",
+            "title": "Say it when a backup is not whole or a mark is not saved"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226064727-9d0641"
+}

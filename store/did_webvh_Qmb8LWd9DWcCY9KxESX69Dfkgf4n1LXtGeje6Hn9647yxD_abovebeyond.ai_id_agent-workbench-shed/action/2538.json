@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "Talking live in Flemish, a sentence ends at 0.9 s of silence. With a radio, a road or people around there is no silence, so the words stood on the screen under \"I'm listening\" and were not sent.\n\nNow the phone also counts the words: when none was added for 2.5 s, the sentence is finished. The other listener ends a sentence by itself after five seconds at most; there it is 7 s, for a line that went quiet.\n\nThe service still comes back to the piece it was at. The words already taken are left out, so nothing is asked twice, and a next sentence that starts in that piece is kept.\n\nTested: the rules for the words, with a sentence taken early, one that follows in the same piece, and one the service heard differently after all. Not tested yet with real noise on a phone.\n",
+            "branch": "workbench/listen-noise",
+            "title": "Finish a sentence when no new words come"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261225140937-660620"
+}

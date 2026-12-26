@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nOver the last seven days 85 of 1,144 webhook attempts failed (7.4%). 84 of them went to one receiver, Hexon, and most were removals of a car it does not have: it answers those with a 500 \"Vehicle does not exist\" or a 404 \"Onbekende dealer identifier\". There is nothing left to remove, yet each was tried three times and counted as failed, which hides the failures that matter.\n\nIt also kept cars offline. A refused removal did not count as the receiver's last word, so a car published again with an unchanged sheet looked like a repeat of the message before the removal and was not sent.\n\n## What changes\n\n- A `delete` or `sold` that the receiver refuses because it does not know the car or the garage counts as arrived (`webhook_deliveries.gone`): no retry, no part of a failure streak, and the last word about that car. The answer itself has to say so; a bare 404 can be a wrong address and stays a failure.\n- A `create` or `update` with the same answer stays a failure, because then the receiver misses a published car.\n- The reason in the answer (`error` or `message`) is kept with the delivery.\n- The `errors` read lists per receiver the reasons, with the attempts, the cars and how many are still `open` because nothing arrived there since. Addresses, mail addresses and numbers are taken out of the text.\n- The integrations page shows such a delivery as \"al verwijderd\" (nl, en, fr, de).\n\n## Migration\n\nAdds the column `gone`, default false. Older rows keep counting as they were recorded, so the failure rate comes down over seven days.\n\n## Tests\n\n`WebhookRemovalOfAnUnknownCarTest` covers the refusals, the update that stays a failure, other reasons for a refusal, publishing again after a removal, and the read. Business rule R S2-10.16 describes the behaviour.\n",
+            "branch": "workbench/webhook-removals-arrive",
+            "title": "A removal of a car the receiver does not have counts as arrived"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224073856-d4cac6"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first part of stage 0 in `docs/conversation.md`: measure the current version, so that the stages after it can be compared with something.\n\n## What it adds\n\n- **The assistant times its own work** (first look, thinking, reading, whole answer, tokens new and from the cache) and hands the figures to the gate. Figures only.\n- **`bextrust stack times`** joins them with what the phone and the relay measured: each step for half and for 95% of answers, split by listener and by spoken or typed, with `--json`.\n- **`company principal trial`**: 69 conversations, 82 turns, in Dutch, Flemish and English, at two invented companies, through the real loop, prompt and model. It has a gate, a web and an empty folder of its own and passes on no setting of a stack. `-against` shows what got better or worse.\n- **The scores of the current version**, in `docs/conversation.md`, with every answer in `docs/trials/`.\n\n## What it found\n\n- 163 of 164 answers are right, and the one counted wrong turned out to be fine; that check is wider now. The content is not the problem, and the set mainly guards against getting worse.\n- The answers are too long to listen to: 95% within 1,182 characters, where the target is 350. A third have more than one paragraph.\n- Nearly all of the assistant's time is the model's: 6.0 s for half of answers with one conversation at a time.\n\nThere are no figures from a phone yet. Those come with daily use, once this stage runs on relay, gate, assistant and app. The direct connection to a model, the start time of the voice and the recordings are still open.\n\n## To know when reviewing\n\n- For an ordinary ask the prompt is the same, letter for letter. The company's name in it became a variable so that the trial can use its own. It still says \"Bextrust\" for every other company that runs this stack, which is worth a change of its own.\n- An older gate or relay does not know the route for the figures. The assistant takes that as an answer and goes on.\n- A trial uses the account the model is signed in with: about 150 calls for the whole set.\n\n## Tested\n\nThe whole suite. New tests hold the set itself to what the systems accept, cover the trial's gate and each of its checks, run one conversation through the real loop with a scripted model, and check that no words are in what is sent.\n",
+            "branch": "workbench/measure",
+            "title": "Measure how long answers take and how good they are"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261224161504-5e0b84"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The relay reads its lists under the lock on its state, and wrote the answer to the phone under that same lock. A phone on a slow line takes seconds to receive a long list, and all that time nobody could post an ask, get an answer or approve. On a phone with weak reception, asks took 20 to 25 seconds to be kept; the relay itself needed 7 milliseconds.\n\n- **An answer is made in full, then sent.** The lock is let go before the first byte leaves. Events and sound still go out as they come.\n- **Unchanged is not sent again.** A `GET` carries an `ETag`; with `If-None-Match` the answer is `304` without a body.\n- **Longer answers are zipped** for who accepts that.\n- **`GET /api/receipts?since=`** gives the receipts the relay got from that second on. They are added and never changed, so a phone can keep what it has.\n\nOlder apps work as before, and gain from the first and third point.\n\nTested: a phone that asks for 12 MB and reads none of it, while another person posts an ask. Without this change that ask waits; with it, it is kept at once. Also the tag, the zip, `since` and a refusal.\n",
+            "branch": "workbench/slow-line",
+            "title": "A phone on a slow line keeps nobody waiting"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261225145413-a54d58"
+}

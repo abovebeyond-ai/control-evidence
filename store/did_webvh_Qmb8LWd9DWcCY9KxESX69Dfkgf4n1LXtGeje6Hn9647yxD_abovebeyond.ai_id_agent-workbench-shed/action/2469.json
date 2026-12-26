@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The assistant could only work on contacts and opportunities. Where Odoo's Project is installed it now also works on projects, tasks and milestones.\n\n**What changes**\n\n- The default surface has `project`, `task` and `milestone`. A company without Odoo's Project notices nothing: a model that is not there is left out.\n- Every type in the surface can be found, by name or as a list of the latest, and narrowed to a record it belongs to, such as the tasks of one project. Until now a type added to the surface could be made and changed, but not found, so the assistant had no id to work with.\n- A new project or task belongs to the person the assistant acts for, never to the assistant's own user.\n- A day can be given for a field that holds a time, and plain words for a formatted text. Words stay words: markup in them is escaped.\n\n**Two faults found on the way**\n\n- A new record without a fixed list of fields to show also showed fields that differ each time, so it was refused as changed after the yes. Projects, tasks and milestones have such a list now.\n- The kinds were described with the rights of whoever asked. A user without rights on a field made that fail. They are now the same for everyone, and Odoo still refuses at preview what someone may not do.\n\n**After merging**\n\nThis is another version of the module: a gate refuses Odoo until its key holders approve it. The assistant's Odoo user needs rights on Project.\n\n**Tested**\n\n45 tests, on a fresh Odoo 19 without and with Project. The workflow now runs both.\n",
+            "branch": "workbench/projects",
+            "title": "Projects, tasks and milestones, and a find for every type"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261225121708-2fd4d1"
+}

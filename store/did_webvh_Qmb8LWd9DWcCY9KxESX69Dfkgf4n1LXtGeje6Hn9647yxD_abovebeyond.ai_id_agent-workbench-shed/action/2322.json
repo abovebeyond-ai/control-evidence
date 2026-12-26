@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "22b22d011685d32bd9e450f4a5080a613d1f961e",
+            "branch": "workbench/one-api",
+            "files_sha256": "33fe809ff4daa9408ffdd38823f1387953deb19f625140557f96a274e91ae31c",
+            "message": "The fixed answers do not depend on how libxml writes an empty element\n\nOne version writes <a></a>, another <a/>; both are the same XML. Also, on\n/api/v1 a partner no longer gets the text for colleagues when the garage\nwrote none of its own, as on the partner API."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224083444-40c39c"
+}

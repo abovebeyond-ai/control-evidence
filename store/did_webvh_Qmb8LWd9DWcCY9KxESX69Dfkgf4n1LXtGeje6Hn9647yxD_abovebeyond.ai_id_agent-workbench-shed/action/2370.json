@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Undoes #30. It removes `docs/live-conversation.md`, the only file #30 added, so `main` has the same content as before that merge. A document only: nothing was built on it, nothing refers to it, and nothing changes in how the assistant works.\n\n**Why**\n\n#30 was merged after #31 had been opened to replace it. Both propose how a conversation with the assistant should work, and both say that merging accepts the direction and the definition of done. They disagree:\n\n| | #30, on `main` now | #31, open |\n| --- | --- | --- |\n| Who talks | a second, faster model beside the assistant | one assistant that streams its sentences |\n| Covers | spoken questions | spoken and typed questions |\n| First words, half of turns | 0.9 s | 1.5 s, 1.9 s for Flemish |\n| If no model is fast enough | stop and reconsider | the stages still help |\n\nWith both on `main`, the next change has two definitions of done to meet.\n\n**Order**\n\n1. **This pull request.**\n2. **#31**, the replacement. Its description still says that #30 can be closed without merging; this pull request takes the place of that sentence.\n3. **#32**, only after #31. It is a follow-up and not an alternative: it adds projects and coding agents, and its stage 3 leans on #31. If #31 is turned down, #32 has to be revised before it can be merged.\n\nThe three merge in this order without conflicts (tried locally, against the heads of 24 December). Only documents change in all of them.\n\n**What to review**\n\n- Here: whether the direction of #30 may go. These parts of it are not in #31, and stay readable in the history of #30:\n  - a blind comparison with a speech-to-speech model as part of the first step (#31 leaves it for later);\n  - targets for hearing names correctly and for missed interruptions;\n  - the rule that typing keeps working when the live connection fails;\n  - not treating \"okay\" as a new question.\n\n  Any of these that should stay belongs in #31 before it is merged.\n- In #31: the speed targets, the direct EU connection to a model, and voice recordings with consent.\n- In #32: how a yes to an agent is given, which system says what a project is, and where studying by voice goes.\n\n**If the direction of #30 is the one to keep after all**, close this pull request and #31. #32 then needs a revision, since it builds on #31.\n\nTests: `go vet ./...` and `go test ./...` pass against `control` f8007b4; no code changed.\n",
+            "branch": "workbench/withdraw-live-conversation",
+            "title": "Withdraw the live conversation proposal (undoes #30)"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261224113705-1bb5b0"
+}

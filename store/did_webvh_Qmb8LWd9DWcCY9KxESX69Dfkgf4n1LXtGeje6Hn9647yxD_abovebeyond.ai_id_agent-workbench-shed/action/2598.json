@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Makes the delegated-session plugin stricter, testable and installable without internet, and gives the bridge a clear way to tell whether it works.\n\n## Plugin 0.2.0\n\n- Refuses users who may manage the device's content. Only roles and superusers were refused before, so a session could carry more rights than a learner has.\n- Answers the same for a user of another facility as for an unknown user.\n- Caps a session at 20 minutes without use where Kolibri 0.20 is set to never sign anyone out.\n- Answers 400 to malformed requests, some of which were a server error, and uses Kolibri's own error ids.\n- Marks the response `no-store`, and logs ids instead of usernames.\n- Registers an entry point, so `kolibri plugin list` shows it.\n- Adds a changelog, install, upgrade and removal steps, Kolibri's lint rules, and a workflow that tests on three Kolibri releases and builds the wheel.\n\n## Bridge\n\n- `php artisan kolibri:check-session` opens a session for one pupil, checks whose it is, signs it out, and says what to fix.\n- `openDelegatedSession` now throws with a reason instead of returning null, so the log tells a missing plugin from a refusal.\n- An account Kolibri refuses because it is more than a learner no longer gets in through the derived password. Other failures still fall back to it.\n- A failed Kolibri sign-in and a KUBO sign-out clear the Kolibri cookies. They used to stay in the browser, so on a shared computer the next pupil could continue in the previous pupil's session.\n\nAlso adds the MIT licence text that `composer.json`, `pyproject.toml` and the README already declare.\n\n## Tested\n\n- Plugin tests on Kolibri 0.17.5, 0.18.4, 0.19.5 and 0.20.0 beta 1.\n- The PHP client against running 0.19.5 and 0.20.0 beta 1 servers.\n- The wheel installed without network on Debian 12 with Kolibri's 0.19.5 package.\n- Not tested: a Raspberry Pi, the `kolibri-server` package, a pupil's browser.\n\n## Merge order\n\nMerge this first, then the matching test change in `kubo-school-platform`. The platform's tests fail between the two merges.\n",
+            "branch": "workbench/plugin-pro",
+            "title": "Kolibri plugin 0.2.0: stricter learner sessions, offline install, and a check in KUBO"
+        },
+        "resource": "kubo-global/kubo-kolibri"
+    },
+    "run": "workbench-20261225154603-093b48"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9b32e826869887a2a61904dc05135be93b2e8f3c",
+            "branch": "workbench/elixir-mail",
+            "files_sha256": "f81a00adc0f98a1a9b4f590e2517bfa1f1bd70d694d456c285494e9134bb0784",
+            "message": "Mail once when something breaks, and cap the mail of a day\n\nWatch asked Portal for a job's previous run to see whether its state had\nchanged. Portal wraps that run in a `run` key and nobody unwrapped it, so\nevery previous run looked fine: a broken job mailed on every run, and a\nrecovery was never mailed. On 25 December 2026 the control gateway was out\nof reach from 07:31 to 09:39 UTC, the job that watches it runs every minute,\nand the daily quota of the mail account was used up.\n\nAlert now remembers what the owner was told. A problem mails once, a refused\nmail is offered again while the problem lasts, and a thing checked every\nminute has to hold for fifteen minutes before it is called whole, so flapping\nis one problem. The uptime watch uses the same memory.\n\nMail stops at 20 recipients a UTC day, 30 for a site that is down. A used-up\nquota is not asked again until midnight UTC. Both show on system-health."
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261225103448-3ba8f4"
+}

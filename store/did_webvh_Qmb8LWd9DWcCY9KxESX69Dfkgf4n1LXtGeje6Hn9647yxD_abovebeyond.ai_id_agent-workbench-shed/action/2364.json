@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds `docs/projects-and-agents.md`: a design for opening projects and steering coding agents from the Bextrust app, in place of the separate voice bridge, and the way to move there. A document only; no behaviour changes.\n\nIt builds on #31 (one assistant that answers while it works), which covers streaming, interruption and correction. Read #31 first. This one adds projects, agents and the migration.\n\n**The design**\n\n- The machine that runs agents becomes a system behind the gate, the runner, speaking `bextrust/0`. The assistant reads it and proposes to it, and has no other way to an agent.\n- Starting an agent and what that agent may do are decided apart. Its code still leaves only as a pull request, and a person merges.\n- The document says for every role what it can never do and which key or network limit holds it to that, and which acts happen without asking.\n- Every fact has one owner, so a restart loses no agent silently and starts none twice.\n- Moving to larger infrastructure means connecting a second runner behind the same contract. A running agent never moves.\n\n**What it also holds**\n\n- What the bridge does today, action by action, with measured times.\n- The flows for voice and typing, among them three kinds of \"stop\" that are kept apart.\n- A definition of done with targets for speed and reliability, and the rules that hold without exception as tests.\n- Seven stages, each with a gate and a way back, a list of what \"ready\" means for the infrastructure, risks and alternatives.\n\n**To decide**\n\n1. #31 first, since stage 3 leans on it.\n2. How a yes to an agent is given. At the gate every start needs a fingerprint, which is stricter than the bridge and does not work while driving. Recommended: begin that way, and treat a short steering session, opened with one fingerprint, as a separate change for the key holders.\n3. Which system says what a project is.\n4. Where studying by voice goes, since it does not belong in a company's app.\n\n**Not checked:** whether agents can be told something or paused cleanly while they work, and how well project names are heard. The targets are choices until stage 0 has measured.\n\nMerging accepts the direction and the targets. Every stage comes as its own pull request.\n\nTests: `go test ./...` passes against `control` f8007b4 (no code changed).\n",
+            "branch": "workbench/one-place-to-talk",
+            "title": "Proposal: projects and agents in one conversation, in place of the voice bridge"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261224111149-426493"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Odoo now runs the module version that lets the assistant work with projects, tasks and milestones: look them up, make them and change them. Until now it knew contacts and opportunities only.\n\n- `odoo/versions.env`: the module at the merge of bextrust/odoo#7. Odoo's Project was already installed here.\n- `bextrust/bextrust.sh`: `connect` stopped without a word when the key came from a file without a line end. It now takes the key. The test connects that way.\n- `bextrust/README.md`: which rights and language the assistant's Odoo user needs, and how a colleague is linked to their name in Bextrust. This was only in the module's own manual.\n- `status/README.md`: how to connect the status to Bextrust.\n\nNothing changes on a running server until someone runs `./odoo.sh update`. After that, Bextrust refuses Odoo until the key holders approve the new version. The assistant's Odoo user also needs rights on Project.\n\nThe rule book needs no change: reading and changing in a connected system are already covered (L8 and L7).\n\nNot included: logging hours. The module does not offer that yet.\n\nTested: `odoo/test/run.sh` against the new module and `bextrust/test/run.sh`, both from nothing in a throwaway folder.\n",
+            "branch": "workbench/connect-key",
+            "title": "Projects in Odoo for the assistant, and a safer connect"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261225124042-3b61bb"
+}

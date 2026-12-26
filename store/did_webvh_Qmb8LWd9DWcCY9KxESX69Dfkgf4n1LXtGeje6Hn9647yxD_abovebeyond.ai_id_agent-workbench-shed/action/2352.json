@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Adds `docs/live-conversation.md`: a review of how talking live works today across the relay, the assistant and the phone app, and a proposal to replace it. A document only; no behaviour changes.\n\n**What the review finds**\n\n- A turn without a lookup takes about 5 to 6 seconds before the voice starts (calculated from the code and the assistant's own timings), and over 11 with one. Every stage waits for the one before it to finish, and more than two seconds are fixed waits in our own code.\n- The time is in the model rounds, 2.6 to 7.3 seconds each. Reading our systems takes 0.1 second at most.\n- An interruption only works after two recognised words, the assistant believes you heard answers you broke off, and an outdated question is still answered.\n- Streaming alone is not enough: in a test with made-up text it brought the first sentence from 3.4 to 2.3 seconds.\n\n**What it proposes**\n\nA talker that streams, stops at once and knows what was heard, with the Principal AI working in the background as it does now. The gate, the record and the signature for every write stay as they are.\n\nThe document holds the definition of done with speed and quality targets, five steps that can each be switched off, the risks, and three decisions to take. Step 0 measures whether a model is fast enough over a direct EU connection, and stops the plan if none is.\n\n**Not measured:** the time speech synthesis takes to start, response times over a direct model connection, and anything on a real phone or in a car.\n\nMerging accepts the direction and the targets. Every step comes as its own pull request.\n\nTests: `go test ./...` passes (nothing in the code changed).\n",
+            "branch": "workbench/live-conversation",
+            "title": "Proposal: a live conversation in place of a series of asks"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261224105922-d14dbf"
+}

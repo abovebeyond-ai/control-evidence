@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Anyone with kubo on their computer could change everything on every school in their list, also when they only came to look.\n\nkubo 0.29.0 starts by looking only. `kubo may <school> small` or `all` allows more, per school, on that computer:\n\n- `look`: reading, reports, a backup, and the preview of any change. So someone can prepare a change and let another person carry it out.\n- `small`: also the changes that ask for `y`, `open` and `confirm`.\n- `all`: also the big changes, `roles` and `kubo ssh`.\n\nOnly a person at a terminal can allow more: `y` for `small`, the school's name for `all`. `--yes`, `--json` and a script are refused. Going back to less always works.\n\nIt is kept in `~/.config/kubo/may` and prevents mistakes. It is not a lock: whoever can reach the server can still get around it, and the docs say so.\n\n**After `kubo update`, every computer starts at `look`,** also those that deploy today. Run `kubo may <school> all` once for each school you look after. Scripts and agents that apply changes need this on their computer too.\n\nTests: every big change is refused at `look` and `small`, with and without `--yes` and `--apply`, and nothing is asked of the server that changes it; small changes, the shell (also from the menu), and who may allow more. Full suite: 856 tests, 2 skipped, no failures. Not run on a school's server yet. No server deploy is needed.\n",
+            "branch": "workbench/kubo-may",
+            "title": "kubo may: a computer starts by looking only, and changes are allowed per school"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261225152539-4a3771"
+}

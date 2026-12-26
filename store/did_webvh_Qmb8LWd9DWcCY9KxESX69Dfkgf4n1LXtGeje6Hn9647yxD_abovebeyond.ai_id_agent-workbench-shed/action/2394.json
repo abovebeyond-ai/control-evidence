@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`/api/v1` read cars for every key, but a partner that delivers cars still had to use the older address, with other field names, other numbers and errors under status 200. This brings delivering and the full code lists to `/api/v1`, so one API covers both directions.\n\n## The API\n\n- `GET /lists/{list}`: every value a car can have, for any key, in four languages.\n- `POST /vehicles`, `PATCH /vehicles/{id}`, `POST /vehicles/{id}/photos`, `PUT /vehicles/{id}/sold`: for a partner with the right `deliver` at the garage, and only for the cars it sent. The permissions are the existing ones.\n- The body uses the field names of the sheet. A change names only what changes, `null` empties a field, and an unknown field is refused.\n- A new car, or a set of added photos, comes in whole or not at all.\n- Refusals have a status and a code: 403, 409 `vehicle_exists`, 410 `vehicle_deleted`, 422 per field, 503 `not_saved`.\n\n## One source\n\n- `DeliverCar` saves a car for both addresses; `CodeLists` holds the lists for both, and for the check of a delivery.\n- Recognising a car the garage already has is stricter on `/api/v1`: a car with another chassis number is another car, and the eight characteristics count only when all are sent. The older address keeps its own comparison.\n- An old id does not follow a deleted car here; the partner is told and sends the car again.\n\n## The older address\n\nIts answers stay the same, with one exception: a single portal asked by its number now has to belong to the garage of the caller. The list of portals already worked that way.\n\nThe condition notes (`extras`) and the Spoticar fields are not on `/api/v1`. Integrations with a garage's token stay on the older address.\n\n## Documentation\n\nDelivering is part of the one guide at `/docs/api`. `/docs/partner` describes the older Partner API for existing integrations, with a table for moving over.\n\n## Checks\n\n- `APartnerDeliversOnTheOneApiTest`: every call, the permissions, refusals and failures, each answer held to the OpenAPI document. One test delivers the same car through both addresses and compares the rows.\n- Full suite in four parts and phpstan pass, except `TransportPaidByBankTransferTest`: one error when its file is run apart from the rest, on `main` as well; it passes with `--filter`.\n- No migration. Not yet used by a real partner; the sandbox is the place to try it first.\n\nRule R P3-1.29.\n",
+            "branch": "workbench/one-api-deliver",
+            "title": "Deliver cars and read the code lists on /api/v1"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261224153812-e07dae"
+}
