@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`evidence.yml` did not say what the token GitHub gives each run may do, so it got the repository's default. It now gets nothing: the check reads the text of the pull request, which comes with the event, and never touches the repository.\n\nThe check runs on this pull request itself, so a green `evidence` shows it works without the token.\n",
+            "branch": "workbench/actions-read-only",
+            "title": "Give the evidence check no key it does not need"
+        },
+        "resource": "kubo-global/kubo-website"
+    },
+    "run": "workbench-20261226155755-f94c2a"
+}

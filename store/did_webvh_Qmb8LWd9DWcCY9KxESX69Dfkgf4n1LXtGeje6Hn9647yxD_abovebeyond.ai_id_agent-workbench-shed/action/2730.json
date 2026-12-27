@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Tests, examples, seeders and comments use invented schools and pupils, as `database/seeders/README.md` asks.\n\n- The example computer labs in `tools/kubo/rooms` have new names. A school's own room file belongs in `~/.config/kubo/rooms/`, which `kubo` reads first. **Before `kubo update`, copy the room files you use there.**\n- Two demo seeders are renamed to `DemoConfigSeeder` and `DemoExercisesSeeder`.\n- Settings names the term card layouts by what they are.\n\nThe stored values of `term_card_layout` stay the same, because schools have them in their settings.\n\nAlso makes one menu test reliable: it could press Enter on the menu from before a message. On busy cores it failed 20 of 48 runs, and now none of 48.\n\nReplaces #128.\n",
+            "branch": "workbench/tidy-names-b",
+            "title": "Invented schools and pupils in tests, examples and comments"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226105607-e0f135"
+}

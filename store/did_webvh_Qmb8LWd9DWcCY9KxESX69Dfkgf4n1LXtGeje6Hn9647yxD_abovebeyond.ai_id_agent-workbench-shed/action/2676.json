@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The tests run on SQLite and the schools run MariaDB, so a database change could pass every check and still fail, or change marks, at a school.\n\n**A new check: \"Update rehearsal\"**\n\nIt runs on pull requests that touch the database, the PHP packages, `deploy.sh` or the restore. It takes a little over a minute, plus setup.\n\n1. Install an older KUBO on MariaDB 10.11 with the invented demo school: 667 people and 33,564 marks.\n2. Update it with the real `deploy.sh`.\n3. Compare: no table may lose rows, and every mark and every pupil's total, average and position has to be the same.\n4. Make a backup, damage the data and restore it. Every value in every table has to be back.\n5. Run every migration on an empty database, as for a new school.\n\nIt starts from two versions: `main`, and `6e70c4d` of 12 December for servers that are behind. Move that one up when every server is past it. A migration that is meant to remove rows is named in `tests/UpdateRehearsal/compare.php`.\n\n**A fault it found, fixed here**\n\n`kubo:restore`, \"Download backup now\" and the backup of `kubo` ignored `DB_PORT`. On a server where MariaDB is not on port 3306 they would talk to another database, or to none. They now use the port from the settings (kubo 0.30.1).\n\n**Checked**\n\n- The rehearsal passes from both versions.\n- Two changes that were wrong on purpose are both caught: one that raised a single mark by one point, and one with SQL that only SQLite knows.\n- Full suite: 886 tests, 2 skipped, no failures.\n",
+            "branch": "workbench/rehearse-updates",
+            "title": "Rehearse each database change on MariaDB, with an update and a restore"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226081236-f272df"
+}

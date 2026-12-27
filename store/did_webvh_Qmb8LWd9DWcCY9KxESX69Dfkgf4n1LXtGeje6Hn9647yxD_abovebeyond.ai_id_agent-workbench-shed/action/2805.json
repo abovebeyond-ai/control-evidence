@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The screen where teachers enter marks put a box and an \"abs\" button in every cell, repeated the maximum in every column, and let **Done** drop an impossible mark without a word. This change makes it one ruled mark book, like the paper one.\n\n## For the teacher\n\n- **One grid.** The whole cell is the field. When every subject has the same maximum, it is said once above the table.\n- **A wrong mark is seen at the mark.** The cell turns red and the reason stands right above it (\"The highest mark is 25\", \"Whole marks only\"). No row moves, and the message never covers the cell being typed in.\n- **Done stops at a wrong mark** and goes to it, so it is corrected or emptied instead of lost.\n- **Absent** is the letter `a`, or one \"Was absent\" button in the bar for the cell the teacher is in.\n- **Missing marks are counted**, and the last five are listed under the class. A subject nobody has started counts as not started, not as missing marks.\n- **On a phone** the names and the subject titles stay in view.\n\nEnter still moves to the next pupil after a wrong mark. A teacher copying from paper may not look up, and stopping there would put every next mark on the wrong pupil.\n\n## In the code\n\n- The grid moves to `pages/scorebook/_mark-book.blade.php`, with its styles under `.markbook` in `app.css`.\n- `TermResultController` is unchanged: the form sends the same `scores`, `absent`, `cleared` and `max`.\n- Mark fields are now text fields with a numeric keypad, so a cell can show \"absent\". The check on whole marks and the maximum runs in the page, and the server still refuses the same marks.\n- The design baselines go down: see-through 3 to 2, small text 399 to 383.\n- `public/build` is left out; CI builds it after the merge.\n\n## Checked\n\n- The full PHP suite passes (904 tests, 2 skipped), as do `kubo:design-check` and `kubo:agent-check`.\n- 13 browser tests of the grid pass, with new ones for the message at the mark, Done, absence, the list of missing marks and the phone.\n- axe finds nothing on the grid at 1366 and 360 pixels wide, by test, by month, and for a teacher of one subject.\n\nNot checked: Safari, Firefox, a real phone, a screen reader, or a teacher using it.\n\nThe browser tests now build the styles before they start in CI. `public/build` is only rebuilt after a merge, so a change was tested with the old styles.\n\nReplaces #135.\n",
+            "branch": "workbench/mark-book-2",
+            "title": "Enter marks in one ruled mark book"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226142732-8b6170"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`kubo status` tells a lot about a school's server, but only to someone who can reach it. When the connection from outside is down, the school had nothing to read out over the phone.\n\n**Backups and server**\n\nThe Backups page has a new part, *The server*: its name, the KUBO version, the date and time, since when it is on, free space, and whether Kolibri answers. The backups were there already. The page and its menu item are now called \"Backups and server\".\n\n- The headmaster and admins see it, as before. There are no pupils, passwords or addresses in it.\n- A line that cannot be read says \"unknown\" and the page still opens. When Kolibri is down it can take a few seconds longer.\n- On the public demo the server's name is left out.\n- Below 2 GB free, the dashboard says \"The server is almost full\".\n\n**The log no longer grows without end**\n\nKUBO had no log settings, so everything went to one file that nobody empties. It now writes a file a day and keeps the last 14, also with an older `.env`. An existing `laravel.log` stays where it is and can be deleted.\n\n**Checked**\n\n- Full suite: 891 tests, 2 skipped, no failures. New tests cover Kolibri not answering, an unreadable version, an almost full disk, and who may see it.\n- Browser tests of the demo school, and the page itself at laptop and phone size.\n- Not tried on a real Raspberry Pi.\n",
+            "branch": "workbench/support-page",
+            "title": "Show on the Backups page what a school can read out over the phone"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226082839-4bb1aa"
+}

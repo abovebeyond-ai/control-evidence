@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "50c44e6e2f3ccc6ebd18ef8a8cc59549a3f379a8",
+            "branch": "workbench/carbon-3-17",
+            "files_sha256": "8c4a73675ff09044c0a7f569685b95a11952a116fe9acb16da462eabbeea47fd",
+            "message": "Update Carbon to 3.17.0\n\nTwo advisories of 26 December 2026 (PKSA-b3p7-s4gx-q5h5 and\nPKSA-nd2j-dhbc-377c, CPU time when parsing long dates and intervals)\ncover every version below 3.17.0 and fail the audit of the CI. Only the\nlock file changes, and only this package."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261226142142-8a3e78"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The weekly update of 22 December stopped before it changed anything: 284 tests were red on the untouched code, so there was no judge for the update. Two causes, both in how the runner is set up:\n\n- **No front-end build.** `public/build` is not committed and the runner had no Node, so every page that loads the bundle failed.\n- **Another database.** The runner tested on MySQL 8 and `tests.yml` tests on MariaDB. `of` is a reserved word in MySQL 8 and an ordinary alias in MariaDB, so two Insights tests failed on a query that works. Building the assets alone would have left the baseline red.\n\n`elixir-fix.yml` now uses the MariaDB, Node version, schema command, build and parallel tests of `tests.yml`. The build is part of the test command, so the tests after an update read the bundle of the new packages. `ElixirFixWorkflowTest` fails when the PHP, Node or database version of the two files differs.\n\n**Checked:** the install, prepare and test steps of the workflow file were run locally against an empty MariaDB 10.11: 4488 tests, no failures. That was on Node 24 instead of 22 and with four test processes. The whole workflow on GitHub with a real update has not run yet.\n\nElixir gives up on a run after ten minutes and this one is expected to take 12 to 17. The Elixir pull request \"Wait half an hour for the runner, on a token that is still valid\" covers that; both are needed before the round of Tuesday 29 December, 08:00 UTC.\n",
+            "branch": "workbench/fix-runner-assets",
+            "title": "Let the update runner judge in the environment of the CI"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261226111707-671cf1"
+}

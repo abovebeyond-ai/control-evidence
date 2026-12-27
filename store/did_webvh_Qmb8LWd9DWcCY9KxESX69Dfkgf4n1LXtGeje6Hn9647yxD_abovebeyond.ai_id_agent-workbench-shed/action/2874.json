@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nTo let a platform test on the sandbox, the office made a key on Beheer > Partners and then wrote the mail around it by hand: the address, the documentation, what the key may do, what comes after the test. That is the same text every time, and easy to leave something out of.\n\n## What changes\n\n- **Uitnodigen** on the sandbox side of a platform shows the whole text first, without making a key. **Mailen** then makes the key and sends it to the technical contact; **Tekst tonen om te kopi\u00ebren** makes the key and shows the text once, for an answer in a running thread.\n- The text is in the platform's language (nl, fr, en, de). It says whether the key only reads or also delivers cars, following what the platform may do on the sandbox itself.\n- If the mail cannot be sent, the page shows the text, because the key is nowhere else.\n- The first mail with a production key now explains the move from the sandbox: replace the address and the key, and fetch garages and cars again, because their ids differ. A renewal does not repeat this.\n- `stocklist:partner-sandbox-key` prints the invitation with the key, or mails it with `--mail` (preview, digest, `--apply` as before).\n\n## Keys\n\nA sandbox key may travel in this mail because it opens the sandbox only. A production key still never does: that mail carries the link (R P3-1.18). The key is not in Livewire's public state, and the mail is sent at once rather than queued.\n\nThe sandbox now also answers whether a key may deliver cars. Production works with a sandbox that does not send this yet, so the two sites can deploy in any order.\n\nRules: R P3-1.30 is new, R P3-1.24 is updated.\n\n## Tests\n\nNew tests cover the preview, mailing, copying, a missing contact, a failed mail and the command. The mail house rules now also render the invitation and the first production mail.\n",
+            "branch": "workbench/sandbox-invitation",
+            "title": "Invite a platform to the sandbox from Beheer > Partners"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261226161057-9ceb38"
+}

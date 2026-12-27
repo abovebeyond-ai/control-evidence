@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A change of a record that is already in Odoo showed only the fields that change. The person who has to say yes read \"Deadline: 15 January, was 12 January\" without being told which task it is: the name stood only in the sentence beside the change, which a card built from the fields does not show. This held for every `update_*` operation and for `move_opportunity`.\n\n## What changes\n\n- Every change of an existing record now holds the record's own name, before and after, beside the fields that change. When the name itself changes, both names are there.\n- The sentence still names only what Odoo sets: a name that stays the same is not listed under \"Odoo also sets\".\n- The name is one of the fields `apply` compares. A record that was renamed after the preview is refused, and has to be previewed again.\n- The module goes to 19.0.1.5.0. A new version has to be approved before the gate works with it.\n\nCreating records, notes, hours and the finds are untouched.\n\n## Checked\n\n- `tools/test.sh project`: 52 tests, none failed, on a fresh Odoo 19 with Project installed. A new test covers a move, a change, a rename and a contact.\n- All seventeen write operations previewed against a test database with made-up records: each change of an existing record says which one it is.\n",
+            "branch": "workbench/name-record",
+            "title": "Name the record a change is about, beside what changes"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261226165835-d076b0"
+}

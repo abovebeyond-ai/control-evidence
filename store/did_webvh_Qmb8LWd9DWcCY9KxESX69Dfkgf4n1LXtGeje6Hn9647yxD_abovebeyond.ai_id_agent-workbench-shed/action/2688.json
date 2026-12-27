@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A paid order gets an invoice in Zenfactuur, and a refund gets a credit note once Mollie says the money is back. **Off by default**: nothing is sent until the setting `accounting_enabled` is on and `ZENFACTUUR_TOKEN` is in `.env`.\n\n## How it works\n\n- Paying never waits for Zenfactuur. The order puts a row in `accounting_documents`; `shop:send-invoices` (every minute) makes the document with the next number Zenfactuur gives, books the payment on it, and has it mailed. A Belgian company with a VAT number also gets it through Peppol.\n- Three kinds of failure are kept apart, because the API has no idempotency key:\n  - not reached or busy: it waits and is tried again, and the owner gets a mail after a day;\n  - refused: the owner reads why at the order and sends it again;\n  - no clear answer: it may exist, so it is never sent again by itself. The owner checks, then links its number or resends it.\n- The API wants its token in the address of every call. Errors are written anew without the address, so the token does not reach a log.\n- Invoice lines carry the name of the product only, not the names or texts customers put on their pieces.\n- Payments made with a Mollie test key get no invoice by themselves.\n\n## Backoffice and commands\n\n- Instellingen has a card Boekhouding; the order page shows the invoice and credit notes; the list marks an order with a problem as \"Nakijken\".\n- `shop:invoice` (preview with digest, apply, receipt), `shop:accounting` (checks the connection, only reads), `shop:sync-refunds` (hourly, for a missed webhook).\n\n## Checked\n\nPHPStan, Pint, the PHP and JavaScript tests, and a walk through the browser from setting to invoice, on desktop and phone, with a stand-in for Zenfactuur.\n\n## Not checked yet\n\nNothing was sent to the real Zenfactuur. Its documentation does not show the answers, and contradicts itself on the client type for a private customer in another EU country. The first real invoice has to confirm the number, the total to the cent and that client type.\n\nThe unused columns `orders.invoice_*` stay for now; they can go in a later deploy.\n",
+            "branch": "workbench/zenfactuur",
+            "title": "Make invoices and credit notes in Zenfactuur"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261226094856-c7e1c3"
+}

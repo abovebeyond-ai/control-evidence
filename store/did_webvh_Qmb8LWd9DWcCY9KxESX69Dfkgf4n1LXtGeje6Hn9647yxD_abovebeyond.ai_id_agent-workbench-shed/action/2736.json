@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Marks can now only be changed or deleted by someone who may enter them.\n\n- **Clearing a period** (`term-grid.clear`) is a button for trying things out. It was hidden on a school's server, but the address behind it still worked, for any class and also for a closed term. On a school's server it now answers 404. Elsewhere it follows the rules for entering marks, and a teacher of only some subjects cannot use it.\n- **The pages for a single test or exam** checked who may create one, but not who opens the form, saves marks, confirms or deletes. They now all check it.\n\nHeadmasters, admins, assistant coordinators and the teachers of the class can do what they could before.\n",
+            "branch": "workbench/clear-marks-guard",
+            "title": "Marks can only be changed or deleted by who may enter them"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226111658-9b7101"
+}

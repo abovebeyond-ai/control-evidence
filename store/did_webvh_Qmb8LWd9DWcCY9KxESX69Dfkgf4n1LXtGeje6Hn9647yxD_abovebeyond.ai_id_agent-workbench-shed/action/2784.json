@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The server's own monitor reports that in 56% of its five-minute windows the server was held for 2 s or more at least once, with load and memory within their limits. Two places in the server process hold every request while they work. This removes both.\n\n**GET /monitor is measured on the heavy thread.** It read the whole signals table four times on the thread that answers requests. An open Wall screen asks for it every 20 seconds. One call held the live server for 3.5 s (measured with a ping beside it). The measuring now runs as the job `monitor-reading`, shared for 15 seconds; the judging stays in the route. A partial index on `signals(promoted_at)` takes away three of the four scans.\n\n**The report line no longer takes the write lock to find nothing.** The server asks every minute whether a report waits, and took the write lock to ask. While another process was writing, the whole server waited for it, up to the 5 s busy timeout. It now looks with plain reads first and takes the lock only when there is something to claim or a dead reading to close. The claim itself is unchanged.\n\n| Worst ping, real server code, generated database of 588,000 signals | Before | After |\n|---|---|---|\n| during GET /monitor | 2.0 to 3.2 s | 5 ms |\n| report line while another process holds the write lock | 2.5 s | 3 ms |\n\nDeploy: the index is built once at the first start, 0.5 s on the workbench; it holds the write lock while it is built.\n\nNot shown yet: which of the two causes most of the 56%, and what caused the worst reading of 52.5 s. The five-minute sample itself also writes and can still wait for the lock.\n\nTests: 2517 pass, typecheck passes. New: the heavy thread gives the full reading, the promoted queries use the index, and an empty report line is answered while another connection holds the write lock.\n",
+            "branch": "workbench/server-late",
+            "title": "The monitor and the idle report line no longer hold the server"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261226141925-68c15c"
+}

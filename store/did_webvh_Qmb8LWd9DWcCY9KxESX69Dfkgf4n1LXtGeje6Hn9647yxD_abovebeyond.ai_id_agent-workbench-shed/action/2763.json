@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e88523d0f5409cd6f8bf7f4a4263ce89df01b66f",
+            "branch": "workbench/contracts-list-filters",
+            "files_sha256": "844ad21131f3938c3f7e5a87651da8b9f92d0d6d1e269f13d7fb8669f615075d",
+            "message": "Let the contracts list filter again\n\nSince 13 December a list keeps only the filters its model declares. The\nlist of warranty contracts reads orders, but its filters were declared on\nthe contract model, so every one of them was dropped and the list stayed\nwhole. They are declared on Order now."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261226114939-e50641"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In the menu of a bare `kubo`, the way out of a school was a line called \"another school\", second to last in a list of sixteen. No key went back, and \"back\" in a list inside a list skipped the list before it.\n\n## What changes\n\n- **Esc and the left arrow go back** in every list of the menu. The title shows it: `What for hilltop?   \u2190 back`.\n- **\"another school\" is now \"back to the schools\"**, and the cursor lands on the school you came from.\n- **Back is always one step.** From the photo to the settings, from the classes to the kinds of file, from a question to the list it came from, each on the line where you were. Going back from the classes does not ask the server again.\n- An empty line still goes back where kubo asks to type something. Esc does nothing there.\n- An arrow key that arrives in pieces over a slow line is not taken for esc.\n\nThe lab map keeps its keys: the left arrow moves between clients, q or esc goes back.\n\nkubo becomes 0.30.2, and the README says how to go back.\n\n## Checked\n\n- The full PHP suite passes (908 tests, 2 skipped).\n- The menu tests also pass on bash 3.2, the version macOS has. New ones cover esc, both forms of the left arrow, and going back from the classes and from a file.\n- Not tried on a Mac itself.\n",
+            "branch": "workbench/menu-back",
+            "title": "kubo 0.30.2: back in the menu, one step at a time"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226145558-b3bd8d"
+}

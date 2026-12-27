@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The weekly update of the Stocklist platform was given up after 600 seconds while its run was still testing. The runner tests twice, before and after the change; there that is five to eight minutes each, plus the installation.\n\n- **The wait is 30 minutes.** A run that ends earlier is still picked up within 15 seconds. Portal's capability holds for two hours, so the push after the wait is covered.\n- **The token is asked again at every look.** It can come from the cache with minutes left, and GitHub's refusal of an expired one reads as \"no run yet\", so the wait went on blind until the deadline.\n\nA repair asked from Portal waits in the same place, so other requests can wait up to half an hour behind a slow run instead of ten minutes.\n\n**Checked:** three new tests with a simulated clock (a run of 20 minutes, one of 45, a token that expires halfway). 855 tests pass; Pint and PHPStan are clean.\n\nThe platform pull request \"Let the update runner judge in the environment of the CI\" fixes the run itself.\n",
+            "branch": "workbench/run-wait",
+            "title": "Wait half an hour for the runner, on a token that is still valid"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261226111724-3de21f"
+}

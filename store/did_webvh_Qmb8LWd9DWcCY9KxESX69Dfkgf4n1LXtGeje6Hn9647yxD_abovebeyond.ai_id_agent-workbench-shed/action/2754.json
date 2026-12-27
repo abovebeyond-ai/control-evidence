@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Choosing a portal in the filter of the own stock list gives an error for every garage: `Column 'portals_id' in WHERE is ambiguous` (Nightwatch #91).\n\nA car is tied to a garage's portal through `vehicle_portals`, and that table and `portaalsites` both have a `portals_id`. The filter named the column without its table, so the database could not tell which one was meant. The filter has been there since 29 July 2026, and its query could not have worked with these tables.\n\n`Search` now names the table of the relation in every `equalsRelation` filter. The contracts list has filters of the same kind; their queries give the same result as before.\n\n## Checks\n\n- A new test ticks two cars for two portals, filters on one and sees only that car. Without the fix it fails with the error from production.\n- Tried once by hand in a test: all 23 filters of the own stock list, each also with a sort on make.\n- Full suite in four parts and phpstan pass, except `TransportPaidByBankTransferTest`: one error when its file is run apart from the rest, on `main` as well; it passes with `--filter`.\n\nNo migration.\n",
+            "branch": "workbench/portal-filter-stock-list",
+            "title": "Name the table in a filter on a relation"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261226113248-78e5b6"
+}

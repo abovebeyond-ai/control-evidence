@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The scan found advisories every hour, the security round asked for fixes every day, and nothing said that the fixes never came. The round read \"ok\" and no code path mailed an advisory.\n\n**A fix that exists.** GHSA-p4f5-76q4-ffq7 names vite 8.2.5, which was never published; npm went from 8.2.4 to 8.2.6. The scan now checks the named version with the npm registry and takes the first stable release after it that no known advisory covers. A registry that does not answer changes nothing.\n\n**A stuck fix is visible.** The outcome of a run says per package why nothing moved. `security-round` reports attention while a critical or high package the site runs could not be moved, also in the hours it holds back.\n\n**One mail a day at most**, `elixir:security-mail` at 07:55 UTC:\n- It lists critical and high advisories in what a site runs, fixes that failed, packages flagged as malware, and security pull requests that wait for a merge.\n- An item is told once, again when its state changes, and otherwise at most weekly, on Monday.\n- The Monday mail always goes out, so a quiet week can be told from an Elixir that stopped. Projects that were not scanned are named.\n- It goes through `Alert` and `Mail`, inside the existing daily cap. `--dry` prints everything that is open and sends nothing.\n\nThe mail says \"not exposed\" only when the advisory's own summary is about a development server. For the rest it says that the package is installed with the site and that reachability is not measured.\n\n**The judge** compares a claim with its own major and lockfile, because the runner can now move one major of a package while another stays reported.\n\n852 tests pass; Pint and PHPStan are clean. The mail was rendered from real lockfiles, advisories and run results; none was sent.\n\nWorks together with the elixir-fix pull request \"Move a package that sits on several majors line by line\". They can be merged in either order.\n",
+            "branch": "workbench/elixir-advisories",
+            "title": "Ask for fixed versions that exist, and mail once a day what security asks of a person"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261226100807-134670"
+}

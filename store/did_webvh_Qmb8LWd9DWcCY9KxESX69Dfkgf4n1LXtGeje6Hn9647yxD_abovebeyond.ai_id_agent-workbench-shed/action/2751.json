@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1014a81e6c94323b1eace91930b079663de888aa",
+            "branch": "workbench/portal-filter-stock-list",
+            "files_sha256": "37cfcc65f6bf217d58045f416253d5938714ba3eb95a79e39ac5c997d65e6607",
+            "message": "Name the table in a filter on a relation\n\nThe portal filter of the own stock list failed for every garage: the table\nthat ties a car to a portal and the garage's portals both have a\nportals_id, and the filter named neither. A filter on a relation now names\nthe table of that relation.\n\nNightwatch: 91"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261226113248-78e5b6"
+}

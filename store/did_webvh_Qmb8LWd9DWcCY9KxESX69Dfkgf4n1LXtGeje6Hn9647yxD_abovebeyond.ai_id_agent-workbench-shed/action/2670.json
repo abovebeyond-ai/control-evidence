@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "A draft opened from the conversation was a card squeezed between the top bar and the input box. Its fields stood one under the other, so the yes was often off the screen.\n\n## What changes\n\n**A draft opens on the whole screen** (`DraftSheet`). Facts stand in two columns, a new address reads as it does on an envelope, a changed value shows what it was, and the yes stays in reach at the bottom. Close or the back button returns to the conversation. Every field that is signed is still shown. The card on Today stays a card.\n\n**What cannot be right is said under the field.** An email address or a phone number that is not a possible one gets a line in red, as a link that is not what it seems already did.\n\n**Saving that takes a step more.** With such a field in it, Change is the main button and the yes reads \"Save anyway\". The card on Today names the fields that are not right, the page with every field uses the same words, and a redraft no longer asks for the passkey by itself when something in it cannot be right.\n\n**The colour of the company.** The whole screen takes a soft tint of the company the draft is for, when you work for more than one.\n\n**A draft stays where it was made.** It used to hang under the newest ask, so an old draft read as the answer to a new question. Now what you ask next comes under it. When another draft takes its place, a line there says so, and the new one says that it replaces the earlier draft and what changed, or that the data are the same. When it still waits after the next answer, a line at the end leads to it.\n\n**Swiping.** A draft in the conversation is turned down by swiping it to the left, with five seconds to undo; screen readers get the same action. The open sheet closes when its top is pulled down. A yes is never a swipe.\n\n**Two things to tap.** The website opens in the browser, unless there is a doubt about it. \"Show on the map\" opens the address in the phone's own map app, or OpenStreetMap when there is none. Nothing is sent to a map service before that tap.\n\nA second address line is no longer offered among the empty fields.\n\n## Tests\n\nThe app's unit suite passes. New tests cover the email and phone checks, the address and the rows of the sheet. `DaylightShotsNl` draws the sheet for a new company, for data that is not right, for a change and for several records at once, and the conversation while a draft is replaced and after. `SwipeTest` covers the swipe and the pull.\n",
+            "branch": "workbench/contact-taps",
+            "title": "Open a draft on the whole screen, say what cannot be right, and let it be swiped away"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261226080432-70b236"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The documents now say what KUBO does today.\n\n- `SPEC.md` is removed. It described the application before the rewrite: 30 of the 53 tables were missing, and so was the scorebook.\n- The design drafts for the scorebook, report book, timetables and NAT become short descriptions of how each works, with the classes to look at.\n- Modules, roles and permissions: the rights of assistant coordinators and teachers, and which modules are off by default, now match the code.\n- README: an index of all documents, all seven roles, no link to a changelog that does not exist, and no Vue.\n- The proposals for Learning Equality describe the session plugin that exists now.\n\nNo code changes, apart from the document `setup.sh` points to.\n",
+            "branch": "workbench/tidy-docs",
+            "title": "Docs describe KUBO as it is now"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226105024-a9cc42"
+}

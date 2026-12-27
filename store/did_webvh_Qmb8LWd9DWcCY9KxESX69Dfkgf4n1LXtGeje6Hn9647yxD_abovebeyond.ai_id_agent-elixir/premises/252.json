@@ -1,0 +1,58 @@
+{
+    "certificate": "@[package:semver]{semver} moves from %[from]{6.3.1} to %[to]{6.3.2}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:semver-2]{semver} moves from %[from]{7.8.5} to %[to]{7.8.6}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:semver-2.advisories": "inferred",
+        "package:semver-2.from": "inferred",
+        "package:semver-2.name": "inferred",
+        "package:semver-2.semverSafe": "gateway",
+        "package:semver-2.to": "inferred",
+        "package:semver.advisories": "inferred",
+        "package:semver.from": "inferred",
+        "package:semver.name": "inferred",
+        "package:semver.semverSafe": "gateway",
+        "package:semver.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:semver-2.advisories": 1,
+        "package:semver-2.from": "7.8.5",
+        "package:semver-2.name": "semver",
+        "package:semver-2.semverSafe": 1,
+        "package:semver-2.to": "7.8.6",
+        "package:semver.advisories": 1,
+        "package:semver.from": "6.3.1",
+        "package:semver.name": "semver",
+        "package:semver.semverSafe": 1,
+        "package:semver.to": "6.3.2"
+    },
+    "verified": true
+}

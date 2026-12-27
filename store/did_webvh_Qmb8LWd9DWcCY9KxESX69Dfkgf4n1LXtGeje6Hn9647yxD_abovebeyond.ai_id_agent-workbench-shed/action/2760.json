@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The update rehearsal starts from an older version of KUBO, named by its commit number. The commits on `main` have new numbers, so that number is no longer on `main`. This points to the same version under its new number: `6e70c4d` is now `654f21c`.\n",
+            "branch": "workbench/rehearsal-pin",
+            "title": "The update rehearsal starts from the older version by its new number"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226114758-f1b650"
+}

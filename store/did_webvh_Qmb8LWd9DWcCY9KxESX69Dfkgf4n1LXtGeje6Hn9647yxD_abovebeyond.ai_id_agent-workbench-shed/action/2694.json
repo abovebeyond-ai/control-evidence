@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three projects asked for the same security updates every day and got \"the runner changed nothing\". Two causes sat here.\n\n**Several majors of one package.** A transitive package that sits in the tree on more than one major was refused, because one override would move every copy. Each line usually has its own patch release: semver 5.7.3, 6.3.2 and 7.8.6 all exist. The runner now runs `npm update <pkg>`, which moves each copy inside the range its own parent names. It needs no override and cannot cross a major. The read-back judges every line of the plan on its own major.\n\n**A scoped package counted as another one.** Versions were read with a pattern on the tail of the path, so `@module-federation/vite` 1.x counted as a second major of vite and a critical fix was refused. Packages are now read by name.\n\nAlso:\n- One line or lockfile that stays behind no longer takes back the ones that moved.\n- An override that proves nothing goes back to what the project had pinned, instead of being removed.\n- A refusal says which version npm does not have, and in which lockfile.\n\n**Checked** with the plans of the last three runs on copies of the lockfiles, with real npm, lockfile only and without install scripts (vite at 8.2.6, the version npm has). Every line of all three plans was applied. The projects' own tests and builds did not run there; their runner does that. 22 tests pass, 5 of them new.\n\nMerging moves the `v1` tag once the tests on main are green, so every project uses this from its next run.\n",
+            "branch": "workbench/version-lines",
+            "title": "Move a package that sits on several majors line by line"
+        },
+        "resource": "abovebeyond-ai/elixir-fix"
+    },
+    "run": "workbench-20261226100749-a5289f"
+}

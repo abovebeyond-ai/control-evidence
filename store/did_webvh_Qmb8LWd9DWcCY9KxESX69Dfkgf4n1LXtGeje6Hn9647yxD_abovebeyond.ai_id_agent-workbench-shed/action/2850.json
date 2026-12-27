@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "After the history on GitHub was rewritten, `kubo update` failed on every clone made before that, and blamed \"changes of your own\" that nobody had made. The installer said the same when it was run again.\n\n## What changes\n\nWhen the clone and GitHub have no history in common, `kubo update` and `install.sh` now look at what is in the clone:\n\n- **Nothing of your own:** no changed file, no new file, and a last commit that GitHub itself made. The clone moves to the new history, and kubo says so.\n- **Anything else** is left as it is. The message says the history was rewritten, that the clone may hold work of your own, and never to push from it, because that would bring the old history back.\n\nA clone that only has local changes in the way gets the same message as before. The move uses `git reset --keep`, which stops if a changed file would be overwritten.\n\nkubo becomes 0.30.3, and the README says what happens.\n\n## What it does not reach\n\nA clone from before the rewrite still runs the old `kubo update`. Someone who used the installer can run the install line again. A clone made by hand needs one `git fetch origin && git reset --hard origin/main`, after a check that nothing in it is yours.\n\n## Checked\n\n- The full PHP suite passes (913 tests, 2 skipped). New tests cover the move, and that a change, a new file and a commit of your own all stay.\n- The tests of update and install also pass on bash 3.2, the version macOS has.\n- Rehearsed with the kubo from before the rewrite and this one: the old one refuses, the new one moves over, and a changed file stays.\n",
+            "branch": "workbench/update-old-copy",
+            "title": "kubo 0.30.3: follow a rewritten history, and never over your own work"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261226154201-3fe3d6"
+}

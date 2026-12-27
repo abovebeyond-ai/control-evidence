@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The connections to Portal, Stocklistdealer and Gentells, and the scripts that run OpenMind on the workbench, existed on one disk only. This puts them here, so they survive that disk and a second person can read them.\n\n**`connections/`**: the three connections on one shared base: `core/` holds the protocol, `systems/<name>.mjs` what one system offers, with its logo beside it. Portal and Stocklistdealer only read. Gentells has one change, the monthly ceiling of a paid source, which waits for a yes on the phone.\n\n**`workbench/`**: `openmind.sh`, which sets OpenMind up as a trial and connects systems, with its tests. It now takes the connections and the rule book from this repository. There is no second copy of the rule book.\n\n**`workbench/running/`**: the first form of the three connections, byte for byte what runs today. It can go once `openmind.sh connect portal stocklistdealer gentells` has been run and approved.\n\nMerging changes nothing that runs. No keys are included: the scripts make them on the machine, outside the repository.\n\nChecked:\n- the 30 tests of `connections/` and the 27 of `running/`, with an empty home folder. They also run in CI from now on.\n- `workbench/test/connect.sh`: all 20 checks, against stand-ins. It needs the built Bextrust programs, so it does not run in CI.\n- the files in `running/` are identical to the installed ones.\n- `workbench/test/odoo.sh` was only checked for syntax this time; it needs the workbench's Odoo.\n",
+            "branch": "workbench/connectors",
+            "title": "Keep the connections and the workbench trial in the repository"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261226143252-ff0f3c"
+}

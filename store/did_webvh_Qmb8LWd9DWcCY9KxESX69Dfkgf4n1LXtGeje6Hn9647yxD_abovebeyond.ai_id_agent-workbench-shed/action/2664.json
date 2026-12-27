@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A draft with an email address nothing can be delivered to, half a phone number, or a company that is already in the system was put in front of the person as if nothing was wrong with it.\n\n## What changes\n\nBefore a draft is sent, `company principal` now also looks at:\n\n- **Email.** The draft is held when the address is not one, or when its domain takes no mail (no mail server and no address in DNS).\n- **Phone.** The draft is held when the number is not a possible one.\n- **Who is there already.** For a new record, the system's own `find_` tool is asked for the same name and the same email address. If it finds one, the draft is held, so the model can ask whether that one is meant.\n\nA held draft works as it does for websites: the model is told what is wrong and asks the person, and once the person has answered, the draft goes through. As with websites, a domain is looked up only when the person named it or it was in what was read.\n\n## Tests\n\n`go vet ./...` and `go test ./...` pass, with new tests in `contacts_test.go`. Tried without sending on a running assistant: a company that was already there led to a proposal to update it, and half a number and a domain without mail were held and asked about.\n",
+            "branch": "workbench/true-contacts",
+            "title": "Ask before drafting an address nothing reaches, or somebody who is there already"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261226080413-c338b2"
+}
