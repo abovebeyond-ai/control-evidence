@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f265239f7aac467fcc5c8f12942a8efebdaf296c",
+            "branch": "workbench/highest-bid",
+            "files_sha256": "2412dcb619d28c5955221951951b2bd3a751c34fe42152ff67e42c3b25dbe1ee",
+            "message": "Keep the highest bid of a bidding the highest\n\nEvery accepted bid was written on the bidding as its highest, also when\nanother bidder had bid more: a bidder only has to go above his own bid. The\nlist of offered cars sorts and filters on that column, so a car stood at the\nplace of its last bid.\n\nPlacing a bid is now one action, used by the sheet and by the link in the\nmail, and it writes the real highest. A migration repairs the biddings where\na lower bid stands."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228003548-8892d5"
+}

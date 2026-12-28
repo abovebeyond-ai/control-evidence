@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things that belong together: a page that shows what an assistant can reach in a company, and the design system that page follows.\n\n## The console\n\n`bextrust stack console` serves one read-only page on this machine. For each connected system it shows:\n\n- the commands it offers, whether each reads or writes, whether it can be undone, and the rule that decides it;\n- the version that runs beside the version that was approved;\n- how every call ended, and why one did not go through;\n- whether the code that runs is on main, with a link to the repository.\n\nIt also shows how to connect a system, with a brief to hand to a coding agent.\n\nReading only, on purpose:\n\n- it listens on 127.0.0.1, answers GET only and refuses an unknown host name;\n- it asks a system for `describe` and nothing else;\n- keys never reach the page, and the content security policy allows only its own script;\n- the typeface comes from the program itself, so no outside party hears of a visit.\n\nAn agent gets the same with `--json`.\n\n## The design system\n\n`design/` is the source for how Bextrust looks: the values, 18 parts in light and dark, and how to choose between them. The console takes its colours, sizes and typeface from there, so a value lives once.\n\n`design/design.mjs` holds it:\n\n| Command | What it does |\n| --- | --- |\n| `check` | values, documents, parts and the console's own code; also runs in `go test ./design` |\n| `count` | what the product still does differently, which may only go down; now nothing |\n| `parts` | measures each part: contrast, names for a screen reader, keyboard, size of what you press, large letters |\n| `screens --at <address>` | the same for whole screens, from 320 to 1920 wide |\n| `pictures` | shows what looks different from the kept pictures |\n\n`check` and `count` need only Node. The other three also need `playwright-core` and `axe-core`.\n\n## Tested\n\n- `go vet ./...` and `go test ./...` pass.\n- All 18 parts pass every measured check.\n- The console passes in 36 views: seven widths, dark, and letters twice as large.\n\n## Good to know\n\n- The kept pictures are not in this pull request, to keep it small enough to submit. Until they are added, `pictures` calls every picture new. `pictures --keep` makes them.\n- There is no CI in this repository yet, so the checks above ran by hand.\n- Nobody outside the makers has tried the page, and no one who uses a screen reader has.\n",
+            "branch": "workbench/console",
+            "title": "Show a company's systems on one read-only page, and add the design system it follows"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261227191817-81eb57"
+}

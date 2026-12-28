@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The pictures `design/design.mjs pictures` compares with: 36 of the parts (18, in light and dark) and 12 of the console's screens (phone, phone in dark, wide). Pictures only, no code.\n\nWith these in place, a change of look nobody meant shows up as a difference, with how it was, how it is and where it differs:\n\n```sh\nnode design/design.mjs pictures --sheet /tmp/seen\nnode design/design.mjs pictures --at <address of a console> --sheet /tmp/seen\n```\n\n- The console is drawn with the made-up company in `design/screens/console.json` and a clock that stands still, so no real data is in them.\n- `drawn-by.txt` names the browser that drew them. Another browser draws letters slightly differently, so the command refuses to compare across browsers and says what to do.\n- Drawn again on the current main: all 48 are the same.\n",
+            "branch": "workbench/kept-pictures",
+            "title": "Keep the pictures of the parts and the console to compare with"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261227192254-831f16"
+}

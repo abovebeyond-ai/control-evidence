@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "dc5f0a54cd4a293f5f5203956c50225436a7c737",
+            "branch": "workbench/fewer-repositories-6",
+            "files_sha256": "814c082535a7f32c98041b57965357f98775ee10fbac80990791db58eed46bc0",
+            "message": "Give the biddings their own read models and remove their repository\n\nThe bidding offer and the bidding lists now live in app/Domain/Biddings:\nBiddingOffer says what a garage may still bid on, for the screen and the\ndaily mail, and BiddingList holds what a garage offers, waits for and won.\nEverything else asks the ExportVehicle model.\n\nThe selection for a trader and the filter on migrated photos had no caller\nleft and are gone, as is a branch of the vehicle observer that could never\nrun.\n\nThe mail about a changed car now goes to the bidders chosen with that\nchange. It still went to the bidders from before it."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228001856-f22550"
+}

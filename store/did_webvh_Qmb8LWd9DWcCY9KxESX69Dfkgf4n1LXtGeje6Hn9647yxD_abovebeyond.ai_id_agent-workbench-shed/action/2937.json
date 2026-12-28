@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7ff4d8a04e69d56277b1edcee56cfeab40482f6e",
+            "branch": "workbench/offer-amounts",
+            "files_sha256": "6b2c207e107f0e59e9c04ad991534c6ed660488aa4367a985fe946384164eb09",
+            "message": "An offer keeps its amounts when it is saved again\n\nThe form writes an extra of 1.250 euro as \"1 250,00\". The offer stored that\ntext as it came, and MySQL kept the 1. A price typed as \"15.000\" became 15.\nThe form's amounts are now read the way the order already reads them, and\nremoving the last extra removes it.\n\nPortal: Een bestaande offerte opnieuw bewaren verandert de bedragen van de extra's niet meer."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227194537-8a5211"
+}

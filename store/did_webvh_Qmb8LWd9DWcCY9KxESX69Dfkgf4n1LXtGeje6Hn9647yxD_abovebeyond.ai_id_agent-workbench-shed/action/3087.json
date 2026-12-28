@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first analysis of the Odoo module: `odoo.open_by_customer`, how much is open in opportunities and with which customers. The module counts, sorts, chooses the form and writes the sentence, in English or Dutch. The assistant adds no figure of its own.\n\n- Open is an active opportunity in a stage that is not won, in the company of the person asking, as far as they may see it.\n- Contacts count with their company. At most seven rows, the rest together as \"N others\".\n- When two customers share the first place, the sentence names neither.\n- It says what it did not count: opportunities without an amount, below zero, or that the person may not see.\n- With one customer or none it is one sentence, without a drawing.\n\nIt changes nothing in Odoo. The kind is described with `answers: figure`, which the protocol gets in the `bextrust` repository.\n\n## Tested\n- 59 tests on a fresh Odoo 19, none failed.\n- The protocol check from outside, on a throwaway Odoo with invented customers: the two rules for figures (D8, P8) pass. P1 fails for the eight writes because the check names no person to act for; this change does not touch those.\n",
+            "branch": "workbench/analyses",
+            "title": "Add an analysis: what is open in opportunities, by customer"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261227234459-b73231"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "First of four steps to take `VehicleRepository` apart. This one takes out the plain lookups and updates (offers, order forms, Car-Pass, photos, the partner API, the daily commands): they now ask the `Vehicle` model.\n\nThe queries with a meaning got a name:\n\n- `Worklist`: unfinished sheets and Car-Passes to check. The page, its counts and the daily mail (`Dealer::UnfinishedVehicles`, `Dealer::AlmostExpiredCarpasses`) each had their own copy; there is one now.\n- `ReportExpiry::toRenew`: the cars whose Car-Pass is due for a billed renewal.\n- `FlexleaseCars`: the cars Flexlease prices at night, and those that no longer qualify.\n\nThe own stock list, the stock list search and the website queries stay where they are; they follow in their own steps.\n\n## What changes\n\nNothing for a user. Two pieces of code that could never have an effect are gone:\n\n- The list of unfinished sheets named some twenty required fields, but also asked for an empty WLTP and NEDC on top of them, so no other field ever decided. The query now says just that, and rule P1-2.6 describes it.\n- Two conditions that were always false, in `forceUpdateWebhooks` and in the chassis lookup.\n\n## Checked\n\n- Old and new side by side on 1,500 generated cars: 143 of 143 answers identical, with sorting, search and paging.\n- Full test suite, PHPStan (baseline 532 to 519 entries) and the business rules.\n",
+            "branch": "workbench/fewer-repositories-8",
+            "title": "Ask the Vehicle model for a vehicle, not a repository"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228013357-de3cec"
+}

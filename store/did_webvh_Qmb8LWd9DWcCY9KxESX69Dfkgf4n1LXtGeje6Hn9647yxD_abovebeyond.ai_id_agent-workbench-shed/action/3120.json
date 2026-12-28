@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c947f207814a55a354cc439b63037456df9264f4",
+            "branch": "workbench/fewer-repositories-8",
+            "files_sha256": "f0f7b292906867832b300be6a453c1f4f4609834732cf8a03454235150295065",
+            "message": "Ask the Vehicle model for a vehicle, not a repository\n\nThe plain lookups and updates that went through VehicleRepository now ask\nthe model. The queries with a meaning got a name: the worklist of a garage\n(one definition for the page, its counts and the daily mail), the cars\nwhose Car-Pass is due for renewal, and the cars Flexlease prices at night.\n\nThe own stock list, the stock list search and the website queries stay in\nthe repository for now."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228013357-de3cec"
+}

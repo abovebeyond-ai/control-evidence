@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThis is the second step in taking out the repository layer. After the first one 99 files were left in `app/Repositories` and `app/Interfaces`. These sixteen repositories hold queries that belong to one model each, so the model is where a reader looks for them.\n\n## What changes\n\n- **16 repositories and their interfaces are gone:** Webhook, WebhookLog, ApiLog, Menu, Widget, Video, Category, BodyStyle, DamageMedia, PotentialBuyers, OfferExtra, OrderExtra, OfferFlexleaseRequests, CarVweRequest, AutoConnectRequest and AutoConnectVehicleOption. `repository_files` goes from 99 to 67.\n- **Queries with a meaning have a name on the model:** `Webhook::forDealer`, `ApiLog::record`, `PotentialBuyers::running` and `expired`, `AutoConnectVehicleOption::forKeys`, `BodyStyle::choicesFor`, `Menu::topFor`. Plain queries are written where they are used.\n- **Orders save their extras through `DocumentExtras`**, the class offers already use. The copy in `OrderController` is gone.\n- Relations these queries use have return types, so PHPStan checks their names.\n- The references in the business rules point to the new places.\n\n## Behaviour\n\nOne intended difference: when a damage photo is uploaded, \"is this the first photo of this damage?\" is now decided on the damage. The old query compared the damage id with the vehicle column, so later photos could be marked as the primary one too.\n\nNo migration, no route, and no change to the partner API contract.\n\n## Checked\n\n- Full test suite, PHPStan and `bin/rules-sources` pass on current main.\n- The category and body style lists were compared between the old query and the new one in Dutch, French, English and German: same entries, same order.\n",
+            "branch": "workbench/fewer-repositories-2",
+            "title": "Give the queries of sixteen more repositories to the models"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227202528-49a60a"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ed39e5a75bcb7ecde5a2f483ea3147eb8dbf08a2",
+            "branch": "workbench/no-delete-by-link",
+            "files_sha256": "126c1f8cff3206ddf4ae0b553b921ba3042c5f21310c1addf486e9077f1ae1f9",
+            "message": "New platform terms leave a garage's terms alone, and no link deletes\n\nUploading the platform's terms took the first attachment in the settings,\nwhoever's it was, so a garage could lose its own terms and print the general\nones on its order forms.\n\nThe terms of a garage and a file of a warranty contract could be deleted by\nopening an address; both are a POST now, and the terms ask first. The mails\nabout fatal errors go: with the config cached they were never sent, and they\ncarried nearly everything a visitor had filled in. Nightwatch reports errors.\n\nTests refuse a GET that deletes and env() outside config.\n\nPortal: De eigen voorwaarden van een garage blijven staan wanneer de algemene voorwaarden vernieuwd worden, en verwijderen vraagt eerst een bevestiging."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227185533-552622"
+}

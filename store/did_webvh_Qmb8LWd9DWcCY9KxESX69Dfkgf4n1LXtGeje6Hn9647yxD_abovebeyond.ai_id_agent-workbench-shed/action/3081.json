@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A question about figures should be answered by a command that counts, not by a model that reasons over what it read. A read can now say it answers a figure (`answers: figure`): the system counts, chooses the form and writes the sentence. The assistant only chooses the command.\n\n## Protocol\n- `protocol/figure.go` reads a figure and refuses one that does not add up: parts against rows, rows against the total, a source and a time always there, 16 KiB at most.\n- Two rules in the verifier. D8: a kind that answers a figure is a read. P8: its example answers a figure that holds, and the same one when asked twice.\n\n## Design system\n- `design/figures.mjs` draws an answer and nothing else: the same answer is the same drawing. Ten examples and four parts (rows, line, table, flow), with their rules in `design/figures.md`.\n- Colours for figures, checked for contrast in light and dark.\n\n## Assistant\n- It shows what an analysis answered as it came. Its own words beside it are dropped when they hold a number.\n- A figure that does not hold is not shown.\n- Repaired: a draft that was changed lost the website it had, because a site read in an earlier turn counted as named by nobody. What stands in a draft the person was given may be named again.\n\n## Trial\n- Ten conversations about figures, and `-beside` to set the answers of several models beside each other. The answers of three models are in `docs/trials`, the outcome in `docs/conversation.md`.\n- The trial has its own web for the check that a website exists. Without it every invented site was \"not there\", and good answers counted as wrong.\n- One check of a figures conversation was too strict and is loosened: it banned the word \"percent\", also when the assistant rightly said it cannot work the percentage out. It now bans made-up results.\n\n## Tested\n- All Go tests, `design.mjs check` and `figures.mjs check` pass.\n- The verifier against a throwaway Odoo with the first analysis: D8 and P8 pass. P1 failed there for the eight writes, because the verifier names no person to act for; that is not part of this change.\n- The trial ran once for each model, so it does not tell two close models apart. The website repair came after that run; only the conversations about corrections were had again, twice with two models, all right.\n\nFor the figure to reach a phone, the gate and relay need the change of the same name in `control`.\n",
+            "branch": "workbench/figures",
+            "title": "Answer a question about figures with a command that counts"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261227234301-331df6"
+}

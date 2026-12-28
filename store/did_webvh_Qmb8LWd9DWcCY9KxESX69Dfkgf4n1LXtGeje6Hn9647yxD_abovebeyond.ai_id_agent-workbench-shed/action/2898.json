@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updates `nesbot/carbon` from 3.15.2 to 3.17.0. Only `composer.lock` changes.\n\nTwo advisories published on 26 December 2026 affect versions below 3.17.0 and make the dependency audit fail on every pull request: GHSA-5cvh-686p-h46c (medium) and GHSA-3hfg-7jjg-93f8 (low), both about slow parsing of long input.\n\nChecked locally: `composer audit` reports nothing, PHPStan is clean, and the test suite passes except BuildStampTest and one PrintCheckTest case. Both also fail in a separate worktree without this change.\n\nAfter the merge: no migration and no setting.\n",
+            "branch": "workbench/carbon-3-17",
+            "title": "Update nesbot/carbon to 3.17.0"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261227183232-2b3ad7"
+}

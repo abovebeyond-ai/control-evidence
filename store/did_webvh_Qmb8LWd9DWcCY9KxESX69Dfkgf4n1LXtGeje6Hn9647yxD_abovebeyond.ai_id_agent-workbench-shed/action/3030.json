@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA slow robot signed strangers up for a newsletter, seven a day, under every limit per sender. The mail provider noticed before we did. On another site the bot check was in place and could be skipped by leaving out one field. Nothing in Elixir looked at this.\n\n## What\n\nA new scan, `mail-paths`, daily and on every merge.\n\n- **Finder** (plain PHP, no framework, network or secret) follows every public route in the clone to the call that mails, messages or phones: Laravel, Astro, Netlify functions, small Node servers.\n- **Reader** gives the code in between to a model without tools, for new or changed paths only. It answers four closed questions and quotes its lines. A quote that is not in the code voids the answer.\n- **The rule** is code: open means a stranger or a fresh account reaches a typed address, or starts a paid call, without an enforced bot check.\n- A path nobody read is counted, never fine, and is work after two days.\n- Findings open a task like the other scans and join the daily security mail. Repairs stay manual.\n\n`nikic/php-parser` was already installed as a dependency of a dependency; it is now declared.\n\n## Checked\n\nAgainst a hand-made list over 31 repositories: the four known cases found, none of the rows listed as fine flagged, one debatable extra (Vera). Two runs gave the same verdict on 56 of 56 paths. The prompt was adjusted on this same list, so the first weeks on real merges are the fair test.\n\nAll 871 tests pass, phpstan and pint are clean.\n\n## Cost\n\nAbout 1 dollar for the first full reading and about 3 dollars a month at list price, taken from the subscription the box already uses. No new key, grant or schedule.\n\n## Not in here\n\n`docs/mail-paths.md` lists what it does not see. `docs/pull-request-checks.md` is a proposal for the same core on pull requests; none of that is built.\n",
+            "branch": "workbench/mail-paths",
+            "title": "Follow every public form to its send call, and say which a robot can use"
+        },
+        "resource": "abovebeyond-ai/elixir"
+    },
+    "run": "workbench-20261227232125-248a47"
+}

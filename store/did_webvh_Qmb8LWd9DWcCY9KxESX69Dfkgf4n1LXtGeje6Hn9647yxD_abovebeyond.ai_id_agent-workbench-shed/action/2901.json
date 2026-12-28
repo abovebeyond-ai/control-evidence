@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "20dc84d6dcee138d76f396376e9f0cbf3997676e",
+            "branch": "workbench/bidding-outcome-check",
+            "files_sha256": "4904e16ba8da4f2307a23efdf28ae2507193ec4179b6c08cc016d182ce7655bc",
+            "message": "Bids stand when a trader is deleted, lapse when the car changes\n\nDeleting a trader that had bid made the seller's page with the bids fail, so\nthe bidding could no longer be assigned. A trader that ever bid now leaves the\nlist but stays known to its bids, and the confirmation says when a bid still\nstands. The other way round, bids that lapsed because the car changed were\nstill counted in two queries: the garage that had bid did not find the car in\nthe offers and kept the old bid under pending.\n\nA daily command reports a winner without a won mail, and a won mail to someone\nwho did not win. Tests open every link in every bidding mail as its reader and\nhold every model relation against the database; nine relations named a wrong\ncolumn, and the country of a trader stayed empty in the Excel download.\n\nPortal: Verwijdert een garage een handelaar met een lopend bod, dan blijft dat bod geldig en toewijsbaar. Na een wijziging aan een wagen vindt wie al geboden had hem weer in het aanbod."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227183634-544f7d"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Five faults around the outcome of a bidding, each replayed on current `main` before the fix.\n\n| Fault | Cause |\n|---|---|\n| The won mail also went to someone who did not win, even without a bid | The winner was compared on `bidder_id` only. Garages (`bidder_type` 1) and traders (0) are numbered apart, so both can have the same number |\n| A winner or loser got no mail at all | The recipients came from the preference list for new cars (brand, fuel, mileage). Preferences or mileage can change after the bid |\n| A car disappeared from a garage's bidding offers and daily mail | A trader with the same number had bid on it: again `bidder_id` only |\n| When a trader won, a garage with the same number got the rating mail and the stars | The kind of winner was read from whether a garage with that number exists |\n| Traders got a button they cannot use in the lost mail | It opens the bidding offers, a page behind the login, and traders have no account |\n\n## What changes\n\n- The won and lost mails go to everyone who bid, once each, whatever their preferences say now. The selling garage is left out, as before.\n- `ExportBid::isFrom($id, $type)` is the one way to ask whose bid it is.\n- `ExportBid::bidder()` gives the garage or the trader behind a bid. The rating step uses it, and the kind of buyer stored with a rating comes from the winning bid instead of the form.\n- The bidding offers only leave out cars that this garage itself bid on.\n- Traders get the lost mail without the button and without the sentence that announces it, in all four languages. Garages keep both.\n- Rules R B1-2.6, R B1-5.5 and R B1-5.8 say so.\n\n## Tests\n\n- `BiddingMailsTest` covers a garage and a trader with the same number, both ways round, with and without a bid from the other; changed preferences; the button per kind of reader and language; the offers; and the rating mail and stars for a trader who won.\n- `BiddersAreComparedByKindTest` scans `app`, `routes` and the views for a comparison on `bidder_id` with no `bidder_type` near it, and for the kind of bidder read from which record exists. On current `main` it names exactly the five faulty lines.\n- Full suite and static analysis are green.\n\nNo migration and no change to stored data. Mails already sent and stars already given stay as they are.\n",
+            "branch": "workbench/lost-mail-without-login",
+            "title": "Tell every bidder the right outcome of a bidding"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227181602-31e163"
+}

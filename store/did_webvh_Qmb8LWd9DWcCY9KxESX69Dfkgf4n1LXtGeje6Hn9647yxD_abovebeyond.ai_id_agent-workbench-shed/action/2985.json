@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a0082ca658afbbb80c66af0b24d1099463835716",
+            "branch": "workbench/mail-deliverability",
+            "files_sha256": "0fe04e4cfa80f34802960a35d8e49f0f5ed7fd00da4de202020b4791fceb0b48",
+            "message": "Open the newsletter sign-up again, behind a check for people\n\nSigning up was paused because scripts filled in strangers' addresses, a few\nan hour and from many senders, so that no limit per sender caught them. Each\nof those people got a confirmation mail they had not asked for.\n\n- Cloudflare Turnstile checks the form. The server verifies the token, its\n  hostname and its action before it stores or mails anything, and takes each\n  token once. Without TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY signing up\n  stays closed, and the forms say so. It is loaded only once a visitor starts\n  on the form.\n- An address that does not confirm is mailed again after a day, and after\n  that once a month. At most ten confirmation mails leave in a day in all;\n  the team gets one mail when that is reached.\n- Opening the link in the confirmation mail shows a button, and that puts\n  the person on the list. Mail programs that open links to check them no\n  longer confirm for somebody.\n- The confirmation mail holds no typed name, and a name with a link, digits\n  or a sentence in it is not kept.\n- The mail has an unsubscribe link and the headers for one click, which the\n  unsubscribe endpoint now takes.\n- Every mail carries its kind as a tag, so a complaint can be traced to it.\n- Without JavaScript the form and its answer say where to write to.\n- The privacy text names Turnstile."
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261227223841-02be6f"
+}

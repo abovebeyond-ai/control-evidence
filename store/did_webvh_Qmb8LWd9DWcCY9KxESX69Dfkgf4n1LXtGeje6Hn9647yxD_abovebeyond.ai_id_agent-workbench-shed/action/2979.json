@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "29d6e7ad40af27a4d3febceaa8b87b48a0af7da3",
+            "branch": "workbench/newsletter-check",
+            "files_sha256": "c28ce1fbb4a4e74ea6c5fa589f527d5dd546b778b91f17bd8bcb57d6b94231e2",
+            "message": "Send the newsletter sign-up with a check for people\n\nafrodidact.org, which takes the sign-ups, asks for a Cloudflare Turnstile\ntoken. The form gets the public key from there when a visitor starts on it,\nand only then loads Turnstile. When signing up is closed there, the form says\nso and gives the address to write to, also without JavaScript.\n\nAn afrodidact.org that does not know the check yet gets the sign-up as\nbefore, so this can go live first."
+        },
+        "resource": "kubo-global/kubo-website"
+    },
+    "run": "workbench-20261227223827-add1a1"
+}

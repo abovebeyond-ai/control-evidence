@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The biddings chapter of the business rules had become a diary: rules of up to 741 words, with how it used to be and which method does it in the middle of the sentence. This rewrites it as rules, as a trial for the other chapters. No behaviour changes.\n\n## How a rule reads now\n\n- What holds today, in one to three plain sentences; one agreement per rule.\n- Code names only in the source column, what held before in `geschiedenis/21-b1-biedingen.md`.\n- A rule that was split keeps its number on the first part; the other parts got the next free numbers, and the tests that cover them point there.\n\n89 rules of 78 words on average became 133 rules of 23 words, the longest 48. `bin/rules-sources` (and so `RulesSourcesTest`) refuses a rule in this chapter that is longer than sixty words, names code or carries a year. A chapter joins that check when it has been rewritten.\n\n## Corrected along the way\n\n- The mail about a changed car goes to everyone who may bid now, not only to who had the first mail (B1-3.4).\n- Traders have no daily digest any more (B1-8.5), and the Excel of traders holds only those of the garage itself (B1-8.6).\n\n## Four findings, recorded and not fixed here\n\nEach was reproduced in a test first.\n\n- A change to a car that is already assigned wipes the bids and reopens the bidding while the winner stays on it.\n- A winner can be chosen while the bidding still runs, and the server accepts a second winner.\n- Copying an offered car leaves the old car and its bidding in place.\n- The mail asking the winner to rate the seller leaves every time the rating screen is opened.\n",
+            "branch": "workbench/rules-biddings",
+            "title": "Write the biddings chapter as rules, not as a diary"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228015010-a92c41"
+}

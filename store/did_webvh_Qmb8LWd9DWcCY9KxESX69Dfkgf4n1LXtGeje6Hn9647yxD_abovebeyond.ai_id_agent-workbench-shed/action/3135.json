@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follow-up on the rewritten biddings chapter. Four rules said how the platform should behave while nobody had decided that; the sentence had been read out of the code or the screen text. They now describe what the platform does today:\n\n- a winner can be chosen while the bidding still runs (B1-3.11);\n- once there is a winner, the screen offers no other choice (B1-5.19);\n- copying an offered car leaves the old car and its bidding in the list (B1-1.24);\n- the mail asking the winner to rate the seller leaves each time the rating screen is opened (B1-5.24).\n\nThe three findings about them are now recorded facts instead of open faults. The introduction states the principle: most rules were read from the code, so without a client or legal source the code wins and the rule is corrected.\n\nDocumentation only; no behaviour changes.\n",
+            "branch": "workbench/rules-code-wins",
+            "title": "Let the biddings rules say what the platform does"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228021319-397f68"
+}

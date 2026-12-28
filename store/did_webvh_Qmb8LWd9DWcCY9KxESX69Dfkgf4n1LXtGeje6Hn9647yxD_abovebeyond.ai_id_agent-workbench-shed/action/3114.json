@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f434dd94e6e8d52d7719ee672a2b89b80a0b2cba",
+            "branch": "workbench/fewer-repositories-7",
+            "files_sha256": "0231c7eae69aed7b9ade47493686e4d6a7228d48dca8909e6eed79241a5537c6",
+            "message": "Inzichten reads its figures from named read models\n\nInsightsRepository held 900 lines of SQL behind an interface with one\nimplementation. The figures now live in app/Domain/Insights/ReadModels:\nthe platform, the garages, the map, the offers that count, and the hour\nthey are kept. Refreshing starts a new round of keys, so a figure added\nlater cannot be left out of a list of keys to clear."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228012116-ae474e"
+}

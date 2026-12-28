@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nPhotos, damage, options, makes and models went through repositories that only passed a query on, with their own notation for conditions and order. This is the fourth step in taking out the repository layer.\n\n## What changes\n\n- **11 repositories and their interfaces are gone:** Photo, Damage, VehicleOption, VehicleAdditionalOption, OptionValue, AdditionalOption, Option, Manufacturers, VehicleModel, VweOptions and DealerManufacturerOptionValueDefault. `repository_files` goes from 49 to 28.\n- **Queries with a meaning have a name on the model:** `Option::missingOn($vehicleId)`, `AdditionalOption::missingOn($vehicleId)`, `Manufacturer::choices()`, `VehicleModel::choicesFor($makeId)`, `VweOptions::activeFor($codes)` and `DealerManufacturerOptionValueDefault::forMake($dealerId, $makeId)`. The rest is a plain query on the model.\n- `old_remove_background` receives the photo row instead of a repository. The test doubles of that service follow.\n- The commented-out `upload_dropzone` and view data that no view read are removed.\n- 32 entries leave the PHPStan baseline and none are added.\n\n## One intended difference\n\nA request to delete chosen photos that carries no photo now does nothing. Before, an empty list counted as \"no filter\" and reached every photo of the car, and a missing list gave a server error.\n\nNothing else is meant to change. No migration, no route, and no change to the partner API contract.\n\n## Checked\n\n- Full test suite, PHPStan and `bin/rules-sources` pass on current main.\n- Old and new code compared on the same data: the makes on 16 cases and the missing options on 52 cars, all the same. The VWE codes are covered by their tests.\n",
+            "branch": "workbench/fewer-repositories-4a",
+            "title": "Give photos, damage and options their queries on the model"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227225829-e8fe9a"
+}

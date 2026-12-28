@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7af8765bddbfaf1cd04e34f29cc6a7efd38e3bfd",
+            "branch": "workbench/fewer-repositories",
+            "files_sha256": "eb24f213057f5fb3a54a740d100988b71bcee941951bcd7885ea7b90f2c7505d",
+            "message": "Ask the model itself where a repository only passed the query on\n\n24 repositories and their interfaces only handed a query to Eloquent in a\ndialect of arrays. Their callers now use the model. 51 repositories that 17\nclasses asked for and never used are gone, with five unused classes. A budget\nin tests/quality-ratchet.json keeps the layer from growing."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227191635-7c08e4"
+}

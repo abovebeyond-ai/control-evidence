@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "de5dba4dbfc498d122921bdab89e70a0ef1f1a8e",
+            "branch": "workbench/lost-mail-without-login",
+            "files_sha256": "32f1c69eb11c82131c3d8d9aaff28066b6b3b2091bcacc8f1486aa4e1b20ab8e",
+            "message": "Tell every bidder the right outcome of a bidding\n\nThe won mail recognised the winner by number alone, while garages and traders\nare numbered apart: whoever shared the winner's number read that they had won.\nThe outcome also went through the preference list for new cars, so a bidder\nwhose preferences no longer matched the car heard nothing. And a trader's bid\nhid the car from the garage with the same number, which also got the rating\nmail and the stars when that trader won.\n\nThe outcome now goes to whoever bid, compared by number and kind\n(ExportBid::isFrom, ExportBid::bidder), and a test fails on a comparison by number alone. Traders\nno longer get a button to a page behind the login, which they cannot pass.\n\nPortal: Na een bieding krijgt elke bieder nu de juiste mail: gewonnen of niet gewonnen, ook als de voorkeuren intussen veranderd zijn."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227181602-31e163"
+}

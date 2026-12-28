@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In the conversation on a phone, half of the screen was empty, and every check passed: none of them looked at room. This changes the rule that caused it and adds a check that finds it.\n\n## The conversation\n\n- An answer is text over the whole width, up to 70 letters, without a bubble. The person's own words keep theirs.\n- \"3 steps\" shares the line under the answer that says what became of the draft, instead of having a line 44 px high above it.\n\n## The check\n\n- `screens` reports more than 72 px between two things you see on a phone. It goes by the words and drawings, so the empty height of a thing to press counts as room.\n- `design.json` can hold an area to less, and that is then measured in the parts too. The conversation is held to 26 px.\n- On the earlier version of the conversation it reports the three gaps. On the console it found one of 73 px on the page to connect a system, closed here in `console.css`.\n- `design.mjs` now ends with a message when a page does not load. It used to hang, with its browser left open.\n\n## Tested\n\n- 18 parts and 36 views of the console hold.\n- Three kept pictures changed: the conversation in light and dark, and the page to connect a system at 1440 wide.\n- `go vet ./...` and the tests of `cmd/bextrust` and `design` pass.\n\nThe app follows this in its own pull request, with a test that measures the same on its drawn screens.\n",
+            "branch": "workbench/talk-uses-the-width",
+            "title": "Give an answer the whole width, and measure empty room on a phone"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261227202647-191c5b"
+}

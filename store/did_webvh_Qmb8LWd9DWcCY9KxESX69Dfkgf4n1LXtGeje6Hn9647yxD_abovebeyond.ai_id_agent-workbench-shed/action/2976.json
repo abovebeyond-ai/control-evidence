@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Scripts fill in strangers' addresses on the public newsletter form, and each of those people gets a confirmation mail they did not ask for. This pauses signing up until the form can keep scripts out.\n\n- `POST /api/newsletter-signup` answers 503 before it reads the request. Nothing is stored and no confirmation mail leaves, whichever site or script it comes from.\n- The home page shows a short message with the address to write to, in English, Dutch and French, in place of the form.\n- The form on kubo.global needs no change: on a 503 it shows \"That did not work. Please write to info@kubo.global\" and no thank-you, in all three languages. Checked on the live page with the answer intercepted.\n- Donation mails, back-office mails and links in confirmation mails already sent are not touched.\n\nTo open it again, revert this change or merge the version with a bot check.\n\nTests: 152 unit tests pass, including one that a sign-up is refused and nothing is stored; the build passes.\n",
+            "branch": "workbench/newsletter-pause",
+            "title": "Pause the newsletter sign-up"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261227222807-1def50"
+}

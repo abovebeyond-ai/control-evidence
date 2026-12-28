@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`InsightsRepository` was 895 lines of SQL behind an interface with one implementation. It is gone; its queries stand under the name of what they answer, in `app/Domain/Insights/ReadModels`:\n\n- `PlatformFigures`: the platform per month, per year and today.\n- `GarageFigures`: how long since each garage did something, what each does, and which garages stand behind a number.\n- `NetworkMap`: the map tab.\n- `CountedPapers`: which offers and order forms count (the demo data is out), also read by the Garages tab.\n- `PlanSql`, `InsightsSql`, `InsightsCache`: what these share.\n\n## What changes\n\nNothing on the screen. The SQL is the same.\n\n\"Refresh\" used to clear a hand-kept list of cache keys, and a test read the source to check the list was complete. It now starts a new round of keys, so every figure is counted again, including one added later. The old values expire by themselves within the hour. The test checks that behaviour instead of the source.\n\n## Checked\n\n- Old and new side by side on generated data (40 garages, 900 cars with bids, offers, order forms, lookups and leads): 54 of 54 answers identical, 12,340 values.\n- Full test suite, PHPStan and the business rules.\n\nThe budgets for repository files (6 to 4) and files over 500 lines (28 to 27) go down with it.\n",
+            "branch": "workbench/fewer-repositories-7",
+            "title": "Inzichten reads its figures from named read models"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228012116-ae474e"
+}

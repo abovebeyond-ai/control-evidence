@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part six of removing the repository layer: the biddings.\n\n## What changes\n\n- `App\\Domain\\Biddings\\ReadModels\\BiddingOffer` holds the running biddings a garage may still bid on. The screen and the daily mail read the same selection.\n- `App\\Domain\\Biddings\\ReadModels\\BiddingList` holds what a garage offers, what it still waits for, what it won, what recently ended, and what ends on a given day without a winner.\n- Every other read and write goes through the `ExportVehicle` model.\n- `ExportVehicleRepository` and its interface are gone. Six files are left in `app/Repositories` and `app/Interfaces`.\n\nRemoved because nothing called it: the selection for a trader (a trader bids from the mail of his garage and has no list), the filter on migrated photos for biddings, and a branch in `VehicleObserver` whose condition was already covered by the branch above it.\n\n## One fix\n\nWhen a seller changed the car and who may bid in the same save, the mail about the change went to the circle from before that change. A bidding narrowed to the garage's own traders was still announced to every garage. The mail now follows the new choice. `BiddingMailsTest` covers it, and the test fails on the old code.\n\n## How it was checked\n\n- The old repository and the new queries ran side by side on 400 generated biddings for 12 garages: 606 lists, 5,063 rows, the same rows in the same order.\n- \"Mijn biedingen\" and \"gewonnen\" now load photo, make and model with the page instead of one query per row.\n- The PHPStan baseline and the file budget are lowered.\n",
+            "branch": "workbench/fewer-repositories-6",
+            "title": "Give the biddings their own read models and remove their repository"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228001856-f22550"
+}

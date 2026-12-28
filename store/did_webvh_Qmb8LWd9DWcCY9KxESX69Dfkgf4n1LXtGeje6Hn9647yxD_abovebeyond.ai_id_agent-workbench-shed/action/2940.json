@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## The fault\n\nOpening an existing offer and saving it changed the price of its extras. The form writes 1.250 euro as `1 250,00`; `OfferController::update` stored that text as it came, and MySQL (not in strict mode) kept what it could read: 1. The document for the customer then showed 1 euro.\n\nThe same path had three more:\n\n- a price typed as `15.000` became 15, on a new offer and on an existing one, and so did `100.000` km as the end of a warranty;\n- removing the last extra did not remove it;\n- one free extra (price 0) or one incomplete row kept all extras from being saved.\n\nThe order had the same faults and was repaired earlier; the offer was not. The code dates from before the first import of 12 June 2026.\n\n## The fix\n\n- `App\\Support\\DocumentExtras::sync` brings the extras of an offer in line with the form and reads each price with `Custom::parseAmount`, as the order does.\n- The offer's price, takeover price, warranty mileage and loaded weight are read the same way, on create and on update.\n- Rules R S4-2.9, R S4-2.12 and R S4-2.13 describe the new behaviour.\n\nAmounts that were already stored wrongly are not changed: the original is not in the database.\n\n## Checked\n\n- `AnOfferKeepsItsAmountsTest`: four tests, all four fail on the old code.\n- Full test suite, PHPStan and `bin/rules-sources` pass on current main.\n",
+            "branch": "workbench/offer-amounts",
+            "title": "An offer keeps its amounts when it is saved again"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227194537-8a5211"
+}

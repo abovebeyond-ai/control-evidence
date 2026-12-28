@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The filters for fuel, transmission, colour and paint on the own stock list offer what the garage's own cars have. That answer was remembered for fifteen minutes under a key that named the language but not the garage.\n\n`stocklist:warm` renews that key every ten minutes, starting with the same garage each time. So every garage reading the list in that language was offered the choices of that one garage: values it does not have, and none of its own that the other garage lacks. Only the names of the choices were shared; the cars in the list were always the garage's own.\n\n- The key now carries the garage, like the lists for make, model and category beside it.\n- The warmer fills and verifies it per garage.\n- `ChoicesInStockTest` opens the list for two garages in a row; it fails on the old code.\n- New rule R P1-1.32.\n",
+            "branch": "workbench/filter-choices-per-garage",
+            "title": "Remember the filter choices of the own stock per garage"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228025424-4488a6"
+}

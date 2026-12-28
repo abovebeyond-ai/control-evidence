@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ad195fd40e02c57ffe4ed68fd2933db85de75f21",
+            "branch": "workbench/newsletter-pause",
+            "files_sha256": "e42103267d1fe36a10bbd6d958d0d5de30f25823c44604b06ea9473d8d27402c",
+            "message": "Pause the newsletter sign-up\n\nScripts fill in strangers' addresses on the public form, and each of those\ngets a confirmation mail nobody asked for. Until the form can keep them out,\nthe endpoint signs nobody up and mails nothing. The home page says so and\ngives the address to write to; the form on kubo.global shows its own message\nwith an address when the endpoint refuses."
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261227222807-1def50"
+}

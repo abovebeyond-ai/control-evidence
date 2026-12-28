@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe lists of offers, orders and relations each carried their own copy of the same query steps, in a repository that also passed on every other query. This is the fifth step in taking out the repository layer, and the first queries of the sales module get their place.\n\n## What changes\n\n- **4 repositories and their interfaces are gone:** Offer, Order, Dealer and DealerRelation. `repository_files` goes from 16 to 8. What is left: Vehicle, Insights and ExportVehicle, plus the base class and its interface.\n- **`app/Domain/Sales/ReadModels` is new:** `OrderList` (the orders of a garage's customers, of its cars, and those with a warranty contract), `OfferList` and `RelationList`.\n- **`GaragesInRange`** holds the garages near the user's own, from which a car can be hidden. The distance formula was written three times in one query and is now written once.\n- **`WorklistDigest::garages`** chooses the garages for the daily worklist mail, next to the code that writes its lines.\n- The relations of these models have return types, so PHPStan checks their names. 24 entries leave its baseline and none are added.\n- The rules that named the old methods now name the new ones.\n\nNothing is meant to change for users. No migration, no route, and no change to the partner API contract.\n\n## Checked\n\n- Full test suite, PHPStan and `bin/rules-sources` pass on current main.\n- The queries of the old and the new lists were compared, with and without filters and sort orders: 34 of 34 the same.\n- The garages in range were compared on 60 garages with random coordinates, some without: the same garages, distances and order in 48 of 48 cases.\n",
+            "branch": "workbench/fewer-repositories-5",
+            "title": "Give offers, orders, garages and relations their queries by name"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227234458-dc7958"
+}

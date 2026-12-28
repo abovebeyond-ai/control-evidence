@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Second of four steps that take the vehicle repository apart. This one covers the own stock.\n\n**What moved**\n- `OwnStock` holds the cars a garage has itself: the page of the list, the figure above it and the spreadsheet. All three narrow the cars in one place.\n- `ChoicesInStock` answers what a filter can offer (makes, models, colours, ...). You first say whose cars: `ofGarage`, `ofEveryone` or `onWebsite`. It replaces a call with eleven positional arguments that was written out 27 times.\n- Nothing extends `DbRepository` any more, so that class and its interface are gone. `VehicleRepository` keeps the Stocklist search and the website and showroom queries, for the next two steps.\n\n**Behaviour**\nUnchanged for every screen. The spreadsheet no longer reads a sort or a search from its own address; no screen sends one.\n\n**Checked**\n- Old and new code side by side on 1,200 made-up cars of four garages: 1,789 of 1,789 answers identical (rows, order, totals, every choice list in every scope).\n- New `ChoicesInStockTest` for the scopes of the choices and for the cars in the spreadsheet.\n- One test went with the class it tested (`DbRepository::pluck`); the order of the choices on the sheet keeps its own tests.\n- Full suite and PHPStan green; the PHPStan baseline shrinks.\n",
+            "branch": "workbench/fewer-repositories-9",
+            "title": "Give the own stock list and its filter choices a name of their own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228022848-2fc6fc"
+}

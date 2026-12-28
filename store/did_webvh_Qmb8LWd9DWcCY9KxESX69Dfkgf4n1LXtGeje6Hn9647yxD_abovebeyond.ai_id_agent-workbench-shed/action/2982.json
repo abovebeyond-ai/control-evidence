@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Scripts were filling in strangers' addresses on the public newsletter sign-up, and each of those people got a confirmation mail they had not asked for. Signing up is paused on afrodidact.org, which takes the sign-ups for both sites. This makes the form here ready for the check that opens it again.\n\n- When a visitor starts on the form, it asks afrodidact.org for the public Turnstile key, loads Cloudflare Turnstile and sends its token along. Visitors who do not touch the form never load it.\n- While signing up is closed, the form says so and gives info@kubo.global, in English, Dutch and French. The same goes for visitors without JavaScript.\n- No key or setting is needed on this site.\n\n**Merge this one first**, before the matching pull request on afrodidact-website. An afrodidact.org that does not know the check yet gets the sign-up as before, and refuses it while it is paused.\n\nTests: the unit tests and the build pass. The form was tried in a browser in the three languages with the mail service and the server's token check stubbed and Cloudflare's test key: signed up, closed, refused, Turnstile blocked, no JavaScript. It has not been tried with the real keys, which do not exist yet.\n",
+            "branch": "workbench/newsletter-check",
+            "title": "Send the newsletter sign-up with a check for people"
+        },
+        "resource": "kubo-global/kubo-website"
+    },
+    "run": "workbench-20261227223827-add1a1"
+}

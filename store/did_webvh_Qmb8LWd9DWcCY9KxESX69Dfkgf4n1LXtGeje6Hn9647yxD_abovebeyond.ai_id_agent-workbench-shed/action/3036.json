@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nElixir's new `mail-paths` measurement finds public forms a robot can send mail with. Portal opens a task only through a card, so without one the finding would stay in the data.\n\n## What\n\nA card \"Public forms\" under Security:\n\n- the open forms, each with the lines the finding rests on, and whether the bot check is missing or can be skipped;\n- the paths not read yet, with the reason. These are never shown as green;\n- forms that another service mails, and routes that could not be followed.\n\nThe level comes from Elixir's verdict. The task is manual work: no playbook claims to repair it. Dutch translations are included.\n\nUntil Elixir has measured, the card's place shows as not connected yet, like the other expected cards.\n\n## Checked\n\nThree new tests: an open form becomes work, an unread path is never green, all read and none open is green. The suite passes 804 of 805 in a worktree; `BuildStampTest` fails there on clean main too. phpstan and pint are clean.\n",
+            "branch": "workbench/mail-paths-card",
+            "title": "Show the public forms a robot can send with, as a card and as work"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261227232234-7dcca2"
+}

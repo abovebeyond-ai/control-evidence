@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "| Fault | Cause |\n|---|---|\n| Uploading new platform terms can take away a garage's own terms; its order forms then carry the general ones | `updateAttachment` looked up the first `attachment` row in the settings without asking for the platform's own (`dealer_id` null), and rewrote it |\n| One click on the bin next to a garage's terms deletes them, without a question | It was a plain link: a GET that deletes, which a browser loading links ahead can also trigger |\n| A file of a warranty contract can be deleted by opening its address | The route accepted every method; the page itself already posts |\n| Mails about fatal errors are never sent in production | The handler read `env()`, which answers null once the deploy has cached the config |\n\nThe first was replayed on current `main`: after the upload a garage's row held the platform's file.\n\n## What changes\n\n- The platform's terms only replace the platform's terms (R P2-1.3).\n- Deleting a garage's own terms is a button that asks first and says what follows, in four languages. Both deletes accept POST only.\n- The fatal error mails are removed rather than repaired: `ErrorMail`, its view, its preview and `APP_MAILFATALERRORS` / `MAIL_ERROR_RECIPIENT`. Nightwatch reports errors, and the mail contained every field a visitor had filled in except `password`. The separate mail about the partner API (`MAIL_API_ERROR_RECIPIENT`) stays.\n\n## Tests\n\n- `SettingsAttachmentTest`: new platform terms leave every garage's row as it was; a garage deletes its own terms; opening the address deletes nothing.\n- `WhatProductionWouldNotForgiveTest`: no controller method named destroy, delete, remove, wipe or purge is reachable by GET, and `env()` is read in `config/` only. One PHPStan baseline entry goes.\n- Full suite and static analysis are green.\n\nNo migration. The two environment variables can be removed from the server afterwards; leaving them does no harm.\n",
+            "branch": "workbench/no-delete-by-link",
+            "title": "New platform terms leave a garage's terms alone, and no link deletes"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227185533-552622"
+}

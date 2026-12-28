@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d4c0c617c12f9ac77a6de35b42b08d7e6e2bc9f8",
+            "branch": "workbench/mail-paths-card",
+            "files_sha256": "8413f301df25e2636274b025cad3e3d6cba23af2101bd2f3ed57854c06656334",
+            "message": "Show the public forms a robot can send with, as a card and as work\n\nElixir's mail-paths measurement follows each public form to its send call.\nThe card names the open ones with their line, the ones not read yet with\nthe reason, and the forms another service mails. An unread path is never\nshown as green. The task comes from Elixir's verdict, as with the others."
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "workbench-20261227232234-7dcca2"
+}

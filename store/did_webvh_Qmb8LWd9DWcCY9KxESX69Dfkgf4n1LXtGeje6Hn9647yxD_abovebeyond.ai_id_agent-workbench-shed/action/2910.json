@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Forms and sign-in now ask for exactly what their screens offer.\n\n## Forms\n\n- A student group follows a class of its own school (R B3-1.5).\n- A new pupil starts in a class of the school, and a class gets a course of its school or an official one (R B9-1.6).\n- A company evaluation names pupils of its project. Who already hangs on it may stay (R S2-1.2). The two evaluation forms print names like every other screen does.\n- An admin of a school group picks a Smartschool connection that a school of the group already uses; another one is linked by a superadmin. A connection that is already set stays when the form is saved (R K1-1.5).\n\nOne small rule, `App\\Rules\\FoundInThisSchool`, takes the query the screen uses, with its scopes.\n\n## Sign-in\n\n- The Smartschool button accepts an account of its own platform. Smartschool sends the address of the platform along (`https://school.smartschool.be`), and it is compared by host name with the address on the connection (R K1-1.4). Another platform gets a message on the login page and a warning in the log with both addresses.\n- The password form follows the installation instead of a list of host names alone: off with `APP_ENV=production`, on elsewhere. `PASSWORD_LOGIN=true` turns it on in production.\n\n## After the merge\n\n- No migration.\n- Let one pupil of each Smartschool platform sign in. If one is sent back with \"Smartschool van een andere school\", the log line `Smartschool OAuth: account of another platform` shows which address to put on the connection.\n\n## Checked\n\nNew tests for every rule, each with what is still accepted. PHPStan is clean. The full suite passes except BuildStampTest and one PrintCheckTest case, which also fail in a separate worktree without this change.\n",
+            "branch": "workbench/own-school-forms",
+            "title": "Forms take only what their screen offers, and sign-in checks the platform"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261227185413-b3a06a"
+}

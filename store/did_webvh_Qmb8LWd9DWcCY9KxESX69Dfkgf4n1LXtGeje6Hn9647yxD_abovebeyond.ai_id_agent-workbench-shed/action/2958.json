@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nEvery repository with a list screen carried its own copy of the same steps: join, filter, sort, page and hand the view its state. This is the third step in taking out the repository layer, and it gives those steps one place.\n\n## What changes\n\n- **9 repositories and their interfaces are gone:** Role, RoleAccess, Requirements, UsefulLinks, ReleaseNotes, DealerLocation, Merchant, Transport and VehicleHistory. `repository_files` goes from 67 to 49.\n- **One way to make a list:** `Model::query()->listed($request)->paginate(20)` sorts and filters, and `Model::listState()` gives the view what it needs to show the current choice.\n- **Transport** has its own class for the overview, `TransportOverview`, with the columns, the sections and the rows of a garage. `VehicleHistory::ofGarage` names the query of the transaction list.\n- Relations these queries use have return types, so PHPStan checks their names. 20 entries leave its baseline and none are added.\n\n## Fixed\n\nThe PDF of a dealer transaction never showed the VAT number of the seller. The code read `seller_VAT_number` while the field is `seller_vat_number`. It also read a `seller_website` that does not exist; that cell stays empty as before. A test in `OrderHistoryOwnSideTest` covers the VAT number and fails on the old spelling.\n\nNothing else is meant to change. No migration, no route, and no change to the partner API contract.\n\n## Checked\n\n- Full test suite, PHPStan and `bin/rules-sources` pass on current main.\n- For six of the lists the SQL of the old and the new code was compared, without a filter, with a filter and with a sort order: 18 of 18 the same. Transport and vehicle history are covered by their tests.\n",
+            "branch": "workbench/fewer-repositories-3",
+            "title": "Give every list screen one way to sort, filter and page"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227210602-7d6b25"
+}

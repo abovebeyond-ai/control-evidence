@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two small changes to how existing screens treat what is typed into them.\n\n## Text on report pages is shown as typed\n\nVue mounts on markup that Blade rendered. Braces in a name or in feedback were therefore read by Vue instead of shown. The app now uses a delimiter that cannot occur in server-rendered markup, so text there stays text. This is one setting in `resources/js/app.js` and covers every page Vue mounts on. Components in `.vue` files keep `{{ }}`.\n\n## The Microsoft address of a member of staff\n\n- An address belongs to one active member of staff. One that is already in use is refused with a message on the field, on adding and on changing (R B11-1.6).\n- An admin sets the address of colleagues who work only within their own school group. For someone who also works in another group, or who administers a group the admin does not, a superadmin does it. The form then shows the address with that explanation (R B11-1.5).\n- A record whose address does not change can always be saved, also when it shares its address from before.\n\n## After the merge\n\nNo migration and no setting. Admins who need another address for a colleague working in two school groups ask a superadmin.\n\n## Checked\n\n- New tests for both rules and for the text on Vue pages.\n- The report preparation page and the pupil's own report opened in a headless browser with the built app: components mount, and text with braces appears as typed.\n",
+            "branch": "workbench/staff-login-and-report-text",
+            "title": "Report text shown as typed, and one Microsoft address per member of staff"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261227182631-09dad2"
+}

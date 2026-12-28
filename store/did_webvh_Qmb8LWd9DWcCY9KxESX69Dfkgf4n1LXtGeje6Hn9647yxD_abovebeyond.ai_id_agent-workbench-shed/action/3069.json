@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nSettings, users, export bids, rentals and the simple lists went through repositories that only passed a query on. This follows #1385 and is the last round before the large repositories.\n\n## What changes\n\n- **6 repositories and their interfaces are gone:** Setting, User, ExportBid, OrderContract, Rental and Simple. `repository_files` goes from 28 to 16. What is left: Vehicle, Insights, ExportVehicle, DealerRelation, Order, Offer and Dealer, plus the base class and its interface.\n- **Queries with a meaning have a name on the model:** `Setting::ofGarage($dealerId)`, `User::whoMayLogIn($email)`, `ExportBid::highestOf($biddingId, $bidderId, $bidderType)` and `Rental::ofGarage($dealerId)`.\n- `SimpleController` holds the model of the list it shows instead of a repository that had to be told which model to use.\n- The commented-out `settings()` in `LoginController` and its call are removed.\n- The rules that named the old classes now name the new ones.\n- 26 entries leave the PHPStan baseline and none are added.\n\nNothing is meant to change for users. No migration, no route, and no change to the partner API contract.\n\n## Checked\n\n- Full test suite, PHPStan and `bin/rules-sources` pass on current main.\n- The login query was compared line by line with the old one: the same conditions.\n",
+            "branch": "workbench/fewer-repositories-4",
+            "title": "Give settings, users, bids and rentals their queries on the model"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261227232951-946b5c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A record is headed by its name, with a sign for what it is and in words under it what happens to it.\n\n- **Facts and ProposalSheet.** \"Lena Maes\", and under it \"New person at Northwind\". On what someone says yes to, the sign never stands without the word.\n- **ProposalLine.** Several records show as their names, each with its sign. No word beside it says the same there, so the sign has a name for a screen reader.\n- **Icons.** `chance`, `note` and `follow` are new, `person` is redrawn on 24. The page says which kind each one stands for, and that fields have none.\n- One fault added to `faults.md`.\n\nThe console does not use these parts yet, so none of its screens change.\n\n## Tested\n\n- 18 parts hold on contrast, names for a screen reader, keyboard, size of what you press, a screen 320 wide and letters twice the size. Looked at by eye in light, dark and grey.\n- `design.mjs check` and the Go tests of `design` and `cmd/bextrust` pass.\n- Not tried by a person who uses a screen reader.\n",
+            "branch": "workbench/record-signs",
+            "title": "Head a record with its name and a sign for what it is"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261227225614-25dabf"
+}
