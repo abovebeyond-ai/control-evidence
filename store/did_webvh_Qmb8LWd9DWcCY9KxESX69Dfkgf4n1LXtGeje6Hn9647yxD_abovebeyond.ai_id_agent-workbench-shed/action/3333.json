@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Opening the Observatory after a quiet while took seconds, and a refresh was fast.\n\nIts first screen asks six things at once. Two of them, the trials (`/sources/trials`) and where the adapters stand (`/collection`), were computed on the one thread that answers requests and kept for five minutes. Whoever came first after that paid for both, and the four quick answers waited behind them.\n\n- Both now run on the heavy thread, as two jobs in `heavy.mjs`.\n- The last answer is given at once while a new one is made (`kept` in `memo.mjs`). A failed refresh keeps the last answer and is tried again.\n- The server makes both at start and looks every minute whether they are five minutes old, so the first visitor finds them ready.\n- Admitting or rejecting a trial takes it out of the kept answer at once, also when an older scoring was still under way.\n- The answer to Elixir reads its adapters the same way.\n\nMeasured on a generated database (300,000 signals, 700 sources, 12,000 insights), all six asked together as the page does:\n\n| | before | after |\n|---|---|---|\n| first visit | 2.0 s | 0.3 to 0.4 s |\n| refresh | 0.26 s | 0.26 s |\n\nThe live figures will differ; the split between the first visit and a refresh is the same one.\n\nWhat is left is mostly `/insight-checks`, about a quarter of a second here on every visit. It is not changed.\n\nTests: the full suite (2522) and the typecheck pass. New ones cover the kept answer, a failed refresh, a decision made while a scoring runs, and that no route scores on its own thread.\n",
+            "branch": "workbench/observatory-first-screen",
+            "title": "The Observatory's first screen no longer waits for the trials and the adapters"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228120204-9f9915"
+}

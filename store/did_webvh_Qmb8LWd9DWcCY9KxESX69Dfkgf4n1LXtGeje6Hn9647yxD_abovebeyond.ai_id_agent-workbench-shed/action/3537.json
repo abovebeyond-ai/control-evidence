@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The form on the contact page had no receiver. It posted to the page itself, nothing in the code took the message, and the page came back without a word. This has been so since the first commit of this repository.\n\n## What changes\n\n- The form posts to `/api/contact`, which mails the message to info@afrodidact.org with the sender as the address to answer to.\n- The page says a message was sent only once the mail service took it. Otherwise it says it was not sent, keeps what was typed and gives the address to write to.\n- The same check that a person fills it in as on the newsletter form (Turnstile), loaded when somebody starts on the form. It has its own action, so a token of one form does not work for the other. Without the keys the form is closed and says so.\n- At most 5 messages from one visitor in ten minutes and 100 a day in all. A message that could not be mailed does not count.\n- The sender gets no mail, so the form cannot be used to mail a stranger.\n- Texts in English, Dutch and French. The privacy page names the contact form with the check.\n\nNo new environment variables: it uses `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` and `MAILEROO_API_KEY`, which the site already reads.\n\n## Checked\n\n- 189 unit tests, 8 of them new, from request to mail. With the check taken out on purpose, two of them fail.\n- The real build in a browser, with Cloudflare and the mail service faked: three languages, wide and phone, a double click, the mail service failing and then working, the check blocked, the form closed, no JavaScript.\n- The newsletter form still asks for its own action.\n\n## Not proven\n\nNo real mail was sent and no real Turnstile token was used. After the merge, one message through the form, and an answer to it, shows that both work.\n",
+            "branch": "workbench/contact-form",
+            "title": "Send what people write on the contact page to Afrodidact"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261228142525-7d879e"
+}

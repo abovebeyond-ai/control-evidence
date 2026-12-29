@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c3e776b6be097e31551e4d1f0b9d73d665fce377",
+            "branch": "workbench/address-change-limits",
+            "files_sha256": "74f63ee3c786197772db1a7f9f0b0ee24b974edb11761d2950933dd895b47e8c",
+            "message": "Accounts: limit what they can mail to an address nobody proved\n\nRegistering asks for no proof of an address, and a new address in the settings\nis any address somebody types. Only a throttle per account stood in the way, so\nmany accounts could mail the same stranger, or many strangers.\n\n- A change of address mails one address once a day over all accounts, and one\n  account can ask for three a day. Counted in the database (account_mails, a\n  keyed hash of the address, kept two days), so clearing the cache or closing\n  an account does not lift it.\n- The settings page no longer says that an address belongs to another account:\n  the answer, the page and the counting are the same, and the mail leaves after\n  the response.\n- Turnstile now guards registering itself, the change of address, and the\n  newsletter button in the settings where it mails.\n- One address gets at most five links to set a password a day, and the page no\n  longer says a link was sent when none was.\n- A password reset or a new password ends a change of address that still waits.\n  Its link kept working, so it could take the account back from its owner."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228085834-04dbd8"
+}

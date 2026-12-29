@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Counting a trend through its concepts measures the pipeline along with the world: a model makes and links the concepts, so when that changes, every count moves. This adds a way to follow a trend that reads nothing the pipeline added.\n\n## The same question every week\n\n1. A question is written once per trend and then frozen: its claim, and the phrases a post showing it would contain, also in the languages of its people and places.\n2. Each week, at most 30 of the posts with those phrases are drawn by lot.\n3. One model, which does not see the date, says which of them show the claim.\n4. Per source, that is held against how much was read there. `trend-state.mjs` turns it into a word: trend, recurring, burst, fading, one place, too few.\n\nPast weeks can be asked too, because the posts are still in the store.\n\n## Three things that would have skewed it\n\n- YouTube comments are cut from the text after thirty days, so old weeks would find less than new ones. They are never read.\n- Where only part of a week's finds is judged, what was read counts for that same part.\n- The same text from one source in one week counts once.\n\n## The trial\n\nOn five trends of gentells.com, from the most to the least seen, over eighteen weeks:\n\n```\nnode bin/trend-watch.mjs            # five to ten model calls: the phrases, the counts, how many calls judging takes\nnode bin/trend-watch.mjs --judge    # judges, and says what each trend is\n```\n\nIt changes no trend and no signal. Its answers go to `store/trend-watch-trial.json`, and a run that stops goes on where it was. It also has one batch per trend judged twice, to show how steady the judge is. Judging takes at most 115 calls for five trends.\n\nNothing runs by itself, and nothing on the site or in the Observatory uses this yet.\n\nThe rule that keeps posts about self-harm away from the models moves from `widen-evidence.mjs` to a file both use, unchanged.\n\n## Checks\n\nFull suite passes, type check passes. The whole program was run on a generated store of 400,000 signals with a stand-in model: 5 seconds, a planted rise came out as a trend and a steady thing as recurring. How well the real model writes phrases and judges is what the trial is for.\n",
+            "branch": "workbench/trend-watch",
+            "title": "Try following a trend by asking the same question every week"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228191249-2294fc"
+}

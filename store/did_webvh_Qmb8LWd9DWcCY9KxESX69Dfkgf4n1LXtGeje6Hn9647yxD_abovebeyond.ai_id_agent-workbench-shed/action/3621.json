@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "621e495af55dd04f48458c7804bee0b7ebfa3f4d",
+            "branch": "workbench/warranty-lease",
+            "files_sha256": "2b262541523e1acf483b0c6fc3b58ae4f1d630fc66e7e06909c8053d9c3b50ef",
+            "message": "Give FlexLease its own place\n\nFlexLeaseClient is the only place a lease question goes out, FlexLeaseCar puts\na car in the words of FlexLease, and the sales module writes the questions:\nLeasePrices for a price per month, LeaseDocuments for the price list behind a\nposter and the proposal for a customer. FlexLeaseService is gone.\n\nAll 1,112 recorded messages and answers are the same before and after."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228152426-ccf16f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Overview listed what waits as sentences: twenty-four trends with the same line under each and nothing to choose by, and broken sources with the library's own error as the text to read. This makes it a page to compare and decide in, and writes its look down.\n\n## The page\n\n- **A list of trends**: generation, eight weeks as small bars, change, how often and how lately seen, how long it waits. Filter by direction and generation, sort by any column.\n- **The chosen trend beside it**: its chart, the facts, and \"Read and judge\". Previous and next, also with the arrow keys. A trend can now be put aside, as sources already could.\n- **Sources and machine in one list**: who, what is the matter in plain words, for how long. Sources that broke in the same way are one line. The error itself, Open, Mute and Put aside unfold in the row.\n- **What changed this week** shows both figures on one scale. \"Up 191%\" stood for 375 signals and \"down 70%\" for 4,569.\n- **The machine, stage by stage** opens in the same lines, facts and bars. It was a grey block with white boxes, and a map a screen high that repeated the list under it. It is built only when it is opened.\n- With fewer than nine trends the sources move up under the list, so the panel leaves no hole beside it.\n\nA hue is a generation (Gen Z orange, ZAlpha sage, Gen Alpha sky), always with the word; pale is before, full is the last two weeks. A trend about Gen Z and Gen Alpha together is grey. The main button on this page is neutral grey, so colour stays with the data.\n\n## The design folder\n\n`design/` follows the shared design standard (version 11): tokens, fifteen parts with 46 states, three whole pages, and the fault behind each rule. `src/design.test.js` keeps the values equal to `src/index.css`. CI now runs `design.mjs check` and `npm test`; what the other pages still do differently is counted per file and may only go down.\n\nOnly the Overview follows the guide so far. `BRAND.md` stays for the other pages, and `design/where-it-differs.md` says what is left.\n\n## Checked\n\n172 browser tests, 10 unit tests, both ratchets, the design check and the build. The parts are measured for contrast, keyboard, 44 px and a 320 px screen. Looked at by eye at 1440, 1120 and 390 wide, with made-up data.\n\nThe bars, the change and the direction filter need `weeks` from gentells-pipeline (Trendwolves/gentells-pipeline#668). Without it they stay away and the list opens on the longest waiting, so either can be merged first.\n",
+            "branch": "workbench/overview-one-line",
+            "title": "Make the Overview a page to compare and decide in, and write its design down"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261228134227-ab8b41"
+}

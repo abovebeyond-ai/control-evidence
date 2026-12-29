@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The daily trial wave ran on the thread that answers requests, at the first tick after 05:00 UTC. It scores every trial against the whole record. On 29 December the server stood still for 17.3 s at 05:11 UTC while it ran, 17.5 s of it computing; the monitor names the job.\n\nThe server now starts `bin/trial-wave.mjs` for it, a process of its own. Not the heavy thread: a job there only reads, and a wave moves sources. What a wave decides is unchanged. The server runs one at a time, asks with one read whether today's is done, logs a failure and tries again at the next tick.\n\nThe scoring only reads. The database is locked for one move at a time, so the server does not wait for the length of a wave.\n\n`moveSource` now reads and writes in one transaction. The wave and the people deciding in the Observatory are two processes from here on, and a move holds only for the state it was read in.\n\nChecked: 2568 tests and the type check pass, among them the script itself run against a test database, twice on one day.\n",
+            "branch": "workbench/trial-wave-process",
+            "title": "The daily trial wave runs in a process of its own"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229053424-f39e3c"
+}

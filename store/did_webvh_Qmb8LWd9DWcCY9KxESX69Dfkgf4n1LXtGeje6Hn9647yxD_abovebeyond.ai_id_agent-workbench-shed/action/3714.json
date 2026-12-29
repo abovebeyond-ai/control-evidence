@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The four numbers on top of the donations page each have a small graph, but a press on it only opened a tab with a choice of drawings. There was no place that says more about one number. The graph for monthly donors had one bar per person, which says little once several people give the same amount.\n\n## What changes\n\n- **Each number opens a page about it.**\n  - `/finance/received`: per month over a chosen period, for everything or one campaign, and added up since the start; totals per year and per campaign; who gave the most.\n  - `/finance/one-time`: the same graph, with totals per amount, per year and per campaign, and a link to the list with only one-time donations.\n  - `/finance/monthly`: what each amount brings in, and everybody who gives now: amount, since when, last payment (also when it failed) and total so far.\n  - `/finance/new-donors`: who started when, and whether they still give.\n- The whole block with a number is the link. It turns light grey under a pointer, darker when pressed, and has a ring when reached with Tab. A bar under a pointer says its number in a small label below it; the words above the graph stay as they are.\n- **Monthly donors are grouped per amount.** The height of a bar is what that amount brings in per month, so the bars together are the number above them.\n- **The Numbers tab is gone.** What it showed is on these pages.\n- **\"New monthly donors\" counts only people of whom a payment came in.** It used to count every sign-up, also the ones that were never paid, so this number can go down.\n- The sums moved from the page to `src/lib/donationStats.ts`, and the question to Mollie about active subscriptions to `src/lib/ledger.ts`. The overview and the pages behind it use the same functions.\n- When Mollie does not answer for somebody, the pages about monthly donors say so instead of calling them stopped.\n\nThe new pages ask for the same access as the donations page.\n\n## Checked\n\n- 211 unit tests, with new ones for the sums, the periods, the grouping and who counts as a new donor.\n- The pages used in a browser at 1160, 390 and 320 wide with made-up donors, among them somebody who stopped, a failed payment and a sign-up that was never paid. The numbers are the same on the overview and on the pages.\n- A full build; without a login every new address goes to the login page.\n- The design check.\n\nNot tried with real donations. Each new page reads all payments from Mollie, as the donations page does, so it takes about as long to open.\n",
+            "branch": "workbench/finance-details",
+            "title": "Donations: a page behind each number, monthly donors grouped per amount"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261228165441-e4fe71"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5a705f0f925b8e15a4502158d5192d1d09f0cc80",
+            "branch": "workbench/order-sells",
+            "files_sha256": "fe1beb1f54d7b83d17644f668d13f69f6406b81ec6784b3210e9e8bcf269b0ce",
+            "message": "Sell a car on an order in one place\n\nAn order from the form and one from an offer each wrote the whole sale\nthemselves. Both use OrderSale now, and buying a colleague's car is a\nclass of the Sales module (BuyOver) instead of a helper of the web layer.\nA colleague's car is no longer first sold at the price of the customer\nand then again at the trade price; it ends up as it did."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228131421-8c6063"
+}

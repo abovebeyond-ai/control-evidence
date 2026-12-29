@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Observatory's list of insights could not say about whom an insight is, or whether it grows or fades. The pipeline knows both and did not send them.\n\n- `insights-index` and `insights-rows` carry the generation tags.\n- `insights-rows` asked for with `support` also carries `observed`, `lastSeen` and `weeks`: how often, how lately and in which of the last eight weeks the insight was seen on a platform. It is the same count the check queue uses, over judged evidence only.\n- While no signal was judged to bear an insight out, all three are null. That is not known yet, which is not the same as never seen.\n\nNothing that was sent before changes. The dashboard page that uses these fields follows in gentells-dashboard, and works without them too.\n\nNot measured: how long `insights-rows` with `support` takes on the production database for the 25 insights on a page. Worth a look after the deploy.\n\nChecked: 2538 tests pass, typecheck passes.\n",
+            "branch": "workbench/insight-rows",
+            "title": "Send generation and sightings per week with an insight"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228151852-28695f"
+}

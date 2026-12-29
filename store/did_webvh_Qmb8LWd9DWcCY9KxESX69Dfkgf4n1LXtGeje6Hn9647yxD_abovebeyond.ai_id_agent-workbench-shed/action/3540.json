@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8ae1baf7b83e457d58af04060b3868ce74b72f0d",
+            "branch": "workbench/vehicles-in-two-categories",
+            "files_sha256": "b0af2b1ca7e3c4ce94c727bfc7521b3dc6dfe8358f398bb1f02bbb818e4067d2",
+            "message": "List tippers, mixers and fire engines under Vrachtwagens too\n\nGassmann's LKW page shows 1,128 vehicles, ours 735. The difference is seven\ntwo S homepage categories that Gassmann lists on two pages: Betonpumpe,\nBetonmischer, Feuerwehr, Getreidekipper, Kipper over and under 7.5 t and\nMuldenkipper. Config twos.categories.also_in now lists their vehicles under\nVrachtwagen as well, which brings that page to 1,126 on today's stock.\n\nA vehicle keeps one category: its URL, breadcrumb, structured data and\nsitemap entry do not change. The extra listing is a condition on the query,\nso no vehicle appears twice in a list, and the stock total stays the number\nof vehicles. Category counts, the Categorie filter, brand pages and the\nsitemap count what the pages show. Bodies stay under Opbouwen alone: a mixer\ndrum also carries Betonmischer, but is filed as a superstructure.\n\nFilter links for the seven stay on Vrachtwagens instead of redirecting to\ntheir own category; links for categories that did leave still redirect.\n\nA Winterdienst category that two S adds later is listed on both pages by its\nname. It is filed under Kipper, so 43 winter-service chassis and Unimogs\nwould otherwise have left Vrachtwagens that day."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228142627-34afa6"
+}

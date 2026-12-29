@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gassmann's LKW page shows 1,128 vehicles, the Vrachtwagens page on nieuw 735. Measured vehicle by vehicle on 28 December 2026, the difference is seven two S homepage categories that Gassmann lists on two pages: Betonpumpe, Betonmischer, Feuerwehr, Getreidekipper, Kipper over and under 7.5 t, and Muldenkipper. This lists their vehicles under Vrachtwagens as well as under their own category.\n\n## Result on the stock of 28 December\n\n| Page | Before | After |\n|---|---|---|\n| Vrachtwagens | 735 | 1,126 |\n| Kippers | 277 | 277 |\n| Brandweerwagens | 98 | 98 |\n| Betonmixers | 20 | 20 |\n| All vehicles | 2,635 | 2,635 |\n\nThe \"after\" numbers come from this code running on a local copy of the listing data of nieuw. What still differs from Gassmann: 20 vehicles are on their page only (9 bodies, 3 tractors, 2 semi-trailers, 1 farm tractor, and 5 that are not on nieuw), 18 on ours only, mostly the office's own S numbers.\n\n## How it works\n\n- `twos.categories.also_in` names the homepage categories listed under a second category. `Vehicle::scopeInCategory` applies it as one condition, so no vehicle appears twice in a list.\n- A vehicle keeps one category. URL, canonical, breadcrumb and its sitemap entry do not change.\n- Category counts, the Categorie filter, brand pages and the sitemap's brand pages count what the pages show. The stock total is counted by itself.\n- Bodies stay under Opbouwen alone. A mixer drum carries Betonmischer too, but is filed as a superstructure, so Vrachtwagens shows 20 mixers where Gassmann shows 23.\n- Filter links for the seven stay on Vrachtwagens. Links for categories that did leave (`?sub[]=786`) still redirect with a 301.\n- A Winterdienst category that two S adds later is listed on both pages by its name. It is filed under Kipper, so 43 winter-service vehicles would otherwise have left Vrachtwagens that day.\n\n## Deploy\n\nNo migration and no import needed. The counts in the category bar are cached for five minutes.\n\n## Tests\n\n250 tests pass, 10 of them new or changed for this. The Vrachtwagens and Kippers pages were checked at 1440 and 390 pixels wide.\n",
+            "branch": "workbench/vehicles-in-two-categories",
+            "title": "List tippers, mixers and fire engines under Vrachtwagens too"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228142627-34afa6"
+}

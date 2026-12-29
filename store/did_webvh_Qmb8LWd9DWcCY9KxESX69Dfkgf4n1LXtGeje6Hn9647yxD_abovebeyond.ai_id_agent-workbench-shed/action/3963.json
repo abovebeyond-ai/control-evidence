@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes for a user\n\n- The mail about an option is entirely in the language of the garage. Set or released by hand, its text followed the language of the user and only its greeting that of the garage.\n- The option window on the sheet asks for a customer and at least one day on the server too. The list of cars already did.\n\n## Security\n\n`POST ownvehicle/sendtoNederlandMobiel/{id}` sent any car by its number without checking that it belongs to the garage. No screen calls it, so the route is gone, and so is its counterpart that takes a car off. Publishing goes through `VehiclePublisher`, as before.\n\n## What changes in the code\n\n- `PutInOption` and `ReleaseOption` set and release an option for the sheet, the list of cars and the daily task. Releasing also removes older options of the same car that had already run out.\n- `OptionController`, `DamageController`, `VehiclePhotosController` and `ChassisLookupController` take over from `OwnStockController`, which goes from 664 to 247 lines. Addresses and route names stay the same.\n- `SheetDamage` saves and clears one place, `PlatformCopies::withoutBlur` makes copies again without the blur.\n- A car of another garage answers 404 on these routes, as on the rest of the sheet. Some answered 403 or an empty 200.\n\nThe rules that named the old methods name the new ones.\n\n## Checked\n\n`ACarGoesInAndOutOfOptionTest` sets and releases an option from the sheet and from the list. Full test suite and static analysis pass.\n",
+            "branch": "workbench/own-stock-actions",
+            "title": "Give the option, damage, photos and chassis lookup of a car their own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228213920-43dd99"
+}

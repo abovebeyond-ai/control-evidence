@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b1001b9084b7d767fb50f9e037d0426a761521e0",
+            "branch": "workbench/dependency-audit",
+            "files_sha256": "20a18f3fb85b651c124787f923db59f13432fe522a30b9f6fa4e8ac4d38deee6",
+            "message": "Run a dependency audit in CI and update what it finds\n\nA separate job runs composer audit --locked and npm audit. The packages with\nopen advisories move to fixed versions, so the job starts green."
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "workbench-20261229061307-6c9dfd"
+}

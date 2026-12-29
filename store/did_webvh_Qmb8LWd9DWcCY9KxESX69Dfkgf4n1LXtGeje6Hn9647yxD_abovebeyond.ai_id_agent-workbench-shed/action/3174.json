@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "df008ec76012bc4053942d80c6d61cc06bdbd11d",
+            "branch": "workbench/linked-logins-reset",
+            "files_sha256": "93cb3516c767f252cccf9a9f11e29d91c5cb052d1727a6dbee837d38fc4c4929",
+            "message": "Accounts: a password reset removes the logins linked to the account\n\nA reset ended the sessions and keys of an account and kept its linked Google,\nLinkedIn and Microsoft logins. It now covers those too.\n\n- A reset removes every linked login and lands on the settings page, which\n  names what went and offers to add it again. The member has just set a\n  password, so nobody is locked out.\n- A reset confirms the address, because its link goes only to the mailbox.\n  That keeps the new password working when the member signs in with Google\n  next. An invitation link confirms nothing.\n- Adding a login in the settings mails the member, three times a day at most.\n- The settings show when each login was added, and changing the password names\n  the logins that still sign in."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228090528-9866d9"
+}

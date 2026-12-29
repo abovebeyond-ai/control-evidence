@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "53e446c80c7cc8c46f35a29beec1fc8421754678",
+            "branch": "workbench/tests-in-four-parts",
+            "files_sha256": "a49c0432d6a5c821bf22f0f5e0fd6bdc21d4f49f278c530436f30a05dc46b253",
+            "message": "Run the tests of a pull request in four parts\n\nOne machine ran the whole suite in six and a half minutes. On a pull\nrequest GitHub now starts four machines, each with a quarter of the test\nfiles (bin/test-part). TestPartsTest fails when a test file falls in no\npart. Main keeps one job, because its coverage is one measurement.\n\nThe two slowest test files drew full-size photos nobody looks at; they now\nuse small ones. BaseModel extended the Eloquent alias, which exists only\nonce Laravel has booted, so TransportPaidByBankTransferTest passed only\nafter another file had loaded it."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228095014-ab4cfb"
+}

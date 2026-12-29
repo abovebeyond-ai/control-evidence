@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6356e0ae96ef08edbdafc163f025f2caa944f7af",
+            "branch": "workbench/partner-cars",
+            "files_sha256": "8a5af7f1ac9b06aadf9a61917cedc38e149656b5c1e558174f72936884269670",
+            "message": "Move the cars partners send into the partner module\n\nVehicleApiService did everything for a car that comes in through an API. PartnerCars finds and writes the\ncar, PartnerPhotos fetches and stores its photos, and DeliverCar, the only place that writes a delivered\ncar, sets its options. Nothing changes for a partner."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228214804-bbd150"
+}

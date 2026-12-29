@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An unsubscribe now stands until the reader opens the link in a new confirmation mail.\n\n## What changes\n\n- The newsletter form, the contact form and registering send the confirmation mail and leave the unsubscribe in place. Opening the link puts the address back on the list.\n- The settings page turns the newsletter back on at once only when the account's address is confirmed. Otherwise it sends the same mail.\n- Opening a link restarts the limit of one confirmation mail a day, so a reader who joins, leaves and joins again on the same day gets a link that works.\n\n## Not in this change\n\nAddresses already back on the list stay there: the date of the earlier unsubscribe was not kept, so they cannot be told apart.\n\n## Checks\n\n- New `UnsubscribeStandsTest` with 5 tests; 4 of them fail on the old code.\n- Full suite: 1049 tests pass. Pint, ESLint and the Tailwind class lint pass.\n- No migration and no new settings.\n",
+            "branch": "workbench/unsubscribe-stands",
+            "title": "Newsletter: an unsubscribe stands until a new link is opened"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228125949-e48d02"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Insights and Sources had the same list, the same tags for what it is narrowed to and the same column of figures beside it, each in its own code. The next page would have been a third copy.\n\n- **Parts in `components/ui`.** `List` with `SortHead` and `Line`, `usePages`, `Spread`, `Narrowed` and `PartsBar`. A page brings its columns, its words and what a press does. Insights and Sources are now made of them.\n- **In the design folder.** A table in `design/README.md` says which part to reach for and where it is in the code. `Tag` and `PartsBar` are new parts, measured like the others. `where-it-differs.md` names the pages that still draw their own list.\n- **A ratchet.** `hand-list` in `bin/brand-ratchet.mjs` counts the tables and pagers a file draws itself. The 12 that exist may stay until their page is touched; one more fails.\n\nWhat changes on screen:\n\n- On Insights the lines and the figures beside them stand closer, as on Sources, and the column beside the list moves under it at 1000 px wide instead of 900.\n- On Insights, going back to an earlier choice starts at the first page. It used to remember the page it was turned to.\n- On Sources a hairline parts the colours in a bar, so they can be told apart without colour.\n\nTests: the full Playwright run passed. After the hairline was added, the Sources and corner tests ran again and passed, as did the unit tests, both ratchets and the design check. Checked with made-up data, not with the live ones.\n",
+            "branch": "workbench/shared-parts",
+            "title": "One list for every page: the parts, and the pages made of them"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261228170056-e9f1bd"
+}

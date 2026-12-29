@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "895cb040961955e6485a7c94c4171c8fb5b83559",
+            "branch": "workbench/dependency-audit",
+            "files_sha256": "1f1489b1c3d7dcf34f6d94c364d7ef17b98ffb94e8f6f08c0f6d41a6e1d2d231",
+            "message": "Run a dependency audit in CI and update what it finds\n\nA separate job runs composer audit --locked and npm audit. The packages with\nopen advisories move to fixed versions, so the job starts green."
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229061323-5f29f6"
+}

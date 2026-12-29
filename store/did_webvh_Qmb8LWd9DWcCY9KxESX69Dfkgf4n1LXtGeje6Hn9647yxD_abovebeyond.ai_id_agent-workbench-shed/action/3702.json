@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The Sources page of the Observatory showed how much a source brings, but not about whom. Every signal already carries its generations, so the 30-day count can say it.\n\n- `sources` now returns `about30d: { z, za, a }` beside `signals30d`: how many signals of the last 30 days are about Gen Z, ZAlpha or Gen Alpha alone. ZAlpha is the narrower word and wins; Gen Z together with Gen Alpha counts for neither. This is the rule the dashboard uses for a trend. What is left of the count is about several, about none, or not classified yet.\n- It stays one query over the 30-day window, on `idx_ingested`. On a test database of 200,000 signals, 100,000 of them inside the window, it took about 250 ms instead of 130 ms. The answer is therefore kept for ten minutes instead of one.\n\n`signals30d` keeps its meaning, so the dashboard that is live now is not affected.\n\nTests: the full suite passes (2,539), with a new test for the split.\n\nMerge this before the dashboard pull request that draws it. Without it the bars there stay grey.\n",
+            "branch": "workbench/source-generations",
+            "title": "Sources: say how many signals of a source are about one generation"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228165034-054598"
+}

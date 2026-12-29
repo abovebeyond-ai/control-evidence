@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nThe search on Stocklist lived in the vehicle repository as two copies of the same 200 lines, one for the list and one for a counter. It is now one read model, `StocklistSearch`, with a page and a count from the same query.\n\n- **`StocklistSearch`** reads the filters it knows by name and ignores the rest. It takes the garage that is looking as an argument.\n- **`PricesPaid`** gives the average price search its sales and bids. It used to ask the Stocklist search for them, with every column and the portals of every car.\n- **`FlexleaseCars::allowed`** and **`DistanceToGarage`** hold the Flexlease limits and the distance formula, which each existed twice.\n- **Removed:** the classic search screens and list card (no route has shown them since the Livewire search), their seven routes, two form requests and the separate counter, and the test-phase switch for migrated photos, off since 12 September.\n\nAbout 2,000 lines fewer. The repository now only serves the websites and the showroom.\n\n## A leak this closes\n\nThe power filter has a unit, kW or hp, and that unit was used directly as the name of the column to filter on. It is a public Livewire property and was not checked. A logged-in garage that sent `purchase_price` as the unit could filter the cars of other garages on what they paid, and find the amount by moving the bounds. The screen never offered this. It has been there since the initial import.\n\nThe new test fails on the previous code and passes on this one. Recorded as rule R S5-1.20 and as a finding.\n\n## How it was checked\n\n- Old and new search side by side over 2,500 random cars of eight garages: 2,574 of 2,574 comparisons identical (totals, cars, order, card data, the counter, and the sales and bids behind the average price), for every filter alone and in 160 random combinations, seen by three garages.\n- Full test suite, static analysis and the business rules check pass. The static analysis baseline shrinks by 18 entries.\n\n## Not changed, worth knowing\n\nThe total beside the count (\"9 of 458\") is remembered for fifteen minutes per vehicle group for everybody. If the first garage in that window sorts on the Flexlease price, the total only counts cars that can be leased, for every garage. That is how it already worked.\n",
+            "branch": "workbench/fewer-repositories-10",
+            "title": "Search on Stocklist through one read model"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228085509-475774"
+}

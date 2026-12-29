@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c68262473f151046345f201b12c99fc5e16a03df",
+            "branch": "workbench/own-stock-actions",
+            "files_sha256": "ca5ec6c398144a45c029652be445b2e384cd81b13ebf86e96341bbf89229ef4f",
+            "message": "Give the option, damage, photos and chassis lookup of a car their own place\n\nOwnStockController did all of it. The option was written three times: for the sheet, for the list of cars\nand for the daily task. PutInOption and ReleaseOption now do it once, and four small controllers take the\nrequests of the sheet.\n\nTwo routes for Nederland Mobiel that no screen calls are removed. One of them sent any car by its number\nwithout asking whose it was."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228213920-43dd99"
+}

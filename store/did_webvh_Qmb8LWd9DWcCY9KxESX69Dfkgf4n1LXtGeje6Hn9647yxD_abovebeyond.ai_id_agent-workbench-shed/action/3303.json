@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The next step of putting every test in the folder of its module (#1400, #1401).\n\n## What changes\n\n- **101 test files move** to `tests/Feature/<Module>` or `tests/Unit/<Module>`: Platform 101.\n- Nothing in the tests changes but their namespace and the paths they count from their own folder. What names such a file by its path follows.\n- `tests_outside_a_module` goes from 101 to 0.\n\n## Checked\n\nThe last step of this series carries all moves together: the whole suite there, 4,543 tests, the same number as before, is green. No file in `app/` changes.\n",
+            "branch": "workbench/tests-per-module-7",
+            "title": "Put the last tests in the folder of their module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228112728-64a45d"
+}

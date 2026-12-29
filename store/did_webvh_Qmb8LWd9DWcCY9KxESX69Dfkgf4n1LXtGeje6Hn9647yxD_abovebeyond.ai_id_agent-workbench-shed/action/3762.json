@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A draft was called a trend when its evidence held: enough supporting signals, enough sources, one of them recent. Nothing asked whether there was more of the thing than before, so something constant, something fading and a single busy week all passed.\n\nThe weekly counts could not show it either. They count the examples picked when the draft was written, which are chosen for being recent: in `bench/evidence-bars-sim.mjs` a perfectly constant thing is drawn as rising 3.5-fold.\n\n## What this adds\n\n- `packages/core/trend-state.mjs`: compares the last six complete weeks with the twelve before, each source against itself and against what was read there. A trend is a rise beyond chance that stands without its two busiest weeks, from at least three sources on two platforms. Everything else gets its own word: too few, recurring, fading, burst, one place.\n- `bin/trend-backtest.mjs`: replays that measure week by week over the store's history and checks whether what it called a trend was still above the old level four weeks later. It opens the database read-only.\n- `bench/trend-state-sim.mjs`: the measure on simulated counts whose truth is known.\n- The architecture paper, December 2026: a new section on what counts as a trend, and corrections where the code has overtaken the September text. Lead time and compounding are now described as aims, not results.\n\n**Nothing depends on the measure yet.** No gate, page or job changes.\n\n## On simulated counts, five sightings a week\n\n| What happens | Old rule | New measure |\n| --- | --- | --- |\n| Constant | 100% | 0.1% |\n| One busy week | 100% | 0.5% |\n| Two busy weeks | 100% | 2.7% |\n| Doubles and stays | 100% | 48% |\n| Triples and stays | 100% | 97% |\n\nAt two sightings a week only 15% of doublings are found.\n\n## Not settled\n\nThe thresholds were chosen on simulated counts. The replay has not run on the production store, and it decides them. After the merge, in the app folder on the box:\n\n```\nnode bin/trend-backtest.mjs\n```\n\nOn a generated store of 600,000 signals it took 11 seconds.\n\n## Checks\n\nFull suite: 2,553 passed. Type check passes. All 282 marked claims in the paper verify, and a test compares the simulation figures the paper quotes with the simulation itself.\n",
+            "branch": "workbench/trend-state",
+            "title": "Measure whether something is a trend, and say so in the paper"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228175610-d7c754"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "570de7ea0184482e17f90b951cc81f6201f485f6",
+            "branch": "workbench/routes-per-module",
+            "files_sha256": "77406c0235d677f38c4ff5994fd6b2a9fb9cda4b3f21c8328ac5c26932cc1514",
+            "message": "Give every module its own route file\n\nroutes/web.php says who may come in: anyone, whoever is signed in, whoever holds the menu\nright. What asks a menu right stands per module in routes/web/. No address, name, method or\nmiddleware changes. A test asks for every address whether it reaches its own route."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228164442-793d20"
+}

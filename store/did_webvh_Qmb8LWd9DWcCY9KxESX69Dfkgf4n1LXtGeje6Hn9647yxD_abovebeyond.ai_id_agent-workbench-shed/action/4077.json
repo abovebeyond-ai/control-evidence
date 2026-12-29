@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "CI did not look at security advisories, so 7 open ones in 5 Composer packages went unnoticed there. This adds the check and closes them.\n\n## The check\n\nA new job, `Dependency audits`, in `.github/workflows/ci.yml`: `composer audit --locked` and `npm audit --audit-level=high`. It runs next to the existing job, on the same triggers, PHP and Node versions. It reads the lock files and installs nothing.\n\nComposer's audit fails on an advisory of any severity, npm's from high. A newly published advisory can therefore turn a pull request red that did not touch dependencies. It is a job of its own so that the test result stays readable when that happens.\n\n## The updates\n\nOnly `composer.lock`, no change to `composer.json` and no advisory ignored:\n\n| Package | From | To | Advisories closed |\n| --- | --- | --- | --- |\n| `egulias/email-validator` | 4.0.5 | 4.0.7 | 2 high |\n| `league/commonmark` | 2.11.1 | 2.12.1 | 1 medium |\n| `nesbot/carbon` | 3.16.0 | 3.17.0 | 1 medium, 1 low |\n| `nette/utils` | 4.1.6 | 4.1.7 | 1 low |\n| `spomky-labs/pki-framework` | 1.6.4 | 1.7.0 | 1 medium |\n\nThe README names the new job.\n\n## Checked\n\n- `composer audit --locked --no-interaction` on the old lock: 7 advisories, exit code 1. On the new lock: none, exit code 0. `npm audit --audit-level=high` finds nothing.\n- Full test suite: 338 passed. JavaScript tests: 9 passed. Pint, PHPStan and the frontend build pass.\n",
+            "branch": "workbench/dependency-audit",
+            "title": "Run a dependency audit in CI and close the open advisories"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229061323-5f29f6"
+}

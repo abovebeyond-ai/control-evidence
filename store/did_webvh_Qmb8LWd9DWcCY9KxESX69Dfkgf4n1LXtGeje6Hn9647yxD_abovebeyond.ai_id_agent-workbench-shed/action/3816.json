@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The login and the three campaign pages were the last ones with the old back office look, and each had its own copy of the same list and form. They are now made of the shared parts.\n\n## What changes\n\n- **Login**: one thing to do, beside a photo of the school. The same page is used for a login link that ran out and for a campaign link that does not work. The page still does not say whether an address has access.\n- **Campaign in the back office**: three tabs. Donations (search, filter, sort, open a line for the whole message), Text and goal (a tab per language, marked when it is empty), Links and closing.\n- **Campaign manager**: the same donations list and text form, with a small menu of their own. The goal and the amounts stay in the back office.\n- Goal and amounts can be typed as \"1.400\" or \"10, 20, 50\". Something that is no amount is refused with a sentence instead of being dropped.\n- The text form says \"Saved\" until something changes, and asks before leaving with unsaved text.\n\n## Under it\n\n- `CampaignGifts`, `CampaignForm`, `CopyLine`, `Door`, `CampaignBar` and `Amount` in `src/components/office`; the tabs script is shared with the donations page.\n- `src/lib/campaignGifts.ts` turns payments into rows once, for the page and the export. The export keeps its columns and values.\n- `admin.css` keeps only the frame of a page. The old cards, pills and tables are gone.\n- Three new parts in `design/`: CopyLine, Door and Sheet.\n\nThe APIs and the access checks are unchanged.\n\n## Checked\n\n- 219 unit tests, the full build, and all 33 design parts measured.\n- 70 checks in a browser with made-up data: searching, exporting, saving, failed saves, new link, closing, removing, logging in, and widths from 320 to 1000.\n- The other back office pages compared before and after. The one visible difference: the column names above the newsletters have the same size as in the other lists.\n\nNot tried: a real login mail, and saving to a real campaign.\n",
+            "branch": "workbench/login-campaign",
+            "title": "Rebuild the login and campaign pages from the back office parts"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261228184358-56b943"
+}

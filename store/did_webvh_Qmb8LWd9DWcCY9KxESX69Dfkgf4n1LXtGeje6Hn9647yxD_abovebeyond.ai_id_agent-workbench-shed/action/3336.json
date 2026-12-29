@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8db464e03ff87e6381ce6d3df833109a404af0aa",
+            "branch": "workbench/own-ad-text-options",
+            "files_sha256": "ea667bfa32f81377173e1c6a13b840d92763e44d4da31a23309dcaf5dffa78de",
+            "message": "Tell the AI every option for the garage's own ad text\n\nThe facts about a car and its options were joined with `+`. Both lists\nare numbered from zero, so an option fell away for every fact before it,\nand a car with few options lost them all. The text for Stocklist had the\nsame fault and was mended earlier; the garage's own text now joins the\nlists the same way.\n\nPortal: De AI-tekst voor je eigen advertentie kent nu alle opties van de wagen."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228120534-717924"
+}

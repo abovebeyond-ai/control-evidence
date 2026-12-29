@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7988c33c80c5b522f7b046ff04b1feec88c2cdcb",
+            "branch": "workbench/empty-emissions",
+            "files_sha256": "395bce001896171d0cf6d7a5159ff22e386b6a304189f73da1555dd59c49fc3d",
+            "message": "Add a command that empties the CO2 values of 0 that cannot be true\n\nUntil 28 December 2026 the sheet stored an empty emission as 0. The command\nempties those on unsold cars with a known fuel that is not electric or\nhydrogen. It shows what it would do and writes only with --apply, after it\nhas kept the old values in a file."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228173522-0e0391"
+}

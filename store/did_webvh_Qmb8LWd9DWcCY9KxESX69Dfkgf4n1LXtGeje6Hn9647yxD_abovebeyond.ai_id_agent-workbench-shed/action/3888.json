@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first step of the trial (#675) showed two faults in how a trend was asked about:\n\n- Fixed phrases found 6 of the 17 platform posts already known to support the five trends. People say the same thing in other words.\n- The trends hold several behaviours at once. \"Question what a degree buys\" rests on graduates starting a bachelor again, on parents who pay for no tutoring, and on tips for a first job. That cannot be counted as one thing.\n\n## What changes\n\n- **One behaviour per trend.** A model names the one thing somebody can be seen doing in a single post, with 8 to 12 example posts in the languages of the people it is about. Then it is frozen.\n- **Found by meaning.** A small language model turns each post into numbers, and the 500 posts closest to the examples are judged. One cut-off holds for all weeks, so a week with more of it finds more. Posts are compared with examples in their own script.\n- **What our readers wrap around a title is taken off** (\"Hot Rank\", rank, heat): it hid the differences between titles.\n- **The trial checks itself:** how many of the known supporting posts it finds, a batch just below the cut-off, and a batch judged twice.\n\nIn a small test, ten posts that fit came out at place 1 to 6 among 600 to 1,200 others. The examples were written with those posts in sight, so the check against known posts on the real store is what counts.\n\n## The language model\n\n`multilingual-e5-small`, one exact revision, running on the machine itself: no cost per post, and no post leaves the machine for it. Its library takes about 760 MB and the model about 120 MB. While this is a trial it is **not** a dependency of the pipeline: it is installed in `store/trend-watch-model`, which git ignores.\n\n## The trial, on the box\n\n```\nnpm i --prefix store/trend-watch-model @huggingface/transformers@4.4.0\nnode bin/trend-watch.mjs --same-as store/trend-watch-trial.json\nnode bin/trend-watch.mjs --judge\n```\n\nThe second line works out the meaning of every post of eighteen weeks once, on two threads. It keeps what it has and goes on after a stop. It changes no trend and no signal, and nothing uses the outcome yet. Judging takes at most 110 model calls for five trends.\n\n## Checks\n\nFull suite: 2,562 passed. Type check passes. Both steps were run with the real language model and a stand-in judge on a generated store of 14,000 posts: 38 seconds, and a planted rise came out as a trend.\n",
+            "branch": "workbench/trend-by-meaning",
+            "title": "Follow one behaviour per trend, and find it by meaning"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228195745-c34662"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the reference of the Stocklist API, a first \"Test Request\" for the list of vehicles could not return a vehicle.\n\n**What went wrong**\n\n- The viewer sends every query parameter that carries an example. Seven filters share one schema with the example `3`, and `options` had one of its own, so eight filters went along with sample ids and the answer was `200` with an empty list.\n- `dealer`, which a partner key needs, was empty, so the request before that ended in `422 dealer_required`.\n\n**What changes**\n\n- The examples of these filters stand in their descriptions. The filters start switched off; `scope`, `sort`, `own_first`, `per_page`, `page` and `lang` keep their documented defaults.\n- After a key is entered, `dealer` holds the id of the first garage that key opens, and the key panel says which garage that is. The page writes it as an example into its own copy of the document; the downloadable OpenAPI file stays the same for everyone.\n\nThe API itself does not change.\n\n**Checked**\n\n- In a browser on the reference page with these files, with a made-up key and simulated answers: without a key, with a key, after a reload, and with a key that opens no garage. With a key the request is `/vehicles?dealer=604&scope=own&sort=newest&own_first=1&per_page=24&page=1&lang=nl`.\n- A new test fails when an optional query parameter of this API gets an example again, or when the place where the page fills in the garage disappears.\n- The full test suite passes.\n",
+            "branch": "workbench/docs-first-try",
+            "title": "Let the first request from the API reference return vehicles"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228150800-ea1c5d"
+}

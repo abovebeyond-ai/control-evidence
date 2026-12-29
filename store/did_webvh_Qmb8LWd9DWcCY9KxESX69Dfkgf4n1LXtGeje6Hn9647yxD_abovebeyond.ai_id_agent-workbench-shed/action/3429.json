@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OrderController` sold cars, kept contracts and drew three PDF documents, in 1,375 lines. This takes the drawing out, the same way as was done for the quote. The part that sells a car is not touched.\n\n## What changes\n\n- `OrderDocument` is the order form of Stocklist: the page, the price, warranty and garage at the foot, then the checklist and the terms of sale.\n- `SpoticarOrderDocument` fills in the form of Spoticar. The amounts and the lines of two cells are written once instead of some forty times.\n- `ChecklistDocument` is the legal checklist in two columns. The closures that shared six variables are methods now.\n- `BoundPages` binds in the pages of another PDF: checklist, terms and lease proposal. The quote uses it too, without a temporary file.\n- The controller goes from 1,375 to 717 lines.\n- The views in `offertes/spoticar` were built but never printed, since the form of Spoticar is a PDF. They are removed.\n\nOne thing does change: the empty checklist at `orders/checklist` was sent as a web page, so a browser showed characters. It is sent as a PDF now. No screen links to it.\n\n## Checked\n\n`TheOrderDocumentsTest` was written against the old code first: price, both forms of warranty, the checklist that grows over more pages, the garage's own terms before those of the platform, the lease proposal, and the sums on the form of Spoticar.\n\nBeside that, 24 documents were made with the old and the new code and unpacked, among them both order forms with everything on them in four languages. The 23 order forms are identical in drawing and file name; the 24th is the empty checklist, with the same content and the new content type. The 17 quotes made for the previous step are identical too. The whole suite, Larastan with the layer rules and the rules check are green.\n",
+            "branch": "workbench/order-documents",
+            "title": "Take the order documents out of the order controller"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228125902-cd41ef"
+}

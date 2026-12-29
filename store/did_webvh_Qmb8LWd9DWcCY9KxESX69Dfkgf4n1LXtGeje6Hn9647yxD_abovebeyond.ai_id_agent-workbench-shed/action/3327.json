@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Trying a request on `/docs/api/reference` took too many steps: find the viewer's own authentication box, paste the key there, and pick the right server from a second box. A key of the sandbox sent to production simply answered 401, without saying why. And the head of every docs page offered \"Inloggen\", which is for a garage and means nothing to a partner who came for the API.\n\n## What changes\n\n**One place for the key.** The head of the Stocklist API reference has \"Sleutel invullen\", which opens a small panel with one field.\n\n- Pasting is enough; a typed key is sent with Enter or \"Gebruiken\".\n- The environment is found out, not asked. `GET /dealers` goes to the sandbox first and to production only when the sandbox does not know the key. The viewer then gets that server and that key, for every \"Test Request\".\n- The head names the environment and the last four characters of the key. The panel lists the garages the key opens with their id, which a partner needs for the `dealer` parameter.\n- A wrong key, an empty field and a server that does not answer each have their own message.\n- \"Andere sleutel\" forgets the key.\n\nThe viewer's own boxes for the server and the key are hidden in the introduction, so there is one place to fill it in.\n\n**\"Inloggen\" only where it does something.** It stays on `/docs/website`, where signing in fills in the garage's own website key. Somebody who is signed in still sees the garage name on every page.\n\n## Where the key goes\n\nOnly to our own two servers. Because the sandbox is asked first, a production key is also sent to the sandbox once. It is kept in `sessionStorage`: a reload keeps it, closing the tab forgets it.\n\n## Not changed\n\nThe previous Partner API reference has no key panel. The English words of the viewer itself (\"Search\", \"Test Request\") stay as they are.\n\n## Checks\n\n- Full test suite and PHPStan pass locally.\n- Tried in Chromium with stubbed API answers: empty, wrong, no answer, pasted sandbox key, production key, the request that follows, reload, another key, and 390 px wide without sideways scroll. Not tried with a real key, nor in Safari.\n\nRule S2-5.22 describes the new behaviour.\n\nPortal: In de documentatie van de Stocklist API plak je je sleutel \u00e9\u00e9n keer. De pagina herkent zelf of hij van de sandbox of van productie is en toont de garages met hun id.\n",
+            "branch": "workbench/docs-test-key",
+            "title": "Fill in a key once in the head of the API reference"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228115922-535985"
+}

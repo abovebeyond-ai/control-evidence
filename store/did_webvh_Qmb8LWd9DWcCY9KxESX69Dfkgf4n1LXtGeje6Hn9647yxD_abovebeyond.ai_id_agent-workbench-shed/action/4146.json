@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first count over all posts of eighteen weeks put them in 960 groups and found three lasting rises: a streamer's visit to China, a chief executive's return, and the release of a game. All three had peaked and were falling back.\n\n## What changes\n\n**A trend must still be there.** In the last half of the six weeks the rise must be at least half of what it was in the first half. One post no longer makes a week count as busy. This is `trendState()`, which still gates nothing on the site.\n\n**A model reads what kind of thing rises.** `bin/trend-groups.mjs --read` gives every group that rose, the short peaks included, one kind: behaviour, taste, event, release, season or mixed. News of what many people do is behaviour; news of one person or happening is an event. So the news stays in and is told apart. The count still decides how much, where and how long. One call per ten groups.\n\n**Nearly is shown too.** Groups that rose in too few places, or not surely more than chance, are listed.\n\n**`--own`** counts only where people post themselves, in smaller groups, to compare with.\n\nThe paper describes the new test and quotes the new figures.\n\n## Measured\n\nShare called a trend on simulated counts, five sightings a week, 1,500 runs:\n\n| What really happens | Before | Now |\n|---|---|---|\n| Peaks and falls back | 97.5% | 2.7% |\n| Triples and stays | 97% | 92% |\n| Doubles and stays | 48% | 44% |\n\nThe reader gave the expected kind to 10 of 10 test groups, three times in a row. Those were clear cases. The script's own call to the model has not run yet, since the workbench has no login for it; the printing and keeping of answers were tried with made-up ones.\n\n## After the merge\n\n```\nnode bin/trend-groups.mjs && node bin/trend-groups.mjs --read\nnode bin/trend-groups.mjs --own && node bin/trend-groups.mjs --own --read\n```\n\nThis changes no trend and no signal. All tests pass.\n",
+            "branch": "workbench/trend-still-there",
+            "title": "Trend trial: still there, and what kind of thing it is"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229072516-ea9ab5"
+}

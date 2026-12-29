@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Mollie can report one payment several times: after a call that went wrong, and again after a refund, while the payment itself stays \"paid\". Each report was handled as if it were the first.\n\n## What went wrong\n\n- A refund of the first payment, after somebody had stopped their monthly gift, started a new subscription. The check only looked for active ones.\n- Two reports at the same moment could start two subscriptions.\n- The thank-you and the notices went out again with every report.\n- Somebody who had stopped was marked as paying again.\n\n## What changes\n\n- `src/lib/firstPaid.ts` marks the donor as paid, only if nobody changed the record since it was read. The call that succeeds sends the mails and adds the contact; any other does nothing. Donors who are already paid or stopped are left alone, so older payments send nothing either.\n- A subscription is made only when the customer never had one, a stopped one included, and the donor did not stop. Every monthly sign-up has a Mollie customer of its own. An idempotency key per payment covers two reports at once.\n- When Sanity cannot be reached, the answer is 500, so Mollie reports the payment again later and the thanks still go out. Before, they were lost.\n\n## Checked\n\n- 12 new tests of the webhook, with Mollie, Sanity and the mails replaced: repeated and simultaneous reports, a stopped donor, a record changed in between, Sanity out of reach, payments that did not come in, and monthly charges.\n- 235 unit tests, the design check and the full build.\n\nNot tried: Mollie itself, also not in test mode. Subscriptions that were started again before this change are not touched; those have to be looked up in Mollie.\n",
+            "branch": "workbench/one-thank-you",
+            "title": "Thank a donor once per payment, and never restart a stopped monthly gift"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261228200046-7466ca"
+}

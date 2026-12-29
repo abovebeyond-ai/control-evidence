@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "908be84159dfc740412bfe155d78e7fed6f9db2c",
+            "branch": "workbench/order-documents",
+            "files_sha256": "e57a98b1dbbbc6bc99f7ffbd51afd562750027edb2e119f570830a1cfd89f2c2",
+            "message": "Take the order documents out of the order controller\n\nThe controller drew three documents itself: the order form, the one of\nSpoticar and the legal checklist. Each is a class now, and the pages\nbound in behind them share one helper with the quote. What is printed\ndid not change. The empty checklist opens as a PDF; it was sent as a web\npage. The views of an earlier Spoticar form, never printed, are gone."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228125902-cd41ef"
+}

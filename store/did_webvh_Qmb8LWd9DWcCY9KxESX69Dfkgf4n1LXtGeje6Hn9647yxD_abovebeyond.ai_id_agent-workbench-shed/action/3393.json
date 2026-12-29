@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A label of 13px, a button of 15px and a note of 13px under each other in one small panel: each size is on the scale, so every test that reads the stylesheet is green, and the panel still looks careless. That happened in the key panel of the API reference, and only somebody who looked at the page could see it.\n\n## What changes\n\n**The pages are measured as they are drawn.** `design/` opens twelve screens of the app in a browser, on the demo dataset, on a phone and on a desk, and fails when sizes that are nearly the same stand beside each other or go up and down in one small box, or when something sticks out. Menus and panels are opened first: closed, nobody measures them. `design/README.md` says how to add a page.\n\n**A job in CI**, *What stands together has one size*, on pull requests only. The measuring takes about twenty seconds; most of the job is installing and building. The pictures are kept when it fails.\n\n**Two places it found are mended.** \"Inloggen\" or the name of the garage in the head of the docs stood at 15px beside links of 13px. \"Opnieuw proberen\" on Beheer > Partners stood at 15px behind a sentence of 13px.\n\n**The demo dataset** gets one platform without a key and the menu line of Beheer > Partners, so that page can be measured. It stays local only.\n\n## Left alone, with the reason\n\nFive other checks of the shared design standard are switched off in `design/design.json`, each with its reason. Two of them found real faults that were there before, listed in `design/where-it-differs.md`: white on the blue of the main button is 3.56 to 1 where 4.5 is wanted, and a few controls have no name for a screen reader.\n\n`design.mjs`, `site.*`, `shared.md` and `look.md` are carried unchanged from the design standard. `playwright-core` and `axe-core` come in as development dependencies.\n\n## Checks\n\n- The 34 views hold. With the earlier styles of the key panel put back, the check fails and names the three texts.\n- The full test suite and PHPStan pass locally.\n- The new CI job runs for the first time on this pull request.\n",
+            "branch": "workbench/design-screens",
+            "title": "Measure on the drawn page that what stands together has one size"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228123658-db0fa0"
+}

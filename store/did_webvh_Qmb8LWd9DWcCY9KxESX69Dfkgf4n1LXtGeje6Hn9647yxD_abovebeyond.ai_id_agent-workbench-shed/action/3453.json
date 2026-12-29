@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b7a77ec619c9ad3362dd58f60167ddb9b354b84b",
+            "branch": "workbench/block-ends-remembered",
+            "files_sha256": "f810e08c95ce91b530febd9e802413ebda36971ef6fd78d440478b33a2ae7e4c",
+            "message": "A block ends \"remember me\" and signs the account out everywhere\n\nBlocking an account ended its sessions and keys, and left the remember\ntoken and a change of address that was waiting for its link.\n\n- Both end with the block now. The password and the linked logins stay,\n  refused while the block stands, so the owner can sign in once it is lifted.\n- Every request checks it as well: a blocked account is signed out and the\n  page opens as for a visitor."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228131917-127b63"
+}

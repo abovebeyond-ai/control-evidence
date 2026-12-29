@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A label, a button and a note in one small panel can each have a size from the scale and still look careless together. Checks that read tokens or a stylesheet are green on that. These three versions measure the page as it is drawn.\n\n## Version 9\n\n`parts` and `screens` find text of nearly the same size (a ratio under 1.2) that stands side by side, or goes up and down in one small box. A place where that is right is named under `sizes` in `design.json`. The skill and the list for before something is done ask the same question of the eye.\n\n## Version 10\n\n`screens` signs in once (`enter`, `signedIn`), opens a menu or panel before measuring it (`press`), and skips what another party draws (`without`). One screen can name its own `widths`. A check can be switched off for a product only with a written reason (`leaveOut`). Letters in the pictures stand where the typeface puts them.\n\n## Version 11\n\n`press` now needs `shows`, and the tool waits for it: a window that comes from the server takes a moment, and a closed one would pass. What lies over a page is compared only with itself, not with the page behind it.\n\n## For a product that uses the standard\n\n`node design.mjs update <its design folder>` brings the files over. `versions.json` says per version what is left to do by hand. Nothing changes in a product until it does that.\n\n## Checks\n\nAll tests pass. The first product to run `screens` in its CI holds on 34 views, and the check fails there when an earlier, uneven panel is put back.\n",
+            "branch": "workbench/drawn-sizes",
+            "title": "Find text sizes that jump on the drawn page, also behind a login"
+        },
+        "resource": "abovebeyond-ai/design-standard"
+    },
+    "run": "workbench-20261228125109-cd45d2"
+}

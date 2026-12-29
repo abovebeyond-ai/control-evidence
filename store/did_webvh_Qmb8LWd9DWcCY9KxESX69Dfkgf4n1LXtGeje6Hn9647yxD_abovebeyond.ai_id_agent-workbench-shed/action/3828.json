@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The cut-out services and OpenAI were the last outside platforms still called from `app/Services`. They move to `app/Integrations`, and what the platform does with them moves to its own module. Nothing changes for a garage.\n\n## What moves\n\n- `App\\Services\\Cutout` becomes `App\\Integrations\\Cutout`, unchanged.\n- `App\\Integrations\\OpenAI\\OpenAiClient` is new: the one place that opens the OpenAI client, reads the model from the config, and refuses without a key or outside production. That code was spread over three classes.\n- `VehicleTextService` becomes `App\\Domain\\Vehicles\\AdTexts`.\n- `ChatBotService` and `DocChatbotService` become `ChatBot` and `KnowledgeBase` in the new module `App\\Domain\\Assistant`.\n\n## What goes\n\n- Parameters of the old `chatUnified` that no code read, and the `grounded` value nobody used.\n\n## Checked\n\n- Full suite: 4,620 tests green.\n- PHPStan: no errors, and one entry fewer in the baseline.\n- Calls to outside platforms beside `Integrations`: 17 to 12, lowered in `quality-ratchet.json`.\n- The tests now replace the client instead of a method inside the service, so they also run the code around the call.\n",
+            "branch": "workbench/services-rest",
+            "title": "Give OpenAI one client and move the cut-out drivers to Integrations"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228185634-33ec8b"
+}

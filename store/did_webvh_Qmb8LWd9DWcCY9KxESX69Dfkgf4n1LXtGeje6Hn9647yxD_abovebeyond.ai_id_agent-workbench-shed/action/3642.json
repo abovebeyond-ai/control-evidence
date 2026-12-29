@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "two S gives the tread per tyre in its API now (`treadDepth`). The tyres come with the hourly import, so the job that read one web page per vehicle is gone, with its parser and settings.\n\nChecked against the real API:\n- For 33 vehicles in %, the tread is the same as on the page the site read until now. For the 14 in mm, that page showed no tyres. The sizes agree for 44 of 47; the other three gain one.\n- A full import of 2636 vehicles into a scratch database: 1031 with tyres, 13 of them in mm. The import took 57 seconds.\n\nHow odd values are handled:\n- The unit is shown as two S gives it, \"85 %\" or \"12 mm\".\n- 0 means not filled in. An axle nobody filled in keeps its number.\n- More than 30 mm of tread is a wrong unit, and those tyres are left out. This is one vehicle today.\n- If the field is missing from an answer, a vehicle keeps the tyres it had.\n\nAfter the merge the next hourly import fills everything. The column `tyres_checked_at` is no longer used and can go in a later migration.\n",
+            "branch": "workbench/tyres-from-api",
+            "title": "Take the tyres from the two S API, not from their web page"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228154217-d7aedc"
+}

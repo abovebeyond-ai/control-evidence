@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The settings page and the window that proposes a car work as before, on the same addresses and behind the same rights.\n\n## What changes in the code\n\n- `SettingsController` goes from 706 to about 310 lines and only holds the tabs. `BackgroundController`, `AttachmentController` and `ShowroomDownloadController` take the parts with a file of their own.\n- `TransportTariffs` reads and sets the platform-wide transport tariffs, instead of queries in the controller.\n- `Setting::store` is the one way to set a setting of a garage; the showroom tab had two copies of it.\n- `ProposeVehicle` checks, records and mails a proposal to a customer. The controller only translates the form and the answer. A refusal is a `ProposalNotSent` with its reason.\n- The route `setting/{setting}/destroy` is gone: the method it named does not exist, so it could only fail.\n\n## Small differences\n\n- Emptying a setting removes every row of it for that garage. Before, a double row could bring the old value back.\n- Saving the order of the poster options now redirects straight to the tab, instead of through the settings page.\n\nThe rules that named the old methods name the new ones.\n\n## Checked\n\nFull test suite and static analysis pass; three entries leave the PHPStan baseline.\n",
+            "branch": "workbench/proposals",
+            "title": "Split the settings controller and propose a car through an action"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228215629-1fb40f"
+}

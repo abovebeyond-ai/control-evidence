@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The top of a stock page told the count three times, and the sort list had an empty row for itself. It is one row now: what it is, how many, and the order.\n\n- The vehicles start 119 px higher on a wide screen and 157 px higher on a phone.\n- The sentence beside the title is gone from the page. The description for search engines keeps its text.\n- Buttons, fields and lists have a corner of 6 px, and lighter letters. The quiet buttons have a light edge. \"Meer info\" on a card is a word, no longer a box.\n- Lists to choose from have our own arrow, clear of the edge. The sort list is as wide as the choice in it.\n- On a phone, Filters and the order share a row, and the category bar stays on one line.\n- The filters that are on take no room when there are none.\n\nTried on 320, 390, 768 and 1440 px: sorting, then filtering on a make, keeps the order and the count. All tests and the design check pass.\n",
+            "branch": "workbench/quieter-stock-page",
+            "title": "Start the vehicles right under the title, and give buttons and lists a finer edge"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228151625-f4fb9a"
+}

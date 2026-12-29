@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "two S is switching on Dutch equipment texts in the VehicleSearch API. The import asked for Dutch and relied on getting German back: the cab, the suspension, the features and Winterdienst are recognised by German equipment words. With Dutch texts those filters would empty at the next hourly import, without an error. This has to be live before two S switches.\n\n- Vehicles are read in German. For a saved vehicle, German and Dutch gave the same answer in all 163 fields, so nothing changes today.\n- Dutch is asked apart, like English, French and Spanish: one extra search per page of the import. As soon as two S answers in Dutch, the site shows it; a line without a translation keeps the Dutch from our own table.\n- The description of the superstructure (`constructionDescription`) is a new row in the technical data, in the seller's German.\n- `php artisan twos:probe --vehicle=71606` shows what two S answers for the newer fields, tyres included, beside what the site has.\n\nNot in here: tyres from the API. The documentation gives the tread in mm and the page the site reads now gives it in %, so that waits for a look at a real answer.\n\nThe tests cover Dutch answers with and without gaps; the first one fails on the old code.\n",
+            "branch": "workbench/twos-new-fields",
+            "title": "Read the vehicles in German, so Dutch from two S empties no filter"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228144300-2bc364"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8ad737332b6ad4aa923c52a68867f4d36ed9a43c",
+            "branch": "workbench/services-publish",
+            "files_sha256": "22cc0f2f9b9a9dc7351381efda69df47ae9ee8f3fc55b76d86b2fdfb7e9eca07",
+            "message": "Move webhooks and publishing to Partners, copying a car to Vehicles\n\nWebhookHelper lived in app/Http and becomes PartnerWebhooks, with the\nqueued and the direct way over the same receivers."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228184251-c4daa8"
+}

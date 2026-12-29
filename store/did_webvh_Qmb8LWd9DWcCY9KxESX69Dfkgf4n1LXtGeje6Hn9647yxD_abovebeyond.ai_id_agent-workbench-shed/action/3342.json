@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8db464e03ff87e6381ce6d3df833109a404af0aa",
+            "branch": "workbench/support-per-module-2",
+            "files_sha256": "393f39c2f438f0828151731efcbf142d65fae7614231f7ae80a4a47283669bd5",
+            "message": "Give the photo classes a module of their own\n\nFifteen classes about photos, from the HEIC converter to the reason a\ncut-out failed, move from app/Support to the new app/Domain/Photos.\nNothing changes but where they are and what names them. The budget of\nloose files in app/Support goes from 118 to 103."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228120548-fc1c7a"
+}

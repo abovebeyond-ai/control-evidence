@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing changes for a partner or a garage: addresses, fields, answers and the order of the steps stay the same.\n\n## What changes in the code\n\n- `App\\Services\\VehicleApiService` is gone. `PartnerCars` says which car of the garage a delivered car is and writes its columns; `PartnerPhotos` fetches a photo and stores its three sizes; `DeliverCar` sets the options.\n- The three sizes of a photo are one list instead of three copies of the same steps. The row is still written last, and the bucket still gets the same patience.\n- Adding a car no longer builds the answer of the API only to throw it away. That also removes a layer that called the screens from the domain.\n- Whether a call speaks for a premium partner is one question on the garage, `speaksForPremiumPartner`.\n- An option that does not exist now says so in the error, instead of failing on an empty value. The delivery fails as it did.\n\nThe rules that named the old class name the new ones.\n\n## Checked\n\nThe partner tests pass unchanged apart from the names of the classes. A new test records what a premium partner's car gets: straight to Stocklist, with the trade price plus 1,500 as retail price. Full test suite and static analysis pass.\n",
+            "branch": "workbench/partner-cars",
+            "title": "Move the cars partners send into the partner module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228214804-bbd150"
+}

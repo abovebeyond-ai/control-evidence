@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "84b1252ee0e901a1fc16259a0bc2f46b8d7ecb03",
+            "branch": "workbench/realgarant",
+            "files_sha256": "d0d4d57ef8cab362af8f8c199b3a8f079a6850e7137d5ea147b102e1f703078b",
+            "message": "Give RealGarant and the warranty their own place\n\nRealGarantClient is the only place a question goes out to RealGarant and every\ncall comes back as a RealGarantAnswer. The sign-in is a class of its own. What\nwe decide about warranty lives in the sales module: the connection of a garage,\nwhat a car qualifies for, the programmes, the price and the contract.\n\nThe daily contract check no longer asks for the contracts of a garage without a\nconnection with the token of the garage before it.\n\nThe warranty block on the quote form could never be seen; it is gone, and so is\nthe call to RealGarant that opening a quote made for it."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228155140-a279a0"
+}

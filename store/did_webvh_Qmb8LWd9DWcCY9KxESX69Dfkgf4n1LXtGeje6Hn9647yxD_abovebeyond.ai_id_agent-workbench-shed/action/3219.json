@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e644898f6fd9ede94f5e2fc1a47205344e8dcbde",
+            "branch": "workbench/reset-ends-ways-in",
+            "files_sha256": "08292d28b9ae11eafb99c04aeec35fda80dc010fedc026a081fc70474515cd84",
+            "message": "End logged-in browsers and passkeys when the password is reset\n\nA password reset is how a customer takes an account back, but browsers that\nwere logged in and passkeys kept opening it.\n\n- A reset logs out every browser and removes the passkeys. The customer has\n  just chosen a password, so nobody is locked out. The page says it before and\n  after, and a passkey is set up again on the account page.\n- Changing the password on the account page logs out other browsers. Passkeys\n  stay; they are listed on that page.\n- App\\Auth\\WaysIn holds this, and the backoffice invitation uses it too."
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228094322-ceaab8"
+}

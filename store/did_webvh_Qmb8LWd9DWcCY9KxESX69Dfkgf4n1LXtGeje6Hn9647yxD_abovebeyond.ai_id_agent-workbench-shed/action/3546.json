@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9a6de7fa52684fd7a0eb262cff00908f988f6adf",
+            "branch": "workbench/winterdienst-from-equipment",
+            "files_sha256": "59e96563f3e83e1eb753df86a7426ce80d57fff09b8ff74cef640f6b38503602",
+            "message": "Show Winterdienst from the equipment until two S has the category\n\nGassmann lists 80 vehicles under Winterdienst; the category does not exist\nin Schoutteet's two S tree. The feed does carry an equipment line,\n\"Winterdienstausr\u00fcstung\", on 81 of our trucks and tippers: 75 of the 79\nGassmann vehicles that are in our stock, and 6 more.\n\nThe import now adds a homepage category of our own to those vehicles and\nfiles them as two S's would be: under Kippers, and under Vrachtwagens too.\nIt is limited to trucks and tippers, so a body never becomes one, and it\nstops by itself once two S has vehicles in a category named Winterdienst."
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228142848-c8e87d"
+}

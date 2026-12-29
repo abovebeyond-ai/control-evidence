@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The look of the shop was only in the design boards and in styles written out in every view: more than twenty letter sizes, eleven corners, and no place that says why.\n\n`design/system/` now holds it: ten colours with what they are for, eight letter sizes in thirteen roles, space and corners, twenty parts with every state and when not to use them, six whole pages, words, the faults behind the rules, and a list of where the shop still differs.\n\nThe folder carries its own tool. `node design/system/design.mjs check` tests it, `parts` measures contrast, names, keyboard, touch size, a 320 px screen and letters at twice the size, `site <folder>` makes a site to look at.\n\nNothing in the shop changes. Tailwind skips the folder: the built stylesheet is byte for byte the same as before.\n\nNot yet tried by a customer, by somebody who uses a screen reader, or on a phone in the sun. The large photo view and the mails are not written down as parts yet.\n",
+            "branch": "workbench/design-system",
+            "title": "Write down the design system of the shop"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229065514-38a8cc"
+}

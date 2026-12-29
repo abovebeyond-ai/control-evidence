@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every insight took three lines, the second a sentence cut off, so twenty-five of them were four screens to scroll through. The map, the topic blocks and the timeline that could narrow the list stood under it, out of sight of what they narrowed.\n\n**The list**\n- One line per insight: name, sector, generation, status, sightings per week, strength and day. It unfolds in place and leads to its own page.\n- Strength and Written sort from their heads. Week by week, strongest first, stays the default.\n- Colour stands for a generation only. A status is a word, with a tick when it is published.\n\n**Beside the list**\n- How many there are per week, sector and region. A press narrows the list, and what is chosen stands above it, where it can be taken away.\n\n**Mended**\n- Another filter kept the old page number; it starts at the first page again.\n- A week is seven whole days everywhere, so the group and the figure beside it agree.\n- The figure for linked signals was never filled and always showed 0. It is gone.\n\n**No longer there**\n- Choosing a single day; a week is the smallest step. An address with `dateFrom` and `dateTo` still works.\n- The split between new and refined insights per day.\n\nExisting addresses keep working: `open`, `status`, `sort`, `history`, `topic`, `region` and `search`.\n\nThe generation and the sightings per week come from the pipeline change that goes with this. Without it the page works and leaves those columns out.\n\nThe design system in `design/` has the new use of Totals and of the Trend list, and the list of what still differs is shorter.\n\nChecked: 193 browser tests and 15 unit tests pass, the build passes, the design check holds, and the lint and brand ceilings came down. Looked at on 1440, 1180 and 390 wide with made-up data, not with production data.\n",
+            "branch": "workbench/insights-page",
+            "title": "Insights: a list to look through, narrowed by the figures beside it"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261228151915-3587e7"
+}

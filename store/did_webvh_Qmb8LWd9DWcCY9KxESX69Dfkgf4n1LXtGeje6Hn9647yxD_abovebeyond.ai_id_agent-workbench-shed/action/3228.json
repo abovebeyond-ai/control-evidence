@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a pull request the test job took almost eight minutes, of which six and a half were tests on one machine. Everything else in the workflow is done within a minute.\n\n## What changes\n\n- **Four parts.** On a pull request GitHub starts four `phpunit` jobs next to each other. `bin/test-part <n> 4` deals the test files out by name, every fourth file to the same part, so there is no list to keep. Measured per file, the parts come to 83, 90, 85 and 91 seconds.\n- **No test can fall between the parts.** `TestPartsTest` reads the parts from the workflow and compares their files with the test files there are, each exactly once. Starting only three of the four parts turns it red.\n- **Main stays one job**, because its coverage is one measurement over the whole suite.\n- **Two slow test files.** `APartnerBuildsOnTheSandboxTest` and `DemoScreensCommandTest` drew full-size photos that no assertion looks at. They now use small ones, and the second run of the demo command also covers `--photos`, which had no test. Together they go from 57 to 27 seconds.\n- **A hidden dependency between tests.** `BaseModel` extended the short alias `Eloquent`, which exists only once Laravel has booted. A data provider that reads a constant of such a model worked only when another test file had loaded it first, so `TransportPaidByBankTransferTest` failed when run by itself. `BaseModel` now extends the class by its full name, which is the same class.\n\n## Cost\n\nEvery machine installs for itself. Expected: about three minutes instead of eight, for roughly four more billed minutes per run of a pull request.\n\n## Checked\n\nThe four parts, each on its own copy and database: 4,542 tests, all green. The list of tests in the four parts is identical to the list of the whole suite. Larastan and the rules check are clean.\n",
+            "branch": "workbench/tests-in-four-parts",
+            "title": "Run the tests of a pull request in four parts"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228095014-ab4cfb"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OwnStockService` saves a car, and also knew how to talk to VWE and AutoConnect and how to read their answers. This takes the lookup out: the service goes from 1,666 to 744 lines.\n\n## The shape\n\nEach outside platform gets a folder, `app/Integrations/<Platform>`, described in `docs/architecture-practices.md` (practice 8):\n\n- `VweClient` and `AutoConnectClient` are the only places a call leaves from;\n- `VweAnswer`, `AutoConnectAnswer` and `AutoConnectEquipment` translate the answer into our columns and options;\n- `VweRefused` and `AutoConnectFailed` say why there is no car.\n\nAn integration decides and saves nothing. `ChassisLookup` in the Vehicles module does: it uses the answer kept before (`KeptChassisAnswers`) or asks for one, and fills the sheet. A new budget counts the 22 files that still call out by themselves; it only falls. A layer rule keeps the integrations away from the screens.\n\n## Checked\n\n`AChassisAnswerFillsTheSheetTest` was written against the old code first: a full answer of each provider, a poor one, AutoConnect after VWE, and filling only what is empty, field by field and option by option. It passes unchanged on the new code. The message to VWE is byte for byte the same as before. The whole suite, static analysis (8 baseline entries fewer) and the rules check are green.\n\nNo live call was made, because each one is invoiced. The first real lookup after the deploy is the live test.\n\n## Small differences\n\n- The tyre size of VWE was read and then overwritten, so it never reached the sheet, and a size without a matching option lost the whole answer. That code is gone and rule S1-2.10 no longer promises it.\n- A kept AutoConnect answer that cannot be translated no longer empties the date of first registration on the sheet.\n- Without a key for AutoConnect the lookup reports that part as missing instead of breaking off.\n- For a car that no longer exists, AutoConnect is not asked.\n",
+            "branch": "workbench/vwe-lookup",
+            "title": "Move the chassis lookup out of the service that saves a car"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228135147-090022"
+}

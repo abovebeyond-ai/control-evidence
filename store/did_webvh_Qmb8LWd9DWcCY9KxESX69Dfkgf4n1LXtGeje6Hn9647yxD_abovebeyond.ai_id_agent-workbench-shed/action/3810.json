@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nWhat happens when a car leaves for a partner was spread over `app/Services` and `app/Http/Helpers`, and copying a car lived in `app/Services` too. Code in `app/Domain` had to reach back to them.\n\n## What\n\n- `Http/Helpers/WebhookHelper` becomes `Domain/Partners/PartnerWebhooks`. The queued and the direct way share one list of receivers, and the one question to the outbound seal sits there. The unused facade is gone.\n- `VehiclePublisher` moves to `Domain/Partners`.\n- `VehicleDuplicator` becomes `Domain/Vehicles/Actions/CopyVehicle`.\n- The comments are in English and say what holds today; the history stays in the findings.\n\nPartners get the same messages, on the same moments, with the same fingerprint, so nothing is sent again after the deploy. Only the wording of some log lines changed.\n\n## Checked\n\n- The existing tests on webhooks, Nederland Mobiel, resending and copying pass with their expectations unchanged; they only call the new names.\n- The rule documents point at the new classes.\n- The full suite is green and PHPStan reports nothing new.\n",
+            "branch": "workbench/services-publish",
+            "title": "Move webhooks and publishing to Partners, copying a car to Vehicles"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228184251-c4daa8"
+}

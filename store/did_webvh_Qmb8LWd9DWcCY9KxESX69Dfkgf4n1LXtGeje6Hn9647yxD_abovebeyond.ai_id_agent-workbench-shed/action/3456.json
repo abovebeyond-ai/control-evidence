@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "27b42e7092cbfb5aa3b6682141a4e5ab45bf5d2b",
+            "branch": "workbench/device-password",
+            "files_sha256": "91b8bfa21871961a373510aa01311cf51bcd80d366be4e99964a8dac64ab2b0c",
+            "message": "Ask for the password before a device can log in to an account\n\nAdding a device (fingerprint, face or PIN) needed only a browser that was\nlogged in, so anyone who sat down at one could give themselves lasting\naccess. It now asks for the current password, or a login within ten minutes\nwith a device the account has known for more than a day."
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228131919-6251dc"
+}

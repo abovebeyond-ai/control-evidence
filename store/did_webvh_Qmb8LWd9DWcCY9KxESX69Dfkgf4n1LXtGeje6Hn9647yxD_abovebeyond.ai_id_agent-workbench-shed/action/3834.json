@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Some words on the public pages were too light to read easily: white on green, yellow on red, and five light greys, down to 2.2 to 1 where 4.5 is the usual limit.\n\n## What changes\n\n- **Words on green** (home page: digital literacy, our initiatives, newsletter) are dark grey instead of white.\n- **Red** is one touch darker, `#d43e40`, the red the newer buttons already have. White on it now reaches 4.5. The logo keeps its own red. The donation button for other sites (`embed.js`) gets the same default.\n- **Partners**: the mail address in the red block is white with a line under it, instead of yellow.\n- **Giving page**: \"/month\", \"Secure payment\", the bank details and the hints get one readable grey. The chosen answer has dark words on the yellow.\n- **Text and hints inside fields**: `#727272` and `#999` become `#61616b`.\n\n## Tests\n\n- New: `public-contrast.test.ts` refuses the old light colours in the public pages.\n- Changed: `design-ink.test.ts` measures every colour as if it stood on white. It now accepts `ink-on-colour`, by that name and with the value of the design system only, because that one is for words on yellow and green.\n\n## Checked\n\n16 public pages measured in a browser at 1300 and 390 wide, 220 unit tests, and the full build. Two large handwritten lines in red on cream stay at 4.0, which is enough at their size.\n\nNot measured: words on top of photos. The mails keep their red for now.\n",
+            "branch": "workbench/public-contrast",
+            "title": "Make the light words on the public pages readable"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261228185827-e8adc8"
+}

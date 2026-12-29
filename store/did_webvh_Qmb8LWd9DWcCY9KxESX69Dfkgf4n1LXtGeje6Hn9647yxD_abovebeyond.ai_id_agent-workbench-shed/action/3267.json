@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Problem\n\n`POST /call` started a paid Retell call for anyone who could reach the studio: no login, no code, no limit. `GET /call/{callId}/analysis` read call results the same way.\n\n## Change\n\n- The whole preview (`/preview`, `/language`, `/participant`, `/call`, `/call/{callId}/analysis`) sits behind the existing studio login.\n- Starting a call is limited to 5 per minute per user and 30 per day for the whole studio.\n- Requests that expect JSON now get a 401 or 429 instead of a redirect to the login page, so the call panel shows its own error.\n\nParticipants are not affected. They use the deployed client app, which starts calls through its own Netlify functions. The studio's API routes for those apps are unchanged.\n\nThe daily total is kept in the cache, so clearing the cache resets it.\n\n## Tests\n\n`php artisan test --testsuite=Feature`, with Retell faked and no real calls. New tests cover: refused without a login, preview pages and results closed to visitors, preview opens for a studio user, stopped at the limit per minute, stopped at the daily total across users.\n\nFour other tests fail, and they fail on `main` too: `FlowsPageTest`, `ScenarioVoicePickerTest` and both tests in `SpecBuilderBundleTest`. They are left as they are.\n\n## Not in this change\n\nThe export template in `resources/export` still leaves a site open when it has neither a studio link nor an `ACCESS_CODE`.\n",
+            "branch": "workbench/preview-call-gate",
+            "title": "Put the preview and its paid calls behind the studio login"
+        },
+        "resource": "ShaneDeconinck/dare-to-call-studio"
+    },
+    "run": "workbench-20261228103932-018203"
+}

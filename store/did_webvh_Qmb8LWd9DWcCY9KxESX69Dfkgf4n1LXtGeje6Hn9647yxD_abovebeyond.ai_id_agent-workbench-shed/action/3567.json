@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The public forms had a hidden field and a limit per IP address. This adds a person check and limits that hold against a flood, and updates packages with published advisories.\n\n**Forms**\n- Cloudflare Turnstile on contact, price request, sell and the back office sign-in, verified on the server before anything is stored or mailed. It loads at the first touch of a form. Without keys the forms work as before and `/beheer/leads` says the check is off.\n- When Cloudflare is down, a form goes through and is logged: these forms only mail the office.\n- One IPv6 connection counts as one visitor, and there is a limit per day.\n- Past 100 requests in 24 hours the office gets one notice instead of more mails. The requests are still stored.\n- Clicks on phone and WhatsApp count only from our own pages, at most 60 a day per visitor.\n- Photos too heavy for a mailbox (16 MB together) are refused with a reason. If a mail fails, the request says the photos have to be asked for again.\n- Messages under the forms follow the visitor's language.\n\n**Privacy**\n- Requests lose their personal data after 24 months, as the privacy page says. Sales keep theirs. This runs every night.\n- The privacy page names the check and Cloudflare.\n\n**Site**\n- The sign-in page takes the same time for every address.\n- Response headers keep forms and frames on this site.\n- `composer audit` and `npm audit` are clean; they listed 86 and 6 before.\n\n**After the merge**: set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in the environment (one widget, with the hostnames of the site), then send one form. The notice on `/beheer/leads` disappears.\n\nTried in a browser with Cloudflare's test keys: a visitor gets through on all three forms, a robot does not, and with the check blocked the visitor reads how else to reach the office.\n",
+            "branch": "workbench/form-safety",
+            "title": "Keep robots and floods out of the public forms, and update packages with advisories"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228144333-06a519"
+}

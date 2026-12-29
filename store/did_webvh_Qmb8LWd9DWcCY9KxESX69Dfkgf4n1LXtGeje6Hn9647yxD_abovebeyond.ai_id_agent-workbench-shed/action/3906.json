@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`AfficheController` did everything for the showroom poster and the Energy Card: it looked up the cars, chose the options, asked FlexLease for the price list, bound in the Car-Pass and drew every block, in two functions of 241 and 184 lines.\n\n## What goes where\n\n| Class | What it does |\n|---|---|\n| `AfficheController` | which cars are asked for, and the PDF as the answer |\n| `Sales\\Poster\\ShowroomPoster` | the poster, with a function per block |\n| `Sales\\Poster\\EnergyCard` | the Energy Card, and which cars can have one |\n| `Sales\\Poster\\CarbonLabel` | the classes A to G with their limits and colours |\n| `Sales\\Poster\\PosterOptions` | which options are printed, in the garage's order |\n| `Sales\\Poster\\PosterOptionOrder` | the stored order itself, moved from `Sites` and otherwise unchanged |\n\nThe Car-Pass and the lease price list are bound in from memory, as the quote already does, instead of through a file in the public folder.\n\n## Checked\n\n- The posters look the same. Before the change the old code printed 43 kinds of cars and selections, among them electric cars, every class of the label, lease with and without an answer from FlexLease, warranty, the kept forms of a Car-Pass, French and German. All 100 pages of the new code are identical to those, pixel by pixel.\n- Those cars had no photos. The part of the page that prints photos is not touched and keeps its own tests.\n- The limits of the label, the place of the arrow and which car gets a card now have tests that need no PDF.\n- Thirteen entries leave the PHPStan baseline.\n",
+            "branch": "workbench/poster",
+            "title": "Draw the showroom poster and the Energy Card in classes of their own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228201345-96982d"
+}

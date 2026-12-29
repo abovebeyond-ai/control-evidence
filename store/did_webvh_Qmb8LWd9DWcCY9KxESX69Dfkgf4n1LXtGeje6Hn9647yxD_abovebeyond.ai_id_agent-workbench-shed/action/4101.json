@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The photo on a product page is cropped to a square and could not be opened. A click on it now shows all photos of the product over the whole window, uncropped.\n\n- Browse with the arrows, the arrow keys or a swipe; a count shows where you are.\n- A click or tap on a photo shows it 2.2 times closer, for the lettering and the glaze. The mouse looks around by moving, a finger drags.\n- Escape, the cross or a click beside the photo closes it. The photo last seen stays in the frame on the page, and the keyboard focus returns to it.\n- It uses the browser's own `dialog` and scroll snapping, so there is no new dependency.\n- Works on all product pages, stock pieces included. The frame in each design board carries `data-photos`; the rest is in `resources/js/shop/photo-viewer.js`. The live design of a product is left as it was.\n- The new texts have their English.\n\nChecked in the browser on every product page, on a laptop size with mouse and keyboard, and on a phone size with touch, upright and turned. PHPStan, Pint and all tests pass.\n",
+            "branch": "workbench/photo-viewer",
+            "title": "Open product photos large and browse them"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229064138-2cfcde"
+}

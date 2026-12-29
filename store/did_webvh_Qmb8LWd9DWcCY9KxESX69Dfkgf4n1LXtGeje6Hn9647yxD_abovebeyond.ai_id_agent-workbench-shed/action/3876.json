@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Which queues exist was written in class constants, loose strings and the runbook. The workers that take them are set in Forge, so a name missing there raised no error anywhere: photos or mails simply stayed behind.\n\n## Queues\n\n- `App\\Queue\\QueueName` names every queue. A test refuses a loose name in `app/`, and another checks that the worker commands in `CUTOVER.md` take all of them.\n- A worker says at every round which queues it takes, also when there is no work. A queue that gave no sign for a quarter of an hour is red on Beheer > Werking and is reported to Nightwatch, once a day for as long as it lasts (`stocklist:check-workers`, every five minutes).\n- A queue that was never seen is not reported in the first quarter of an hour after a release. Outside production there is no worker, so nothing is checked.\n\n## Lyra on WhatsApp\n\n- Messages from one number within `WHATSAPP_DELAY` still get one answer. Laravel's debounce now drops all but the last job, where a counter in `jobs_delayed` did. A job that failed could leave that counter wrong; there is nothing left to go wrong that way.\n- `ChatBotJob` is now `AnswerWhatsApp`. A message that is waiting its minute while this is released is answered together with the next one from that number.\n- The table `jobs_delayed` stays for now, because the running release still writes to it during a deploy. It can go in a later change.\n\n## On the server\n\nNothing to change. The deploy restarts all three workers right after the new release is active, checked on production on 28 December 2026, so they give their sign from the first minute.\n",
+            "branch": "workbench/known-queues",
+            "title": "Name every queue in the code and notice one that no worker takes"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228194011-a7f66e"
+}

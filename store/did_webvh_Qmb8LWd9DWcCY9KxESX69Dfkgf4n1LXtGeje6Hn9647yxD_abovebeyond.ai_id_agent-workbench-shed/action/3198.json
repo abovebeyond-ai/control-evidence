@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The registration form says when an address already has an account. It has to say something, because a free address is signed in at once. This limits how often one visitor hears it.\n\n## What changes\n\n- One visitor hears that an address is taken ten times a day. After that every address, known or free, gets the same answer until a day after the first one.\n- Only that message counts. Other mistakes in the form and new accounts do not.\n- For IPv6 the count is per network (/64). An IPv4 address written as IPv6 counts as that one address.\n\n## What a member notices\n\nNormally nothing. Signing in, and Google, LinkedIn and Microsoft, are not affected. People who share one internet connection share the count.\n\n## On merging\n\nNo migration and no new settings. The count lives in the cache, so clearing the cache starts it again.\n\n## Checks\n\n- `RegisterBrakeTest` is new; the tests of the limit itself failed on the old code.\n- Full suite: 1044 passed. Pint, ESLint and the Tailwind class lint pass.\n",
+            "branch": "workbench/register-brake",
+            "title": "Register: limit how often the form says an address is taken"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228092221-f2fd9a"
+}

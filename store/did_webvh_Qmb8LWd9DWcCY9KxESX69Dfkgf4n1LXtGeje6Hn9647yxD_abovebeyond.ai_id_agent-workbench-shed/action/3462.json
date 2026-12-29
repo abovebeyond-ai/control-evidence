@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #61, which left this one open.\n\nAdding a device (fingerprint, face or PIN) needed only a browser that was logged in, so anyone who sat down at one could give themselves lasting access to the account.\n\n## What changes\n\n- The account page asks for the current password before a device is set up. The server checks it before it hands out the options the browser needs, so the second step cannot be reached without it.\n- A login within the last ten minutes with a device the account has known for more than a day counts too, the same rule as for a new e-mail address. The field is then not shown.\n- An empty or wrong password is said on the page, next to the button.\n\nDevices that are already set up keep working. No migration and no settings.\n\n## Checked\n\n- 337 tests, the JavaScript tests, Pint and PHPStan pass. The new test was seen failing on the old code first.\n- Walked through in a real browser on a local copy with a simulated device: empty password, wrong password, right password, and a login with a known device after which the field is gone.\n",
+            "branch": "workbench/device-password",
+            "title": "Ask for the password before a device can log in to an account"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228131919-6251dc"
+}

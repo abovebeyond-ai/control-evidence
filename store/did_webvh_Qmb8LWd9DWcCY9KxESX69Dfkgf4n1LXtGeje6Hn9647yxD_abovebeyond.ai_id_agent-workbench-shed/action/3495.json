@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage can hide a car from chosen garages nearby. Using \"Aanvullen via chassis\" on that sheet emptied the list without a word, and the car was back in the shared stock of the garages that should not see it.\n\n## Cause\n\nA lookup saves what it found through `OwnStockService::tempupdate`, which also synchronised the hidden garages with what the caller passed. No caller passes them: not the two lookups, not the commands, not the draft save of the classic sheet. So the step could only clear. It was already there in the code taken over on 12 June 2026.\n\n## Fix\n\nThe step is gone. The hidden garages change when the sheet is saved and nowhere else.\n\n## Checked\n\n`CloseDealersTest` hides a car from a neighbour, runs a lookup from a kept answer and looks at the shared stock through the neighbour's eyes. It fails on the old code and passes now. The whole suite, static analysis and the rules check are green.\n\nLists that were cleared before do not come back; the garage has to choose again.\n",
+            "branch": "workbench/lookup-keeps-exclusions",
+            "title": "Keep the hidden garages when a chassis lookup fills the sheet"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228134211-916e80"
+}

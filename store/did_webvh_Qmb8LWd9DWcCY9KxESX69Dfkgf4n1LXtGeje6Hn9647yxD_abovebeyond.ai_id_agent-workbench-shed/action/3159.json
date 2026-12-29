@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Before merging\n\nMerging deploys, so both keys must be in the shop's production `.env` first:\n\n```\nTURNSTILE_SITE_KEY=\nTURNSTILE_SECRET_KEY=\n```\n\nThey come from a Cloudflare Turnstile widget made for the shop's domain. The deploy after the merge runs `artisan optimize`, which picks them up; added later, they need that command or a new deploy.\n\nWithout both keys, production refuses:\n\n- creating an account (`POST /registreren`)\n- changing the e-mail address in the account (`PATCH /account` with a new address)\n\nLogging in, ordering as a guest, password links and account changes that keep the same address go on working. Local and testing let everyone through without keys.\n\n## Why\n\nRegistering and changing the address both mail whatever address was typed. The existing limits count per sender, so a slow robot stays under them and the shop's domain sends mail to strangers. Two related gaps: \"send again\" allowed three mails per ten minutes to the same address, all day, and a registered address could be sent a password link every minute.\n\n## What changes\n\n**A person first** (`App\\Shop\\HumanCheck`). Both forms need a verdict from Cloudflare Turnstile. A missing token, a refused token and an outage at Cloudflare all refuse, nothing is mailed, and the page says why. In the account only a new address asks for it. The widget only shows itself when Cloudflare wants an interaction.\n\n**A ceiling per address** (`App\\Shop\\MailAllowance`), over 24 hours:\n\n| Mail | Limit |\n|---|---|\n| Confirmation link sent by itself | 1 per address |\n| Confirmation link including \"send again\" | 3 per address, 5 per account |\n| Password link | 5 per address |\n\nThe password page keeps giving the same answer when the limit is reached, so it does not reveal which addresses have an account.\n\n## Checked\n\n- 325 tests pass on current `main` (which includes #56), of which 8 are new; Pint and PHPStan pass.\n- Both forms walked through in a real browser with Cloudflare's public test keys: registering and changing the address succeed, and without a token the form refuses with the message. The real keys have not been tried, as they do not exist yet.\n\n## Open point\n\nThe privacy page does not mention this check, which sends the visitor's IP address to Cloudflare. That text belongs to the shop owner and is not changed here; it should be added before the shop opens.\n",
+            "branch": "workbench/register-guard",
+            "title": "Ask for a person before mailing an address somebody typed"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228085505-4e429a"
+}

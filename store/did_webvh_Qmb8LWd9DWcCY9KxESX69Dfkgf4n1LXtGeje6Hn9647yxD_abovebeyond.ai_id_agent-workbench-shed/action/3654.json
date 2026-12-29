@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "RealGarant was three services of about 1,100 lines that extended each other: the call, the sign-in, the reading of the answer, our own rules about warranty and the texts for the screen were in one place, and a refusal was an array whose keys differed per method.\n\n**What is where now**\n\n- `app/Integrations/RealGarant`: `RealGarantClient` is the only place a question leaves, `RealGarantSignIn` keeps the token, and every call comes back as a `RealGarantAnswer` (went well, refused, or no answer at all). Same shape as the other platforms.\n- `app/Domain/Sales/Warranty`: whether a garage is connected, what a car qualifies for, the programmes, the price and the contract.\n- `Vehicle` no longer knows RealGarant's codes.\n\n**Faults that are fixed**\n\n- The daily contract check walked over all garages with one service that kept its token. A garage that was no longer connected was asked about with the account of the garage before it. That garage is now skipped, with a line in the output. The check only reads a status, nothing was created or changed at RealGarant.\n- A garage with its consents given but no login filled in caused calls without an account. Nothing is sent any more.\n- A contract refusal that is not JSON, or has no message, crashed the order screen. It is a refusal now.\n\n**Removed**\n\nThe warranty block on the quote form was behind `@if(1 == 2)` since the first import. Opening a quote still asked RealGarant for programmes for it; that call is gone with the block.\n\n**How it was checked**\n\nThe old code was recorded on 2,170 cases (cars, garages, answers, silence, refusals): what is sent, what comes back and what is reported. The new code gives the same, apart from the three faults above and clearer texts for an unknown make and an empty error answer. The tests that looked inside the old classes now go through the HTTP layer where possible.\n\nStatic analysis exceptions went down, and so did the budgets for large files, calls outside `app/Integrations`, inline click handlers and jQuery.\n",
+            "branch": "workbench/realgarant",
+            "title": "Give RealGarant and the warranty their own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228155140-a279a0"
+}

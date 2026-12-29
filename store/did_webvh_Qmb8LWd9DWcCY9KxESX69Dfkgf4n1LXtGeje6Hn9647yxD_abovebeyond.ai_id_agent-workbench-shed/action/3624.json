@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "FlexLease gets the same shape as the other outside platforms.\n\n**What was wrong.** `FlexLeaseService` did four things in 361 lines: it called FlexLease, translated our fuels and emission norms into their words, wrote three different questions field by field (much of it twice), and looked up a photo.\n\n**What it is now.**\n- `App\\Integrations\\FlexLease\\FlexLeaseClient`: the only place a question goes out to FlexLease.\n- `App\\Integrations\\FlexLease\\FlexLeaseCar`: a car in the words of FlexLease.\n- `App\\Domain\\Sales\\LeasePrices`: the price per month.\n- `App\\Domain\\Sales\\LeaseDocuments`: the price list behind a poster and the proposal for a customer.\n\nThe poster had three states for one lease page (`null`, `false` and an object); it now has a page or none, with the same report when it is missing.\n\n**What stays the same.** Everything that is sent and everything that comes back. 1,112 cases were recorded on the old code (every fuel, missing data, towbar and extras, private and professional customers, zero dates, refusals, empty answers, the seal outside production) and compared byte for byte with the new code: no differences.\n\n**Also.**\n- One test read the source of the old class to see that both questions use the same norm; it now sends both and compares them.\n- An unused method (`mergePriceList`) and commented-out code are gone.\n- PHPStan baseline 426 to 419; files that call out beside `app/Integrations` 19 to 18.\n- The business rules name the new classes; no rule changed.\n\nFull suite: 4,584 tests green.\n",
+            "branch": "workbench/warranty-lease",
+            "title": "Give FlexLease its own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228152426-ccf16f"
+}

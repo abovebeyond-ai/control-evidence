@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OwnStockService` saves a car, looks cars up at two providers and talked to Nederland Mobiel, in 1,909 lines. This takes the first of those out.\n\n## What changes\n\n- `App\\Domain\\Partners\\NederlandMobiel` places (`send`) and removes (`withdraw`) an advert, and is still the only place a call to Nederland Mobiel leaves from. Who sends an advert asks this class and no longer the service that saves the sheet.\n- `App\\Domain\\Partners\\AutomotiveFeed` builds the XML, for Nederland Mobiel and for Modix. It was `App\\Http\\Helpers\\XML` behind a facade; the facade is gone.\n- The partner API named `XML` and `Psy\\Util\\Json` as what its methods return. They return a response, and say so now. The type baseline loses 19 entries with this step.\n\nNothing changes in what is sent, when, or what the sheet shows.\n\n## Checked\n\nThe tests on the wire format, refusals, unreadable answers, one call per change, orphans and the accident flag moved along and pass unchanged in what they assert. The whole suite, Larastan with the layer rules and the rules check are green.\n",
+            "branch": "workbench/nederland-mobiel",
+            "title": "Give Nederland Mobiel its own class in the Partners module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228132344-1fa3ef"
+}

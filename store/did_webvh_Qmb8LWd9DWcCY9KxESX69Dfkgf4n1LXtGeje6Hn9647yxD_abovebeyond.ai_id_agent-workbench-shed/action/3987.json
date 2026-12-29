@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "master",
+            "body": "The phone and the desktop showed different things for the same company, and neither showed the work itself. Both now draw the page of a company from the same code, by its kinds of work.\n\n**Both**\n- The first screen says per company what needs the person, with the agents at work there.\n- A project, a piece of work and an agent each have a page of their own, with what was said about it.\n- What a meeting brought can be shaped into a draft, on either screen.\n- A draft leads with what was asked, lists the tasks of a project, and is offered for a yes one at a time.\n- Words to pass on, marked with `>` in an answer, stand apart and are not cut after their first sentence.\n\n**Phone**: follows the phone into the dark; settles each new computer on its own card; lets a computer say yes with its own passkey once the phone allowed it.\n\n**Desktop**\n- Laid out by companies and their kinds of work, with one conversation that keeps its place in the menu.\n- Links to every company a person works for.\n- Words can be picked with the mouse and copied, with Copy under an answer and beside words to pass on. Before, copying took a long press, and an agent's conversation could not be copied at all.\n\nNew checks: `:desktop:live` walks through the desktop against a stand-in relay, `:desktop:copyCheck` reads what reaches the clipboard, and the page of a company is held to the list every app shares.\n\nNeeds the relay and gate of the control pull request that lets a person's computer read what is sealed to them.\n",
+            "branch": "workbench/one-page-two-screens",
+            "title": "Draw a company's work the same on the phone and the desktop"
+        },
+        "resource": "bextrust/bextrust-android"
+    },
+    "run": "workbench-20261228214214-295e1b"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b293d6ad282464b1e73a06624f20e2293d21f144",
+            "branch": "workbench/car-photos",
+            "files_sha256": "d864e7a72a09b31c4ee12717649c8be9bfd0c8198ba960a311bf0bdf796217f0",
+            "message": "Split the photo controller and move its work to the Photos module\n\nOne controller of 744 lines served pictures, kept the photos of a car,\nkept the photos of its damage and took what Blurit sends back. Those are\nfour controllers now, and the work is in actions under App\\Domain\\Photos.\n\nTaking over a blurred photo was written twice; it is one action. The\nclearing of a cache that nothing fills any more is gone."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229064137-8ddc7e"
+}

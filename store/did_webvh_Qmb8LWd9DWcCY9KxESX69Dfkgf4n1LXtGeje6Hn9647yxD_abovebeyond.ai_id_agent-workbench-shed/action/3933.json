@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The bulk buttons on the photo step (remove the background, copy to Stocklist, delete) first saved the draft of the classic sheet and then did their work. Since that sheet is gone there is no form to save, so the script skipped the save every time.\n\n## What goes\n\n- the detour in the five buttons, `vehicle.tempUpdate` and the route `ownvehicle.create.tempupdate`\n- `OwnStockController::tempUpdate`\n- three session values of the old car list (`visible_fields`, `paginate`, `show_sold`) that nothing read any more\n\n`FillSheet` stays: the chassis lookup writes through it.\n\n## Checked\n\n- The five buttons call the same action with the same arguments as before.\n- The test of the photo script now holds that no draft is saved first. The refusal of another garage's car keeps its tests on the doors that remain.\n",
+            "branch": "workbench/draft-save",
+            "title": "Let the photo buttons act on the photos alone"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228210730-051c24"
+}

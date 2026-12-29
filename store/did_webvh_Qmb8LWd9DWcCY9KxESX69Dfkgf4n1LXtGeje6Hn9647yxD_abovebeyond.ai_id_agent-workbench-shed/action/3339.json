@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The AI writes two texts for a car: one for colleagues on Stocklist and one for the garage's own customers. For the second one, part of the options never reached the AI.\n\n**Cause.** `Vehicle::getAiFactsOwnAttribute()` joined the facts and the options with `+`. Both lists are numbered from zero, and `+` keeps the left side for a number both have. So an option fell away for every fact before it (model, make, fuel, colour, garage name and so on), and a car with few options lost them all. The text for Stocklist had the same fault and was mended earlier; this one was missed.\n\n**Change.** The lists are merged, as in the Stocklist text. Rule S1-4.5 already said that both texts start from the filled-in options, so the rule stays as it is.\n\nTexts that were already written stay as they are. A garage gets the full list the next time it asks for a text.\n\n## Checked\n\n`TheAdTextKnowsEveryOptionTest` gives a car three options and asks for the facts of both texts. It fails on the old code and passes now. The whole suite, Larastan and the rules check are green.\n",
+            "branch": "workbench/own-ad-text-options",
+            "title": "Tell the AI every option for the garage's own ad text"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228120534-717924"
+}

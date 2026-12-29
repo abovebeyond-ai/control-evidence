@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`VehicleObserver` had grown to 417 lines: it decided what happened to a car and also did everything that follows from it. It is 142 lines now and only says what happened. Each consequence has a place of its own.\n\n**What moved**\n- `Biddings\\Actions\\RestartBidding`: a changed bidding car wipes its bids, runs again from today and mails the bidders.\n- `Biddings\\BiddingRound`: how long a bidding runs and who may bid. This was written out in four places; one of them was never called.\n- `Partners\\Actions\\FollowOnNederlandMobiel`: when a saved car is sent to Nederland Mobiel, queued for it, or taken off.\n- `Sales\\Actions\\PriceTheLease`: the FlexLease starting price after a change of mileage or first registration.\n- `Vehicles\\AdFacts`: what the AI is told about a car before it writes the advert, out of the `Vehicle` model.\n\n**What is gone**\n- 56 log lines that wrote \"start\" and \"done\" at every save.\n- `is_vehicle_changed`, which compared the car with itself and so always said yes. Every save that is not bookkeeping still counts as a change, as before. The copy of the car it kept in the session is gone too.\n- In the model: two values nothing reads, a copy of the base list filter, and commented-out Modix code.\n\n**How it was checked**\n- What a save sets off (rows written, partner calls, mails, FlexLease, queue) was recorded in order for 1,810 combinations of car, change, garage and request, on the old and the new code. 1,804 are the same.\n- The other six broke off in the old code: with a part of the car already loaded (its garage, its photos), the comparison raised an error after the car was written and before the partners and the bidders were told. They run to the end now. `WhatFollowsWhenACarChangesTest` keeps that.\n- The advert facts are the same in 200 combinations of car, options, settings and user.\n\nNo migration and no change on screen.\n",
+            "branch": "workbench/vehicle-model",
+            "title": "Give each consequence of a saved car its own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228150326-858650"
+}

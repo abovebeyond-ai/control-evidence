@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first replay on the production store called 1,264 of 1,966 patterns a trend in the week of 15 October. That many things do not change at once, so the measure was also picking up a change in the pipeline.\n\nThe likely cause: since September a signal is matched to existing concepts before a new one is made, so every concept is mentioned more often at once. The measure allowed for how much was read, not for how readily it was linked.\n\n## What changes\n\n- A count is held against the links to all followed concepts from the same source in the same week. What lifts everything lifts nothing.\n- The replay prints both ways of counting side by side, the links per signal in each week (which confirms or refutes the cause above), and the insights that would be called a trend.\n- The paper reports the fault and does not use the figures of that first run.\n\nIn a test where 20 concepts rise together and one rises further, the first way calls all 20 a trend and this one only the one.\n\nNothing depends on the measure yet. Yearly peaks still pass as a rise: that needs a year of history or a calendar.\n\n## After the merge, on the box\n\n```\nnode bin/trend-backtest.mjs\n```\n\nIt counts twice, so it takes longer than the last run: 34 seconds on a generated store of 600,000 signals.\n\nFull suite: 2,554 passed. Type check passes. All 286 marked claims in the paper verify.\n\n## The speed test\n\nThis replaces #673, where `test/held.test.mjs` failed on a page this change does not touch: 291 ms against a limit of 226. The limit was measured once at the start, and the page later, when another test file was using the runner's two cores. Otherwise that page stands at 0.4 of the limit.\n\nThe limit is now measured right before and right after, and a page over it is asked again by itself. With the limit set to 0.3 of its value the test still fails on the three heaviest pages, so it has not gone blind.\n",
+            "branch": "workbench/trend-against-links-2",
+            "title": "Hold a trend against the links made, and steady the speed test"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228184305-077273"
+}

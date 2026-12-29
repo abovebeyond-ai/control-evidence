@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`VehicleForm`, the Livewire component behind the sheet of a car, held six jobs in 1,350 lines. Each now has its own place, and the component is about 700 lines: what is typed, which step is shown, and when it is judged and saved.\n\n## What moved\n\n| Part | Where |\n|---|---|\n| Which fields there are, on which step, under which name | `App\\Domain\\Vehicles\\SheetFields` |\n| What the boxes show for a car (Dutch numbers and dates) | `App\\Domain\\Vehicles\\SheetBoxes` |\n| What the boxes become when saved, whole or as a concept | `App\\Domain\\Vehicles\\SheetPost` |\n| The lists to choose from on Algemeen | `App\\Domain\\Vehicles\\ReadModels\\SheetChoices` |\n| Offering a car on Stocklist, shared by the sheet and the list | `App\\Domain\\Vehicles\\Actions\\PutOnStocklist` |\n| The Stocklist part of the screen, and the way back to an order form | two traits in `App\\Livewire\\Concerns` |\n\n## What stays the same\n\nNothing changes for a garage. Before the move, the sheet was recorded for 96 generated cars (own, bidding and documents only; concept and saved; filled and empty): every property after opening, the page of each step, the errors, the messages, and the rows in the database after each step and after saving. The new code gives the same recording.\n\n## Tests\n\n- `WhatTheSheetShowsAndStoresTest` covers the new classes on their own.\n- `EveryFieldOfTheSheetIsSavedTest` read the source of the component as text to know what is saved. It now asks `SheetPost`, with an empty car, so a field the row happens to fill in no longer hides one the sheet forgets.\n- Full suite: 4,601 tests green. PHPStan clean, business rules point to the new places.\n",
+            "branch": "workbench/vehicle-form",
+            "title": "Split the vehicle sheet into the parts it is made of"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228163952-8db323"
+}

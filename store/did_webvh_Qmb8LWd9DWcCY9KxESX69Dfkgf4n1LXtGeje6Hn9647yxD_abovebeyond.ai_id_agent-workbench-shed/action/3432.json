@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f02aaddeb087d5eb3f1c1bb68bcfe581b9ac847d",
+            "branch": "workbench/unsubscribe-stands",
+            "files_sha256": "0f926c6fbe60ea59e2834c884ed458066abfd66fae2bb82142d97524e3d073b8",
+            "message": "Newsletter: an unsubscribe stands until a new link is opened\n\nAn unsubscribe is undone only by a click in a new confirmation mail.\n\n- The newsletter form, the contact form and registering send that mail and\n  leave the unsubscribe in place.\n- The settings page turns the newsletter back on at once only when the\n  account's address is confirmed.\n- Opening a link restarts the one mail a day, so who joins, leaves and joins\n  on the same day gets a link that works."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228125949-e48d02"
+}

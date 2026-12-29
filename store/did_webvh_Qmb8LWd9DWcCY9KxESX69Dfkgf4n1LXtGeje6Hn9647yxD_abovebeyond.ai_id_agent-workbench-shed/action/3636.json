@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a phone six links stood above the photo of a vehicle and three rows of small photos under it, so the reference and the price came late.\n\n- The photo comes first, 76 px higher. Then one row of small photos to swipe, which follows the photo you see, then Bewaren, Delen, Mailen, WhatsApp, Afdrukken and PDF.\n- From 1024 px nothing moves: the links stay beside the path, above the photo.\n- The cookie notice is 141 px high on a phone instead of 235: one sentence, \"Instellen\" beside the link about cookies, and each button on one line. The choices and what they do are the same.\n\nTried on 320, 390, 1024 and 1280 px with 23 photos. All tests and the design check pass.\n",
+            "branch": "workbench/phone-photo-first",
+            "title": "Put the photo of a vehicle first on a phone, and shorten the cookie notice"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228153149-b6dfa4"
+}

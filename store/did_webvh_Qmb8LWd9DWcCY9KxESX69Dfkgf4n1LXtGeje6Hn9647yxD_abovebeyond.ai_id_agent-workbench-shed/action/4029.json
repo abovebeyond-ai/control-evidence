@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The trial that counts a trend by meaning (`bin/trend-watch.mjs`) has now read all 230,446 posts of eighteen weeks. For two of the five trends the closest posts are mostly the right ones. For the other three they are mostly noise, and two causes are in the code.\n\n## What changes\n\n- **The links under a Product Hunt launch are taken off.** Every launch ends in \"Discussion | Link\". All eight of the closest posts shown for \"young people check the comments before they trust a brand\" were launches with that footer.\n- **Half of the examples are titles.** The examples a post is compared with were nearly all told in the first person, while many sources give titles that report a behaviour or ask about it. The question to the model now asks for both, in each script.\n\n## Measured\n\nOf the 11 posts already known to support these trends in these weeks, 4 were among the 500 closest. Some of the others support the trend without showing the one behaviour that is counted.\n\nA small blind test against 1,185 Chinese texts, with titles written by a model that had not seen the missed posts: one missed post went from place 18 to place 1 or 2. The other missed posts moved little, some up and some down. So this should help, and it will not find everything.\n\n## After the merge\n\nThe questions are frozen in the trial's file, so new examples need a new file. The meaning of the posts is kept, so only the Product Hunt texts and the new examples are worked out again:\n\n```\nnode bin/trend-watch.mjs --same-as store/trend-watch-trial.json --file store/trend-watch-titles.json\n```\n\nThis changes no trend and no signal. All tests pass.\n",
+            "branch": "workbench/trend-examples",
+            "title": "Trend trial: compare with titles too, and drop Product Hunt's links"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229054252-57b4b1"
+}

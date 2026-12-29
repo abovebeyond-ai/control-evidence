@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nTests made their garages, users and cars by hand, each with its own list of columns. A reader had to work out from `on_stock`, `sold` and `is_complete` which kind of car was meant, and some lists named columns that do not exist (`first_name` on a user, `vat_percentage` on a garage), which `create()` dropped without a word.\n\n## What\n\n- `DealerFactory`, with the plans as states: `fullPlan()`, `traderPlan()`, `ownStockPlan()`. No plan unless a test asks for one.\n- `UserFactory`, an employee of a garage with the full plan, or `administrator()`. It replaces a factory that no longer worked.\n- `VehicleFactory`, a saved sheet that is not in stock yet, with the states `concept()`, `inStock()`, `sold()`, `forBidding()`, `onStocklist()` and `filledIn()`. The lifecycle follows from the flags.\n- `HasFactory` on `Dealer`, `User` and `Vehicle`. This is the only change under `app/`.\n- 67 test files of the Vehicles module use the factories.\n- The empty `DatabaseSeeder` is removed.\n\nThe other modules follow later, one at a time.\n\n## Checked\n\n- The Vehicles module ran 486 tests with 6,440 assertions before and 490 with 6,460 after. The difference is exactly the new test, `TheFactoriesMakeWhatTheirNamesSayTest`.\n- Full suite: 4,607 tests green. PHPStan reports nothing new, the rule sources are complete, Pint passes on the added files.\n",
+            "branch": "workbench/factories",
+            "title": "Give garages, users and cars a factory, and let the tests of Vehicles use them"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228171515-69a677"
+}

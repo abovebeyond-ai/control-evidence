@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Registering asks for no proof of an address, and a new address in the settings is whatever somebody types. Only a throttle per account limited the mail that follows from that. This adds limits that count per address, over all accounts.\n\n## What changes\n\n- **Change of address**: one address gets one confirmation mail a day, whichever account asks. One account can ask for three addresses a day. Asking for the same address again keeps the first link working.\n- **Same answer for every address**: the settings page no longer says that another account uses an address. The sentence, the page and the counting are the same, and the mail leaves after the response.\n- **Turnstile** now also guards registering itself, the change of address, and the newsletter button in the settings (only where it sends a mail).\n- **Links to set a password**: at most five a day per address. The settings page no longer says a link was sent when none was.\n- **A password reset or a new password ends a change of address that is still waiting**, so its link stops working.\n\nThe limits live in a new table, `account_mails`: a keyed hash of the address, kept for two days at most. It is in the database and not in the cache, so clearing the cache or closing an account does not lift a limit.\n\n## What a member notices\n\nUsually nothing. After asking for a new address the page says a link is on its way *if the address can be used*, and explains when no mail comes.\n\nOne change in behaviour: without a passed Turnstile check, the form with email and password makes no account. Until now it made the account and only skipped the newsletter. Google, LinkedIn and Microsoft are not affected. If Cloudflare is down, the forms still work and the limits still hold.\n\n## On merging\n\n- The deploy runs the migration (one new table).\n- No new settings. The check uses the existing `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`; without them it is off, as on the other forms.\n\n## Not in this change\n\n- The registration form still says that an address is taken.\n- Linked Google, LinkedIn and Microsoft logins are not touched by a password reset.\n\n## Checks\n\n- `AccountMailLimitsTest` is new: 14 of its 15 tests failed on the old code.\n- Full suite: 1030 passed. Pint, ESLint and the Tailwind class lint pass.\n- The migration ran up, down and up again on SQLite.\n- Registering and changing the address tried in a browser with Cloudflare's public test keys.\n",
+            "branch": "workbench/address-change-limits",
+            "title": "Limit the mail an account can send to an unproven address"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228085834-04dbd8"
+}

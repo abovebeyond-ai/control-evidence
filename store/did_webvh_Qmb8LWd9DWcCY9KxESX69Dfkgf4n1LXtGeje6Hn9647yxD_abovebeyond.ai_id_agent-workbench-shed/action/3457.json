@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Blocking an account now ends every way in that is open, and holds on each request after it.\n\n## What changes\n\n- A block ends \"remember me\" and a change of address that waits for its link, together with the sessions and keys it already ended.\n- Every request of the site checks it too: a blocked account is signed out, a public page opens as for any visitor, and a member's page asks to sign in. This covers accounts blocked before this change.\n- The password and linked logins stay, refused while the block stands. Once it is lifted the owner signs in again; browsers from before stay out.\n\nThe check runs before `auth` through the middleware priority list, so a member's page is never reached with nobody signed in.\n\n## Checks\n\n- New `BlockedAccountTest` with 5 tests, seen failing on the old code or with that part of the fix removed, except the one that guards members who are not blocked.\n- Full suite: 1054 tests pass. Pint and ESLint pass.\n- Walked through on a local copy with separate browsers: signed in, remembered, blocked, unblocked.\n- No migration and no new settings.\n",
+            "branch": "workbench/block-ends-remembered",
+            "title": "A block ends \"remember me\" and signs the account out everywhere"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228131917-127b63"
+}

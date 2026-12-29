@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The car model goes from 1,390 to 1,186 lines, some 330 of which are annotations. Prices and screens stay the same.\n\n## What moves\n\n- `Vat` puts an amount in the VAT of whoever looks. The model had four versions of that sum, one of them without a caller.\n- `MergedNames` sends a merged make or model to the one it went into; `NewLink` starts the six months of a new Car-Pass link. Both listen to a save of a car, as the hooks on the model did.\n- `RegistrationFacts` holds what the dealer confirms before a Car-Pass registration.\n- The warranty badge is asked at `WarrantyCar`, the option lines of the bidding agreement at `VehicleOptions`, and the fields FlexLease needs at `PriceTheLease`.\n- The model had its own copy of the list ordering; it now only says what differs from the shared one.\n\n## Two small differences\n\n- **Nederland Mobiel.** A sale was passed on from two places: the model called first, the observer after the partners were told. The second call only went out when the first one failed, so a refused or unreachable call was tried twice in the same second. Now there is one attempt, after the partners were told. `stocklist:nederland-mobiel-orphans` still lists adverts that stayed behind.\n- **Portals.** When a sold price or date was noted before the car was marked as sold, the portals tick only went off for garages with a Modix name. It now goes off for every garage.\n\n## Checked\n\nNew tests record the prices for each pair of VAT rates and the end of an advert; they ran on the old code first. Full test suite and static analysis pass.\n",
+            "branch": "workbench/thin-vehicle",
+            "title": "Give what the car model did its own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229055929-0e6bcf"
+}

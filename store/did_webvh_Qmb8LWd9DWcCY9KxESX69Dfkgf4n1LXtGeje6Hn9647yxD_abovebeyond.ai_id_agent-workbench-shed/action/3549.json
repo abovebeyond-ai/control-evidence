@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Gassmann lists 80 vehicles under Winterdienst. The category does not exist in Schoutteet's two S tree, so our site cannot show it. The feed does carry an equipment line, \"Winterdienstausr\u00fcstung\", and this reads the category from there until two S has it.\n\n## Measured on 28 December 2026\n\n| | Vehicles |\n|---|---|\n| Our trucks and tippers with the equipment line | 81 |\n| Of the 79 Gassmann Winterdienst vehicles in our stock, recognised | 75 |\n| Missed: 90248, 90313, 9905, 9909 (no such line) | 4 |\n| Extra: they carry the line, Gassmann does not list them there | 6 |\n\nKippers goes from 277 to 318 (Gassmann 316). Vrachtwagens stays at 1,126, as these vehicles are listed there too. The numbers come from this code's filing rule run over the equipment shown on nieuw's vehicle pages.\n\n## How it works\n\n- `twos.derived_subcategories` names the equipment line, the categories it applies to and the label in the five languages.\n- The import adds a homepage category of our own (900001) to those vehicles and files them as two S's Winterdienst would be: main category Kipper, listed under Vrachtwagen as well. 41 trucks get Kippers as their breadcrumb; no vehicle URL changes.\n- Only the exact equipment line counts, not free text such as a spreader offered at extra cost.\n- Only trucks and tippers qualify, so a body never becomes one.\n- It stops by itself once two S has vehicles in a category named Winterdienst.\n\n## Deploy\n\nNo migration. The hourly import after the deploy fills the category.\n\n## Tests\n\n253 tests pass, three of them new. The Kippers page and its Winterdienst filter were checked at 1440 and 390 pixels wide, and the label in all five languages.\n",
+            "branch": "workbench/winterdienst-from-equipment",
+            "title": "Show Winterdienst from the equipment until two S has the category"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228142848-c8e87d"
+}

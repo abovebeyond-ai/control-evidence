@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A password reset is how a customer takes an account back. It changed the password, and now it also ends what was open before.\n\n## What changes\n\n- **Password reset**: logs out every browser and removes the passkeys of the account.\n- **Changing the password on the account page**: logs out other browsers. Passkeys stay; they are listed on that page and can be removed there.\n- `App\\Auth\\WaysIn` holds both. The backoffice invitation already did this for unconfirmed accounts and now uses the same code.\n\n## What a customer notices\n\n- The reset page says beforehand that they are logged out everywhere, and the message afterwards confirms it.\n- Who logs in without a password sets that up once more after a reset. Nobody is locked out: they have just chosen a password.\n- New texts are in Dutch and English. They are not from the design, so the maker may want to read them.\n\n## On merging\n\nNo migration and no new settings. Sessions are ended when `SESSION_DRIVER` is `database`, the default here.\n\n## Checks\n\n- Two new tests in `PasskeyTest`; both failed on the old code.\n- Full suite: 327 passed. Pint, PHPStan and the JavaScript tests pass.\n- Tried on a local server with separate browsers: after a change of password only the other browser was logged out, after a reset all of them.\n",
+            "branch": "workbench/reset-ends-ways-in",
+            "title": "Password reset ends logged-in browsers and passkeys"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228094322-ceaab8"
+}

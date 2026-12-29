@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "75d6282c5f57ecf79ca98d02c490dc7d6f714ee0",
+            "branch": "workbench/one-sheet",
+            "files_sha256": "4998a6934ada13ffea19a68d06d185485cd1ed86fdd339d5fa07a220301302c2",
+            "message": "Remove the classic car sheet and the switch that chose it\n\nEvery user has been on the Livewire sheet since 15 September 2026. The\nclassic create and edit pages, their routes, scripts and controller\nmethods, and the flag livewire_vehicle_form are gone. The shared\npartials no longer carry a branch per sheet.\n\nThe registration route of Car-Pass that only the classic sheet posted to\ngoes too: the list and the sheet call RequestCarPass themselves."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228205140-d97b56"
+}

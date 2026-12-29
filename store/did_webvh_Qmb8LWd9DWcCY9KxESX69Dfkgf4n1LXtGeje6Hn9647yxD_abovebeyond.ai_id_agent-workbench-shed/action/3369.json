@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The third step of emptying `app/Support` into the modules.\n\n## What changes\n\n- **Twelve classes about partners and the sandbox move** to `app/Domain/Partners`, beside the actions, keys and policies they belong to.\n- Nothing changes but where they are and what names them.\n- `app_support_loose_files` goes from 103 to 91.\n\n## Checked\n\nThe whole suite, 4,544 tests, Larastan with the layer rules and the rules check are clean.\n",
+            "branch": "workbench/support-per-module-3",
+            "title": "Bring the partner classes together in their module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228121809-bbf2cb"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "More than a thousand sources stood on the Sources page as tiles, in four blues that repeated the number beside them. One source could not be compared with another.\n\n- **A list.** One line per source on one scale, 25 at a time, the busiest first, or by name. Trust is written only when it is not standard, a state only when there is one: failing, switched off, inspiration only.\n- **Colour that says something.** The bar shows about which generation the signals are, in the hues a trend has. Grey is several, none, or not classified yet.\n- **Figures beside it that narrow it.** Mostly about, read by, signals in 30 days and trust. They combine with the state, and a tag undoes each.\n- **The same lines elsewhere.** The sources of an adapter and the parked ones use them too, on the same scale.\n- An open source lies over the figures on a wide screen, so the list stays readable. On a phone the bar stands under the number.\n\nThe generations come from `about30d`, which the pipeline sends after its own pull request. Until then the bars are grey and \"Mostly about\" is not shown.\n\nTests: six new ones for the list. In the last full Playwright run 227 passed and one failed: \"a history link opens with the superseded ones in it\" on Insights, which this change does not touch. Repeated on its own it passed 20 out of 20. Unit tests, both ratchets, the design check and the build pass.\n\nChecked with made-up sources, not yet with the live ones.\n",
+            "branch": "workbench/source-list",
+            "title": "Sources: a list to compare down, coloured by generation"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261228165049-a5d0cd"
+}

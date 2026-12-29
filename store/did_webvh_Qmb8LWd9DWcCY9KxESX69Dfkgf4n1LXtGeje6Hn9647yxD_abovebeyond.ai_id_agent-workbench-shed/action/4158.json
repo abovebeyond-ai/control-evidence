@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "More than twenty letter sizes stood beside each other in the shop, often one or two pixels apart: 13, 14, 15, 16, 17, 18 and 19 px on one page. On the gift page \"Realisaties\" was larger than the title of the page.\n\nNow there are eight (14, 16, 18, 22, 28, 34, 40, 52), chosen by what the words are for, as written down in `design/system`.\n\n- The buttons on the home page look like every other button: Outfit, 48 px high. \"Meer info\" on the blue field is the plain button instead of a dark one.\n- The two lines above a title on the home page are sentences, without spaced capitals.\n- Titles break in even lines, and only very long words are split on a phone.\n- The title of the contact page is as large on a phone as those of the other pages.\n- The basket bar no longer splits \"winkelmandje\" on a narrow phone.\n\nThe list of differences in `design/system` loses the lines this settles. The mails and the back office are left as they are. The boards are changed and noted in `design/CHANGES.md`; the generated files follow from them.\n\nChecked in the browser on 17 pages at 360, 390 and 1440 wide: nothing sticks out. Only the number on the basket and the live design have sizes of their own.\n",
+            "branch": "workbench/letter-sizes",
+            "title": "Bring the letters of the shop down to eight sizes"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229072823-0296ed"
+}

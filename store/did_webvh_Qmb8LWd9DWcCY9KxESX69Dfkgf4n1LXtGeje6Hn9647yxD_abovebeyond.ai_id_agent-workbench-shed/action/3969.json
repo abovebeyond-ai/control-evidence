@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The assistant could only answer in words, and what it knew of a company was a list of systems. This brings the work of a company, the agents at work for it and its figures into one shape that every screen draws the same way.\n\n**What a system can now answer** (`protocol/`)\n- `work`: the open work a company keeps in its own system, with its own groups, stages and days. Nothing is sorted into an order the company did not make.\n- `agents`: which agents are at work, whoever runs them, with the piece of work each was started for.\n- `draft`: what a person shapes with the assistant after a meeting, kept with the assistant so that every screen shows the same one.\n\n**The assistant** (`cmd/company`)\n- Answers a question by a flow the company worked out, and proposes what the flow made ready.\n- Speaks with one agent, starts one, or stops one, each after a yes.\n- Hears why a system refused, in the system's own words. Before, it was told only a status, and could tell a person that something was missing that was there already.\n- Drops replies that belong to an answer that was replaced.\n\n**The terminal** (`cmd/bextrust`): the app's home, from the same list of what a company's page shows, tested against it.\n\n**Parts** (`parts/`): one place that sorts work into sales, projects, operations, support, finance and internal; a company can fix the ones it always shows.\n\n**Page of connected systems** (`embed/`): the systems, commands and versions of a company, to show inside another page.\n\n**Design**: calmer blue for what stands on a screen often, layout by room and press size by hand, and the faults found on the way, each with the rule it gave.\n\nThe figures work that was merged earlier is unchanged in substance: each file there was an earlier state of the one here.\n\nTested: `go test ./...`, and the 16 design and embed tests.\n",
+            "branch": "workbench/work-and-agents",
+            "title": "Show the work of a company and its agents in one shape on every screen"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261228213915-bbaee4"
+}

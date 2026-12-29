@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An order can be made from the form and from an offer. Both wrote the whole sale themselves, in two versions that had drifted apart, and buying a colleague's car was a helper of the web layer. This puts the sale in the Sales module.\n\n## What changes\n\n- `OrderSale` sells the car of an order, for both ways to it.\n- `BuyOver` is buying a car from a colleague: the seller's car sold at its trade price, the copy for the buyer, then the options, the transaction, the bell, both mails and the photos. It was `App\\Http\\Helpers\\Vehicle::buy_over`. Each step after the purchase still fails by itself.\n- `OrderController::typed()` reads the amounts and the warranty date once instead of three times.\n\n## One difference\n\nWith a colleague's car, the seller's car was first sold at the price of the buyer's customer and then again at the trade price. The car ended up right, but the first amount stayed behind in `vehicle_price_changes`. No screen shows that amount and the message to partners carries only the number of the car. It is sold once now, at the trade price.\n\n## Checked\n\n`AnOrderSellsTheCarTest` follows both ways, for an own car and for a colleague's: the prices, state and delivery date of both cars, the order, the transaction, every sold price that was written and what partners are told. The outcome was read from the old code first. Two tests that looked for a `try` in the source text are replaced by one that makes the transaction and the bell fail and sees both mails leave.\n\nThe whole suite, Larastan with the layer rules and the rules check are green.\n",
+            "branch": "workbench/order-sells",
+            "title": "Sell a car on an order in one place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228131421-8c6063"
+}

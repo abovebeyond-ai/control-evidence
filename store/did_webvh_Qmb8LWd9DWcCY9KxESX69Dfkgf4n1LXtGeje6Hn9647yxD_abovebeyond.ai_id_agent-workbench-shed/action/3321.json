@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "One way to write down a design system, hold a product to it, and show it as a site to try. Each product keeps its own look.\n\n- `design.mjs`: checks tokens, texts and parts, counts what a product does differently (a count may only go down), measures parts and whole screens in a browser, and compares pictures.\n- `site`: makes a site from a design folder, with every part, its states, when to use it, and whole pages on a wide screen and a phone.\n- `update` and `projects`: every product carries a copy with a version. `update` brings it to the latest version and refuses to write over a change made in the product. `projects` shows which product is behind.\n- `skill/SKILL.md`: how to look at a screen before showing it.\n\nA test fails when a carried file changes without a new version. The tests need a Chromium, which the workflow installs.\n",
+            "branch": "workbench/design-standard",
+            "title": "Add the design standard"
+        },
+        "resource": "abovebeyond-ai/design-standard"
+    },
+    "run": "workbench-20261228115400-a9d84e"
+}

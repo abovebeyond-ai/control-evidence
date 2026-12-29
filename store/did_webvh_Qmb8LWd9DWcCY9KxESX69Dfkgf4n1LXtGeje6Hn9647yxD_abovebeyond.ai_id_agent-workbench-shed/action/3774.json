@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`bin/trend-backtest.mjs` did not finish in minutes on the production store. For each of some 12,000 patterns it looked the signals up on disk again.\n\nIt now reads the signals and the mentions once and works from memory. Nothing else changes, and nothing depends on the replay.\n\n| Generated store on disk | Before | After |\n| --- | --- | --- |\n| 60,000 signals | 46 s | 0.6 s, identical output |\n| 600,000 signals | stopped after 60 s | 9 s, about 650 MB of memory |\n\nFull suite: 2,553 passed. Type check passes.\n",
+            "branch": "workbench/trend-replay-once",
+            "title": "Read the store once in the trend replay"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228181251-e78e79"
+}

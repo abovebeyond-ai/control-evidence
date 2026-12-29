@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe own-stock list, the Stocklist search and the bidding offer each wrote out the queries behind their filters. The bars above the sliders existed three times in the screens, next to a fourth version in `Histogram`. The counts beside a choice existed twice, and the copies had drifted: model, fuel, gearbox, colour, paint and body style also counted unfinished sheets and cars that were once offered for bidding, which the list never shows (R S5-1.19).\n\n## What\n\nIn the Vehicles module, for these screens and later ones:\n\n- `StocklistCounts`: how many cars stand behind each choice on Stocklist, all from `Vehicle::onStocklist`.\n- `Spread`: the bars and ends of the sliders for year, mileage and price, on top of one `Histogram`.\n- `OwnStockFilters`: the makes, models, categories and portals of a garage's own cars.\n- `Favourites`: the cars a user marked with a heart, used by the cards and by the page of a car.\n\nThe three Livewire screens lose about 460 lines. Seven broad catches go with them, most of them there for a favourites table that might not exist yet; the budget drops to 184.\n\n## What changes on screen\n\n- The six counts above can be lower, and match the list. A fuel, gearbox, colour, paint or body style without any car on the list is no longer offered.\n- With no cars at all, the empty mileage slider runs to 125,000 km everywhere.\n\nThe two cached slider keys have new names, because their content has another shape.\n\n## Checked\n\n- The three screens render the same HTML before and after on the demo data.\n- The new `Histogram` gives the same result as the old one on 40,000 random series.\n- New tests cover the counts, the sliders, the names in the filters and the hearts.\n- The full suite is green, PHPStan reports nothing new.\n",
+            "branch": "workbench/fleet-query",
+            "title": "Move the filter queries of the big lists to the Vehicles module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228182219-997c99"
+}

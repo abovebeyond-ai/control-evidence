@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c5e2a5c2bf11adad97194cd53bb2a424bf3cbf4c",
+            "branch": "workbench/tests-per-module",
+            "files_sha256": "d18a8640448217825961aad9861c13cfb0cb8ec2a71cb2aa02267a05736ce742",
+            "message": "Put the Car-Pass tests in a folder of their own\n\nSix hundred test files stood in two folders. A test now lives in the\nfolder of its module, named as in app/Domain; Car-Pass moves first, with\nthe trait only its tests use. Nothing in the tests changes but their\nnamespace. A budget counts the files that still have no module, so a new\ntest cannot land loose, and the README says which modules there are."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228100411-6f1662"
+}

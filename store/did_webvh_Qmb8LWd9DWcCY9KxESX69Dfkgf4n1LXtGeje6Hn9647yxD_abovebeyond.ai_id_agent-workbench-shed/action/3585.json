@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Merge the pull request with the components first: the counts here are those of the site after it.\n\n`design/` holds the design of the site in the shared standard: the colours, eight letter roles, fifteen parts with their states, five whole pages, the words, and why each rule is there. `tests/Feature/DesignTest.php` keeps its colours and those of `app.css` equal.\n\nCI runs `node design/design.mjs check`. It counts what the site still does differently (17 places, listed in `design/counts.json`), and that count may only go down. `AGENTS.md` says where to read before changing a screen.\n\nNothing in here is served to visitors.\n",
+            "branch": "workbench/design-folder",
+            "title": "Hold the site to its design system"
+        },
+        "resource": "ShaneDeconinck/schoutteet"
+    },
+    "run": "workbench-20261228145655-c32c43"
+}

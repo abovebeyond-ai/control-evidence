@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\n`VehicleRepository` was the last repository left. It held the queries behind every garage's website and showroom. This replaces it with small read models in `app/Domain/Sites/ReadModels`, and removes the repository, its interface and the provider that bound them.\n\n| Class | Answers |\n|---|---|\n| `WebsiteCars` | Which cars are on the website of a garage: the widget, its detail page, the configurator and the public API |\n| `ShowroomCars` | Which cars play in the showroom, and in what order |\n| `ColleaguesCars` | Which cars of colleagues a garage may show, within its own filter |\n| `OwnCarsFirst` | The order: own cars first |\n\n## What is simpler\n\n- The queries no longer read the visitor's session. The controller passes the search in.\n- One `WebsiteCars` serves one page, so the settings and the centre of the range are read once instead of once per list. The memory that had to be cleared by hand at the start of a page is gone.\n- The publication dates and the exclusions per garage are one scope, `Vehicle::openTo`, used by Stocklist and by the websites.\n- The Car-Pass filter was never switched on by any caller, and a premium filter sat behind `1 == 2`. Both are removed. R S3-4.7 described the Car-Pass filter as if it worked and now says what the code does.\n\n## What stays the same\n\nExisting websites, showrooms and integrations get the same cars in the same order. Two small differences on broken input:\n\n- A showroom address whose code does not hold a garage number now gives a 404 instead of a server error.\n- An empty options field in the search form no longer gives a server error.\n\n## Checks\n\n- Old and new code compared side by side on 2,500 random cars, 8 garages and 64 random website settings: 1,963 of 1,963 results identical, order and prices included. The same comparison with one condition removed on purpose reports differences, so it does notice them.\n- In that comparison the lists took less than half the time.\n- Full test suite and PHPStan. The PHPStan baseline shrinks by 10 entries, and the ratchet keeps the number of repositories at zero.\n- `WebsiteFilterBarTest` looked for the digits 208 anywhere in the model list, which also matched ids. It now looks at the name of the model.\n",
+            "branch": "workbench/fewer-repositories-11",
+            "title": "Read the website and the showroom through three small read models"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228092204-a86421"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6e648b5ff5caec75fc0477012132ff3fc3545036",
+            "branch": "workbench/fewer-repositories-10",
+            "files_sha256": "fbe3807b8a12a54a62135c7a3577e1bd679f7a5cd8f17208a9b92f66d7583c73",
+            "message": "Search on Stocklist through one read model\n\nThe search was two copies of the same 200 lines in the vehicle repository: one for the list and one\nfor a counter that only the classic search screens used. Those screens have been unreachable since\nthe Livewire search took their place, so they go, with their routes, requests and the counter.\n\nWhat remains is StocklistSearch: a page and a count from one query, for the garage that is looking.\nThe average price search asked the same function for sales and bids; that is PricesPaid now, which\nreads only the columns the screen uses. The Flexlease limits and the distance formula each have one\nhome.\n\nThe filters are read by name instead of passing every key to the query. That closes a leak: the unit\nof the power filter was used as the column name, so a garage could filter the cars of others on their\npurchase price by changing the request.\n\nThe test-phase switch for migrated photos, off since September, is removed."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228085509-475774"
+}

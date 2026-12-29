@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two things on the pages of the Observatory.\n\n**The folds on Sources.** #187 removed style rules that Sources still used, so each fold there showed the mark for open and the mark for closed at once, and the browser's own triangle. The rules are back.\n\n**Figures in a row.** Counts, prices and times stood in the code face in over a hundred places, wide and hard to read beside the text of the same row, although `BRAND.md` keeps that face for code. They are in the working face now, all of one width, so they still stand under each other. Code, ids and logs keep the code face.\n\n`e2e/type.spec.js` now checks twelve pages for figures in the code face, and that a fold on Sources shows one mark.\n\nChecked: 185 browser tests, 10 unit tests, both ratchets, the design check and the build. The pages with little example data (Evals, Wall, Testers) were changed the same way but not looked at by eye.\n",
+            "branch": "workbench/one-typeface",
+            "title": "Set figures in the working face, and give Sources its folds back"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261228140702-263285"
+}

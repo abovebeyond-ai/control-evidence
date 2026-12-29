@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "361dc5263e2191c1f3ce8e6509536a01b7ae4bc2",
+            "branch": "workbench/empty-stays-empty",
+            "files_sha256": "6625d12407dc8d6570b4680df149667fc00c2b91901e1a9c9a62f07e1033be28",
+            "message": "Keep an empty emission, tax or fiscal power empty when a sheet is saved\n\nThe Livewire sheet sends an empty box as an empty text, and the database\nmade a 0 of it. A car without an emission then read as one that emits\nnothing: it left the list of unfinished cars, and the lease price took 0\ng/km although the other emission was known. The classic form stored null,\nand so does the sheet again."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228172014-b84204"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "93c7dc550d0faed84dc6702ea92085921c2841dc",
+            "branch": "workbench/lookup-keeps-exclusions",
+            "files_sha256": "7a2d0bea9f70ed3db159f9965ed6e042c44aca3d68c185a96eaf7cb0479e549f",
+            "message": "Keep the hidden garages when a chassis lookup fills the sheet\n\nA garage can hide a car from garages nearby. The lookup on a saved sheet\nemptied that list, so the car showed up for them again. The step that did\nit never received a list from any caller, so it could only clear one.\n\nPortal: Een wagen die je verbergt voor garages in de buurt, blijft verborgen wanneer je de fiche aanvult via het chassisnummer."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228134211-916e80"
+}

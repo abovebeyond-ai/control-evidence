@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2ff59587fcfbf2da6afded48f65833408fb9ea66",
+            "branch": "workbench/small-platforms",
+            "files_sha256": "2b31da17abf5e3fc27981fe7a8c8e3dd48f2de1560ab33fc0dbc3a581b50da77",
+            "message": "Move Blurit, WhatsApp and Mollie to app/Integrations\n\nEach platform has its own folder, like VWE, AutoConnect and Nederland\nMobiel. The classes keep their methods and what they send.\n\nNederlandMobielClient makes the call and reads the answer;\nNederlandMobiel in the Partners module places and removes the advert."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228140811-e7d4c2"
+}

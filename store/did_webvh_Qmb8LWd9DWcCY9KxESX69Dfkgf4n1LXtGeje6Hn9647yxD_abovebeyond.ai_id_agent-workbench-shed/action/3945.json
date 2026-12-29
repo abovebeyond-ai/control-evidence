@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A person works on more than one screen, and the gate and relay only knew the phone.\n\n- **A computer reads what is sealed to its person.** The phone vouches for the computer's key; the gate seals what waits, and receipts, to that key as well (`cmd/gateway/readers.go`, `cmd/relay/screenkeys.go`).\n- **A computer gives its person's word**, with a passkey the phone signed for. Without that signature its word does not count.\n- **A draft closes on every screen**, also when it was turned down after its time ran out.\n- **Drafts and asks of the same second keep one order.** The relay listed them from a map and sorted by second only, so two drafts of one ask changed places at each look, and a screen that shows the first one jumped between them. A test asks thirty times and expects one order; it fails on the code before.\n- **One ask may hold more text**, for what somebody tells after a meeting.\n\nTested: `go test ./...`.\n",
+            "branch": "workbench/more-screens",
+            "title": "Let a person's computer read and decide, and keep drafts in one order"
+        },
+        "resource": "bextrust/control"
+    },
+    "run": "workbench-20261228213621-f41017"
+}

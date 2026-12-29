@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Dependency\n\n`league/commonmark` 2.11.1 to 2.12.0. The dependency audit on `main` fails on a new advisory for versions below 2.12.0: denial of service through unlimited fetching in the Embed extension. The application does not use that extension; Laravel brings the package in. Only this package changes in the lock file.\n\n## Commit numbers\n\nThe history of `main` was rewritten on 28 December 2026, so every commit has a new number. The places that name one now name the new one: `.git-blame-ignore-revs`, `docs/deploy.md` (3), `docs/school-specific-rules.md`, and a comment in two models and one test. Each was matched on date and title.\n\nCopies of the repo from before that day do not fit this history any more. Clone again; do not merge or push an old copy.\n\n## Checked\n\n`composer audit` reports nothing. The full suite was run locally in four parallel parts. BuildStampTest and one PrintCheckTest case fail, as they do in a separate worktree without this change. One case each of PhotosOnDiskTest and ArchivingAReportTest failed in the parallel run, where the parts share a storage folder; both classes pass on their own. No migration.\n",
+            "branch": "workbench/commonmark-2-12",
+            "title": "Update league/commonmark to 2.12.0 and name the new commit numbers"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261228135941-997f61"
+}

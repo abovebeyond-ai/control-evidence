@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nAn empty box on the vehicle sheet was stored as 0. The Livewire sheet sends an empty text, the connection does not run in strict mode, and the database makes a 0 of it. The classic form never had this: its empty boxes arrive as null.\n\nA 0 reads as a measured value, so it had consequences:\n\n- A car without an emission no longer counts as unfinished, because that list looks for an empty WLTP and NEDC (R P1-2.6).\n- The lease request lets one emission stand in for the other when that one is empty. With a 0 in the way it asked a price on 0 g/km.\n\n## What\n\n`SheetColumns::read`, which both the first save and every later one go through, stores an empty box as nothing for the emissions, the fiscal power, the battery, the taxes, the weights, the kilometre boxes and the location. A typed 0 stays a 0.\n\nValues already stored as 0 are not changed by this.\n\n## Checked\n\n`AnEmptyBoxOnTheSheetStaysEmptyTest` saves through the sheet: what was empty stays empty, what is emptied becomes empty, a typed 0 stays. The first two failed before the change. The rule is written down as R S1-3.25. The full suite is green and PHPStan reports nothing new.\n",
+            "branch": "workbench/empty-stays-empty",
+            "title": "Keep an empty emission, tax or fiscal power empty when a sheet is saved"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228172014-b84204"
+}

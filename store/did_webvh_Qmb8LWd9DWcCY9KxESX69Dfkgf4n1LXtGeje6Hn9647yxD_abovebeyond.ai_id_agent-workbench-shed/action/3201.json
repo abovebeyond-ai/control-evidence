@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "0fe70b6a83b1a7071960ac90c72915ae17f43677",
+            "branch": "workbench/fewer-repositories-11",
+            "files_sha256": "59bf2bfdd88b42a450259a36e8b4ac4723653ed36781c87e4233ae890e1a8dfc",
+            "message": "Read the website and the showroom through three small read models\n\nVehicleRepository, the last repository, is gone, and with it the interface\nand the provider that bound it. Its place is taken by:\n\n- WebsiteCars: the cars on the website of a garage, for the widget, its\n  detail page, the configurator and the public API\n- ShowroomCars: the cars in the showroom, in the order they play\n- ColleaguesCars: the shared stock both of them show, within the filter of\n  the garage\n- OwnCarsFirst: the order both of them use\n\nThe queries no longer read the session; the controller hands them what the\nvisitor searched for. The dates and exclusions that decide whether a garage\nmay see a car are now one scope, Vehicle::openTo, shared with Stocklist.\n\nThe Car-Pass filter was never switched on by any caller and is removed; the\nrule that described it now says what the website and the showroom do."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228092204-a86421"
+}

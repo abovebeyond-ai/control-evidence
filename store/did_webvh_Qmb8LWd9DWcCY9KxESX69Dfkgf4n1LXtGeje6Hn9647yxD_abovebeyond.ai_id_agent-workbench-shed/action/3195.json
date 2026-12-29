@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4270637a441c5ab86e2e83d93a62a681a12f8fe6",
+            "branch": "workbench/register-brake",
+            "files_sha256": "4e9f73f7372b95db879bd4d9cc2a10c36260fe4f4da550e149224a86bc987f3c",
+            "message": "Register: stop saying which addresses are known after ten a day\n\nThe form says when an address has an account, because a free one is signed in\nat once. One visitor now hears that ten times a day; after that every address,\nknown or free, gets the same answer until the next day. For IPv6 the count is\nper network. Other mistakes and new accounts do not count, and signing in with\nGoogle, LinkedIn or Microsoft is not affected."
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261228092221-f2fd9a"
+}

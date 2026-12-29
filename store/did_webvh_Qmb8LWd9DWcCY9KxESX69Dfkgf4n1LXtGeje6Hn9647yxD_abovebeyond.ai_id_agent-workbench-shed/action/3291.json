@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nOn Beheer > Partners:\n\n- `Tekst kopi\u00ebren` (sandbox) and `Link kopi\u00ebren` (production) now copy with that one click. They were `Tekst tonen om te kopi\u00ebren` and `Link tonen om te kopi\u00ebren`, after which a second button did the copying.\n- The page then says that the text or link is copied, and still shows it once.\n- Both panels name the type of key for the office: `Type sleutel: wagens ophalen`, or `wagens ophalen en aanleveren`.\n- The invitation says what the key is for, and no longer lists what it cannot do: `Met deze sleutel haal je garages en hun wagens op.`\n- `/docs/api` explains the rights by purpose: a platform that shows cars works with `read`; `deliver` and `figures` are for the software a garage runs its stock with. The onboarding no longer asks which rights a partner needs, only what the integration is for.\n\n## Why\n\nChoosing to copy and then having to click copy again is one step too many. And a partner who is told what a key cannot do asks for it, while the office could not see in the panel which type of key it was handing out.\n\n## Notes\n\n- The key is still made by the click. The text reaches the browser in the answer to that one call (Livewire `returns`) and stays out of the component's state; the tests check both.\n- The clipboard is handed the text while it is still on its way, because Safari only copies within the click itself. `/docs` does the same.\n- Where the browser refuses, the page says to copy now and keeps its copy button.\n- Tried in Chromium, with clipboard access and with it refused. Not tried in Safari.\n- Rules R P3-1.23 and R P3-1.30 are updated.\n",
+            "branch": "workbench/partner-copy-once",
+            "title": "Copy a partner's key in one click and name its type to the office"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228110942-bfad8d"
+}

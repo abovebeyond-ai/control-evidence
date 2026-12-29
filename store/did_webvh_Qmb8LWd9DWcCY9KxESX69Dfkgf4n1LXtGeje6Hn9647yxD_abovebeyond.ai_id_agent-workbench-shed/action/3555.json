@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OwnStockService` was the largest service of the platform: 1,893 lines in October, with outside platforms, options, damage, photos and the saving of a car in one class. This takes the last of it apart, and the class is gone.\n\n## Where it went, all in the Vehicles module\n\n- `StartSheet` makes a concept, `FillSheet` writes a draft or the answer of a chassis lookup onto it, `SaveSheet` saves it: `first` turns the concept into a car, `again` saves a change.\n- `SheetNumbers` and `SheetColumns` read what a garage types: \"48.500\" km, dates, a delay in months, a warranty.\n- `SheetEquipment`, `SheetDamage` and `SheetVideos` write their own rows. The partner API, the chassis lookup and the import command use the same ones; two copies in `OwnStockController` are gone.\n- `SavedSheet` says what came of a save. Before, the caller had to read two properties of the service afterwards.\n- The photo poll has its own controller, `PhotoPollController`, on the same address.\n\n## Checked\n\n- 33 kinds of sheet (own car, bidding, documents only, delays, favourites, warranties, odd and empty dates, forged fields) were saved in six ways on the old and on the new code. The rows of the car, its bidding, options, damage, videos, portals and hidden garages are the same in all 198.\n- `ThePartsOfASheetTest` gives the same result on both.\n- The whole suite, static analysis (4 baseline entries fewer) and the rules check are green.\n\n## One difference\n\n`vehicles:insertTemps` passed the encoded id of the car to the extra options, so those rows never belonged to the car. It passes the id now.\n",
+            "branch": "workbench/save-actions",
+            "title": "Save a sheet in the Vehicles module and drop OwnStockService"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228143928-027442"
+}

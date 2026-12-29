@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6ab6eb2a7477cf4100feb129797f6551ed99064c",
+            "branch": "workbench/support-per-module",
+            "files_sha256": "4180f839a4d3e91e04354d7efd09ae084803e8ec0c16f171f69b1e1180c9c518",
+            "message": "Move activity and insight figures out of app/Support\n\napp/Support held 135 loose classes about everything. The seventeen\nbehind Activiteit and Inzichten now live in app/Domain/Events and\napp/Domain/Insights, beside the counters and read models they work with.\nNothing changes but where they are and what names them. A budget counts\nthe loose files that are left, 118, and only goes down."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228113516-5504ed"
+}

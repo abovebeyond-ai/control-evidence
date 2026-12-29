@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The menu for a school was one list of fourteen lines, with nothing to show what belongs together. The lines now stand in four groups, each named once in front: Look, Every day, Set up, Server.\n\n- `pupils` is now `people`, and has the staff accounts too. `clients` is now `computers`.\n- `backup` and `backups` are one line, which asks: make one now, or see the ones on the server.\n- `deploy` says what it does: bring KUBO there to the newest version.\n- The names of the groups take no extra lines, so the menu still fits a window of 80 by 24.\n\nOnly the menu changes: every command keeps its name and does the same. kubo becomes 0.31.1. The full suite passes, and the menu tests also pass on bash 3.2, the version macOS has.\n",
+            "branch": "workbench/menu-order",
+            "title": "The kubo menu stands in four named groups"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261228214446-4bebd8"
+}

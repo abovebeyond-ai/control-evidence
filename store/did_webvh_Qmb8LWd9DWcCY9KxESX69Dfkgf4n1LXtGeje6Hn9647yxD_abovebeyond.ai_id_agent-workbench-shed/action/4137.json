@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "72aa5f1dba5335d0cf96efa451292265d322bf60",
+            "branch": "workbench/warranty-room",
+            "files_sha256": "a1aeae87a095eac861cb61bc07cd1a115f2ee498aec290a48a908df49210fa48",
+            "message": "Split the warranty contract off the order controller\n\nOrderWarrantyController holds the policy of an order and\nServiceHistoryController its service history. Making a policy and keeping\nthe files moved to the Sales module. The window now names a missing city\nof the customer instead of printing the key of the message."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229072030-16b0a2"
+}

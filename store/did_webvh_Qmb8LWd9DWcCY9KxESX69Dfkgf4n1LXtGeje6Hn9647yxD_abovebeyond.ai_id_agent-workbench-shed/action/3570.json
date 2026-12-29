@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "074a1f42511bcb694e53e56309593d1cf38303da",
+            "branch": "workbench/email-validator-advisory",
+            "files_sha256": "f910013289006d811402f6781afe048032d81f49aff227f553fad2a63a5c8245",
+            "message": "Update egulias/email-validator to 4.0.5\n\nThe advisory GHSA-9h5m-6mj8-8r36 fails the dependency check. Only this\npackage moves in the lock file."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228144744-808f39"
+}

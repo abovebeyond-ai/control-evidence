@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9fa4e65ed2546d76f52b5d55bb36bdf543854592",
+            "branch": "workbench/address-change-proof",
+            "files_sha256": "4b9849da5d3edea5e3cd10a425646614eacd2a83b725377e3706d98d83dfda40",
+            "message": "Ask for the password before an account gets another address\n\nAnyone at an open browser could put an account on an address of their own:\nno password was asked, it took effect at once, and the old address heard\nnothing. A new address now asks for the password, or a login within ten\nminutes with a device the account has known for a day. The account keeps the\nold address until the link mailed to the new one is opened. The old address,\nonce confirmed, is told at once, and a new password or a reset stops the\nchange. An address in use gets no mail, and the page does not say so.\n\nThe mail about a new device went to the account's address even when nobody\nhad confirmed it, without a daily limit. It now goes to a confirmed address\nonly, at most three times a day. Limits per address count name+anything@ as\none mailbox."
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228130444-2a680d"
+}

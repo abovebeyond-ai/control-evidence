@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An outside platform that is down or says no used to throw a plain `Exception`, so everyone who used one had to catch everything. That also caught mistakes in our own code: a bug while filling a car after a chassis lookup came out as \"nothing found\" and was never reported.\n\n**The shape**\n\n- `App\\Integrations\\PlatformFailed` is the base, with one class per platform below it: `BluritFailed`, `FlexLeaseFailed`, `MollieFailed`, `NederlandMobielFailed`, `AutoConnectFailed`, `VweRefused`.\n- A refusal has its own class only where somebody reacts differently to it. `MollieRefused` is an unknown payment (404 on the webhook), `NederlandMobielRefused` replaces `PartnerRefused` and stays out of the alarms (R P3-5.14).\n- No connection is translated by the client, so nobody outside `app/Integrations` has to know about the HTTP client or the Mollie SDK.\n\n**What changes in behaviour**\n\n- A chassis lookup, a monthly charge, taking an advert away and sending a photo to Blurit again still go on whatever happens, but a fault of our own is now reported.\n- When AutoConnect does not answer the question about equipment, the message no longer contains the address, which holds our key.\n- Everything a dealer sees stays the same.\n\n`tests/quality-ratchet.json` has a new budget, `app_broad_catches`: the number of `catch (Exception)` and `catch (Throwable)` in `app/`. It starts at 191 and may only go down.\n",
+            "branch": "workbench/platform-failures",
+            "title": "Give every outside platform its own failure"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228161453-b5fa66"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What\n\nOn Beheer > Partners, the two buttons that send a mail now name the address they send to:\n\n- Sandbox: `Mailen naar :email` (was `Mailen`)\n- Production: `Link mailen naar :email` (was `Link mailen`)\n\nThe grey line above the buttons that held the address is gone. French, English and German follow.\n\n## Why\n\nBoth buttons send at once, and a mail cannot be called back. The address stood apart from the button, so a wrong contact address was easy to miss. The panel is already a second step with the text and a way out, so another confirmation would only repeat it.\n\n## Notes\n\n- What a click does is unchanged.\n- A long address wraps inside the button, on a phone too (`.ui-button--address`).\n- Rules R P3-1.23 and R P3-1.30 say that the button names the address; the tests for both panels check it.\n",
+            "branch": "workbench/partner-mail-address",
+            "title": "Name the address in the button that mails a partner"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228093322-dd4156"
+}

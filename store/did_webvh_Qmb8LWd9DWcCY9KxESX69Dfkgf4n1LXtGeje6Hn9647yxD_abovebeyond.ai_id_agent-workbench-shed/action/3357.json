@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #664, which moved two slow answers off the request thread. This makes the next one show up before somebody waits for it.\n\nIt went unnoticed for three reasons: the tests run on a handful of rows, where nothing is slow; the monitor counts a late server from two seconds, and these took about one; and no reading said which request it was.\n\n**Before a merge.** `test/held.test.mjs` grows the tables (60,000 signals), starts the real server and asks what the Overview and Sources pages ask. No question may hold the server longer than reading every signal three times, measured on the same machine at the same moment. A question over the limit is asked again on a fresh server, so a busy runner does not fail the build. With the fault of #664 put back it fails and names both requests (615 and 159 ms, limit 112 ms). It takes about seven seconds.\n\n**On the box.** `held.mjs` times the statements each request runs, per turn of the event loop. A request that holds the server for 250 ms or more is logged by name, without ids or addresses. The five-minute sample writes the counts to `held_requests`, kept thirty days.\n\n**In the monitor.** A request that held the server for half a second or more, five times or more in two days, becomes a finding for this week with its name, its worst time and how often. It leaves by itself two days after it is mended.\n\nThe timing adds under 0.1 microsecond per statement in a loop of a million, on the request thread only.\n\nOnly time in the database is counted. A request that is slow in its own JavaScript still shows as a late server, without a name.\n\nTests: the full suite and the typecheck pass.\n",
+            "branch": "workbench/notice-slow-requests",
+            "title": "Name the request that holds the server, and test the first screens on grown tables"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261228121144-325134"
+}

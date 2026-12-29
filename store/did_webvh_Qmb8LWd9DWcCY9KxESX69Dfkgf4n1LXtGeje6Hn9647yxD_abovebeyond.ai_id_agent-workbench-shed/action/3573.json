@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The dependency check fails on a new advisory for `egulias/email-validator` ([GHSA-9h5m-6mj8-8r36](https://github.com/egulias/EmailValidator/security/advisories/GHSA-9h5m-6mj8-8r36), high): up to 4.0.4 it accepts anything after an address that ends in a bracket, line breaks included.\n\n- Only this package moves, from 4.0.4 to 4.0.5, the release that fixes it. 4.0.6 came out today and also rewrites other parts of the parser, so it can wait.\n- **The platform was not open to it.** Laravel's `email` rule and Symfony's mail address refuse a line break themselves, with the old version too. What a form did accept was plain text after such an address, and no mail could be sent to it.\n- `AnAddressCarriesNoMailCommandTest` pins both: the rule of a form and the address of a mail.\n\n`composer audit --locked` is clean again and the whole suite is green with the new version.\n",
+            "branch": "workbench/email-validator-advisory",
+            "title": "Update egulias/email-validator to 4.0.5"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228144744-808f39"
+}

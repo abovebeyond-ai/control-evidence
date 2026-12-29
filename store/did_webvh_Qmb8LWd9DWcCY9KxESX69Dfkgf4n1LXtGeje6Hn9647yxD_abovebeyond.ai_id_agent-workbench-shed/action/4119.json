@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage edits an order, or makes one from an offer, for a customer who also has an unsold car in stock (usually the car being traded in). The form then went on with that second car instead of the car that is sold.\n\n## Cause\n\nThe form lists the cars the customer can trade in. The loop that built the list used `$vehicle` as its loop variable, which was also the car of the order. After the loop it held the last car to trade in. The same loop stood in `OrderController::edit` and `OfferController::makeOrder`, both since the initial import.\n\n## Effect\n\n- The delivery date on the form was the one of the car to trade in. Saving wrote that date on the car that is sold.\n- The warranty programmes and the lease block were asked for the wrong car.\n- The car on the order and its saved price did not change.\n\n## Fix\n\nThe list comes from one read model, `App\\Domain\\Sales\\ReadModels\\TakeoverCars`, which the third copy of the loop in `StockListController` uses as well.\n\n`TheOrderFormKeepsItsOwnCarTest` covers both ways to the form. It fails on the old code and passes on the new.\n",
+            "branch": "workbench/order-own-car",
+            "title": "Keep the sold car on the order form of a customer who trades one in"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229064733-db571f"
+}

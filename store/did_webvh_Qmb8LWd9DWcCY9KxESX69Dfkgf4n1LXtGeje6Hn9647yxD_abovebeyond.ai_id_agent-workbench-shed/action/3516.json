@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2497a1a825f2cad09502ac61e80ce448012689e3",
+            "branch": "workbench/integrations-next",
+            "files_sha256": "89f32e3b07de4a25c4c393d65336e3593285a595a7057b7816f13d952aa2f466",
+            "message": "Never write a failed chassis lookup over a paid answer\n\nA car kept one row per provider, so a lookup that got nothing, or one for\nanother chassis number, replaced an answer that was invoiced. The row is\nper chassis number now, and one with a car only gives way to one with a car.\n\nThe equipment call to AutoConnect carries the key in its address and went\nover plain http; it goes over https, as the lookup already did.\n\nFor a text option AutoConnect names, the mapping wrote a leftover test\nword. Nothing on production is linked that way; the option stays as it is."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228140016-cd960e"
+}

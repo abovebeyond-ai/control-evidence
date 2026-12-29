@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Livewire 4.3.2 up to 4.4.13 carries a critical advisory, [GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p): remote code execution via paginated components. This app runs 4.4.13. Version 4.4.14 closes it.\n\n## What changes\n\nOnly `composer.lock`, and only Livewire. The release changes three source files: it checks the classes named in a component's state before using them, it no longer reads a type from data that cannot carry one, and it asks for a strict JSON content type on update requests.\n\nNo component in this app uses Livewire's `WithPagination` trait. The changed code sits in the core that every component passes through, so that is no reason to wait.\n\n## Checked\n\n- Full test suite with 4.4.14, run 13 times: 338 passed in 12 runs, 1 failure in the first run (see below).\n- Pint, PHPStan and the frontend build pass.\n- `composer audit --locked` no longer lists Livewire.\n\nThe one failure was `ProductsTest::test_the_mail_waits_when_someone_joined_or_the_shop_is_closed`. It depends on the clock, not on this update: it adds a second waiting customer after the product reopens and expects both to fall within the same second. Moving the clock one second at that point makes it fail the same way on 4.4.13. If it turns up in CI, a rerun is enough; the test itself is left alone here.\n\n## Still open\n\n`composer audit --locked` still reports advisories in `egulias/email-validator` (2, high), `league/commonmark` (1, medium), `nesbot/carbon` (1 medium, 1 low), `nette/utils` (1, low) and `spomky-labs/pki-framework` (1, medium). They were there before this change and are left out of it.\n",
+            "branch": "workbench/livewire-advisory",
+            "title": "Update Livewire to 4.4.14 (critical advisory)"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229055406-a14c51"
+}

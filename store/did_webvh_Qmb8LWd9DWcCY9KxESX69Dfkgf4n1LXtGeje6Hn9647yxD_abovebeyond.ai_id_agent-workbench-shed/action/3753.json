@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e8d9fd2a1cf85f2078d233714dbcb7e84744d271",
+            "branch": "workbench/known-emissions-only",
+            "files_sha256": "39563a1c9073f0bb9a6d9042e8defb4c8463bd8a59fef11f0c28ad377aa74adf",
+            "message": "Leave cars without a known emission alone in the CO2 repair\n\nstocklist:empty-false-emissions now only takes a 0 away beside a known\nvalue. Emptying the others would put old cars in the unfinished list and\nthe daily mail of their garage, while the real value stays unknown."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228175504-c845f5"
+}

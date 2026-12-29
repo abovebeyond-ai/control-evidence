@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Since 15 September 2026 every user works on the Livewire car sheet. The classic create and edit pages stayed behind a flag as a way back. Nobody has used it: on 28 December 2026 production counted 631 users, none of them on the classic sheet. Until now each shared partial carried a branch per sheet, and each change had to be made and tested twice.\n\n## What goes\n\n- the classic create and edit pages, their header and their two own tabs, `create.js` and the guard component for unsaved changes (the sheet has its own)\n- the flag `livewire_vehicle_form`, and with it the `internal` kind of flag, which only this one used\n- 16 routes that only the classic pages called, with their methods in `OwnStockController` (1,129 lines, now 781)\n- the Car-Pass registration route those pages posted to. The list and the sheet call `RequestCarPass` themselves, and that action is unchanged\n\nThe partials that both sheets shared now have one form.\n\n## What stays\n\n- `tempupdate`: the bulk photo buttons still pass through it. It goes in a later step.\n- The row of the flag in the database. Nothing reads it.\n\n## Checked\n\n- 211 rendered states of the sheet and the car lists, before and after. The only difference in what a garage sees or posts: the photo tab, when fetched apart, no longer contains an extra video field. The sheet never took that field over; it has its own.\n- The tests that posted to the classic routes now save through the sheet. A test that only described a classic page is gone.\n- The rules name the code of today. Two rules lapsed: the stored choice of columns (P1-1.8) and the internal flag (P2-12.6).\n",
+            "branch": "workbench/one-sheet",
+            "title": "Remove the classic car sheet and the switch that chose it"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228205140-d97b56"
+}

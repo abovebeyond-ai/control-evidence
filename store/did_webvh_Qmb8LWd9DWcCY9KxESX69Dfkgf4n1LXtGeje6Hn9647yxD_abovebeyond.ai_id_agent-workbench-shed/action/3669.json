@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "236cf21a6a05105f75feba8cee9366c566590b77",
+            "branch": "workbench/platform-failures",
+            "files_sha256": "5c545e870c22a65e5a375ddd43aacbdb6f1dfdf3705898c9b446c0a7a7e6b22a",
+            "message": "Give every outside platform its own failure\n\nA platform that gives no answer or says no is now a class of its own below\nPlatformFailed. Whoever uses a platform catches that and no longer Exception, so\na mistake in our own code is not taken for a platform that is down.\n\nWhere the work has to go on whatever happens (a chassis lookup, the monthly\ncharge, taking an advert away) our own faults are now reported.\n\nA new budget counts the broad catches in app/; it only goes down."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228161453-b5fa66"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The assistant could add to Odoo, but not say what is open there, and could plan a follow-up without ever finishing one.\n\n- **`odoo.work`** reads the open tasks and opportunities, under the company's own names and stages, for the person who asks and within their rights. Running projects with nothing open are named too.\n- **`odoo.create_project` takes its tasks along**, up to thirty, on one approval that shows each of them.\n- **`odoo.find_follow_ups` and `odoo.finish_follow_up`** list the open follow-ups on the record types of the surface, and mark one as done with what came of it. Odoo keeps it, archived. A follow-up that changed after the approval is left alone.\n- **`odoo.update_task` says that another `project_id` moves the task.** It could do so already, but an agent did not see that from the field alone.\n\nNew kinds make a new version, which the key holders approve.\n\nTested on a fresh Odoo 19, without and with Project and Timesheets: 72 tests each, also as an ordinary user with the assistant's rights.\n",
+            "branch": "workbench/work-and-follow-ups",
+            "title": "Read the open work, bring tasks along with a project, and finish follow-ups"
+        },
+        "resource": "bextrust/odoo"
+    },
+    "run": "workbench-20261228213711-ed3d98"
+}

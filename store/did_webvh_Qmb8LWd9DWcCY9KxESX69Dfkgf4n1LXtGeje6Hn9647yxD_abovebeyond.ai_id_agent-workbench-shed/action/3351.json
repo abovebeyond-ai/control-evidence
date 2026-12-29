@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every pull request fails on \"Dependencies carry no new advisory\" since 28 December, 11:09 UTC. An advisory was published for `league/commonmark` before 2.12.0 (GHSA-5gh6-chcf-gvwv): its Embed extension can be made to fetch without a limit.\n\nThe platform does not use the Embed extension: nothing in `app` or `config` registers it. The package comes in with Laravel, which renders the documentation and mails with it. So this is no hole in the platform, but the check is right to ask for the update, and it is a small one.\n\n## What changes\n\n`composer.lock` only: `league/commonmark` from 2.11.1 to 2.12.0. No other package moves.\n\n## Checks\n\n- `composer audit --locked` reports nothing beyond the two advisories that `composer.json` already ignores with their reason.\n- The full test suite and PHPStan pass locally with 2.12.0 installed.\n",
+            "branch": "workbench/commonmark-2-12",
+            "title": "Update league/commonmark to 2.12.0"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228120919-986636"
+}

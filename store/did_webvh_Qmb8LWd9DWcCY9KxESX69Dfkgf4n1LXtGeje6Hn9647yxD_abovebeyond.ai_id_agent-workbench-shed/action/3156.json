@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7a1a776d27c94ab5726a28231cd351b384885256",
+            "branch": "workbench/register-guard",
+            "files_sha256": "0b519ed5fe1cd0ce9dba43ac8406b55946832d7f9c29d509a8f4ee9e14fe5949",
+            "message": "Ask for a person before mailing an address somebody typed\n\nRegistering and changing the address in the account mail whatever address\nwas typed. A slow robot stays under a limit per sender, and \"send again\"\nallowed three mails per ten minutes to the same address, all day.\n\nBoth forms now need a verdict from Cloudflare Turnstile. A missing token, a\nrefused one, an outage and missing keys in production all refuse, with the\nreason in the page. In the account only a new address asks for it.\n\nOne address gets one confirmation link by itself and at most three a day\nwith \"send again\"; one account causes at most five a day. Password links\nstop at five a day per address, and the page keeps answering the same."
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228085505-4e429a"
+}

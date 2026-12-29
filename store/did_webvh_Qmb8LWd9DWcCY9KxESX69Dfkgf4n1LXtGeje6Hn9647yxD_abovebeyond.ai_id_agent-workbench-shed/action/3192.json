@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The returns page and the terms lost their photo in #53. Shipping and the privacy statement still opened with one, so the four information pages did not match. They now all start with the title and the text.\n\n- The photo and its phone styling are removed from both design boards; the views are converted with `tools/dc2blade.mjs`.\n- The two image descriptions that nothing uses any more are gone from `lang/shop-en.json`.\n- The photos themselves stay: the vase and the bowl pages use them.\n\nNo text changes, settings or migrations.\n\n325 PHP tests and the JavaScript tests pass, and so do Pint and PHPStan.\n",
+            "branch": "workbench/info-photos-off",
+            "title": "Take the photo off the shipping and privacy pages"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228091837-e072dc"
+}

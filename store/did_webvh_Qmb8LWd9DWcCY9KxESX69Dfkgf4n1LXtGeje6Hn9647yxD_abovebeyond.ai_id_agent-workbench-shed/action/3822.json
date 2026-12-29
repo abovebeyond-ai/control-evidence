@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`VehicleImageService` did two things in 507 lines: it built the address of a photo, and it made and removed the derived sizes in the bucket. Its names were half Dutch, and three photo classes sat outside the Photos module.\n\n## What\n\n- `Domain/Photos/PhotoUrl`: the address of a photo in a size, signed or through the app, and the lasting address for mails.\n- `Domain/Photos/PhotoSizes`: the derived files. Every size is WebP, so the format is no longer a setting per size.\n- `PlatformPhotoService` becomes `Domain/Photos/PlatformCopies`, `OwnPhotoBackground` moves along.\n- The PHPStan baseline loses eight entries, and one file less is over 500 lines.\n\nAddresses, file names in the bucket and versions stay the same, so no photo is made again and browser caches stay valid.\n\n## Checked\n\n- The existing photo tests pass with their expectations unchanged; they only call the new names.\n- The rule documents point at the new classes.\n- The full suite is green and PHPStan reports nothing new.\n",
+            "branch": "workbench/services-photos",
+            "title": "Move the photo services to the Photos module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228184919-a4cfa3"
+}

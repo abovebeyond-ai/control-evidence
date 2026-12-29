@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OrderController` held two subjects: the order of a customer, and the RealGarant policy on that order. The second is now on its own.\n\n## What moved\n\n- `OrderWarrantyController`: the window, making a policy, asking its state, choosing another programme, the PDF.\n- `ServiceHistoryController`: the service history files of a policy.\n- `App\\Domain\\Sales\\Warranty\\MakePolicy`: asks RealGarant for the policy and keeps it.\n- `App\\Domain\\Sales\\Warranty\\ServiceHistory`: adds and deletes the files.\n- `WarrantyContracts` now also writes down the state and decodes the PDF. The daily check uses its name for a signed contract.\n\n`OrderController` goes from 607 to 387 lines. Addresses and route names stay the same.\n\n## What changes on the screen\n\nOne message. When the customer has no city, the window printed `error.relation_city_empty`; the text was missing in all four languages.\n\n## Tests\n\n`TheWarrantyContractOfAnOrderTest` (13 tests, RealGarant imitated) was written against the old code first and passes unchanged on the new code.\n\n## Known and not changed here\n\nFinding X-118: a duration changed in the window is saved on the order, while RealGarant still receives the previous one. The existing test keeps pinning that behaviour.\n",
+            "branch": "workbench/warranty-room",
+            "title": "Split the warranty contract off the order controller"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229072030-16b0a2"
+}

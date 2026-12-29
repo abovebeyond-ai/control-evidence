@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updating a school is now one command, `kubo deploy <school>`, and one yes. The checks that a person had to do around it are part of it.\n\n**In `deploy.sh`**\n- It counts people, places in a class, marks and the points of all marks before and after the update, while KUBO is closed. An update that loses or changes any of them counts as failed, so the code, the packages and the data go back to how they were.\n\n**In `kubo deploy` (kubo 0.31.0)**\n- It puts the newest `deploy.sh` on the server first. A school that has not been updated for a while still has one that does not go back when an update fails.\n- It does not start with less than 2 GB free. Going back after a power cut still works then.\n- Afterwards it opens the sign-in page on the server and says in plain words whether KUBO is ready to use.\n\n**Checked**\n- On MariaDB, from an older version with the demo school: an update that deletes 3 marks goes back, and the real update keeps all 33,564 marks.\n- The full PHP suite, and the update rehearsal from `main` and from the older version.\n",
+            "branch": "workbench/easy-deploy",
+            "title": "kubo deploy checks an update itself, and an update that loses marks goes back"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261228133954-fe1e80"
+}

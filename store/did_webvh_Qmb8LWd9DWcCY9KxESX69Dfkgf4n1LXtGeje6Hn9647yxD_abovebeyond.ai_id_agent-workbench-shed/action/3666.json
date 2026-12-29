@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`composer audit` fails on every branch since two advisories of 28 December 2026 for `egulias/email-validator` up to 4.0.5, the package Laravel and Symfony Mailer check addresses with:\n\n- [GHSA-gqww-hx7q-rvqm](https://github.com/egulias/EmailValidator/security/advisories/GHSA-gqww-hx7q-rvqm) (high): SMTP command injection through a line break in an address.\n- [GHSA-8fc8-4g95-gg3h](https://github.com/egulias/EmailValidator/security/advisories/GHSA-8fc8-4g95-gg3h) (high): very slow checks of long Unicode domains.\n\nOnly `composer.lock` changes, and only this package: 4.0.5 to 4.0.7. The audit is clean again, apart from the two advisories that were already ignored with a reason.\n",
+            "branch": "workbench/email-validator",
+            "title": "Update egulias/email-validator to 4.0.7"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228160427-429a83"
+}

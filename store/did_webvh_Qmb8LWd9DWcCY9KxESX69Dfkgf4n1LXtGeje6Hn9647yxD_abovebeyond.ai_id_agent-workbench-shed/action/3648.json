@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Buttons, fields, filters and boxes were still square on every page that had not been redrawn. One shared rule in `src/index.css` set every corner to zero, and only the Overview and Insights overrode it.\n\n## What changes\n\n**The shared pieces**\n- Buttons, fields and selects get 8px corners. The shared button loses its line, and the main button is neutral instead of green.\n- `Filters` looks the same on every page: a light ground under the chosen one, or a switch.\n- Boxes that pages draw themselves take the shared corner tokens.\n\n**The source panel** (`SourcePanel.jsx`, replaces `SourceRow.jsx` and the drawer in `SourceTiles.jsx`)\n- A floating panel instead of a full-height plate over a grey veil. On a phone it is a sheet from the bottom.\n- Trust and tier are one switch each, instead of eight framed boxes.\n- Name, address and notes are changed where they stand. Escape leaves the box first, then the panel.\n- Another source takes the place of the open one; a press beside the panel closes it.\n\n**Also**\n- The Sources page loses the frames round its blocks.\n- Patterns no longer prints a stray `0` beside its sorting.\n\n## Tests\n\n- `e2e/soft-corners.spec.js` goes past 20 pages and fails on a lined box with a hard corner.\n- `e2e/source-panel.spec.js` covers replacing, closing and editing in the panel.\n- The full browser suite, unit tests, both ratchets, the design check and the build pass locally, on mock data.\n\n## Not in here\n\nButtons that Settings, Team, Signals and Pipeline draw themselves are soft but still have a line. The tiles on Sources stay as they are. Both are in `design/where-it-differs.md`.\n",
+            "branch": "workbench/soft-pieces",
+            "title": "Soften the shared controls and redraw the source panel"
+        },
+        "resource": "Trendwolves/gentells-dashboard"
+    },
+    "run": "workbench-20261228154245-f43aa8"
+}

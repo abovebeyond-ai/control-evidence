@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The trial of OpenMind ran from the workbench with steps done by hand. This puts each step behind one command that asks for a yes where rights change, and puts everything back when something does not start.\n\n**`workbench/openmind.sh`**\n- `odoo`: tries a new module version on a copy of Odoo, asks for a yes, then swaps it in, with the database of before kept.\n- `gate`, `programs`, `update`: put other programs in place; the ones of before come back when one does not start.\n- `mail`: keeps every mail of the trial on this machine.\n- `parts`: the parts OpenMind always shows.\n\n**Connections**\n- `herdr`: which agents are at work, their conversation a page at a time, and starting, answering or stopping one after a yes. The terminal itself is never read, since a key may be in it: what is told is the conversation and what an agent calls its last steps, never what it ran or read.\n- `portal`: answers with what the running systems need, as work.\n- `workbench`: starts work that is ready, after a yes over its exact steps.\n- What waits for a yes now survives a restart of the gate.\n\n**Rule book**: who may let the assistant start work on the workbench or speak to an agent, with a case for each.\n\n**`workbench/console.sh`**: a read-only page with the systems, commands, versions and code.\n\n`workbench/odoo-version` names the module version that runs now. It is a commit on the workbench; after the pull request on the Odoo module is merged it moves to the commit there.\n\nTested: the 48 tests of the connections.\n",
+            "branch": "workbench/one-command-each",
+            "title": "Put each step of the trial behind one command, and connect the agents and the workbench"
+        },
+        "resource": "abovebeyond-ai/openmind-server"
+    },
+    "run": "workbench-20261228213743-b5dbae"
+}

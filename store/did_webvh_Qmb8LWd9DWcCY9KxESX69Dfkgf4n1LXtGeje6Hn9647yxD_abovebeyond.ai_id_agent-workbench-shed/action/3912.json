@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage chooses on the car sheet who may bid: everyone, dealers only, or its own traders only. The mail \"new car\" did not follow that choice. It went to every dealer and to all of the garage's own traders.\n\n## Why\n\nThe save of a bidding car wakes `VehicleObserver`, which opens the bidding and sends the mail. It reads the choice from the request, where the classic form posted it. The Livewire sheet posts no form, so the observer found nothing and took \"everyone\". The right choice was stored a moment later, after the mails had gone.\n\nThe same happened when a garage changed the choice on a car that was already offered: the mail \"car changed\" went to the former circle (R B1-2.19 says the new one).\n\nWhoever was mailed by mistake could not bid: that is checked apart, on the stored choice.\n\n## The fix\n\nThe sheet puts the choice in the request just before the save, as it already does for Nederland Mobiel.\n\n## Checked\n\n`TheNewCarMailFollowsTheChoiceTest` saves a new car on the sheet for each of the three choices and reads who was mailed, and changes the choice on an existing one. Three of the four cases fail without the fix.\n\nNobody was mailed by mistake so far: on production every bidding since the middle of September is open to everyone.\n",
+            "branch": "workbench/bidding-circle",
+            "title": "Mail a new bidding car only to whoever may bid on it"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228202656-c234e2"
+}

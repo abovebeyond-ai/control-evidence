@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "361dc5263e2191c1f3ce8e6509536a01b7ae4bc2",
+            "branch": "workbench/factories",
+            "files_sha256": "37cb590d6ba4ab4765a49ce2bfa8819edf56ae59c0e3b855b8d5052df6140a4c",
+            "message": "Give garages, users and cars a factory, and let the tests of Vehicles use them\n\nDealer, User and Vehicle get a model factory whose states carry the names\nthe platform uses: concept, in stock, sold, for bidding, on Stocklist. The\nfactory derives the lifecycle from the flags, so a test cannot make a car\nthat contradicts itself.\n\n67 test files of the Vehicles module make their rows with them. Fields\nthat do not exist, and that create() dropped in silence, are gone.\nThe broken UserFactory and the empty DatabaseSeeder are removed."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228171515-69a677"
+}

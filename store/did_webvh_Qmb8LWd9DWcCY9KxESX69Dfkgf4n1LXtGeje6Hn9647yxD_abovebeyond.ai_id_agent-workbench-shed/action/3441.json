@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #57 and #60, which left two things open in the account.\n\n## A new e-mail address\n\nChanging the address asked for no password, took effect at once and told the old address nothing. Now:\n\n- It asks for the current password. A login within the last ten minutes with a device (fingerprint, face or PIN) that the account has known for more than a day counts too, for customers who no longer know their password.\n- The account keeps the old address until the link mailed to the new one is opened. The link works 48 hours, also on another device.\n- The old address, once confirmed, gets a mail at once. A new password or a password reset stops the change.\n- An address that already has an account gets no mail, and the page says the same as for a free one.\n- One link a day per new address, five requests a day per account. If the mail cannot be sent, nothing stays waiting and the request does not count against the address.\n\nOther details in the same form save without a password, as before. The form and the password form take ten requests a minute.\n\n## The mail about a new device\n\nIt went to the account's address even when nobody had confirmed it, without a daily limit. It now goes to a confirmed address only, at most three times a day.\n\nLimits per address now count `name+anything@` as one mailbox.\n\n## Deploy\n\nOne migration adds two nullable columns to `users` (`new_email`, `new_email_at`). The deploy script runs it before the new release goes live, and the running version does not use them. No settings needed.\n\n## Checked\n\n- 336 tests, Pint and PHPStan pass. The new tests were seen failing on the old code, and again with parts of the fix removed.\n- Walked through on a local copy with three separate browsers and a simulated device: refused without a password, link opened in another browser, login with the old and the new address, change stopped by a new password.\n\n## Still as it was\n\n- Adding a device from a browser that is logged in asks for no password. The confirmed address gets a mail, and the device is listed in the account.\n- Registering still says when an address already has an account.\n",
+            "branch": "workbench/address-change-proof",
+            "title": "Ask for the password before an account gets another address"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261228130444-2a680d"
+}

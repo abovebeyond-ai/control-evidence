@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ba206af5316c6defd1487930925f32366a6c181e",
+            "branch": "workbench/proposals",
+            "files_sha256": "45f9952b449707a9118eb6d3eb1aa254a81e27396af707724ef654cb323e006a",
+            "message": "Split the settings controller and propose a car through an action\n\nSettingsController held every tab of the settings, the backgrounds, the general terms and the showroom\ndownload. The last three have their own controller, the transport tariffs are read and set in the transport\nmodule, and proposing a car to a customer is an action in the sales module."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228215629-1fb40f"
+}

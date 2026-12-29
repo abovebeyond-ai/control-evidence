@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OfferController::show` was the longest function of the application: 433 lines that chose photos, drew the foot of the page with coordinates and bound in lease proposals. It had no test of its own, so nobody could change the quote with confidence.\n\n## What changes\n\n- `QuotePhotos` chooses and reads the photos: the garage's own for its own car, the Stocklist copies for a colleague's car.\n- `QuoteDocument` draws the PDF. The black blocks at the foot, written out five times before, are one function.\n- The controller finds the quote, checks whose it is, sets the language and answers. The file goes from 776 to 351 lines, with ten unused imports and a block of commented-out code gone.\n- The business rules about the quote name the new classes, and seven of them now have a test.\n\nWhat a customer sees does not change.\n\n## Checked\n\n`TheQuoteDocumentTest` was written against the old code first: price, warranty in both forms, extra warranty, lease proposals, own car and colleague's car, no photo, one photo, a photo that cannot be read, and at most ten photos per damage.\n\nBeside that, 17 documents (among them one with everything on it, in four languages) were made with the old and the new code and unpacked. The drawing instructions, the embedded photos and the order in which photos are read are identical. The whole suite, Larastan with the layer rules and the rules check are green.\n",
+            "branch": "workbench/offer-document",
+            "title": "Take the quote document out of the offer controller"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261228124943-629ef4"
+}
