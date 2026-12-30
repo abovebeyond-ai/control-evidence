@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #685. The editors sort groups of posts that come in many languages, and the first version left out groups in Chinese, Japanese and Korean because they could not be read.\n\n## What changes\n\n- `bin/trend-yardstick.mjs --fill` also translates: a post that is not in English or Dutch gets an English translation, slang as slang, with nothing explained. The Studio gets it beside the original.\n- Groups in Chinese, Japanese and Korean are in the set now.\n- What was translated stays done. If some posts did not come through, the same command goes on with those, and leaves the chosen groups as they are.\n- A translation is shown only as long as its post is in the signals.\n\n## Tested\n\nAll tests pass, with a stand-in for the model. No real posts have been translated yet: that happens on the server, and the command prints what it cost.\n\n## After the merge\n\n```\nnode bin/trend-groups.mjs --own --read\nnode bin/trend-yardstick.mjs --fill\n```\n\n`--fill` chooses the groups once, so it is best run with this version and not before.\n",
+            "branch": "workbench/yardstick-translations",
+            "title": "Yardstick: translate the posts the editors sort"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229095626-e29e71"
+}

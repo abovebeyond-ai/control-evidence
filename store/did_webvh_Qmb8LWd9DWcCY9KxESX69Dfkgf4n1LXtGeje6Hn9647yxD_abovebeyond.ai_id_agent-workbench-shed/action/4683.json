@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5879274258671fabef0a037827f70eb56617b26a",
+            "branch": "workbench/generated-lines",
+            "files_sha256": "e45292a9c4fda3d9e0fe2aee9d66b0e877f9d24429084fb7a779353d34788b82",
+            "message": "Drop the generated lines that repeat the columns of a model\n\nNinety models listed every column twice: once as a property and once more as a\nwhereColumn() method. Nothing reads the second list. The helper that writes it\nis told not to."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229191352-a1c4c4"
+}

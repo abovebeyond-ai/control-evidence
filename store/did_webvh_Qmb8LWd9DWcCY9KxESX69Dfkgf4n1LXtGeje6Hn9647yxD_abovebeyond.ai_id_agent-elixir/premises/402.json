@@ -1,0 +1,48 @@
+{
+    "certificate": "@[package:minimatch]{minimatch} moves from %[from]{11.0.13} to %[to]{11.0.25}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:minimatch.advisories": "inferred",
+        "package:minimatch.from": "inferred",
+        "package:minimatch.name": "inferred",
+        "package:minimatch.semverSafe": "gateway",
+        "package:minimatch.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:minimatch.advisories": 1,
+        "package:minimatch.from": "11.0.13",
+        "package:minimatch.name": "minimatch",
+        "package:minimatch.semverSafe": 1,
+        "package:minimatch.to": "11.0.25"
+    },
+    "verified": true
+}

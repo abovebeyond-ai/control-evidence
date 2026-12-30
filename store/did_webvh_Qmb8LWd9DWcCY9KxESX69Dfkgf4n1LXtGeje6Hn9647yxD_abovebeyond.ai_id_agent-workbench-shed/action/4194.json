@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first part of the fixed panel gave 474 posts from 59 searches, about 8 for a question in a week, where a search can give 50. Sorting by views was the cause.\n\nTried on YouTube for one week, videos of use:\n\n| Way of asking | studentenleven (BE) | vie \u00e9tudiante (FR) |\n|---|---|---|\n| One question, most watched (now) | 1 | 10 |\n| **One question, by relevance** | **36** | **47** |\n| Several words, by relevance | 18 | 26 |\n| Several words, most watched | 7 | 5 |\n\nBy views, YouTube returned a single video for the Dutch question, and mostly English videos for the French one.\n\n## What changes\n\n- The panel asks by relevance.\n- A panel asked in the older way is emptied by itself, since weeks asked in two ways cannot be compared. This drops the 474 posts of 29 December.\n- Advertisements that say so (`#ad`, `#werbung`, ...), or that carry a campaign code such as `#agc121502`, are left out: several accounts post nearly the same one at once, which would look like a rise.\n- The daily log names the questions that give fewer than ten posts a week.\n\n## Tested\n\nAll tests pass, with new ones for the fresh start and the advertisements. Only two of the 38 questions were tried on YouTube itself; the log will show how the others do.\n\n## After the merge\n\nNothing to do on the server. Merged before 08:20 UTC on 30 December, the daily job starts the new panel that morning; full in about twelve days.\n",
+            "branch": "workbench/panel-by-relevance",
+            "title": "Fixed panel: ask YouTube by relevance, not by views"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229091359-ea7aee"
+}

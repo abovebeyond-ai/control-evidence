@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA garage manages its own people only (R P2-2.6). Saving a user, the invitation and the API token checked that. Opening the full user sheet (`user/{id}/edit`) and removing a user (`user/{id}/destroy`) asked the menu right `user` and nothing else, so with a guessed number the name, e-mail address and phone numbers of another garage's user were readable. Removing also needed the delete right of the role table.\n\nThe platform never links a garage to such an address. Whether anybody used it has not been checked.\n\n## What\n\n- Both addresses go through `OwnGarageUser`: the own garage, or any garage for the administrator, 403 otherwise.\n- An unknown number is a 404. The sheet answered it with a 500.\n- `RecordRoutes` listed the three `user/{user}` addresses as office screens, which is why `EveryRecordRouteRefusesAnotherGarageTest` skipped them. They are records of a garage now, so that test covers them.\n\n## Checked\n\n- New test: another garage's user is refused and stays, an own colleague opens and can be removed.\n- The rule names the check, and a finding records what was open.\n",
+            "branch": "workbench/user-own-garage",
+            "title": "Open and remove only the users of the own garage"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229093425-74c379"
+}

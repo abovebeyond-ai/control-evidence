@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "28ad7e24bb65ca175abac2f5fb5a3cdfe1a49d3e",
+            "branch": "workbench/photo-own-file-2",
+            "files_sha256": "ade18734770078d883199e317200a2951e6a83f72debdabcb61f5c378e498690",
+            "message": "Treat a partner's photo as one the garage uploads itself\n\nA new photo keeps a file name no other photo of the car has, so it cannot\noverwrite one in use after a partner replaced its photos. A partner's photo\nis turned upright, a HEIC becomes a JPEG, and a replaced photo no longer\nleaves its files behind."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229173236-51e105"
+}

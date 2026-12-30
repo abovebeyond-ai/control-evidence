@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a18f82d50ae92706810846f565f1a7321e57c6a4",
+            "branch": "workbench/score-sheet-react-trial",
+            "files_sha256": "03b6d0c25af09d08fca81632a7285dafcf2bb58eb167b1bf3842aaefea00ed83",
+            "message": "Put a score sheet in React next to the one in Livewire, on trial\n\nIt does what the sheet in Livewire does, in the browser: a changed cell is one\nsmall request instead of the whole page. SCORING_REACT_SHEET says who may try\nit; it is off by default, and the sheet in Livewire stays the default.\n\nBoth sheets save through ScoreEntry and ask SheetAccess who may write."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229145701-9eed57"
+}

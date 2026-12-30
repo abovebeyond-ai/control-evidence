@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fc00ecebf94a272034326c09f2682c4b247b3670",
+            "branch": "workbench/packages-december",
+            "files_sha256": "8268afb21f8d432cf1a37d6be33c61304ab5c8d8389c238067f8760dec31ed33",
+            "message": "Update the packages and satisfy the stricter analysis\n\nPHPStan 2.4 and Larastan 3.16 name four places: a sort order given as\ntrue, two checks that could never fail, and a command whose two actions\nran through each other. None of them changes what the code does."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229085409-36849c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ff80aaf288e1be0cc64847e56ffad7be871bb8ae",
+            "branch": "workbench/locations-customers",
+            "files_sha256": "cc9410e48039f7141481d60aeaf1c18f314621f8162a66805f5fff69ca8dc221",
+            "message": "Keep the rules for locations and customers out of their controllers\n\n- OpeningHours and AddLocation in the garage module, CompanyDetails in\n  the sales module.\n- OwnRecord finds the own location or customer; the customer list asks\n  the policy instead of repeating it.\n- A location form without opening hours leaves them alone. It gave an\n  error page."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229140653-662e90"
+}

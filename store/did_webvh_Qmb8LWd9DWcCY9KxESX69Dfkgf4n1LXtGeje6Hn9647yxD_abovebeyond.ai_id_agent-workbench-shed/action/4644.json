@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The swipe cards (\"Is it a trend?\") showed every live trend of the last 90 days, also ones with next to nothing under them: one card rested on four reports and no post on any platform, a single report bore it out, and a concert was among the lines to read under a trend about gig work. That takes no editor to turn down.\n\n- A trend gets a card when it meets the bar gentells.com already has (`siteTrendRows`): its evidence holds, at least `siteMinObserved` observations on platforms, the newest at most `siteFreshDays` old. In a sample of the 40 newest trends, 21 do.\n- The lines to read come only from posts that bear the trend out whole. What does so in part stays an open dot in the figure.\n- `--fill` translates for these trends only. A few posts that were not on a card before may still need it, so it should run once after the deploy.\n\nThe order is the same for everybody, as before, and answers already given are kept.\n\nTested: the full suite, with a new test for each way a trend can fall short. Choosing among 370 made-up trends of 60 posts each takes about 0.1 s per round.\n",
+            "branch": "workbench/swipe-solid",
+            "title": "Put only trends with enough under them to the editors"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229183950-47bddc"
+}

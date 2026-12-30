@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`ShowroomSlide` (708 lines) decided what is on a slide, fitted the words in their column, and held the drawing code for two image libraries.\n\n**What changes**\n\n- `ShowroomSlide` (439 lines) says what is on a slide and where, and when a slide has to be drawn again.\n- `SlideCanvas` draws: text, blocks, pictures and the JPEG at the end, with Imagick or GD.\n- `SlideText` writes the price and the mileage, and cuts or breaks a text that is too long.\n- One file over 500 lines fewer (7 to 6), and one old message of the static analysis fewer (281 to 280).\n\n**What stays the same**\n\nEvery slide, and the fingerprint that decides whether a slide is drawn again. So no garage has to download its slides again because of this.\n\n**Checks**\n\nOld and new drew 60 slides with random cars, photos, logos, warranties, languages and long names, with and without a readable photo. Every JPEG was the same, byte for byte, and so was every fingerprint.\n\nThat was with GD. The Imagick code, used where that extension is installed, moved as it was, except that the letter spacing is now passed as text when a width is measured, which is what the library asks for.\n",
+            "branch": "workbench/showroom-slide",
+            "title": "Split a showroom slide into what is on it and how it is drawn"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230070847-e52cd2"
+}

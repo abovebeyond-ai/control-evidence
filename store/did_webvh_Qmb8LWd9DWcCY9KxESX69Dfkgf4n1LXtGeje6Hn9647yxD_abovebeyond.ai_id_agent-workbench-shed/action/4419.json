@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Opening a term and saving it without touching anything switched evaluations, exams and internship off.\n\n**Why.** Since 5 August 2026 these three are booleans on the model. The form still compared them with `=== 1` and `=== 0`, so no option was selected and the browser sent the first one: \"Geen evaluaties\", \"Geen examens\", \"Geen stages\". Whoever saved a term had to set all three again each time.\n\n**Now.** The form shows what is saved. After a refusal it shows what was filled in, also for the school year, grade, stream and year, which fell back to the saved value or to nothing.\n\n**An end date without a start date** passed the rules and then gave an error page on saving. The form now says that the end date needs a start date.\n\nTerms that were saved with the three on \"Geen\" stay that way; this does not correct them.\n\n## Checked\n\n- New test that reads the page as a browser does and saves it unchanged: nothing in the database changes. Four of its five cases fail on the old code.\n- Rule book B11-2.5 and B11-2.6.\n- Full suite, PHPStan and Pint.\n",
+            "branch": "workbench/term-form-shows-what-is-saved",
+            "title": "Show on the form of a term what is saved"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229141545-704fa3"
+}

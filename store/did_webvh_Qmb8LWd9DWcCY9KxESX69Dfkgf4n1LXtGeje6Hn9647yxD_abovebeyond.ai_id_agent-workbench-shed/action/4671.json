@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "faf13091f5ef71333eebf36cd9e4d2b3088b1a58",
+            "branch": "workbench/public-ids",
+            "files_sha256": "bfcba186ae489e374340e6b18d862622ce12613cd7e2e92688db3565ddac8a62",
+            "message": "Give the API's public ids, its caller and its answer format their own classes\n\nApiHelper, the last of the old helpers, did three unrelated things. A public id\nis now PublicId, who a call speaks for is ApiCaller, and JSON or XML is\nAnswerFormat. The helper, its facade and the provider that bound it are gone.\n\nA delivery that is refused on the older address now tells a partner with a key\nwhat is missing. The log line had an empty user there, could not be written,\nand the partner read a server error instead."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229185708-96df42"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was wrong\n\nThe form to edit an eindtermencluster opened with an empty description, also when the cluster had one. Saving the form, for example after changing only the name, then wrote that empty field over the description.\n\n`x-form.textarea` shows what stands between its tags. These two forms passed the text as `:value`, which a textarea does not show. The other forms that use the component already pass it the right way.\n\n## What changes\n\n- Editing a cluster shows its description, and saving keeps it.\n- When the form is refused, for example without a name, what was typed in the description comes back. This also goes for a new cluster.\n\nDescriptions that were already erased do not come back with this change.\n\n## Tests\n\nTwo new tests, both failing before the change: opening and saving a cluster keeps a description with special characters and a second line, and a refused form gives the typed text back on both pages.\n",
+            "branch": "workbench/cluster-description-kept",
+            "title": "Keep the description when a cluster is edited"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229173440-9eeb43"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A partner that delivers cars, such as the software a garage works in, could not see what became of them and could only add photos. Two new addresses on `/api/v1` close that; nothing that exists changes.\n\n**`GET /vehicles/delivered`**\n\n- Every car the partner sent to this garage, without pages: its own number, chassis number, state, sale date and version. Sold and deleted cars stay in it for 90 days, so the list stays small. The state names are fixed for partners, apart from the names the platform uses itself.\n- The other reads show only what is for sale, so there a car the garage sold looks the same as one it took off the portals.\n- The sale price and the buyer are not in the answer.\n- It needs the `deliver` right: the office's yes and the garage's.\n\n**`PUT /vehicles/{id}/photos`**\n\n- Puts new photos in place of the ones this partner sent, in the order given.\n- A photo the garage added itself is never removed by a partner and keeps its place: a garage photo in front stays the main photo. For that a photo now records which partner sent it (`vehicle_photos.partner_id`, empty for every existing photo).\n- The old photos go only once every new one is in. If one fails, nothing changes.\n- Only for cars the partner sent itself, with the same refusals as the other writes.\n\nThe guide, the OpenAPI document and business rule P3-1.31 describe both. `versions` answers exactly as before; its query is shared with the new list.\n\n**Checked**\n\n- New tests: a car sold or deleted by the garage shows as such; cars of the garage itself stay out; photos are replaced and reordered, or left alone when one fails; the garage's own photos survive a replacement; a website key and a partner without the right are refused.\n- The full test suite and static analysis pass.\n\nReplaces #1492, where a replacement also removed photos the garage had added.\n",
+            "branch": "workbench/partner-own-cars-2",
+            "title": "Let a delivering partner follow its cars and replace its own photos"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229145702-24a724"
+}

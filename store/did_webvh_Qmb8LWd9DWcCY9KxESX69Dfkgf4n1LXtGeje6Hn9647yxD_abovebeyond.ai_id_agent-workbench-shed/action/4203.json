@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8a031fc77540000e7277816fdc525eee06ca7cce",
+            "branch": "workbench/garage-sheet",
+            "files_sha256": "f0dd680de60408dc2add7095e9e1db6d364038bb3ba020115f8d3f844df18370",
+            "message": "Split the garage sheet from the showroom screen\n\nDealerController did five jobs in 470 lines: the office's list of garages,\nthe sheet of one garage, its files, its portals, and the public screen in\nthe showroom. It keeps the first two.\n\n- The showroom screen has its own controller next to the other public\n  website doors, and ShowroomScreen holds which cars play and in what\n  order. The download reads the same list.\n- Opening and closing a garage, its logo and its general terms are actions\n  in the new module Garage.\n- UpdateDealerRequest decides which posted fields a garage or the office\n  may write.\n- The portal switches have their own controller.\n\nAddresses, route names and screens stay the same. Two wrong requests now\nanswer 404: a portal switch without an existing portal (an empty one was a\n500, an unknown one stored a link without a name) and a showroom link of a\ngarage that is gone."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229092750-7964ef"
+}

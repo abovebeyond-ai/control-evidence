@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/nightwatch\",\"to\":\"1.30.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/passport\",\"to\":\"13.15.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/telescope\",\"to\":\"5.29.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/tinker\",\"to\":\"3.2.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"maatwebsite\\/excel\",\"to\":\"4.0.8\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"setasign\\/fpdi\",\"to\":\"2.6.12\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"spatie\\/laravel-ignition\",\"to\":\"2.13.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"barryvdh\\/laravel-debugbar\",\"to\":\"4.4.6\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"barryvdh\\/laravel-ide-helper\",\"to\":\"3.9.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"brianium\\/paratest\",\"to\":\"7.31.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"infection\\/infection\",\"to\":\"0.35.16\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"justinrainbow\\/json-schema\",\"to\":\"6.16.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"larastan\\/larastan\",\"to\":\"3.16.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pint\",\"to\":\"1.33.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"nunomaduro\\/collision\",\"to\":\"8.10.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"symfony\\/yaml\",\"to\":\"8.2.2\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 17,
+            "plan_sha256": "0a860223e6f2f23683962a919b77604c97b05b36a2d964bbf753e7ef3a3d2a10",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "01MB0D5AFHDBA959KE2MPJE5NN"
+}

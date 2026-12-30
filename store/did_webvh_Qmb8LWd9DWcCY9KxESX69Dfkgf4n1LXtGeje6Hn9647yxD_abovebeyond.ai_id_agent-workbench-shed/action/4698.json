@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What a car must have before its sheet can be saved stood in `OwnStock/VehicleRequest`, the request class of the old form. No route uses that form any more. The Livewire sheet called the class statically, dropped the rules it had no field for, and replaced two others.\n\n**What changes**\n\n- `Domain/Vehicles/SheetRules` holds the rules, whether a car needs an original owner or a first registration date, and which kind of car counts as a bidding car. Any screen that shows a sheet can ask it.\n- `VehicleRequest` is gone, with 21 rules for fields the sheet does not post and 11 that only said a field may be empty. `SheetNumbers::KEYS`, which only that class used, is gone too.\n- The rule documents say what the code does. Four still described the old form: one CO2 value required for an own car (R S1-7.4, R B1-1.4), a start date, a term and a radius required (R S1-9.1), and a first registration date never required (R S1-3.8). Whether CO2 should be required again stays an open question.\n\n**What stays the same**\n\nWhat a garage must fill in, and the messages.\n\n**Checks**\n\nOld and new rules were compared on 4,000 random sheets, for the whole sheet and for each step: the same errors every time. When a bidding car has nonsense in both emission boxes, the first one named is now WLTP instead of NEDC, as on an own car.\n",
+            "branch": "workbench/car-sheet",
+            "title": "Keep the rules of the car sheet with the car, not with a form that is gone"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229192333-445550"
+}

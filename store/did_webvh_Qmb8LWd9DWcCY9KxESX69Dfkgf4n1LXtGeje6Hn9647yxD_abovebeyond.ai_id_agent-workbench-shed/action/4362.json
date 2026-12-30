@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b63ba4b8690cb001ac5fff8870d4ed4a15d3ae0a",
+            "branch": "workbench/insights",
+            "files_sha256": "bb8865a0d768a810b80a694019c2b80238a2c99416af46fa6a3c61070b2e589a",
+            "message": "Move eight loose classes to their modules, split the insights page per tab\n\n- Sales: BoughtVehicleCopy, CustomerModePrice, CustomerModeState.\n- Biddings: OfferedCars. Vehicles: PriceHistory. Sites: ShowroomSlide.\n  Garage: Invitations. Assistant: ChatReplyHtml.\n- InsightsController has a method per tab; NetworkMap names the\n  countries on the map itself."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229133214-06b0c9"
+}

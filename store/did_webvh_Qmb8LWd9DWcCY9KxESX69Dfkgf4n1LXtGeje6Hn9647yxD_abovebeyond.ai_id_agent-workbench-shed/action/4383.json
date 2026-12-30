@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was wrong\n\n- **Long feedback, per pupil.** It should fold to two lines and open on a tap. A script error stopped both, so it always stood there in full and a tap did nothing.\n- **A changed maximum, in the matrix.** The link \"Gewijzigd\" took the room of the field next to it, and the number could no longer be read. The link now stands under the field.\n- **\"Overal afwezig\".** The window said that scores already entered stay. They are wiped, which is the rule (R S3-3.1). The text now says so; the rule did not change.\n\n## How it was checked\n\nIn a browser: feedback goes from two lines to its full length on a tap, both maximum fields keep the same width with and without the link, and there are no script errors left on the page. Two new tests hold the text and the binding; the scoring tests are green.\n",
+            "branch": "workbench/score-sheet-faults",
+            "title": "Mend three faults on the score sheet"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229135831-83c9e6"
+}

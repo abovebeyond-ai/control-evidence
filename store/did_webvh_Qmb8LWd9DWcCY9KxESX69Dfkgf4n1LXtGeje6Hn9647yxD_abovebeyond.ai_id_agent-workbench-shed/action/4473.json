@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f047379c94550e74112d6ec4f8813c4296c0ae49",
+            "branch": "workbench/operations",
+            "files_sha256": "7c1e11e7cc6191a1a5b1095a8951d8eccbb709af2424ed483a285a1544091caf",
+            "message": "Give every subject of the Werking screen its own read model\n\nThe Operations class held 602 lines on the scheduler, the queue, the photos,\nthe partner API, the deliveries, the people and the reports. Each of them is\nnow a read model of its own; the time notation and the moment a release landed\nstand apart because other code asks for them too."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229145218-3854ef"
+}

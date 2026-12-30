@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`App\\Http\\Helpers\\Enumeration` was 313 lines behind a facade with thirty lists that share nothing but filling a select: euronorms, damage places, lease terms, languages, countries, widget themes. Code in `App\\Domain` and the FlexLease integration asked the HTTP helpers for them.\n\n**What changes**\n\n- Vehicles: `EuroNorm`, `DamagePart`, `StocklistOrder`, `Vat::rates`, and the read models `LookupChoices`, `Sellers`, `GaragesInRange::radii`.\n- Sales: `DocumentLanguage`, `LeaseTerms`, `FuelLevel`. Biddings: `BiddingCircle`, `Papers\\HandedOver`. Garage: `GarageChoices`. Sites: `WidgetSettings`.\n- The words FlexLease uses for a euronorm stand in its own integration.\n- The facade, its alias and three entries of the PHPStan baseline are gone. The rules name the new classes.\n\n**One fault fixed**\n\nThe country filter of the shared stock put an empty choice in front of the list in a way that renumbers the countries 0, 1, 2, and so on. With a gap in the numbers of the table, the list offers one country and filters on another. The choices now keep their own number; a test guards it. The cached list has a new key, so the old one is not read after the deploy; `stocklist:warm` fills the new one.\n\n**What stays the same**\n\nEvery other list. Old and new ran side by side for three garages in four languages: 360 comparisons, no difference.\n",
+            "branch": "workbench/choice-lists",
+            "title": "Move the choice lists to the modules they belong to"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229161853-a72f8b"
+}

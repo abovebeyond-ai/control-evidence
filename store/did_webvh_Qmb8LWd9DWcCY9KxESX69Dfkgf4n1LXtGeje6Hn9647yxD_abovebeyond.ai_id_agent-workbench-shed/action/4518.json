@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The names in the lists of the back office were 14 px, with room to spare. They are what the maker looks for on those pages.\n\n- A product name now has the letter of the shop at 18 px, as the design system asks for the name of a piece. Its photo goes from 56 to 72 px.\n- Everything else in a row of products or orders is 16 px. Column heads and tags stay small.\n- The design system says so in the rules of the order list.\n\nAll tests pass, and the part measurements hold on a small phone and with letters twice the size. Looked at on 1440 and 390, also with \"Terug te bestellen\" at every product.\n",
+            "branch": "workbench/office-letters",
+            "title": "Set the lists of the back office in letters that read all day"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229163033-1dfc9b"
+}

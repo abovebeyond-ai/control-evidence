@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "283769107ab5d73b29095d5c9e7a909408e5fa55",
+            "branch": "workbench/ci-in-parts",
+            "files_sha256": "1acfac3fde482f04313ed54e1e4379c8bf9268e2106518adf2d16a6551fbfd93",
+            "message": "Run the test suite over three runners\n\nThe suite took three and a half to five of the six minutes a pull request\nwaited; every other job is done in one. Three runners each take a part of\nthe test files now, dealt out by size, and a last job puts coverage and\ncounts back together, so the quality report still carries one number for\nthe whole suite. The test database lives in memory, because the job never\nhas to survive a crash."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229130618-f9f39e"
+}

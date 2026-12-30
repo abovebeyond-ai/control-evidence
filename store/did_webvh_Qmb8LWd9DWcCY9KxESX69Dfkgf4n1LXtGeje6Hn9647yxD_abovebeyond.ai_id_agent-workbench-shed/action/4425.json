@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`app/Support` is for what every module needs. Thirteen of its classes belong to one subject: what a mail says about a car and its reader, where photos are stored, the keys of an outside service, and the health of the platform.\n\n## What\n\n- **`Domain/Mailing`**: `MailPhoto`, `MailRecipient`, `MailRedirect`, `MailVehicle`, `MailReader`\n- **`Domain/Operations`**: `Operations`, `IntegrationChecks`\n- **`Domain/Photos`**: `Storage/SealedMediaDisk`, `Storage/S3Presigner`, and `Memory`, which was called `Geheugen` and is now written in English\n- **`Domain/CarPass`**: `CarpassPassword`\n- **`Integrations`**: `IntegrationCredentials`, `Cutout/RemoveBgKey`\n\nThe classes moved as they were, apart from layout and `Memory`. No screen, mail or address changes.\n\n## Checked\n\n- The existing tests pass without a change other than the new names. The Dutch names in the test of `Memory` are translated.\n- No queued job or mail carries one of these classes, so nothing on the queue names an old one.\n- `app/Support` holds 24 loose files instead of 37, and that number is locked in. PHPStan baseline one entry smaller, none added.\n",
+            "branch": "workbench/mail-classes",
+            "title": "Give mail, media storage, credentials and operations their own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229142607-3b2367"
+}

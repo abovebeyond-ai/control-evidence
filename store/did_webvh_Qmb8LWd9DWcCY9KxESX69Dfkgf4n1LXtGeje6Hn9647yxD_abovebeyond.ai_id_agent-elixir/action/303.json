@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- @sanity/astro to 4.1.3\n- astro to 7.5.4\n- vite to 8.4.6\n\n## Moved along\n\nUpdating the packages above moved 38 more in the lockfiles of this pull request.\n\nAcross a semver line, so worth a look at their changelog:\n\n- **@oxc-project/types** 0.163.0 to 0.163.0, 0.164.0\n- **@sanity/media-library-types** 1.4.0 to 1.4.0, 2.0.0\n- **@sanity/types** 5.24.0, 6.28.2 to 5.24.0, 7.1.0\n\n<details><summary>35 within semver, added or removed</summary>\n\n- **@astrojs/runtime** 0.1.5 to 0.1.6\n- **@astrojs/vite-plugin-astro** 0.1.8 to 0.1.9\n- **@floating-ui/core** 1.8.0 to 1.8.1\n- **@floating-ui/dom** 1.8.0 to 1.8.1\n- **@floating-ui/react-dom** 2.1.9 to 2.1.10\n- **@floating-ui/utils** 0.2.12 to 0.2.13\n- **@rolldown/binding-android-arm-eabi** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-android-arm64** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-darwin-arm64** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-darwin-x64** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-freebsd-x64** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-arm-gnueabihf** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-arm64-gnu** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-arm64-musl** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-ppc64-gnu** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-s390x-gnu** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-x64-gnu** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-linux-x64-musl** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-openharmony-arm64** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-wasm32-wasi** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-win32-arm64-msvc** 1.5.1 to 1.5.1, 1.6.0\n- **@rolldown/binding-win32-x64-msvc** 1.5.1 to 1.5.1, 1.6.0\n- **@sanity/comlink** 3.1.1, 4.0.3 to 3.1.1, 4.1.2\n- **@sanity/presentation-comlink** 2.2.3 to 2.2.6\n- **@sanity/ui** 3.2.0, 4.4.16 to 3.2.0, 4.4.17\n- **@sanity/visual-editing** 6.2.1 to 6.3.0\n- **compute-scroll-into-view** 3.1.1 to 3.2.2\n- **eventsource** 2.0.2, 4.1.0, 5.1.7 to 2.0.2, 4.1.0, 5.1.9\n- **eventsource-parser** 3.0.8, 4.1.3 to 3.0.8, 4.1.4\n- **framer-motion** 12.38.0, 15.0.2 to 12.38.0, 15.0.3\n- **magic-string** 0.30.21, 1.4.5, 1.5.2 to 0.30.21, 1.4.5, 1.5.2, 1.5.4\n- **motion** 12.38.0, 15.0.2 to 12.38.0, 15.0.3\n- **motion-dom** 12.38.0, 15.0.2 to 12.38.0, 15.0.3\n- **rolldown** 1.5.1 to 1.5.1, 1.6.0\n- **scroll-into-view-if-needed** 3.1.0 to 3.2.1\n\n</details>\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `npm test`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-29-0827",
+            "packages": 3,
+            "title": "Maintenance: update 3 package(s) within semver"
+        },
+        "resource": "ShaneDeconinck/cafe-t-hoekske"
+    },
+    "run": "01MB0EEP92XKS8A06PK4KTN98V"
+}

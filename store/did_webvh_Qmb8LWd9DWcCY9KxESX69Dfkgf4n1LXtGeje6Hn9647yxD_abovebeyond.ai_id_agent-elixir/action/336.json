@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"spatie\\/laravel-permission\",\"to\":\"8.6.7\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 2,
+            "plan_sha256": "7ecfeba42ffd22e6a5a6c3ac17ed28af84da3dbe748da76ae4077bf86f87227e",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/good-governance"
+    },
+    "run": "01MB0FFK311E8EZ2DQ22PG05VA"
+}

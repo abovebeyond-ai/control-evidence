@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fb4581e61a3b8b03ce5a6c4bde3c348b8a968b43",
+            "branch": "workbench/new-maximum-keeps-scores-2",
+            "files_sha256": "44ab7b2684255cf45f3b7f9a08c0b0d10df1a2c211c71eb2121498bb84ad1f22",
+            "message": "Keep a colleague's score when the maximum changes\n\nA new maximum saved every score the sheet held on that attainment level, so\nthat a score refused before could still be saved. The sheet may be older than\nwhat a colleague saved since, and then the old score came back, also where the\ncolleague had cleared it.\n\nThe sheet remembers which scores were refused, and only those are saved along."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229144258-6f79c1"
+}

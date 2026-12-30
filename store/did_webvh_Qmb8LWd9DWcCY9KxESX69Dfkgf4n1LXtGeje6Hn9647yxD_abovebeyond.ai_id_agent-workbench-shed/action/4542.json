@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When a product takes no orders, the maker says from which month it can be ordered again. That box stood as far from its tick as any other field, had to be typed, and kept the month of last time.\n\n- The month now hangs below the tick \"Klanten kunnen dit bestellen\", on the edge of its words. The remark of the tick says what customers will see.\n- It is a list: this month and the twelve after it, or \"Nog niet bekend\". Then customers see \"Tijdelijk niet te bestellen\".\n- When orders open again and it is saved, the month is forgotten. The next time starts at \"Nog niet bekend\".\n- What is stored today stays as it is and stays in the list, also when the month is over, until another one is picked.\n\nNo migration. All tests pass, with a new one for the list, a month that is over and forgetting it. Tried in a browser at 1440 and 390.\n",
+            "branch": "workbench/back-in-month",
+            "title": "Pick the month a product comes back, below its tick"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229164606-0075cb"
+}

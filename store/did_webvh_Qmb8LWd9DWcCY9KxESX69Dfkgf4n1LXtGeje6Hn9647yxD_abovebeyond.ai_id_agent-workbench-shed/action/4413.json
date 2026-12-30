@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An agent can now prepare a change to a school's terms, and after a person's yes Naviskore carries out exactly that change.\n\n`php artisan bextrust` speaks the Bextrust Action Protocol, JSON in and out:\n\n- `describe` lists what is possible: list the terms of a school, add one, change one, remove one.\n- `preview` says in one sentence what would happen, shows every field before and after, and gives a digest. It writes nothing.\n- `apply` takes that preview and the approval. It works the change out again and writes only when it is still the same, once. A preview somebody touched, a term that changed in the meantime or an update of Naviskore in between: nothing is written and a new preview is needed.\n- `state` is a fingerprint, so anyone can check that a preview wrote nothing.\n\n**Same rules as the form.** The rules of a term move out of `TermRequest` into `TermRules`, and both use them. The write goes through the same `TermService`.\n\n**Who did it.** A receipt keeps what was approved, by whom, under which approval and by which agent. The page Wijzigingen says \"door een agent, goedgekeurd door ...\". Receipts go after five years, like the trace of changes.\n\n**Stricter than the screen in three places.** A date needs a time, because an end date without one loses its last day. An end date needs a start date. A term with feedback or an archived report is not removed.\n\n**Not in here.** Nothing enters a score, and no pupil's name is in an effect. Asking a person for their yes is the job of the gate in front of this command; the command is only within reach of who is already on the server.\n\nThe deploy migrates one new table (`operation_receipts`) and one nullable column (`changes.receipt_id`).\n\n## Checked\n\n- `bextrust protocol verify --writes` on a test database: 41 passed, 0 failed.\n- 28 new tests, rule book chapter B13. Taking out 21 safeguards one by one: each is caught.\n- Full suite, PHPStan and Pint.\n",
+            "branch": "workbench/bextrust-terms",
+            "title": "Let an agent prepare a change to a term and carry it out after a yes"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229141212-38ba6b"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend is written from at most eight signals of a concept and three of a source (`suggest.mjs`), so a card can show four signals while the store holds nearly 600,000. This adds a trial of the other order. It changes no trend and nothing runs by itself.\n\n`bin/big-trends.mjs`, over everything kept in the last half year:\n\n1. groups the signals by meaning, on the English line the engine wrote about each;\n2. has a model say what people do in each group, one act a sentence;\n3. words each act again from its forty nearest signals, since a detail of one of them shuts the others out, and then judges the nearest signals of the whole store until they stop showing it. Nothing else caps the evidence;\n4. weighs each act (signals, share from platforms, sources, platforms, weeks) and asks `trendState` whether it rises, against what was kept of each source in the same weeks;\n5. writes a text for what stands, from all of it (up to eighty signals, spread).\n\nActs on the same signals are folded into one. A sentence that holds three or more unrelated acts (\"young people express their identity\") is a theme and falls away.\n\nWithout `--budget` it only groups and says what the rest would cost; nothing is spent. With it, it stops at that amount at list price, keeps what it has in `store/big-trends.json`, and the same command goes on from there. It also stops after five failed calls in a row.\n\nTried from start to end on a copy with 3,286 real signals: 44 acts, 27 different ones, two above the bar of 50 signals, none rising, $1.20 at list price. That set was gathered by search word, newest first, so it says nothing about what rises. Not yet run on the full store; the first run works out the meaning of every line and can take long.\n\n`meaningsOf` got a `quiet` option. Tested: the full suite, with ten new tests.\n",
+            "branch": "workbench/big-trends",
+            "title": "Add a trial of trends built out of many signals"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229191943-26d954"
+}

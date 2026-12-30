@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "784a41003c3e25ce2ffdbca7f71b6d57998874f2",
+            "branch": "workbench/bidding-screens",
+            "files_sha256": "bcad8834577071ec88ef9a8114db3eee605120a8040e1824132942d51c5ced47",
+            "message": "Split biddings into the offer, the bidder's page, papers, outcome and ratings\n\nExportController and VotingController held everything around a bidding.\n\n- ExportController keeps the list of offered cars and the bids on one.\n- BidderPageController is the page a bidder opens from the mail.\n- BiddingPaperController prints the papers of an offered car.\n- BiddingOutcomeController names the winner and releases the car, with the\n  actions ChooseWinner and ReleaseCar.\n- BiddingRatingController and GarageRatingController take the stars;\n  App\\Domain\\Biddings\\Ratings writes them, in place of the Voting facade.\n- OwnRecord::biddingOrFail is the one check on whose bidding it is.\n\nA rating link of a bidding without a winner and the winner sheet of an\nunknown bidding answer 404 instead of an error page."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229125345-0b5f68"
+}

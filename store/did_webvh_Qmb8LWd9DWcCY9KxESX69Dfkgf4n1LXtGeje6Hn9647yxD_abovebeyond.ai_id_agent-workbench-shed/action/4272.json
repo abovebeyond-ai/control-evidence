@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Visitors no longer times out\n\nThe Visitors report read `page_views` some 35 times over. Every page a machine asks for is a row too, so the table grows by the day, and the report passed the fifteen seconds the pipeline waits. The Studio then showed \"Counting\u2026\" and after that a timeout.\n\n- What is asked of all traffic now comes out of two readings instead of one per figure.\n- People (`js`, `at`) have an index of their own.\n- 7, 30 and 90 days are counted every hour (`gentells:count-visitors`, at :07) and kept for 75 minutes. The last 24 hours and a search are still counted when asked, and an older period the first time it is opened.\n- The answer carries `counted_at`.\n\nMeasured on 600,000 made-up page views (SQLite): 30 days went from 16.7 to 7.1 seconds with the same figures, and 0.007 seconds from the kept count. The hourly count of all six views took 60 seconds, in the background. The only difference between old and new was which of two addresses with equally many requests came last in a list.\n\n## Last seen is the last page opened\n\n`last_seen_at` was only written on signing in, so someone who made an account on the site and read on stayed on \"never\", and someone who stayed signed in looked long gone. Any page a member opens now writes it, at most once an hour, without touching `updated_at`.\n\nA migration fills in what is already known: the last item read, or else the day the account was made on the site. An invitation nobody used stays \"never\".\n\n## After the merge\n\nTwo migrations run with the deploy: an index on `page_views` and the fill of `last_seen_at`. Until the first hourly count is done, the first opening can still take a while.\n\nTests: the whole suite passes (1,058), with new tests for the kept count and for last seen.\n",
+            "branch": "workbench/visitors-and-last-seen",
+            "title": "Visitors opens on a count that is ready; last seen is the last page opened"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "workbench-20261229101252-fc4855"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A partner had to ask every garage again and again what changed. It can now give one address and hear it.\n\n**What it does**\n\n- `PUT /api/v1/webhook` sets an https address with the partner's own key; `GET`, `DELETE` and `POST /webhook/test` show, stop and try it.\n- Every minute the platform compares, per garage, what the partner may read with what it last heard, and sends the difference: the numbers of changed cars, cars that are gone, and cars the partner sent itself. No price, no buyer, no other data.\n- The garage decides: a car it does not release is not named, and when it withdraws its access the partner hears once that all its cars are gone.\n- Messages are signed as Standard Webhooks describes. The secret is stored encrypted and shown once.\n- What did not arrive comes again, after one minute and then with longer pauses up to an hour. Nothing is marked as heard before a 2xx answer.\n- Only addresses on the public internet are called, with the check that partner photos already had, now in one class (`PublicAddress`).\n- Beheer > Partners shows where the messages go and whether they arrive. `stocklist:partner-webhook` shows and stops them.\n\nThe receivers in `webhooks` are untouched. Nothing leaves until a partner sets an address, nor where `webhooks` is not in `OUTBOUND_IMPACT`.\n\nThe migration makes two tables, `partner_subscriptions` and `partner_heard`.\n\n**Checked**\n\n- New tests for each reason a car changes, for what a garage withholds or withdraws, for the signature (the example of the specification included) and for repeated attempts.\n- The full test suite and static analysis pass.\n",
+            "branch": "workbench/api-notifications",
+            "title": "Tell a partner which cars changed"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229163327-fd58a1"
+}

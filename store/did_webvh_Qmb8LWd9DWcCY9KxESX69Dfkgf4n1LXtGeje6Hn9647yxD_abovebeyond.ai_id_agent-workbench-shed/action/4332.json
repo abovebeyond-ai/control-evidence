@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nA pull request waited about six minutes for CI. The test suite took three and a half to five of them, on one runner; every other job is done in about one.\n\n## What changes\n\n- The tests run on three runners at the same time. `part-of-the-tests.php` deals out the test files by size, the same way on every runner, so each file runs in exactly one part.\n- The job `Tests and coverage` keeps its name and now puts the three parts back together: one coverage number, one test count, one quality report. It is red when a part is red, and stops when a part is missing rather than reporting coverage that is too low.\n- MariaDB keeps its data in memory during the job.\n\nEvery test still runs, on the same database, with the same coverage.\n\n## How it was checked\n\n- All 287 test files land in exactly one part. Timed on another machine, the parts take 46, 40 and 28 seconds of one 114 second run.\n- The merge was tried with made-up coverage of two parts and with a part missing.\n- The gain itself shows only in the CI run of this pull request. Expected is about three minutes instead of six.\n\nThree runners each do the setup, so a run costs a few more runner minutes in total. No change to the application.\n",
+            "branch": "workbench/ci-in-parts",
+            "title": "Run the test suite over three runners"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229130618-f9f39e"
+}

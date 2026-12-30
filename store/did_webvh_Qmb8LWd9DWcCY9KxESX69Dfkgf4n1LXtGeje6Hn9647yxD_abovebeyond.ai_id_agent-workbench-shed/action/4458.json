@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A tax certificate marked as sent stayed done, also when more came in for that year or something was refunded. The donor then has a certificate with a wrong amount, and nothing on the page said so.\n\n## What changes\n\n- \"Mark as sent\" also keeps the amount that is on the certificate.\n- When the amount paid in that year is no longer the same, the certificate is back in the to do list, with what changed: \"\u20ac25 more since it was sent\", or less after a refund.\n- The opened line says what the sent certificate says and what it is now. When too little is left for a certificate, it says that instead.\n- While the year still runs, it waits with the others under \"Show\".\n- Nothing is compared while payments are missing, for example when Mollie does not answer.\n- Taking back \"Mark as sent\" on a new certificate restores the amount from before.\n- The export has a column \"Changed since sent\".\n\nCertificates marked as sent before this have no amount, so there is nothing to compare. All of those are for one-time gifts.\n\nThe Studio shows the new amount field after `npm run deploy` in `sanity/`. The site does not need that.\n\n## Checked\n\n- 257 unit tests, the design check and the build pass.\n- Clicked through with made-up data, on a computer and a phone: more, less, the same, undo, put back, an invoice, the export.\n- Not tried: saving the amount to the real database.\n",
+            "branch": "workbench/certificate-grew",
+            "title": "Bring a tax certificate back when its amount changes after it was sent"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "workbench-20261229144718-127d67"
+}

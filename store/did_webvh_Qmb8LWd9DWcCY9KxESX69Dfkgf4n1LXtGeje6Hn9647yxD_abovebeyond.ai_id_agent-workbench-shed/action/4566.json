@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "CI failed once on main, on \"the mail waits when someone joined or the shop is closed\". The shop was right and the test was not steady.\n\nCustomers wait for a product when they kept it before it could be ordered again. The test adds a second customer just after reopening, and passed only when both fell in the same second. The clock now stands still during that test.\n\nShown both ways: with a second in between the old test fails with the same message as CI, and the new one passes with a real second in between. Only the test changes.\n",
+            "branch": "workbench/steady-test",
+            "title": "Keep the clock still in the test of a waiting mail"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229165831-bca9af"
+}

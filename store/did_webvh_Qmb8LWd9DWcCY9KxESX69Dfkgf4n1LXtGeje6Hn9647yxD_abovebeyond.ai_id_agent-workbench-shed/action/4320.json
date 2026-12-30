@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`StudentProgressService` answered five different questions in one class of 784 lines, with methods of up to 100 lines: how often the pupil was there, the average of a level, the average of a cluster, whether a level is achieved, and whether a cluster is passed.\n\n## What changes\n\nNo report changes. Each question has its own class in `app/Services/ScoringEngine/Progress`:\n\n- `Presence`: the share of the scores that is no absence.\n- `LevelAverage`: the average of one attainment level, per evaluation type or over all of them.\n- `ClusterAverage`: the one mark of a cluster, in the two ways schools use.\n- `LevelAchieved`: whether a level is achieved, by scores or by a mark of the school.\n- `ClusterPassed`: what share was scored and achieved, and whether the cluster is passed.\n\n`StudentProgressService` (now 104 lines) stays the one door the reports use, with the same public methods. It has a constructor now, so the one view that made it with `new` asks the container instead.\n\n## How it was checked\n\nThe first commit only adds tests, on the code as it was: 22 on corners no test held. The second splits the code and touches no snapshot.\n\n- Old and new code side by side on random made-up marks, absences and school rules: about 115,000 answers and 690 whole reports, no difference. This was a throwaway test and is not in this pull request.\n- 56 deliberate faults in the new code, each caught by a test. Nine got through at first; the first commit holds them now.\n- Full suite, Larastan and Pint. Two tests fail on the machine this was built on, with or without this change (`BuildStampTest` and `PrintCheckTest`); CI decides on those.\n\nA level is judged once per cluster instead of twice, so a report asks the database slightly less, and a warning about a score that cannot be converted is logged once instead of several times.\n\nThe PHPStan baseline loses an entry and the ratchet for files over 500 lines goes from 6 to 5. The rule references follow the code. No migration and no new dependency.\n",
+            "branch": "workbench/progress-in-parts",
+            "title": "Split the progress calculation into one class per question"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229130133-eec28a"
+}

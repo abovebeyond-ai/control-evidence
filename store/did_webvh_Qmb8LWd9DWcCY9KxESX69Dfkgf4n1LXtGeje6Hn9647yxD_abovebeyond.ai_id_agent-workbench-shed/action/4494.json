@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`PUT /vehicles/{id}/photos`, added in #1492, replaced every photo of a car, also the ones the garage had added itself. A partner may change only what it sent.\n\n**What changes**\n\n- A photo now records which partner sent it (`vehicle_photos.partner_id`, empty for every existing photo).\n- A replacement removes only the photos this partner sent. The garage's own photos stay and keep their place: a garage photo in front stays the main photo, the others come behind the new ones.\n- The guide, the OpenAPI document and rule P3-1.31 say so.\n\nThe migration adds one nullable column.\n\n**Checked**\n\n- A new test: a garage photo at the end, one put in front, and a car from which the garage removed the partner's photos.\n- The full test suite and static analysis pass.\n\nReplaces #1494, which was made before #1492 was merged.\n",
+            "branch": "workbench/garage-photos-stay",
+            "title": "Keep the garage's own photos when a partner replaces its own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229150338-f7d21b"
+}

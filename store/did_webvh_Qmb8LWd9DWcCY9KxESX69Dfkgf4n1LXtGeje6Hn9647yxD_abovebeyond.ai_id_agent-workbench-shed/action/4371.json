@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shop follows its own design system more closely. Same design, less noise.\n\n**Basket**\n- Ceramic letters are drawn in the chosen colours in the basket, at checkout and in the account. Other choices stand in two columns.\n- The basket bar is one short line (\"2 stukken\"). It covered the main button of a product at 1440 x 900.\n- The count buttons are 44 px.\n\n**Product pages**\n- The live design and \"Zo hang je ze op\" have the thin sand edge of every card.\n- \"Vaatwasbestendig\" is a line with its sign. In a frame it looked like a field.\n- The colour dots are 44 px with a thinner line.\n\n**Checkout**\n- Titles start with a capital. Check boxes, radio buttons and lists look the same in every browser.\n- Only the chosen way of delivery has a strong edge.\n\n**Everywhere**\n- Main buttons in the shop are 48 px high.\n- Instagram and TikTok in the footer are plain links.\n- \"Op voorraad\" is no longer repeated on tiles below the heading \"Op voorraad\". \"Uitverkocht\" stays.\n\n**One source for the parts**\n- `tools/parts.mjs` makes `resources/css/parts.css` from `design/system`. A test fails when it is behind.\n- Basket, checkout, account, login, contact, error and withdrawal pages use Blade components (`x-button`, `x-field`, `x-card` and so on) and hold no colour values of their own any more.\n- The board converter recognises buttons, choices, colour dots, boxes to type in and titles (`tools/board-parts.mjs`), so the product pages use the same parts. The boards stay the source.\n- On a phone a button no longer stays dark after a tap.\n\nNot done here: the back office, the mails, and cards and photo frames inside the boards.\n\nTwo titles in light blue on cream stay as the maker chose them; they are listed in `where-it-differs.md`.\n\nNo migration, no change to prices, payment or stock. All tests and the design check pass.\n",
+            "branch": "workbench/shop-parts",
+            "title": "Build the shop from the parts of its design system"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229133244-06f9ff"
+}

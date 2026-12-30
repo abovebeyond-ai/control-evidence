@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9edecfa7553677e9b9783e7efa7772d07b8a69b5",
+            "branch": "workbench/momentum",
+            "files_sha256": "ec043d53c44b90ab47312f98ec41d6bd838b7c0e4227bed68f648d373e10111a",
+            "message": "Split Momentum into its car side and its bidding side\n\nThe class read the cars and the bids, worked out every chart of both and also\nheld the arithmetic and the scale of the charts. Each now has its own place.\nThe figures are the same."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230070241-2801b2"
+}

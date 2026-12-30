@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`DealerInsights` held every block of the page \"Mijn inzichten\": 651 lines for views, questions, age of the stock, time to sell, price drops and classifieds sites.\n\n**What changes**\n\n- `DealerInsights` (95 lines) keeps the window the blocks share and the cache.\n- `GarageAttention`: who looks at the cars, through which door, and who asks.\n- `GarageTurnover`: how long cars stand, how long they take to sell, and what lowering a price does.\n- `GarageOnSites`: on which classifieds sites the cars stand.\n- `GarageCarNames` puts the name of the car in a list. That was written out in each of them.\n- One file over 500 lines fewer (6 to 5).\n\n**What stays the same**\n\nEvery figure and list on the page, and the cached answers. Every query still carries the garage, and the existing test with two garages still checks that nothing of the one shows up at the other.\n\n**Checks**\n\nOld and new were run side by side for eleven garages with random cars, views, questions, price changes and sites, over every window. The answers were identical.\n",
+            "branch": "workbench/dealer-insights",
+            "title": "Split the figures of a garage by the question they answer"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230072338-130c89"
+}

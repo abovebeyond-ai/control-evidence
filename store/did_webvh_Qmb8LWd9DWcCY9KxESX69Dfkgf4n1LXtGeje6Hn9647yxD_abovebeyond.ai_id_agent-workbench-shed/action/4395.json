@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "One post on a card: right when it shows something people do or take up, left when it is something else. Seconds per card, so it can be done on the sofa.\n\n- Rounds of 25, with a finger on a phone or the arrows on a computer. \"I can't tell\" below, and \"Previous\" goes back a card.\n- After a round: how far you and the team are, and another round or enough for now.\n- Opens from Trends (\"Swipe posts, \u2026 left\") while there are cards for you. On a phone it fills the screen and can be added to the home screen.\n- An answer that is not saved brings its card back, with a message.\n- What this page and Sort groups both use moved to `src/sort-shared.js`; that page works as before.\n\nNeeds the pipeline change with `/yardstick/cards`. Until that is live and the pile is filled, the way in on Trends does not show.\n\nTests: 252 pass. Walked through in a browser with touch at 390 wide and with the keyboard at 1440, including an answer that fails to save. Not tried on a real phone yet.\n",
+            "branch": "workbench/quick-cards",
+            "title": "Swipe posts: one post at a time, right when people do it"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261229140512-53d75c"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "fe25924354d92c01befb4ed6136cf3d41e59793d",
+            "branch": "workbench/typed-amounts",
+            "files_sha256": "d555dddfb25b937aa10fb62e1609aaf85953744e5f2e5b52f5756d0be555bb3f",
+            "message": "Read a typed point as thousands on every form\n\n\"15.000\" became 15 as a bid, as the customer price of one car and as the\nprice the office gives a transport, and \"12.345\" became 12 km on a\nrental. A bid without a minimum then stood as a binding bid of 15 euro.\nAll of them now use the same reading as quotes and orders.\n\nPortal: Een bod, klantprijs of kilometerstand met een punt of spatie (\"15.000\") wordt nu overal juist gelezen."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229124310-4fa44c"
+}

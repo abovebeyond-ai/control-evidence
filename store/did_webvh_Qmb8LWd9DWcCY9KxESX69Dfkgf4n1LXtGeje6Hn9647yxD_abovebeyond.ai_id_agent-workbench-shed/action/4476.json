@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`App\\Domain\\Operations\\Operations` answered every question of Beheer > Werking in one class of 602 lines. A change to the queue figures meant opening the file that also holds the scheduler, the photos and the partner API.\n\n**What changes**\n\n- `Domain/Operations/ReadModels` has one class per subject: `Clock`, `QueueHealth`, `PhotoPipeline`, `ApiTraffic`, `PartnerDeliveries`, `SignedInPeople`, `ReportedProblems`, and `Attention` for the lines on top.\n- `Release::landedAt()` and `Duration` stand apart: the worker check and the screen both use them.\n- The verdict on the connections moves to `LastChecks`, which holds the results it reads.\n- The rules, the findings and the control-reads page name the new classes. The budget for files over 500 lines goes from 12 to 11.\n\n**What stays the same**\n\nEvery figure, every sentence and every threshold. The old and the new code ran side by side over twelve situations (no beat, a fresh beat, an old beat; empty and filled tables): 127 comparisons, no difference.\n",
+            "branch": "workbench/operations",
+            "title": "Give every subject of the Werking screen its own read model"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229145218-3854ef"
+}

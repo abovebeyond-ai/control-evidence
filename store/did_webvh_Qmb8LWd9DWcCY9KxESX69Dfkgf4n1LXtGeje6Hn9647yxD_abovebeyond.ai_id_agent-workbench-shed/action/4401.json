@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe controllers for locations and customers held the rules themselves: the empty week of opening hours, when the workshop has hours of its own, when an address is looked up on the map, and what happens to a company name and VAT number. Whose record it is was written out in both controllers and once more in the customer list, next to the policies that already say so.\n\n## What\n\n- **`Domain/Garage/OpeningHours`**: the empty week, the hours to show, and what is kept of a form.\n- **`Domain/Garage/Actions/AddLocation`**: a new location, found on the map once its address is complete. The page and the window use the same action.\n- **`Domain/Sales/CompanyDetails`**: a private customer has no company name or VAT number, and a company without a name goes by the person's.\n- **`OwnRecord::locationOrForbid` and `relationOrForbid`** find the record and ask its policy. The list `Relations` asks the same policy.\n- The controllers read the request and choose the answer.\n\n## What changes\n\nA location form sent without opening hours gave an error page. The hours now stay as they were. The form on the screen always sends them.\n\nThe order of first and last name in a company name still differs between adding and changing a customer (finding X-54, open).\n\n## Checked\n\n- 258 requests were recorded on the old and the new code, as the office and as a garage: lists, windows, forms, saving, removing, and records of another garage. Answers, pages and stored rows are the same apart from the case above.\n- New unit test for the opening hours.\n",
+            "branch": "workbench/locations-customers",
+            "title": "Keep the rules for locations and customers out of their controllers"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229140653-662e90"
+}

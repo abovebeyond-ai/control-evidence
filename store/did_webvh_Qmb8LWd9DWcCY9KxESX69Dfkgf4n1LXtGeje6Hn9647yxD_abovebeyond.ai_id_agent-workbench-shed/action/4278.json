@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When the visitor count took too long, the page showed a technical timeout message and no way on.\n\n- It now says \"Counting took too long this time.\" with **Try again**.\n- It shows when the figures were counted (\"Counted at 10:08\"), because the site now counts 7, 30 and 90 days once an hour. The foot of the page says so too.\n- On a phone, the line with the period no longer breaks in the middle of a date.\n\nWorks with the site as it is: without `counted_at` nothing extra is shown. The faster count itself is in gentells-site.\n\nTests: 250 pass, and the page was looked at in a browser at 1440 and 390 wide, both failing and working.\n",
+            "branch": "workbench/visitors-counted-at",
+            "title": "Visitors: say when it was counted, and offer to try again"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261229101320-2a9d23"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Many readers caught every error and returned nothing: the counters behind Activity, the views on a car, the price history, the open proposals of a partner and the notification bell. The page stayed up, which is right. But nobody heard about it, so a counter that was broken looked exactly like a quiet week.\n\nThe partner API did the same when changing a car: the partner read \"looks like something went wrong\", and nothing was reported on our side.\n\n**What changes**\n\n- These readers use `rescue()`: the page still gets an empty figure, and the error is reported.\n- An error while a partner changes a car is reported. The answer to the partner is the same.\n- `Counters/FirstMoment` answers \"since when is this counted\", which stood in six places.\n- 25 broad catches fewer (167 to 142).\n\n**What stays the same**\n\nEvery figure, every page and every API answer. If something is broken today without anybody knowing, it will show up in the error reports after this is live.\n\n**Checks**\n\nA new test makes each kind of reader fail and checks both sides: the page gets its empty figure, and the failure is reported. A second one does the same for a change by a partner, and fails on the old code.\n",
+            "branch": "workbench/broad-catches",
+            "title": "Report a figure that cannot be read, instead of showing it as a quiet week"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229193253-aff6c9"
+}

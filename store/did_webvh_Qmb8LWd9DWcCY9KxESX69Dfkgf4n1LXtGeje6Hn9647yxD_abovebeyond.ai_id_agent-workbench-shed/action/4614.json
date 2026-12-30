@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The chips that show which filters are active above a garage's own cars were written in Dutch in the code. A user working in French, German or English saw \"Merk\", \"Bouwjaar vanaf\" and \"Ja\" between translated texts. The two notices after switching a car on or off the portals had the same fault.\n\n**What changes**\n\n- Every chip takes its words from the filter panel beside it, so a filter and its chip carry the same name.\n- In Dutch some chips therefore read slightly differently: \"Intern nummer\" instead of \"Intern nr\", \"Type brandstof\" instead of \"Brandstof\", \"Klaar voor keuring\" instead of \"Keuring\", \"Gepubliceerd\" instead of \"Mag op SL\", \"Bouwjaar van\" instead of \"Bouwjaar vanaf\".\n- The two notices about the portals exist in the four languages.\n\n**Checks**\n\nA new test reads the chips in Dutch, French and German, and checks that every filter has words in all four languages. Which cars a filter finds does not change.\n",
+            "branch": "workbench/chip-labels",
+            "title": "Show the filter chips of the own cars in the language of the screen"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229175953-4fd89a"
+}

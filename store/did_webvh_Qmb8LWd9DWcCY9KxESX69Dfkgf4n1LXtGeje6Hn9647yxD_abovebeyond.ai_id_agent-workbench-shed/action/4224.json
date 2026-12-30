@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Whether a new rule, another model or another source made the trends better was judged by looking at a list. This adds a yardstick: a fixed set of groups of posts that the editors sort, to hold the model against.\n\n## What changes\n\n- **`bin/trend-yardstick.mjs --fill`** chooses up to 150 groups, once, from what `trend-groups.mjs --read` kept. It takes from every kind in turn, so that the news does not fill the set. Groups in Chinese, Japanese or Korean are left out, and so are groups that largely overlap with one already chosen.\n- **`/yardstick`**, for editors and admins: the next groups, an answer per group, and the shifts an editor saw themselves. What the model said is never sent along.\n- **`bin/trend-yardstick.mjs`** without `--fill` holds the model against the editors, and says how often two editors agree. No model can be asked to do better than that.\n\nHalf of the groups are set apart: whatever the engine later learns from the answers comes from the other half. Only the ids of posts are kept, never their words, so what expires in the signals is gone here too.\n\n## Tested\n\nAll tests pass, with new ones for the choice, the answers and the score. The routes were used from start to end through the Studio page, on made-up posts. The set itself has not been chosen on real groups yet: how many there will be shows on the server.\n\n## After the merge\n\nThe Studio page is a pull request of its own in gentells-studio. On the server:\n\n```\nnode bin/trend-groups.mjs --own --read\nnode bin/trend-yardstick.mjs --fill\n```\n\nThe first asks the model only about groups it has not read yet.\n",
+            "branch": "workbench/yardstick",
+            "title": "A yardstick: groups of posts that the editors sort"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229094449-30e7a0"
+}

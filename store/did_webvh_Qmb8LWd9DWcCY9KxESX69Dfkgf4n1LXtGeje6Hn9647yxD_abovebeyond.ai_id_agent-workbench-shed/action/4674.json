@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`ApiHelper` was the last class in `app/Http/Helpers`, reached through a facade by some 75 files. It did three unrelated things, and modules in `app/Domain` leaned on it through that facade.\n\n**What changes**\n\n- `Domain/Partners/PublicId` turns an id into the number the older API speaks and back. The sum is the same; partners have stored these numbers.\n- `Domain/Partners/ApiCaller` says which garage and which user a call speaks for, for a user's token as for a partner key.\n- `Http/Resources/AnswerFormat` says whether the caller asked for XML, and writes a list inside an answer. That choice was spelled out seven times.\n- The helper, the facade and `CustomFacadeServiceProvider` are gone. `app/Http/Helpers` and `app/Facades` no longer exist.\n\n**One fault fixed**\n\nA partner with a key that delivered an incomplete car on `POST /api/vehicles/create` got a bare server error. The refusal is written to `api_log` first, and the code for that did not know partner keys: it wrote an empty user into a column that takes none. The same code in the controller did know them. Both now use `ApiCaller::logged()`, so the partner reads which fields are missing, as a user's token always did.\n\n**What stays the same**\n\nEvery address, every number and every other answer of the API.\n\n**Checks**\n\nA new test covers the refused delivery. The existing partner tests hold the answers to the OpenAPI document. The PHPStan baseline loses two entries.\n",
+            "branch": "workbench/public-ids",
+            "title": "Give the API's public ids, its caller and its answer format their own classes"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229185708-96df42"
+}

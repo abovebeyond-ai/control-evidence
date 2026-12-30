@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A photo a partner sends should end up as one the garage uploads itself. Three things differed, and one of them could lose a photo.\n\n**A new photo could overwrite one in use.** The file name came from the place of the photo. Since `PUT /api/v1/vehicles/{id}/photos`, places move when a partner replaces its photos: the photo in place 0 may be `car_image_2`. A photo added after that, by the partner or uploaded by the garage on the sheet, could land on the file of a photo that is shown.\n\n- On `/api/v1` an added photo gets the first number no photo of the car has.\n- `ProcessVehiclePhoto` keeps the name the upload chose, instead of naming the file after the place again. `stocklist:fotos-herstellen` already looked for that name.\n\n**Rotation and HEIC.** A photo taken upright on a phone came in on its side, and a HEIC of an iPhone was refused. The garage's own upload handles both; a partner's photo now does too, through the same `HeicConverter`.\n\n**Leftover files.** Replaced photos kept their files in the bucket. They now go through `DeletePhotos`, which leaves a file alone when another photo shows it.\n\nNothing changes in the requests or the answers of the API, on the older address either.\n\nTests: `APartnersPhotoIsAPhotoLikeAnyOtherTest` and a case in `APartnerDeliversOnTheOneApiTest` that checks the files after every replace and add. Both faults were reproduced before the change. Finding: `2026-12-29-een-nieuwe-foto-kwam-op-een-bestaande`.\n",
+            "branch": "workbench/photo-own-file-2",
+            "title": "Treat a partner's photo as one the garage uploads itself"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229173236-51e105"
+}

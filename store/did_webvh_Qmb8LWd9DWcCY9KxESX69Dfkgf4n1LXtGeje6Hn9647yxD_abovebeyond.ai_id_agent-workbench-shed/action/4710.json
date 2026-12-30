@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The website reads the stock from `/api/v1/public`, one of the two addresses the Stocklist API (`/api/v1`) replaces. A website key works on both and gets the same data.\n\n**No code path changes here.** The address comes from `STOCKLIST_API_URL`; this updates the example, the README, comments and the tests to the new one.\n\n**To switch the live site:** set `STOCKLIST_API_URL` to `https://traders.stocklistdealer.eu/api/v1` in Netlify and deploy again. The key stays. Going back is putting `/public` behind it again. The order of the merge and the switch does not matter.\n\n**Checked** on a local copy of the platform with a website key: 33 calls to both addresses (list, facets, filters, vehicle pages, contact, lease, leads, and refusals) gave the same status and data. The new address adds `identifier` next to each `id`, and `request_id` (sometimes `message`) to a refusal; the site reads neither. The stock pages, a vehicle page, the search proxy and the contact and lease routes ran against the new address, and views are still counted. The question form was not sent through the site itself.\n\n`npm test` (75 tests) and `npm run build` pass.\n",
+            "branch": "workbench/one-api",
+            "title": "Read the stock from the merged Stocklist API"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "workbench-20261229194113-34f8e6"
+}

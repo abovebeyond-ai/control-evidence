@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The back office still had its own styles: 13, 15, 17 and 26 px letters, buttons of several heights, and values written out in every view. It now uses the parts of `design/system`, like the shop.\n\n**For the maker**\n- The list of orders says below each customer what was ordered, with the name that goes on it.\n- An order opens with the pieces. Ceramic letters are drawn in their colours, with the colour names below. On a phone the step comes first.\n- One filled button per page. \"Zichtbaar\" and \"Op voorraad\" in the list of products are boxes to tick; they were filled buttons on every row.\n- On a phone the menu takes two rows and the lists fold without sideways scrolling.\n\n**Mended on the way**\n- \"Alles kiezen\" stayed ticked after the selection was cleared.\n- One long word in a text made the packing slip wider than the window.\n- The sign-in page offered \"Account maken\" while the cover hides the shop. The link led nowhere useful.\n- Error pages have a capital in the browser title.\n\n**How it is built**\n- `resources/css/office.css` places the parts; `backoffice/style.blade.php` is gone. New component `x-save`.\n- Packing slips stay in words, because a printer leaves out drawn colours.\n- `OrderSheet::pieces()` writes the line in the list.\n- No migration and no change to payment, stock or mail.\n\n**Checked**\n- 357 PHP tests, the JavaScript tests, PHPStan and Pint pass. New tests cover the list, the drawn letters, the slip and the sign-in page under the cover.\n- Walked through in a browser at 1440 and 390: pick, clear, filter, save a step, start and cancel a refund, hide and show a product, a wrong value in the settings, print the slips to PDF.\n- 22 pictures of shop pages are identical to before.\n",
+            "branch": "workbench/office-parts",
+            "title": "Build the back office from the parts of the design system"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20261229140659-427e8f"
+}

@@ -1,0 +1,70 @@
+{
+    "certificate": "@[package:anthropic-ai_sdk]{anthropic-ai/sdk} moves from %[from]{1.24.0} to %[to]{1.25.0}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:laravel_framework]{laravel/framework} moves from %[from]{13.48.0} to %[to]{13.49.0}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:laravel_passport]{laravel/passport} moves from %[from]{13.14.0} to %[to]{13.15.0}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:phpunit_phpunit]{phpunit/phpunit} moves from %[from]{13.5.4} to %[to]{13.5.7}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:anthropic-ai_sdk.from": "inferred",
+        "package:anthropic-ai_sdk.name": "inferred",
+        "package:anthropic-ai_sdk.semverSafe": "gateway",
+        "package:anthropic-ai_sdk.to": "inferred",
+        "package:laravel_framework.from": "inferred",
+        "package:laravel_framework.name": "inferred",
+        "package:laravel_framework.semverSafe": "gateway",
+        "package:laravel_framework.to": "inferred",
+        "package:laravel_passport.from": "inferred",
+        "package:laravel_passport.name": "inferred",
+        "package:laravel_passport.semverSafe": "gateway",
+        "package:laravel_passport.to": "inferred",
+        "package:phpunit_phpunit.from": "inferred",
+        "package:phpunit_phpunit.name": "inferred",
+        "package:phpunit_phpunit.semverSafe": "gateway",
+        "package:phpunit_phpunit.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:anthropic-ai_sdk.from": "1.24.0",
+        "package:anthropic-ai_sdk.name": "anthropic-ai/sdk",
+        "package:anthropic-ai_sdk.semverSafe": 1,
+        "package:anthropic-ai_sdk.to": "1.25.0",
+        "package:laravel_framework.from": "13.48.0",
+        "package:laravel_framework.name": "laravel/framework",
+        "package:laravel_framework.semverSafe": 1,
+        "package:laravel_framework.to": "13.49.0",
+        "package:laravel_passport.from": "13.14.0",
+        "package:laravel_passport.name": "laravel/passport",
+        "package:laravel_passport.semverSafe": 1,
+        "package:laravel_passport.to": "13.15.0",
+        "package:phpunit_phpunit.from": "13.5.4",
+        "package:phpunit_phpunit.name": "phpunit/phpunit",
+        "package:phpunit_phpunit.semverSafe": 1,
+        "package:phpunit_phpunit.to": "13.5.7"
+    },
+    "verified": true
+}

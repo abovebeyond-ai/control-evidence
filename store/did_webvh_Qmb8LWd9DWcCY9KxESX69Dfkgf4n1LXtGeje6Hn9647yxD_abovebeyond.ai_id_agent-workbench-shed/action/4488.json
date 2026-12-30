@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A second score sheet, in React, next to the one in Livewire. It is a trial of one page, to see whether React is worth it here.\n\n**Off by default.** `SCORING_REACT_SHEET` is `false`, `admins` or `true`, read the way `SCORING_BY_QUESTION` is. Whoever is offered it switches at the bottom of the page; the sheet in Livewire stays the default. A test by question is filled in on the Livewire sheet only.\n\n**Same rules.** Both sheets save through `ScoreEntry` and ask `SheetAccess` who may write and in which cells; that check moved out of the Livewire component. Each write answers with what the database holds, and the sheet shows that.\n\n**What is faster.** The Livewire sheet sends and redraws the whole page for every cell. This one sends one cell. Median of 12 saves, from leaving the field until the saved score shows, over three local runs:\n\n| | Livewire | React |\n|---|---|---|\n| 28 pupils, 20 attainment levels | 204 to 434 ms | 46 to 81 ms |\n| 70 pupils, 40 attainment levels | 573 to 1229 ms | 58 to 210 ms |\n\n**What differs on purpose**\n\n- A score that could not be sent stays in its field, marked as not saved, and goes again when the field is left. Closing the page asks first.\n- A refused score stays marked until it is replaced or fits. In Livewire the mark goes with the next change.\n- The arrow keys pass an absent pupil in one press.\n- A negative score is refused with a reason instead of not being saved without a word.\n\n## Checked\n\n- The same clicks and keys on both sheets in a browser: focus after every key, saved scores, maxima and change log identical.\n- 18 tests on the addresses and 7 on the browser side (`npm test`, new in CI). The new addresses are in the walk that calls every route from another school.\n- 19 mutants, all caught. Full suite, PHPStan, Pint, ESLint.\n- Rule book S3-6.7.\n\nNew packages: `react`, `react-dom`, `@vitejs/plugin-react`, `eslint-plugin-react-hooks`. React loads on this page only. No migration.\n",
+            "branch": "workbench/score-sheet-react-trial",
+            "title": "Put a score sheet in React next to the one in Livewire, on trial"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229145701-9eed57"
+}

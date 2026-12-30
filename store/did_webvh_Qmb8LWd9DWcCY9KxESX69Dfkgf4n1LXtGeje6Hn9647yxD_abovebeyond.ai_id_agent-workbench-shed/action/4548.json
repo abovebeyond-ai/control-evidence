@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`App\\Http\\Helpers\\Custom` was 385 lines behind a facade: amounts, dates, the language of the screen, addresses, a call to Google and the warranty of a document. Code in `App\\Domain`, `App\\Integrations` and the models went through the HTTP helpers for them.\n\n**What changes**\n\n- `App\\Support\\Locale\\Amount`: `parse` for what a person typed, `format` for a screen or document, and one method per kind of box on the car sheet.\n- `App\\Support\\Locale\\TypedDate` and `App\\Support\\Locale\\UiLanguage`.\n- `App\\Domain\\Garage\\PostalAddress`, `App\\Domain\\Vehicles\\WarrantyTerms`.\n- `App\\Integrations\\Google\\Geocoder`: one fewer call to an outside service beside the integrations, so that budget drops from 10 to 9.\n- Three entries of the PHPStan baseline are gone. Two functions with a single kind of caller are now one line in that caller.\n- Two test files are renamed after the class they test and translated.\n- `Custom` stays for the moment as a list of forwards of one line each, because the views still use it. The next pull request moves the views and removes it.\n\n**What stays the same**\n\nEvery outcome. Old and new ran side by side on 70,733 inputs (amounts in every notation, dates, languages, addresses, combinations of warranty on a document and a car) without a difference.\n",
+            "branch": "workbench/custom-helper-1",
+            "title": "Give amounts, dates, language and addresses a class of their own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229164409-e813ff"
+}

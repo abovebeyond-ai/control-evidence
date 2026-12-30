@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A showroom slide is kept after it is drawn, and drawn again only when something on it changes. When the logo of the garage could not be read at that moment, the slide was kept without the logo, and it stayed that way.\n\n**What changes**\n\n- A slide without a logo that does exist is handed out, but not kept. The next download draws it again. A slide without its photo already worked like this.\n- When the file of the logo is gone, or is no picture we can draw, the slide is kept as before. Otherwise every download of that garage would draw all its slides again.\n\nSlides that were kept without a logo before this change stay as they are until something about the car or the garage changes.\n\n**Checks**\n\nA new test covers the five cases: a logo that cannot be read, storage that does not answer, a file that is gone, a file that is no picture, and a logo that is fine.\n",
+            "branch": "workbench/slide-logo",
+            "title": "Do not keep a showroom slide whose logo could not be read"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230071502-b2c1fe"
+}

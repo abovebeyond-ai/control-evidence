@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nThe screen where teachers enter scores was one class of 910 lines and one view of 659. What gets saved, when a score cannot stand, who may write and how the windows open were all in the same place, and the same block to find or make a score row stood there several times.\n\n## What changes\n\n- `ScoreEntry` (191 lines) holds what is written on a sheet: a score, an absence, feedback and a maximum, and when each is refused. It knows nothing about the screen.\n- `Edit` goes from 910 to 297 lines, its longest method from 82 to 37. It holds the sheet, asks who may write and shows what was refused.\n- The parts of the screen with their own state each have a file: the feedback window, the subgoals window, the question before marking a pupil absent everywhere, the choice of pupils, and the test by question.\n- The view goes from 659 to 73 lines, with a file each for the matrix, one pupil, the three windows and the keyboard. A cell of the matrix works out once whether it is absent or has feedback; that check stood there five times.\n- `hasMaximum()` on the screen had no caller left and is gone. Rule references follow the code, and two quality budgets go down.\n\nNo change to the look, the texts, the keyboard or what is saved.\n\n## How sameness was checked\n\n- 18 new tests record what a cell holds after each action. They pass on the old code and on the new, and are in the first commit.\n- 421 random series of actions (4,154 steps: scores, maxima, absences, feedback, subgoals, questions, forged cells) on old and new side by side: no difference in state, messages, HTML or database rows, including the score history.\n- 53 deliberate mistakes in the new code; the tests catch every one.\n- The same clicks and keys in a browser on both versions: same focus after each arrow key, same saved rows, same history, and the save still finishes when you leave through a link.\n- With 560 cells: 71 ms per changed cell (was 92), 90 ms to open (was 113), two queries fewer per save.\n- Full suite green, except two tests that only fail in a worktree on the workbench.\n",
+            "branch": "workbench/score-sheet-in-parts",
+            "title": "Take saving out of the score sheet screen"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229132859-329a85"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "bb6f2c7ef51520fe1815320ce9158b0c82c11c7a",
+            "branch": "workbench/access-module",
+            "files_sha256": "f4f96b9f0239f022b2e9db7e2647c06be9940c6b84b8d76f37137b20165d177b",
+            "message": "Give signing in, the second factor and rights a module of their own\n\n- App\\Domain\\Access holds TwoFactor, EmailSecondFactor, RememberedDevice,\n  Terms, Delegation, AccessRights and GarageRights.\n- SignIn says what begins and ends with a session. A code, a passkey and\n  an administrator entering a garage called the login controller for it.\n- GatedMenus holds the menu keys a Gate decides, out of the middleware.\n- LoginController is down to the form, the password and the challenge."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229134831-918d10"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3af6b0a0c45878247ec96a1a5763a1674ce65e50",
+            "branch": "workbench/car-sheet",
+            "files_sha256": "d1afc23e3336c640afd6567a0032e69679df8527c673adf1483cdd448143e8de",
+            "message": "Keep the rules of the car sheet with the car, not with a form that is gone\n\nWhat a sheet must hold stood in the request class of the old form, which no\nroute uses any more. The rules are now SheetRules in the car module, without\nthe ones for fields the sheet does not have."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229192333-445550"
+}

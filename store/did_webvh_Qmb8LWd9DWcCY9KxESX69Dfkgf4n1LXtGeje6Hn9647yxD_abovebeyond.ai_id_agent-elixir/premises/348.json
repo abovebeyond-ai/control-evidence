@@ -1,0 +1,54 @@
+{
+    "certificate": "@[package:_astrojs_netlify]{@astrojs/netlify} moves from %[from]{8.3.0} to %[to]{8.3.1}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:astro]{astro} moves from %[from]{7.5.3} to %[to]{7.5.4}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:_astrojs_netlify.from": "inferred",
+        "package:_astrojs_netlify.name": "inferred",
+        "package:_astrojs_netlify.semverSafe": "gateway",
+        "package:_astrojs_netlify.to": "inferred",
+        "package:astro.from": "inferred",
+        "package:astro.name": "inferred",
+        "package:astro.semverSafe": "gateway",
+        "package:astro.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:_astrojs_netlify.from": "8.3.0",
+        "package:_astrojs_netlify.name": "@astrojs/netlify",
+        "package:_astrojs_netlify.semverSafe": 1,
+        "package:_astrojs_netlify.to": "8.3.1",
+        "package:astro.from": "7.5.3",
+        "package:astro.name": "astro",
+        "package:astro.semverSafe": 1,
+        "package:astro.to": "7.5.4"
+    },
+    "verified": true
+}

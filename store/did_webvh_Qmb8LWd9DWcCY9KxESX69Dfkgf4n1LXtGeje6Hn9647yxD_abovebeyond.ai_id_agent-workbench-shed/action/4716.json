@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Staging and the preview share the photo bucket with production. `SealedMediaDisk` lets them show real photos and keeps them from overwriting or removing one. The same class also worked out where each file lies, with a cache, a list of folders and a time budget per request: 657 lines, half of them in Dutch.\n\n**What changes**\n\n- `OwnCopies` answers one question: did this environment write this file itself. The cache and the time budget are there.\n- `SealedMediaDisk` is the guard alone, 388 lines: what may be read, written and removed.\n- Names and comments are in English.\n\n**What stays the same**\n\nEverything the two do, including the cache keys. Production never uses this layer.\n\n**Checks**\n\nOld and new ran the same 20,000 random series of operations on a stand-in bucket that sometimes fails: 182,000 calls to the bucket, all identical, and no real file was changed or removed.\n",
+            "branch": "workbench/sealed-disk",
+            "title": "Split finding a file from guarding the shared bucket"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230064226-8da4ce"
+}

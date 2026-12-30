@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "283769107ab5d73b29095d5c9e7a909408e5fa55",
+            "branch": "workbench/progress-in-parts",
+            "files_sha256": "5cfc78b97f0eab381de4eb99d64fd3f223913e29b9e6fa22402bc82d3d6e23b5",
+            "message": "Split the progress calculation into one class per question\n\nStudentProgressService held five questions in 784 lines: how often the\npupil was there, the average of a level, the average of a cluster,\nwhether a level is achieved and whether a cluster is passed. Each has a\nclass of its own in ScoringEngine/Progress now; the service stays the one\ndoor the reports use, with the same methods.\n\nNo report changes: every recorded report is the same to the byte. A level\nis judged once per cluster instead of twice, so a report asks the\ndatabase a little less."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229130133-eec28a"
+}

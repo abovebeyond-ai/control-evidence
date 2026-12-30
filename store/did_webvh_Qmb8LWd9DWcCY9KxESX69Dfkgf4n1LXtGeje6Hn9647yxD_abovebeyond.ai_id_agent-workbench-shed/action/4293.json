@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "599cc43d9c37ce1ec9a994c7d7f98600af3d62ac",
+            "branch": "workbench/quotes",
+            "files_sha256": "3a9155e7fb0eb3a2a00ec5f2b7a07dd89f95fc30625a9c5bf0a6f00c1fca8e99",
+            "message": "Split quotes and rentals into requests and actions\n\nOfferController and RentalController read the form, worked out what a\nquote prints and stored it, in one place each.\n\n- QuoteRequest and RentalRequest say what is stored.\n- QuoteLeases keeps the lease formulas of a quote in line with its form.\n- WarrantyOnQuote gathers what a quote prints about warranty.\n- LendCar lends a car, and takes it back with its mileage.\n- The order window that opens from a quote stands with the other order\n  windows.\n\nA quote without a customer is refused instead of ending in an error page.\nOfferteRequest was never used and is gone; rule R S4-2.3 now says what\nthe window asks and what saving refuses."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229121225-34ce27"
+}

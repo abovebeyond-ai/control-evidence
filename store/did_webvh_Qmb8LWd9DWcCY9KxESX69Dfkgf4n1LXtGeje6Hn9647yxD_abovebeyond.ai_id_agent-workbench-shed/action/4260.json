@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`TransportController` held the request of a garage, the payment through Mollie and the planning of the office in 403 lines. What happens to a payment was decided partly there and partly in `TransportPayment`.\n\n## What\n\n- **`TransportController`** (136 lines) keeps the overview and the request window. `TransportWindow` gathers what that window shows, and `RequestTransport::isPossible()` says whether a car can be transported with the sizes typed in.\n- **`TransportPaymentController`** sends a garage to the checkout and tells it what is true when it comes back.\n- **`TransportPayment`** now holds every step of a payment: opening it, asking Mollie about money that arrived without a webhook, the outcome after the checkout, and cancelling.\n- **`TransportPlanningController`** is the office's side: typing in a price, recording a bank transfer and the steps after payment.\n\nAddresses, route names, rights, mails and screens stay the same.\n\n## Checked\n\n- The existing transport tests pass without a change to any of them. They cover requesting, pricing, paying, coming back from Mollie, the webhook, cancelling, bank transfers, planning and who may do what.\n- The rule documents name the new classes.\n",
+            "branch": "workbench/transport",
+            "title": "Split transport into the request, the payment and the planning"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229100519-7bbf90"
+}

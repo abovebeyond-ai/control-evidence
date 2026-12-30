@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nWhichever way somebody signs in, the same things follow: the time of the login, the event, the rights in the session, an empty conversation with the assistant. That code was a method of `LoginController`, so a code by app or mail, a passkey and an administrator entering a garage each built the controller to call it. The classes on the second factor, the rights and delegation stood loose in `app/Support`.\n\n## What\n\n- **`App\\Domain\\Access`** holds `TwoFactor`, `EmailSecondFactor`, `RememberedDevice`, `Terms`, `Delegation`, `AccessRights` and `GarageRights`, moved as they were.\n- **`SignIn`** says what begins (`begun`) and ends (`end`) with a session, and which page somebody asked for before the login (`askedFor`).\n- **`GatedMenus`** holds the menu keys a Gate decides. They were constants of the middleware, read by the rights as well.\n- **`LoginController`** keeps the form, the password and the step to the second factor: 72 lines instead of 162. It no longer loops over users with the same address, because an address is unique.\n\n## Checked\n\n- 96 sign-in attempts were recorded on the old and the new code: right and wrong passwords, a disabled user, missing fields, another case in the address, a second factor, \"stay signed in\", with and without a page asked for, as a form and as a script call. Answer, session, cookies, login time and event are the same, and so is signing out.\n- The existing tests on access, delegation, passkeys and codes pass.\n- PHPStan baseline two entries smaller, none added; `app/Support` holds 37 loose files instead of 45.\n",
+            "branch": "workbench/access-module",
+            "title": "Give signing in, the second factor and rights a module of their own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229134831-918d10"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "03690449965debb6b4e1e78ef733620058aca360",
+            "branch": "workbench/choice-lists",
+            "files_sha256": "0c2c271d155a111d2aeb9ac50741000aff8f14349903feff0966bcc2eb1caa76",
+            "message": "Move the choice lists to the modules they belong to\n\nThe Enumeration helper held every select of the platform behind a facade.\nEach list now stands with the module that owns its values. The country filter\nof the shared stock keeps the number of each country: its empty first choice\nrenumbered them."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229161853-a72f8b"
+}

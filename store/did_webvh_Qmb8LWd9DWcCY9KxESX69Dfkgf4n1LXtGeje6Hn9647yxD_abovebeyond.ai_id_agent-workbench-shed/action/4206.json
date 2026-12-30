@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`DealerController` did five jobs in 470 lines: the office's list of garages, the sheet of one garage, its files, its portals, and the public screen in the showroom. A public page without a login shared a class with garage administration, and what a garage may write on its own sheet was decided in the middle of a 75-line method.\n\n## What\n\n- **Showroom screen**: `Website\\ShowroomController`, next to the other public website doors. `ShowroomScreen` holds which cars play, in what order and for how long. The download reads the same list, so the two cannot drift apart.\n- **Garage module**: `OpenGarage`, `CloseGarage`, `ReplaceLogo` and `ReplaceGeneralTerms` in `App\\Domain\\Garage`.\n- **`UpdateDealerRequest`** decides which posted fields a garage or the office may write, including the consent for delegated access and the empty Car-Pass password.\n- **Portal switches**: `DealerPortalController`.\n- `DealerController` goes from 470 to 154 lines and keeps the list, the export and the sheet.\n\nAddresses, route names, rights and screens stay the same.\n\n## Two answers that change\n\n- A portal switch without an existing portal is a 404. An empty one was a 500, and an unknown one stored a link without a name.\n- A showroom link of a garage that no longer exists is a 404 instead of an error.\n\n## Checked\n\n- 36 requests on the garage screens, as administrator and as a garage user, recorded on the old code and compared with the new: status, message, stored columns, relations, settings and files. The only difference is the portal answer above.\n- New tests: a new garage starts with its ratings and mail setting, new general terms replace the previous ones, and a garage that goes takes its users along.\n- The price column test now reads the showroom controller as a whole, not a list of methods.\n- The rule documents name the new classes; the quality budgets are lowered to the new counts.\n",
+            "branch": "workbench/garage-sheet",
+            "title": "Split the garage sheet from the showroom screen"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229092750-7964ef"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A partner that delivers cars, such as the software a garage works in, could not see what became of them and could only add photos. Two new addresses on `/api/v1` close that; nothing that exists changes.\n\n**`GET /vehicles/delivered`**\n\n- Every car the partner sent to this garage, without pages: its own number, chassis number, state, sale date and version. Sold and deleted cars stay in it for 90 days, so the list stays small. The state names are fixed for partners, apart from the names the platform uses itself.\n- The other reads show only what is for sale, so there a car the garage sold looks the same as one it took off the portals.\n- The sale price and the buyer are not in the answer.\n- It needs the `deliver` right: the office's yes and the garage's.\n\n**`PUT /vehicles/{id}/photos`**\n\n- Puts new photos in place of the ones the car has, in the order given. The first is the main photo.\n- The old photos go only once every new one is in. If one fails, the car keeps its photos.\n- Only for cars the partner sent itself, with the same refusals as the other writes.\n\nThe guide, the OpenAPI document and business rule P3-1.31 describe both. `versions` answers exactly as before; its query is shared with the new list.\n\n**Checked**\n\n- New tests: a car sold or deleted by the garage shows as such; cars of the garage itself stay out; photos are replaced and reordered, or left alone when one fails; a website key and a partner without the right are refused.\n- The full test suite passed before the 90 days and the fixed state names were added; the partner, documentation and architecture tests and static analysis pass with them.\n",
+            "branch": "workbench/partner-own-cars",
+            "title": "Let a delivering partner follow its cars and replace their photos"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229145235-a48038"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Editors were asked of one loose post whether it shows something people do. That cannot be judged from a single post, and it says nothing about what the engine calls a trend. A card now holds one trend, and the question is whether it is one.\n\n- `packages/core/trend-swipes.mjs` replaces `quick-cards.mjs`: every live trend of the last 90 days that nobody took off the site, in one order for everybody, so that most are judged by more than one person.\n- A card has the headline and the first sentences. Sentences in which the engine speaks of its own counting (\"rests on 3 signals, a weak signal\") are left out; the 40 newest trends all had one. The strength is not sent along.\n- Under it goes everything the trend rests on: each post with how many weeks ago it was, whether it was seen on a platform or read in the news or a report, and whether it bears the trend out whole or in part.\n- `keptPerWeek` adds how much was kept of each week in all, counted at most once an hour. Evidence clusters where collection clustered: of 1,530 posts gathered for 40 trends, 526 are of March and 9 of July. Without that comparison a peak reads as a rise.\n- Up to six posts come along in their own words, with source, day and link, one of every source before a second. `notes` is not shown: it is the engine's verdict on a post.\n- An answer is kept with the claim it was given on, so a trend that is rewritten later does not count in the score.\n- `GET /yardstick/trends` and `POST /yardstick/trends/:id` replace `/yardstick/cards`.\n\nAfter the deploy, run `node bin/trend-swipes.mjs --fill` once: it translates the posts on the cards that are not in English or Dutch. Without the flag it shows how the engine does against the editors.\n\nThe tables of the single-post cards are left as they are and no longer read. Goes together with the Studio pull request that shows these cards.\n\nTested: the full suite, and a walk through the Studio on phone and desktop width against these routes.\n",
+            "branch": "workbench/trend-swipes",
+            "title": "Ask editors whether a trend is a trend, with what it rests on"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229170146-84817e"
+}

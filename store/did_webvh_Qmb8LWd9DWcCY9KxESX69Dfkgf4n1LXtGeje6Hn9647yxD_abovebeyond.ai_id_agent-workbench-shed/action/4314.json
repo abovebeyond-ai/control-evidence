@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`ExportController` (280 lines) and `VotingController` (250 lines) held everything around a bidding: offering a car, the page of the bidder, bidding, the papers, naming a winner, releasing the car and four ways of rating. Each method looked up the bidding and checked its owner in its own way.\n\n## What\n\n- **`ExportController`**: the cars a garage offers and the bids on them.\n- **`BidderPageController`**: the page a bidder opens from the signed link in the mail.\n- **`BiddingPaperController`**: the takeover agreement, the borderel and the winner sheet.\n- **`BiddingOutcomeController`**: naming the winner and releasing the car, through the actions `ChooseWinner` and `ReleaseCar`.\n- **`BiddingRatingController`** and **`GarageRatingController`**: the stars after a bidding, and between two garages after a sale. `App\\Domain\\Biddings\\Ratings` writes them; the `Voting` helper and facade are gone.\n- **`OwnRecord::biddingOrFail`** is the one check on whose bidding it is.\n\nTwo addresses that ended in an error page now answer 404: rating the seller of a bidding without a winner, and the winner sheet of a bidding that does not exist. Addresses, route names, rights, mails and screens stay the same.\n\n## Checked\n\n- 581 requests were recorded on the old code and compared with the new: running, closed, won, released and rated biddings, of the own and of another garage, for garages and traders, with and without a signed link. Answers, stored rows, mails and language are identical apart from the two above.\n- The printed papers are covered by the existing tests, which pass.\n- Five PHPStan baseline entries are gone, none added.\n",
+            "branch": "workbench/bidding-screens",
+            "title": "Split biddings into the offer, the bidder's page, papers, outcome and ratings"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229125345-0b5f68"
+}

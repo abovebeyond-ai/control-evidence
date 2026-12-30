@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e182b8bb46a2366a5428602fc039539c97b8b781",
+            "branch": "workbench/integration-checks",
+            "files_sha256": "ec9d045ebf47f1a450cbb67f727925709c2175aaac4c5708c2919a96916ede44",
+            "message": "Give every connection check a class of its own\n\n- Domain/Operations/Checks has one class per service. IntegrationChecks\n  runs them and LastChecks keeps the last outcome.\n- CheckRound carries what a round may do: the garage, and what costs\n  tokens or reaches somebody.\n- RemoveBgRemover::account asks the balance, beside its other call."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229143958-7cd1bd"
+}

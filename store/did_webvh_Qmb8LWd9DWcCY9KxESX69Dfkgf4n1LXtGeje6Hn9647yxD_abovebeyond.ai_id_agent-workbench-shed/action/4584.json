@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Whether a user may do something was asked of `LinkHelper`, a class that makes links. `Access`, a second helper behind a facade, held the boxes of the rights screen and the question whether the chat is on.\n\n**What changes**\n\n- `App\\Domain\\Access\\MenuRight::allows('relation.create')` answers for a menu right.\n- `App\\Domain\\Access\\RightsMatrix` fills the boxes of the screen with the rights of a role.\n- `App\\Domain\\Assistant\\ChatAvailability::forViewer()` says who gets the assistant.\n- Ten lists wrote a link through `link_to_route()`; they now hold a plain `<a>`.\n- The `Access` helper, its facade and its alias are gone. `LinkHelper` only makes addresses.\n- Rules P1-5.1 and P2-4.7 still said an administrator always sees the assistant. The code stopped doing that in September, and a test guards it; both rules now say so.\n\n**What stays the same**\n\nWho may do what. Old and new were asked the same 1,014 questions (menu keys, actions, sessions with and without rights, a guest, a garage with and one without transport) and gave the same answers.\n",
+            "branch": "workbench/menu-rights",
+            "title": "Ask for a right in the access module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229170307-ec72ce"
+}

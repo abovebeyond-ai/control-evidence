@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpunit\\/phpunit\",\"to\":\"13.5.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"resend\\/resend-php\",\"to\":\"1.23.0\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 3,
+            "plan_sha256": "9212a30ea9defa865b19bc2bfd3a5ec8afcae0b6d123f800fa91419cf610684c",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Hoet-design/hoet-eyewear"
+    },
+    "run": "01MB0EKBGNT2CM00R1AM1A061V"
+}

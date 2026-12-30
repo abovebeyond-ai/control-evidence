@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`app/Http/Helpers` holds what is left of the old helpers behind facades. One of them was the heart of the partner API: which field of a partner's message is which column of a car. Three others had no caller or a single one.\n\n## What\n\n- **`App\\Domain\\Partners\\ApiFields`** replaces the `ImportVehicle` helper: the names of a car's fields in the partner API, both for reading a message (`toColumns`) and for showing a car (`of`).\n- The kinds of simple lists (colours, options, categories) stand as a constant in `SimpleController`, the only place that used the `Simple` helper.\n- **Removed, no caller left:** `ErrorApi`, which posted errors to an address of a former supplier; the `Vehicle` helper; and seven methods of `Access`, `LinkHelper`, `ApiHelper` and `Enumeration`.\n\nThe partner API itself does not change: the same fields, names and values, in and out.\n\n## Checked\n\n- 40,000 generated messages, with missing, empty, zero, malformed and unknown fields, went through the old and the new mapping: the same columns, and the same exception where the old one threw. Showing a car was compared the same way.\n- A new unit test covers the mapping; the existing API tests pass unchanged.\n- PHPStan baseline three entries smaller, none added; one file fewer that calls out beside `app/Integrations`.\n",
+            "branch": "workbench/helpers",
+            "title": "Name the fields of the partner API in the partners module, drop unused helpers"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229132219-ae3161"
+}

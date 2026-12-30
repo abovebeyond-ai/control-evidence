@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A partner that got an error from `/api/v1` had only a code, and nothing to name the call by when it asked for help. Refused calls of partner keys were not in the log at all.\n\n**What changes, on `/api/v1` only**\n\n- Every answer has a number in the header `X-Request-Id`. It is also in `api_log` and beside what the call writes to the application log.\n- A refusal also gives that number (`request_id`) and the reason in words (`message`, in the language of `lang`, Dutch by default). `error` and every other field stay as they are.\n- A refused call with a partner key is logged, also when the key is unknown, expired or revoked.\n- `stocklist:api-call <number>` shows one call: who, which garage, what was asked and what was answered. It reads only. Calls are kept for five days, as before.\n- The guide gets a section on what stays the same within `/api/v1`, what may be added, and a dated list of changes.\n\n`/api` and `/api/v1/public` answer exactly as before; a test compares the latter with the new address.\n\nThe migration adds one nullable column to `api_log`, without an index.\n\n**Checked**\n\n- The full test suite and static analysis pass. The exact comparisons of refusals now expect the two added fields.\n",
+            "branch": "workbench/api-request-id",
+            "title": "Give every call to the Stocklist API a number and every refusal a reason"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229161853-f97a1f"
+}

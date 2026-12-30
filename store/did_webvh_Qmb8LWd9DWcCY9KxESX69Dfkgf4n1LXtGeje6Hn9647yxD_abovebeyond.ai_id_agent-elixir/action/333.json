@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"doctrine\\/dbal\",\"to\":\"4.6.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/socialite\",\"to\":\"5.33.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/tinker\",\"to\":\"3.2.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"league\\/csv\",\"to\":\"9.31.1\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"openspout\\/openspout\",\"to\":\"5.20.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"spatie\\/laravel-collection-macros\",\"to\":\"8.1.1\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"spatie\\/laravel-permission\",\"to\":\"8.6.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"barryvdh\\/laravel-debugbar\",\"to\":\"4.4.6\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"barryvdh\\/laravel-ide-helper\",\"to\":\"3.9.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"brianium\\/paratest\",\"to\":\"7.31.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"larastan\\/larastan\",\"to\":\"3.16.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/boost\",\"to\":\"2.11.2\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/breeze\",\"to\":\"2.4.3\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pint\",\"to\":\"1.33.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"mockery\\/mockery\",\"to\":\"1.6.15\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"nunomaduro\\/collision\",\"to\":\"8.10.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"spatie\\/laravel-ignition\",\"to\":\"2.13.0\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 18,
+            "plan_sha256": "69ab2d0af32ebe969183f79c0ce74a054b1b9978ba9a8f5ea8c19f632d9171f6",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "01MB0EYR99G19JTAM1XJTVGGQZ"
+}

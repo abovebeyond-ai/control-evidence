@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a8867d24a1c383b394b526f898e0b5b856e9d0d9",
+            "branch": "workbench/bidding-mails",
+            "files_sha256": "6d32a24fae1b356b88d577b4416ad888b7e76b2d4e0504120c93251a67418584",
+            "message": "Give the bidding mails a place in the biddings module\n\nBiddingMails has one method per moment of a bidding, BiddingReaders says\nwho hears about it. They replace MailHelper::sendMails, which took the name\nof a mail and wrote the same preference check out four times.\n\nA mail for a garage or winner without an address is no longer queued: it\nfailed three times and reached nobody."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229131008-f36773"
+}

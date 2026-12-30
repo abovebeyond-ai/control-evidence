@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`IntegrationChecks` was one class of 750 lines: eighteen services, the round that runs them, and the cache of the last outcome. A new connection meant another method in it, and the options travelled as an array of names.\n\n## What\n\n- **`Domain/Operations/Checks`** has one class per service, each with one method that gives a state and a sentence.\n- **`IntegrationChecks`** lists them, runs a round as a garage, measures the time and turns an exception into a sentence: 130 lines.\n- **`LastChecks`** keeps the last outcome for the panel Koppelingen and Beheer > Werking.\n- **`CheckRound`** says what a round may do beyond the free reads: spend tokens, send one WhatsApp message or one test mail.\n- **`RemoveBgRemover::account`** asks the balance of remove.bg, so the call sits with the other call to that service.\n\nThe command, the panel, the texts and the cache keys are the same.\n\n## Checked\n\n- Old and new code ran side by side in one test: every service, with the seal shut and open, for no garage and a garage with credentials, against seven kinds of answer (empty, refused, broken, unreachable, good). 2,240 outcomes, no difference.\n- The existing tests pass. Two of them read the source of the check they guard and now read the new file.\n",
+            "branch": "workbench/integration-checks",
+            "title": "Give every connection check a class of its own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229143958-7cd1bd"
+}

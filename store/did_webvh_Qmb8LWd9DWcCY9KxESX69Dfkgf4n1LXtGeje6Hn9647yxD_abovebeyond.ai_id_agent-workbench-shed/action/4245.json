@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "baa632b8856f479023e67c46f849b68076e7394b",
+            "branch": "workbench/users",
+            "files_sha256": "ea235687a782db77af6a8d0a42616726acbb966130bc83d42d8174ddae863ee9",
+            "message": "Split the user screens into thin controllers and actions\n\nUserController did seven jobs in 481 lines. It keeps the form of a user\nand the saving of it.\n\n- Adding a user, replacing the photo and resetting the second factor are\n  actions in the module Garage.\n- UserRequest decides which fields and which role this actor may write.\n- UserAccessController holds the invitation, the second factor and the API\n  token; DelegationController enters an account from the user list as it\n  did from the garage list.\n- The profile photo, the terms of use and the Excel file of the own stock\n  each have a controller of their own; OwnStockSheet builds the rows.\n\nThe list settings/user/index had no address left and is gone. Addresses,\nroute names, rights and screens stay the same."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229095601-ebd273"
+}

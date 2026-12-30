@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e1e18bb9e4ce2fe6fd033203229042a984dc287f",
+            "branch": "workbench/search-helper",
+            "files_sha256": "15097ae795b0f453b621a3a0e8e0952494fbc804239aa36f486d4f833a994060",
+            "message": "Split the search helper of the classic lists into three small classes\n\nListFilters turns the filters of a form into a query, ListMemory carries the\norder and the filters to the next page, ListVisit says whether a request\ncontinues a list. The facade, its alias and six filter types that no form\nsends any more are gone."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229150643-8a2850"
+}

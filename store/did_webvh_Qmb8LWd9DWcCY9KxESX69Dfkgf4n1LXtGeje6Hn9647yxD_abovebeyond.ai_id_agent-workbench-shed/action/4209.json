@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8a031fc77540000e7277816fdc525eee06ca7cce",
+            "branch": "workbench/user-own-garage",
+            "files_sha256": "cd8b472b41e21feaa6e472602032dd6d5d474fd6b2479cbf75384810b7536993",
+            "message": "Open and remove only the users of the own garage\n\nThe full user sheet (user/{id}/edit) and the removal of a user asked the\nmenu right only. Saving, inviting and the API token already checked whose\nuser it is; these two did not, so a guessed number opened the sheet of a\nuser of another garage.\n\nBoth now go through OwnGarageUser: the own garage, or any garage for the\nadministrator, 403 otherwise. An unknown number is a 404; the sheet\nanswered it with a 500.\n\nThe test that walks every record route counted these addresses as office\nscreens and skipped them. They are listed as records of a garage now."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229093425-74c379"
+}

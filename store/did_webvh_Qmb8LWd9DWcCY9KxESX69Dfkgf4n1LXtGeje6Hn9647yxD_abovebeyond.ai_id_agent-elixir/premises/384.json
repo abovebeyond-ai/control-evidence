@@ -1,0 +1,46 @@
+{
+    "certificate": "@[package:astro]{astro} moves from %[from]{7.5.3} to %[to]{7.5.4}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:astro.from": "inferred",
+        "package:astro.name": "inferred",
+        "package:astro.semverSafe": "gateway",
+        "package:astro.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:astro.from": "7.5.3",
+        "package:astro.name": "astro",
+        "package:astro.semverSafe": 1,
+        "package:astro.to": "7.5.4"
+    },
+    "verified": true
+}

@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"astro\",\"to\":\"7.5.4\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 1,
+            "plan_sha256": "e4e1243d8034062866b4e5b8df5dc31d2759660f2bdc42c48c5e2e6c12563f57",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "kubo-global/kubo-website"
+    },
+    "run": "01MB0EVBNBABSRZ5GXPY7AN4HN"
+}

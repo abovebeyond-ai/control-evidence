@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"anthropic-ai\\/sdk\",\"to\":\"1.25.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/passport\",\"to\":\"13.15.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpunit\\/phpunit\",\"to\":\"13.5.7\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 4,
+            "plan_sha256": "76a80563aa826b0d30caf3befa23b05e7daf5cd49d29076adccb4fd99062d7ed",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/gentells-site"
+    },
+    "run": "01MB0G3EK065DJJ0XTRM3AS4TK"
+}

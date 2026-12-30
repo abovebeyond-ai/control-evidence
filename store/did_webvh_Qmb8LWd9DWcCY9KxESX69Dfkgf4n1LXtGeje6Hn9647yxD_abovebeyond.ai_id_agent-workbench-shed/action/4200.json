@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`Settings\\WebsiteController` (709 lines) served every page of the widget that garages put on their own site. It is now four controllers, with the reading of the stock in the Sites module. Routes, route names and pages stay the same.\n\n## Where things are\n\n- `Http/Controllers/Website`: `WebsiteStockController` (list, search, dropdowns), `WebsiteVehicleController` (one car, lease calculator), `WebsitePhotoController`, `WebsiteQuestionController`.\n- `Http/Website`: `VisitedSite` (the garage, its settings and the language), `EmbedAddress` (what `data-params` carries), `VisitorSession` (the search as filled in, own cars or all cars).\n- `Domain/Sites`: `WebsiteList` (cards and sliders), `FacetCounts`, `FilterChoices`, `SliderRange`.\n- `Domain/Photos/WebsitePhoto`: the reduced webp and its cache on disk.\n- `Domain/Sites/SiteHash`: the garage in a public address. The widget, its preview, the package gate and the showroom each had their own version of this.\n\n## Compared with the old code\n\n154 answers were recorded on the old code and again on the new one: list, search, filters, languages, dropdowns, car pages, questions and wrong addresses, for a garage that shows all cars and one that shows its own. The pages are the same, except for the search at an unknown garage, below.\n\n## Three faults on odd addresses\n\n- A search with a valid hash of a garage that no longer exists was a 500. It is a 404, like the other pages (R S2-5.24).\n- The package gate could not read the serialized hash that the search form carries, so a garage without its own stock in the plan still answered a search. It answers 410 now, like the rest of the widget (R S2-5.26).\n- An unknown word in the address of the embed was a 500, and an empty part between two \"&\" was read as \"used\". Both filter nothing now.\n\nEach has a test. The session no longer keeps slider bounds that nothing read.\n",
+            "branch": "workbench/website-stock",
+            "title": "Split the website controller and read its address in one place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229091254-776346"
+}

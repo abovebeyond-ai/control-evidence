@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"anthropic-ai\\/sdk\",\"to\":\"1.25.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"resend\\/resend-php\",\"to\":\"1.23.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"web-auth\\/webauthn-lib\",\"to\":\"5.4.2\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/pao\",\"to\":\"1.1.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"nunomaduro\\/collision\",\"to\":\"8.10.0\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 6,
+            "plan_sha256": "deef27564fef0b38c5b0c900a529c89d9fff4870a70777672c1b57cac4d78782",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "01MB0GFVYCF1WP8Z75A3PFN146"
+}

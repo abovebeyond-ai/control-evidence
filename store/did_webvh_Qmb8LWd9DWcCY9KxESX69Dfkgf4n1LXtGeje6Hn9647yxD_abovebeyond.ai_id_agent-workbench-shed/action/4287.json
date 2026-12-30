@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e154c044701b38f86e587499fc0b03ce02c60792",
+            "branch": "workbench/orders",
+            "files_sha256": "20a7a022703c845794816f444effe46f468f392a42066c813dfc75b01277c014",
+            "message": "Split the orders into the form, the sale and the document\n\nOrderController read the form, sold the car, kept a half-typed form and\nshowed the sales between garages, in 420 lines.\n\n- MakeOrder makes an order for a customer or from a quote, and sells the\n  car with it.\n- The requests say what an order stores; ReadsAnOrder holds what the\n  three forms share.\n- OrderFormController opens the window, for a car or for an order that\n  exists. OrderDraft brings back what was typed before a trade-in car\n  was entered.\n- DealerSaleController shows the sales between garages.\n\nAddresses, route names, rights and screens stay the same."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229115941-e5821c"
+}

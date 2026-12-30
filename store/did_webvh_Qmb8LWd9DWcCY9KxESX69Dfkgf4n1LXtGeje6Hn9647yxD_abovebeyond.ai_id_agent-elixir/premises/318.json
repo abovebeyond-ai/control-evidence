@@ -1,0 +1,62 @@
+{
+    "certificate": "@[package:laravel_framework]{laravel/framework} moves from %[from]{13.48.0} to %[to]{13.49.0}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:phpunit_phpunit]{phpunit/phpunit} moves from %[from]{13.5.4} to %[to]{13.5.7}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.\n@[package:resend_resend-php]{resend/resend-php} moves from %[from]{1.22.0} to %[to]{1.23.0}, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:laravel_framework.from": "inferred",
+        "package:laravel_framework.name": "inferred",
+        "package:laravel_framework.semverSafe": "gateway",
+        "package:laravel_framework.to": "inferred",
+        "package:phpunit_phpunit.from": "inferred",
+        "package:phpunit_phpunit.name": "inferred",
+        "package:phpunit_phpunit.semverSafe": "gateway",
+        "package:phpunit_phpunit.to": "inferred",
+        "package:resend_resend-php.from": "inferred",
+        "package:resend_resend-php.name": "inferred",
+        "package:resend_resend-php.semverSafe": "gateway",
+        "package:resend_resend-php.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:laravel_framework.from": "13.48.0",
+        "package:laravel_framework.name": "laravel/framework",
+        "package:laravel_framework.semverSafe": 1,
+        "package:laravel_framework.to": "13.49.0",
+        "package:phpunit_phpunit.from": "13.5.4",
+        "package:phpunit_phpunit.name": "phpunit/phpunit",
+        "package:phpunit_phpunit.semverSafe": 1,
+        "package:phpunit_phpunit.to": "13.5.7",
+        "package:resend_resend-php.from": "1.22.0",
+        "package:resend_resend-php.name": "resend/resend-php",
+        "package:resend_resend-php.semverSafe": 1,
+        "package:resend_resend-php.to": "1.23.0"
+    },
+    "verified": true
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9bc01272fbded3dc3673f2f54fad9b102d1e7d6b",
+            "branch": "workbench/website-stock",
+            "files_sha256": "782b9183d7f3430dde525c1be2ae21b898073907377be6a02dae1a9225d90f2b",
+            "message": "Split the website controller and read its address in one place\n\nThe list, one car, a photo and the question form of a garage's website\nget a controller each. The list with its cards, counts and sliders is a\nread model, and the hash in a public address is read by one class for\nthe widget, its preview, the package gate and the showroom."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229091254-776346"
+}

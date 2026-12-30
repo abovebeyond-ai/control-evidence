@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage that starts with a partner has most of its cars in Stocklist already, and new ones keep turning up on both sides. On `PUT /vehicles/external/{number}` each of those was refused with 409, for good, so the partner could never keep it in step.\n\n**A car both have is now linked, whenever one turns up (R P3-1.38).**\n\n- **The same full chassis number** links the car at once.\n- **Another match without that proof** (the same Car-Pass link, or the same eight characteristics) becomes a question above the own stock: is this the same car? After a no, the partner's car comes in as a new one.\n- **Never linked:** a car of another partner or another system, a car that is in the stock twice, a draft and a sold car. Two systems on one car would overwrite each other.\n\n**Linking changes nothing on the car** and does not restart a bidding. Every field the partner sends otherwise, and its photos, wait for the garage, also where changes are otherwise written at once. What is the same follows the partner from then on. The history of the car says it was linked, and still names who really added it.\n\n**Consent.** The switch for delivering cars says that it includes linking. A garage that switched it on before this change agreed to something narrower, so it is asked once before anything is linked.\n\nWith several cars waiting, the garage can now give one answer for all cars on the screen.\n\n`stocklist:partner-grant --link|--no-link` and `stocklist:partner-changes --match` do the same, with a preview and a digest. `check=true` answers `link` or `ask_garage`. `POST /vehicles` is unchanged.\n\nAfter the merge the deploy runs the migration: one new table and a column on `partner_grants`.\n\nTests: `AGarageAndAPartnerHaveTheSameCarTest`, with every answer held to the OpenAPI document. Guide, reference, changelog and rules are updated.\n",
+            "branch": "workbench/link-known-cars",
+            "title": "Link a car the garage has already to the partner that sends it"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229185716-ef8911"
+}

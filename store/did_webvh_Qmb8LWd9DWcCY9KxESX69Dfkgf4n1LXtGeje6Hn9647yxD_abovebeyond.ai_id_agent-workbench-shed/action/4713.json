@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "b82dc68b629d92f7b18e6002ad5b9e2f4c3432fe",
+            "branch": "workbench/sealed-disk",
+            "files_sha256": "f9bada3144e06990f6a06acb99349b0e5277076ecacbcebae4a9afa09cedba70",
+            "message": "Split finding a file from guarding the shared bucket\n\nThe disk that keeps staging and the preview from touching real photos also\nworked out where a file lies, with its cache and its time budget. That is\nOwnCopies now, and the disk only decides what may be read, written and removed."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230064226-8da4ce"
+}

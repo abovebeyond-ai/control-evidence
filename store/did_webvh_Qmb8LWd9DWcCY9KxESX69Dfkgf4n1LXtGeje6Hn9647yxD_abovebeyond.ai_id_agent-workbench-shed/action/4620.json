@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`StocklistBrowser`, the search in the cars of all garages, was 650 lines: the filters as criteria and as chips, some twenty remembered lists and counts, the price steps, a query on the warranty accounts, and the screen itself.\n\n**What changes**\n\n- `StocklistCriteria` reads the filters: as criteria for `StocklistSearch` and as chips. It also decides which orders are allowed.\n- `StocklistChoices` holds what the filters offer and how many cars stand behind each choice, under the same cache keys as before.\n- `WarrantyConnection::garagesWithAccount()` answers which garages filled in a RealGarant account. The screen only asks it outside production.\n- The component is now 336 lines, and its comments are in English.\n- Clicking away a chip can only empty a filter; the call used to accept the name of any property.\n- The budget for files over 500 lines goes from 10 to 9. The rules name the new places.\n\n**What stays the same**\n\nWhat the screen shows and finds. The old and the new component ran 232 steps side by side (every filter, rows of makes, orders, favourites, going back from a car, another language, prices around the last fixed step) and gave the same HTML, view data, cars and events.\n\n**Added**\n\nA test for the price steps above 200,000 euro: no test covered them.\n",
+            "branch": "workbench/stocklist-browser",
+            "title": "Split the search on Stocklist by what it does"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229181807-5c76e2"
+}

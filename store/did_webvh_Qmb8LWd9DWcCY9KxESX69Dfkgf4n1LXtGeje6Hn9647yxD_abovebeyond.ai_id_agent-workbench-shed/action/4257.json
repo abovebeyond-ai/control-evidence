@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7dcdbe0caa37b38cce4b53cb8f15534071d8f0a8",
+            "branch": "workbench/transport",
+            "files_sha256": "e2941b1e99309abe5db696f525c3cbbffc5347536269c702537c7863c9138ce3",
+            "message": "Split transport into the request, the payment and the planning\n\nTransportController did all three in 403 lines, with the calls to Mollie\nin between.\n\n- TransportController keeps the overview and the request window;\n  TransportWindow gathers what that window shows.\n- TransportPaymentController sends a garage to the checkout and tells it\n  what is true when it comes back. Opening, settling and cancelling a\n  payment now all live in TransportPayment.\n- TransportPlanningController is the office's side: a price, a bank\n  transfer and the steps after payment.\n\nAddresses, route names, rights and screens stay the same."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229100519-7bbf90"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "a6e6d2bc3ca7d8a9a79ebe4b4b18603beb11cbe1",
+            "branch": "workbench/photo-helper",
+            "files_sha256": "d302d25de351f0dac5b1ee372893106ce0ffca5a39e95b29cfccfd74bdf5a248",
+            "message": "Move the photo helper and the blur tasks into the photo module\n\n- CutOutBackground takes the background off a photo; it was\n  Photo::old_remove_background, a helper behind a facade.\n- DuplicatePhotos::ofPartner makes the platform copy of a partner's photo.\n- BlurTasks moves from app/Support to app/Domain/Photos.\n- The damage photos in the post of the whole sheet are gone: no screen\n  sends car_damage_image, each photo has its own upload.\n\nA cut-out that the disk refuses is no longer written on the row."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229130307-ebb626"
+}

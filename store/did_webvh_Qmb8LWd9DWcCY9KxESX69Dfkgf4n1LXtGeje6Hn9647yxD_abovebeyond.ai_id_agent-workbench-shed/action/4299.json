@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "64a8b7fde6a40e0486b00efd6323c1d1d97fb7ed",
+            "branch": "workbench/stocklist-screen",
+            "files_sha256": "7ffded4ced961070a1daeeb283a96ff4e64faae37a79cbf5f3814cae34ccbcf6",
+            "message": "Split the shared stock into the car page, customer mode and buying\n\nStockListController held the page of a car, customer mode, the purchase\nfrom a colleague and the customer lookup of the order window.\n\n- StockListController keeps the page of a car.\n- CustomerModeController sets customer mode; CustomerModeState is the one\n  place that reads and writes its session.\n- BuyFromColleague says when a garage may buy a car and buys it once;\n  BuyOverController turns the outcome into an answer.\n- The customer lookup stands with the order window it fills."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229123131-2ea9f6"
+}

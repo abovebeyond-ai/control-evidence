@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`StockListController` (340 lines) held four things: the page of a car on the shared stock, customer mode, buying a car from a colleague and the customer lookup of the order window. The rules for a purchase could only be read inside the web request.\n\n## What\n\n- **`StockListController`** keeps the page of a car: 68 lines.\n- **`CustomerModeController`** switches customer mode, its margin and the price for one car. `CustomerModeState`, which already read that session, now writes it too, so the keys stand in one place.\n- **`BuyFromColleague`** says when a garage may buy a car, holds the car while it is bought and buys it once. A refusal is a `BuyOverRefused` with the sentence for the garage. `BuyOverController` turns the outcome into an answer.\n- **`OrderFormController::customer`** gives the name and trade-in cars of a chosen customer to the order window.\n\nAddresses, route names, rights and screens stay the same.\n\n## Checked\n\n- Some 110 requests were recorded on the old code and compared with the new: every kind of car, own, shared, hidden and removed, with and without customer mode, buying once, twice and while another purchase runs. Answers, session and stored rows are identical.\n- The existing tests for customer mode, buying and access pass unchanged.\n",
+            "branch": "workbench/stocklist-screen",
+            "title": "Split the shared stock into the car page, customer mode and buying"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229123131-2ea9f6"
+}

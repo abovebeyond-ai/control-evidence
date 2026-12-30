@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "f8a32994b944dd21555ba95e4538830c2bf07203",
+            "branch": "workbench/bextrust-school-rules",
+            "files_sha256": "6cc5c22f85d956cdf95c4b1a4e5922aa61785b17e1ab720339ac711ec6ddc5bc",
+            "message": "Let an agent switch a school rule after a yes\n\nFour more operations behind php artisan bextrust: list what a school does\ndifferently, switch a school rule from a school year on or for every year, and\nadd or remove a rule for colours instead of marks.\n\nThe sentence a person approves says whether marks change and whether reports\nof earlier years change too. The decision which row to write moves out of the\nloop of SchoolRuleWriter and the colour rules get a service, so form and agent\nshare both."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229143006-5057fa"
+}

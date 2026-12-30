@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"vite\",\"to\":\"8.4.6\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 2,
+            "plan_sha256": "e1b70ce83f3b26ca1b7598d172595364ff9c51a151844caf7bcd48233272c530",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "Trendwolves/glk-transferor"
+    },
+    "run": "01MB0FZ2CKEXKS1HDXK593SNW6"
+}

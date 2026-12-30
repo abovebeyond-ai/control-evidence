@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`Momentum` was the largest read model of Insights: 734 lines that read the cars, read the bids, worked out every chart of both sides, and held the arithmetic and the chart scale that other tabs borrow.\n\n**What changes**\n\n- `Momentum` (149 lines) keeps the window, the cache and the time axis all charts share.\n- `CarMomentum` holds the car side, with the definitions of a car in, a car out and a car standing.\n- `BiddingMomentum` holds the bidding side.\n- `PerDay` sums and averages a series with one number per day. `AxisScale` picks the round top of a chart, also for the Garages tab.\n- One file over 500 lines fewer (8 to 7).\n\n**What stays the same**\n\nEvery figure, chart and sentence on the tab, and the cached answers.\n\n**Checks**\n\nThe old and the new version were run side by side on random cars, offers and bids: every window, for the platform and for single garages. The answers were identical. The chart scale was compared on 20,000 random values.\n",
+            "branch": "workbench/momentum",
+            "title": "Split Momentum into its car side and its bidding side"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230070241-2801b2"
+}

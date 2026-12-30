@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`Vehicle` was the largest file of the platform, with 1,186 lines. It now has 809.\n\n**What changes**\n\n- `Concerns/HasPhotos` holds the thirteen photo and video relations, with the rule for which copy somebody else may see.\n- `Concerns/HasEquipment` holds the seven relations for options.\n- `Domain/Transport/CarTransport` answers whether the truck is offered for a car and whether a transport can be requested now. The model asked the Gate and the signed-in user for that.\n- The 124 generated `@method ... whereColumn()` lines are gone. They repeated the columns listed above them, and the static analysis reads those.\n- `Option::getSelectedValue` and the option relations carry their type. The PHPStan baseline loses two entries.\n\n**One thing corrected**\n\nReading the total purchase price filled an empty purchase or repairs price with 0 on the car itself. It is now a plain sum. The price tab shows the same amount.\n\n**What stays the same**\n\nEvery relation keeps its name and its query.\n\n**Checks**\n\nAll 42 relations of the old and the new model were compared, on their query and on the filter they make over many cars: no difference.\n",
+            "branch": "workbench/car-model",
+            "title": "Give the photos, the equipment and the transport of a car their own place"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229190808-075e02"
+}

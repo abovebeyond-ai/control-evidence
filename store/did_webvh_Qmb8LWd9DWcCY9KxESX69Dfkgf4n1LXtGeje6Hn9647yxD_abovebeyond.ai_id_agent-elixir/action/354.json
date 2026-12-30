@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"larastan\\/larastan\",\"to\":\"3.16.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/framework\",\"to\":\"13.49.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/nightwatch\",\"to\":\"1.30.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"laravel\\/tinker\",\"to\":\"3.2.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpoffice\\/phpspreadsheet\",\"to\":\"5.14.0\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"phpunit\\/phpunit\",\"to\":\"13.5.7\",\"lock\":\"composer.lock\",\"lockOnly\":true},{\"pkg\":\"web-auth\\/webauthn-lib\",\"to\":\"5.4.2\",\"lock\":\"composer.lock\",\"lockOnly\":true}]"
+            },
+            "packages": 7,
+            "plan_sha256": "11e48b8f2427fec5174d3e899a228983a824d14cb77dc819b87c1a34248c17d4",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "abovebeyond-ai/portal"
+    },
+    "run": "01MB0FQCRAZHQ1G67VKXH82F4S"
+}

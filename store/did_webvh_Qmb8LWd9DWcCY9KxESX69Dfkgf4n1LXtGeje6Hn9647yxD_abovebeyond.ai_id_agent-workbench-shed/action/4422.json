@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d102350489f69c389cdfb229e948f47bb475d8bb",
+            "branch": "workbench/mail-classes",
+            "files_sha256": "ee83e28de3f0dced3baceaab93478adb15f86dffaf4e78445bd3301d3327195d",
+            "message": "Give mail, media storage, credentials and operations their own place\n\n- Domain/Mailing: MailPhoto, MailRecipient, MailRedirect, MailVehicle,\n  MailReader. Domain/Operations: Operations, IntegrationChecks.\n- Domain/Photos: Memory (was Geheugen), Storage/SealedMediaDisk and\n  Storage/S3Presigner. Domain/CarPass: CarpassPassword.\n- Integrations: IntegrationCredentials, Cutout/RemoveBgKey."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229142607-3b2367"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e2d8dcc9cadb439a350ba28632dbecf0df123b82",
+            "branch": "workbench/score-sheet-in-parts",
+            "files_sha256": "3fe269d9c60bd67f0e1ab504fa3cd1af92797c872907ca91e658c2038b718d11",
+            "message": "Take saving out of the score sheet screen\n\nScoreEntry holds what is written on a sheet and when a score, an absence,\nfeedback or a maximum cannot stand. The screen keeps asking who may write\nand shows what was refused. Its windows, the choice of pupils and the test\nby question each have a file, and so does each part of the view.\n\nSame state, texts, HTML and rows as before; hasMaximum() on the screen had\nno caller left and went."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261229132859-329a85"
+}

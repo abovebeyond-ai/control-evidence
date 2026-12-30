@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`OwnStockList`, the screen with a garage's own cars, was 888 lines: the filters as a query and as chips, three cached lists, the figure above the list, the Car-Pass chips, the option and sold windows, the row actions, deleting, and the notice to colleagues.\n\n**What changes**\n\n- `OwnStockSearch` reads the filters: as arguments for the query and as chips. One table says which filter compares how.\n- `OwnStockFilters` remembers the lists it makes; `OwnStockFigure` writes the line beside the title.\n- `ChipsOnPage` in Car-Pass answers for the chips of a whole page.\n- `PublishOnPortals` and `SellFromList` are actions. Both can now be used without this screen.\n- The option window, the sold window, deleting and the switches in a row stand in four traits beside the component, which is now 311 lines.\n- Budgets lowered: files over 500 lines 11 to 10, broad catches 170 to 167. The rules name the new places.\n- Clicking away a chip can only empty a filter; the call used to accept the name of any property.\n\n**What stays the same**\n\nWhat the screen shows and does. The old and the new component ran the same steps side by side (every filter in Dutch and French, sorting, ticking, every row action on own, sold, draft and foreign cars, both windows) and gave the same HTML, view data, events and rows in the database.\n",
+            "branch": "workbench/own-stock-list",
+            "title": "Split the list of own cars by what it does"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229173241-efe519"
+}

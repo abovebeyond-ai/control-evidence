@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Each of the 40 newest trends held a sentence in which the engine speaks of its own counting: \"So far this is a weak signal built on 3 reports, though it is evidence-backed.\" A reader comes for what people do; how much a trend rests on is shown beside the text as figures.\n\nThe cause was the instruction. The writer got every count and our registry of labels as the only words it could judge with, and an example that states a count. So it used them.\n\n- `instructionsFor` (`proveml-bridge.mjs`) now gives the writer the exact declaration of each pattern and asks for its own words about people between the braces. No counts, no labels. The verifier is unchanged and still checks what is written.\n- The pattern list in the prompt of `suggest.mjs` no longer carries status and signal count.\n- `aboutItself` (`plain-check.mjs`) finds such sentences. A trend that has one is rewritten once, together with the other checks; what is left after that is taken out, sentence by sentence, and never down to an empty text. The batch path, which has no rewrite, only takes them out.\n- `consolidate.mjs` does the same for merged trends, and `checkPlainEdit` refuses an edit that has one.\n- The swipe cards use the same check instead of a wider one of their own. On the 40 trends both find the same sentences. Ordinary uses stay free: a tooth that signals status, a knitting pattern, a confirmed date.\n\nExisting trends are not rewritten: a new text is a new claim, and all its evidence would have to be judged again.\n\nTested: the full suite, and five trends written anew by the model the engine uses, from summaries of their real evidence. All five verified and none spoke of the counting.\n",
+            "branch": "workbench/trend-text-voice",
+            "title": "Write trends about people, not about how they were counted"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229182056-6e1c41"
+}

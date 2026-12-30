@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`app/Support` is for what every module needs. Eight of its classes belong to one module and are only found there by whoever already knows them. The insights page built two of its tabs, and the country names of its map, inside the controller.\n\n## What\n\n- **Sales**: `BoughtVehicleCopy`, `CustomerModePrice`, `CustomerModeState`\n- **Biddings**: `OfferedCars`\n- **Vehicles**: `PriceHistory`\n- **Sites**: `ShowroomSlide`\n- **Garage**: `Invitations`\n- **Assistant**: `ChatReplyHtml`\n- **`InsightsController`** has one method per tab, and `NetworkMap::shown` gives the map with its countries by name.\n\nThe classes moved as they were, apart from layout. No screen, address or figure changes.\n\n## Checked\n\n- The existing tests pass without a change other than the new names.\n- `app/Support` holds 45 loose files instead of 53, and that number is locked in.\n",
+            "branch": "workbench/insights",
+            "title": "Move eight loose classes to their modules, split the insights page per tab"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229133214-06b0c9"
+}

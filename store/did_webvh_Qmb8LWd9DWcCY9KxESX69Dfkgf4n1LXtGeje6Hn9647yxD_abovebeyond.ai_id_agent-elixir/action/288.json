@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"@astrojs\\/netlify\",\"to\":\"8.3.1\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"astro\",\"to\":\"7.5.4\",\"lock\":\"package-lock.json\",\"lockOnly\":true},{\"pkg\":\"vite\",\"to\":\"8.4.6\",\"lock\":\"package-lock.json\",\"lockOnly\":true}]"
+            },
+            "packages": 3,
+            "plan_sha256": "6e44deaf3c95879f1d0f2496e4a927129a4fdd28a94051ca552e79603be4a8bd",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "01MB0EAASZR0S1FTEDAT53GP29"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6f358ebb5c2dc1dbedf3e2818c48b98fca25c561",
+            "branch": "workbench/showroom-slide",
+            "files_sha256": "b4f0688cbf8e3a7b68f18715fb93cba35102ff7d51810c1dc1e10fd5800cd926",
+            "message": "Split a showroom slide into what is on it and how it is drawn\n\nShowroomSlide says what a slide shows. SlideCanvas draws text, blocks and\npictures with Imagick or GD, and SlideText writes the figures and fits words\nin the room there is. Every slide is the same picture."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230070847-e52cd2"
+}

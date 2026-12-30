@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`UserController` did seven jobs in 481 lines: the user form, the invitation, the second factor, the API token, entering an account, the profile photo, the terms of use and even the Excel file of the own stock. What a garage may write on a user stood between them.\n\n## What\n\n- `UserController` keeps the form of a user and the saving of it.\n- **Actions in `App\\Domain\\Garage`**: `AddUser`, `ReplaceProfilePhoto`, `ResetSecondFactor`.\n- **`UserRequest::fieldsFor()`** decides which fields and which role this actor may write.\n- **`UserAccessController`**: the invitation, the second factor and the API token.\n- **`DelegationController`** enters an account from the user list the way it already did from the garage list, with one shared start.\n- **Own controllers** for the profile photo, the terms of use and the Excel file of the own stock (`OwnStockSheet` builds the rows).\n- The list `settings/user/index` had no address left and is removed.\n\nAddresses, route names, rights and screens stay the same.\n\n## Checked\n\n- 198 requests as administrator, representative and garage user, recorded on the old code and compared with the new: status, message, stored columns, widgets, files and mails are equal, and so is every cell of the Excel file.\n- A test that read the controller's source for the word \"password\" now posts one with a new user and checks that it is not kept.\n- The rule documents name the new classes; the quality budgets are lowered to the new counts.\n",
+            "branch": "workbench/users",
+            "title": "Split the user screens into thin controllers and actions"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229095601-ebd273"
+}

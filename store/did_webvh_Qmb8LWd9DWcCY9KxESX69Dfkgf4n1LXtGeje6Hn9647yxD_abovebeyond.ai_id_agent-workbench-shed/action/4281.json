@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "04e0a90dc2ed1c0ec3bcfc25bb4b98bf9ae98489",
+            "branch": "workbench/order-own-records",
+            "files_sha256": "379c673871233b62eced0ab9ebf2e18bbffa25709cf79e6242a157fa6a6b01d1",
+            "message": "Refuse a car or customer of another garage on a quote, order or rental\n\nThe windows open only for a car the garage may see, but saving did not\nask it everywhere. A hand-made request could quote a car another garage\ndoes not share, turn that quote into an order that marked the car sold,\nor move an order or rental to another garage's customer or car.\n\nEvery one of these ways now asks VisibleVehicle, and the car, the maker\nand the VAT of an existing document stay as they were made."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229101419-955989"
+}

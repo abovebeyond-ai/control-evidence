@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`OfferController` (300 lines) and `RentalController` read the form, stored it and worked out what the document prints. `OfferteRequest` held validation rules that no controller ever used, while a business rule named them as enforced.\n\n## What\n\n- **`QuoteRequest` and `RentalRequest`** say what a new or changed quote or rental stores.\n- **`QuoteLeases`** keeps the lease formulas of a quote in line with its form.\n- **`WarrantyOnQuote`** gathers the warranty programmes, the PureTech remark and road assistance a quote prints.\n- **`LendCar`** lends a car, and gives it its new mileage when it comes back.\n- **`OrderFormController::fromQuote`** opens the order window from a quote, next to the other ways to that window.\n- **`OfferteRequest`** and an unused list helper are removed. Rule R S4-2.3 now says what the window asks and what saving refuses.\n\nOne answer changes: a quote sent without a customer is refused, where it ended in an error page. Everything else stays the same.\n\n## Checked\n\n- Some 120 requests were recorded on the old code and compared with the new: every kind of car, quotes and rentals of the own and of another garage, making, changing, opening and removing. Answers and stored rows are identical apart from the case above.\n- A new test covers the lease formulas: stored, changed, added, removed, and a car that cannot be leased.\n- The PDF documents are covered by the existing tests, which pass unchanged.\n- Three PHPStan baseline entries are gone.\n",
+            "branch": "workbench/quotes",
+            "title": "Split quotes and rentals into requests and actions"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229121225-34ce27"
+}

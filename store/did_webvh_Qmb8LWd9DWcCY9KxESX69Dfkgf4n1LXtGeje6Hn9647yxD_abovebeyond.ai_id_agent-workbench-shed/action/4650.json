@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A small push on a swipe card counted as an answer: 90 px, or 35 px when it was quick. Answers were given by accident.\n\n- A choice now takes over a third of the card (at least 130 px, at most 240), or a real flick of 90 px at 0.7 px per ms.\n- A drag must be more clearly sideways before the card moves at all, so scrolling with some drift stays scrolling.\n- The word on the card is an outline while it moves and fills once letting go counts.\n\nTested: 254 tests and the build, and eight touch gestures in a browser at phone size: small, slow, short and slanted ones do nothing, a clear swipe to either side answers. Not tried on a real phone.\n",
+            "branch": "workbench/firm-swipe",
+            "title": "Take a clear swipe for an answer, not a small push"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261229184003-d39dfc"
+}

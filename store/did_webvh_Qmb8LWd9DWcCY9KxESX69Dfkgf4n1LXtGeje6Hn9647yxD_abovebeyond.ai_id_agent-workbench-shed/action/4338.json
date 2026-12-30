@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nEvery mail around a bidding went through `MailHelper::sendMails($bidding, 'WinnerMail')`: a helper behind a facade that took the name of a mail, collected readers for all of them, and then chose per name what to do. The check whether a car suits a reader (make, fuel, mileage) was written out four times.\n\n## What\n\n- **`BiddingMails`** has one method per moment: `newCar`, `carChanged`, `outcome`, `lastDay`, `aboutToLapse`, `released`.\n- **`BiddingReaders`** says who hears about a bidding: the invited garages and traders, or everyone who bid. The check on preferences stands there once.\n- The `MailHelper` class and its facade are gone.\n\nOne difference: when the garage or the winner has no mail address, no mail is queued. Until now it was, and it failed three times.\n\n## Checked\n\n- Old and new were run side by side on the same 800 biddings, 4,800 calls and 7,670 mails: every circle of bidders, garages and traders with each preference, a reader without an address, a deleted car, an unsaved sheet, a winner of each kind. The mail, the reader, the language and the order are the same, apart from the mails without an address.\n- A new test covers the missing address. The test on a changed bidding car now checks the mail itself instead of a mocked helper.\n- One PHPStan baseline entry fewer, none added.\n",
+            "branch": "workbench/bidding-mails",
+            "title": "Give the bidding mails a place in the biddings module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229131008-f36773"
+}

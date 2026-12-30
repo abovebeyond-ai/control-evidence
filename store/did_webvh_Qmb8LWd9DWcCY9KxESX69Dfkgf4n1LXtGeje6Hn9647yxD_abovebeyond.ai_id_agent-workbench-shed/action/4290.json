@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`OrderController` read the form of an order, sold the car, kept a half-typed form in the session, drew the document and listed the sales between garages, in 420 lines. The same amounts were read in three places, each leaving out its own list of fields.\n\n## What\n\n- **`MakeOrder`** makes an order for a customer or from a quote and sells the car with it.\n- **`OrderRequest` and `OrderFromOfferRequest`** say what an order stores. `ReadsAnOrder` holds what they share: the amounts as typed, the customer and the take-over car of the own garage, and the columns no form sets.\n- **`OrderFormController`** opens the window, for a car or for an order that exists. `OrderDraft` brings back what a dealer had typed before entering a trade-in car.\n- **`DealerSaleController`** lists the cars garages sold to each other and prints one such sale.\n- **`OrderController`** (167 lines) keeps the overviews, making and changing an order, and its document.\n\nAddresses, route names, rights and screens stay the same.\n\n## Checked\n\n- Some 80 requests were recorded on the old code and compared with the new: every kind of car (own, sold, in option, shared, not shared, bought over), every quote, changing, opening and removing orders, and the lists. Answers, stored orders, extras and cars are identical.\n- The PDF documents are covered by the existing tests, which pass unchanged.\n- The test for a car in option called a private method; it now goes through the form's address.\n- Three PHPStan baseline entries are gone.\n",
+            "branch": "workbench/orders",
+            "title": "Split the orders into the form, the sale and the document"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261229115941-e5821c"
+}

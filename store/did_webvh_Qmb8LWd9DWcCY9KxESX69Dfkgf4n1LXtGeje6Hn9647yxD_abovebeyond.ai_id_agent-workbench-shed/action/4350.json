@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Posts for the yardstick are translated forty at a time. An answer that could not be read (one item too few, a stray quote) threw all forty away: on the first full run 398 of 1,198 posts did not come through, without a message saying why.\n\n- An answer that cannot be read is now asked again in two halves, down to the one post that spoils it. The rest is kept.\n- No answer at all (a limit, an account that is down) is not asked again at once, so a pause at the provider does not turn into a storm of calls.\n\nThe unreadable answers themselves were not kept, so the exact cause is not proven; splitting works for either.\n\nAfter the merge: `node bin/trend-yardstick.mjs --fill` once more picks up the posts that are left.\n\nTests: the whole suite passes, with a new test for one post that spoils its round.\n",
+            "branch": "workbench/translate-in-halves",
+            "title": "Yardstick: ask an unreadable translation again in halves"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261229132437-371d51"
+}
