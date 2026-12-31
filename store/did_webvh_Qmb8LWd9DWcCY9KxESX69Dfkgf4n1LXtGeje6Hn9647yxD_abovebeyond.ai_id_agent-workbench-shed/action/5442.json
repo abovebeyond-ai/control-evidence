@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "068ae4158d7d01ff5c50f53b992ff630697fcba1",
+            "branch": "workbench/openspout-advisory",
+            "files_sha256": "e7c1b94a804e59d61ab64aa4f7ba16a67f0ccfc57b5976ca03a64c995b4ed90b",
+            "message": "Set aside one openspout advisory until a fixed release exists\n\nPKSA-ksz1-8djv-qfc9 is about reading a crafted XLSX file. The app only\nwrites XLSX files, and there is no fixed release yet. Every other advisory\nstill fails the audit."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231070954-b8de9b"
+}

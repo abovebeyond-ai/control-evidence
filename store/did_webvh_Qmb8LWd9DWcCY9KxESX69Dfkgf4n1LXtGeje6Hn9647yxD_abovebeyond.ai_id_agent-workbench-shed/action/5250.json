@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e906410928ca14b7d5836c451bdebb190e806af2",
+            "branch": "workbench/modules-curriculum",
+            "files_sha256": "0337112b1dcff139358cfd844a4c3610530d20ab86e34d7d68c7d90d595a7cc2",
+            "message": "Give goals, clusters and courses a module\n\nNine services and rules move from app/Services/Curriculum to\napp/Domain/Curriculum. Nothing they do changes.\n\nA test checks that every path the version of the agent actions is worked\nout from finds a file, so a move cannot drop one in silence."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230181642-f8a0d2"
+}

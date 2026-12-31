@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An agent can now prepare changes to the classes of a school, and Naviskore carries out exactly what a person approved.\n\n- `naviskore.classes` lists the classes of a school in the running school year, and the programmes a class can have.\n- `naviskore.class_add`, `class_change` and `class_remove` use the rules of the form (`OfferingRules`, now shared) and the service of the page.\n- Whoever is asked reads two consequences in the same sentence: a Smartschool code decides which pupils are enrolled, and another programme or year can change the report of the pupils in the class, with their number.\n- A class with pupils, former pupils, archived reports or a group is not removed, as on the page.\n\n**What it does not do**\n- An agent sees how many pupils a class has, never who. Putting pupils in a class or a group is not offered: whoever is asked would read only a number.\n- A class that is added or changed leaves no line on the page Wijzigingen, by an agent as little as by a person. The receipt keeps what was approved and by whom.\n\n`OfferingService` no longer knows form requests, so that budget goes from 3 to 2.\n\n**Checked**\n- A class added by an agent is the same row as one saved with the form.\n- The protocol's own checker, with writes, on an invented school.\n- The full suite, static analysis and code style.\n",
+            "branch": "workbench/agent-actions-classes",
+            "title": "Let an agent add, change and remove a class after a yes"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230111121-45f26d"
+}

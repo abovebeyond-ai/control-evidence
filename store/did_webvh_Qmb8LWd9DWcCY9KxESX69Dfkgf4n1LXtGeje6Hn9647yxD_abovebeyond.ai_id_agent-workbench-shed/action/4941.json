@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage that buys a colleague's car gets a copy of it. That copy carried the seller's internal number. The number belongs to the seller's own administration: at the buyer it can clash with a number already in use, and it says nothing.\n\nThe copy now has no internal number, so the buyer can fill in one of its own. The seller's car keeps its number, and the purchase still records which car it was. Cars bought earlier are left as they are, because a garage may have started using the number by now.\n\nRule S5-3.5 says so too.\n",
+            "branch": "workbench/bought-car-own-number",
+            "title": "Leave the internal number of the seller off a bought car"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230103648-2a32e8"
+}

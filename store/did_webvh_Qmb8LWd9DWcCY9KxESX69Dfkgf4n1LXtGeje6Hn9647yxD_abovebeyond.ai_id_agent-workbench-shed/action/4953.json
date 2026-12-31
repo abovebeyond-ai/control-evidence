@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The email address of an account is also the way back in after a forgotten password. Changing the password already asked for the current one; changing the address did not, and nobody was told.\n\n- On \"Mijn profiel\" another address asks for the current password. The field appears once a different address is typed. Name, phone and language ask nothing, and capitals alone do not count as another address.\n- The user screen of the garage keeps the own address fixed and points to \"Mijn profiel\". An administrator can still correct the address of somebody else.\n- Whoever changes it, the address the account had until then gets a short mail in the language of the user, saying what to do if they did not do this themselves. An account nobody has entered yet gets none, because its address may have been a typing mistake. If the mail fails the change stands and the failure is reported.\n\nThe new address is not confirmed by a link first; that is unchanged. New rule P2-3.27 describes this. The texts exist in Dutch, French, English and German.\n",
+            "branch": "workbench/address-change-asks-password",
+            "title": "Ask for the password when somebody changes their own address"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230104843-65fade"
+}

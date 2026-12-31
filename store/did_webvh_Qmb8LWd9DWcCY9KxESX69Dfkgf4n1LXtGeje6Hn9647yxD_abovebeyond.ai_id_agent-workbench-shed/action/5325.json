@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The last services move: the thirteen that make the reports and statistics go to `app/Domain/Reporting`, and `CampusScoreTransferService`, which copies scores, goes to `app/Domain/Scoring`.\n\nWith that every area of the application is a module, and each uses only what stands before it: Schools, Changes, SchoolManagement, Curriculum, Scoring, Reporting. `ModulesKnowEachOtherOneWayTest` guards that.\n\n**Only moved**\n\nFourteen classes move. Every other file changes only the name or the path it asks for.\n\n**What named the old folders**\n\n- The weekly mutation run (`infection.json5`) reads the reports from their new folder\n- The count of services that know the screens reads `app/Domain` only\n- The style sheet looked for class names in a folder that never existed; it now names `app/Domain`. The built style sheet is the same file, to the byte\n- `CLAUDE.md` shows the new structure and the order of the modules\n",
+            "branch": "workbench/modules-complete",
+            "title": "Complete the modules: reporting has its services"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230202531-0f3bf0"
+}

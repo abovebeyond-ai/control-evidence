@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 3 of 4 towards analysis level 6, where every parameter, property and return value says what it holds.\n\n- Jobs, mails and notifications only gain doc comments: their properties stay as they are, so anything already on the queue still loads.\n- Five long methods are split into named steps: `GarageFigures::profiles`, `GarageHealth::compute`, `MailPreview::views`, `PreviewRefresh::handle` and `VehicleLifecycleReport::handle`. Old and new were run side by side on seeded data and gave the same results, output and queries in the same order.\n- Reading a garage's acts moved from `GarageHealth` to its own class, `GarageActs`.\n\nBehaviour stays the same. The full suite (4,874 tests) is green on the four parts together, and static analysis reports nothing.\n",
+            "branch": "workbench/typed-insights",
+            "title": "Insights, commands, jobs and mails say what goes in and out"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230145144-ee8b39"
+}

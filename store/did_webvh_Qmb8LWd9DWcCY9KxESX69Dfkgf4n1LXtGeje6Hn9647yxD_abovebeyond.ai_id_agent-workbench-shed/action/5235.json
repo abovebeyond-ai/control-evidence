@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The services and rules for classes, periods, pupils and staff move to a module of their own, `app/Domain/SchoolManagement`, next to `Schools` and `Changes`.\n\n**Only moved**\n\nTwelve classes move. Every other file changes only the name or the path it asks for. One test lists file names in alphabetical order, so two of its lines change place.\n\n**What stays for now**\n\n- The exceptions of this area follow in a pull request of their own, to keep each one small enough to read\n- `CampusScoreTransferService` copies scores, so it moves with scoring\n",
+            "branch": "workbench/modules-school-management",
+            "title": "Give classes, periods, pupils and staff a module"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230175457-9e2058"
+}

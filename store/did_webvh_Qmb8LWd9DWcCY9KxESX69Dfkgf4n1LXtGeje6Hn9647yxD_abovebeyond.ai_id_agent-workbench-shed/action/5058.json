@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing behaves differently: every answer of the API and every page is the same.\n\n- 22 resource classes started with a small letter (`vehicleResource`); they are named the way every other class is. The answer for one car is built in named steps, and the name in four languages is made in one place.\n- The warranty screen has one step per question it answers.\n- Controllers and middleware say what every action returns, and their Dutch comments are in English.\n\nThe answers of the resources were compared old against new for varied cars, as JSON and as XML: 1,280 comparisons, byte for byte equal. The warranty screen was compared for 4,320 combinations of view, order and answer, all equal.\n",
+            "branch": "workbench/tidy-resources",
+            "title": "Resources with proper class names, controllers that say what they return"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230122840-e50200"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The three report tables each wrote out the same thing: a result, and the scores behind it when you tap it. Eight times in all, with four sets of the same open and close methods.\n\nIt is one part now, `LevelScores`, with `CourseFeedback` and `Chevron` next to it. What a cell says is in `scoreKinds`, with tests, and a table keeps one value for the window that is open.\n\n| File | Lines before | Lines after |\n| --- | --- | --- |\n| `TableSection.vue` | 579 | 280 |\n| `ReportPreparationSection.vue` | 649 | 408 |\n| `DeliberationSection.vue` | 319 | 276 |\n\n**The screens stay the same**\n\nCompared between the old and the new parts on test data, in Chrome: 228 pictures of the screens and the content of 4,940 score windows, odd values included. No difference.\n\n**Gone, because nothing used them**\n\nTwo Vue components and five Blade components.\n",
+            "branch": "workbench/report-parts",
+            "title": "One part for a result with the scores behind it"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230204208-609420"
+}

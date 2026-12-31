@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Third of three parts towards PHPStan level 7, for the controllers, Livewire screens, models, websites and photos.\n\n- The price a website shows is worked out in SQL with fixed text; the garage, margin and VAT go in as bindings.\n- Sorting a list accepts only ascending or descending.\n- When a car disappears between the two queries of a website list, the other cars still show; that used to be an error page.\n\nNinety-seven answers of the public, partner and older API are the same before and after, and so are the website prices, filters and slider bars for 900 made-up cars in 35 combinations of VAT and margin. The full suite is green on this part alone.\n",
+            "branch": "workbench/values-3",
+            "title": "Screens, websites and photos handle every value they can get"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230160419-9076ec"
+}

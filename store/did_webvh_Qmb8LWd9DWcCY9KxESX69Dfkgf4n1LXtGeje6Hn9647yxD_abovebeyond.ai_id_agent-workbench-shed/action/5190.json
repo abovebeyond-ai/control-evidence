@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3ea1dda632f6ccddee95b5de4470737347c89eca",
+            "branch": "workbench/modules-schools-changes",
+            "files_sha256": "9176fd8e500b50a8dbe621c6ff7a7b1618e7cbd03ddd45f382626b7e889edeb3",
+            "message": "Give schools, changes and Smartschool a place of their own\n\nThe first classes move to app/Domain: which school is asked and its rules\n(Schools), and the trace of who changed what (Changes). The connection with\nSmartschool moves to app/Integrations. Nothing they do changes.\n\nA test keeps the modules from knowing each other in a ring."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230165002-b638a4"
+}

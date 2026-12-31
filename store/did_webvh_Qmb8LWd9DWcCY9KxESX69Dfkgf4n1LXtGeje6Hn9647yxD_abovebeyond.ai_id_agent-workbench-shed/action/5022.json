@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Test data only: nothing in the platform behaves differently.\n\nThe last modules follow: the tests of Access, Platform, SharedStock, Vehicles, Transport, Events, Garage, Insights, Billing and Entitlements use the factories too. What each test asserts is unchanged.\n\n`tests_rows_made_by_hand` goes down from 448 to 199. What is left are mostly rows a test writes straight into the table on purpose, or helpers shared by many tests.\n",
+            "branch": "workbench/factories-everywhere",
+            "title": "Use the factories in the tests of the other modules"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230114208-5dfb80"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "db949e679b06a88d0d362664f439195102eb443e",
+            "branch": "workbench/first-week-of-a-period",
+            "files_sha256": "7a32720cf4a79736201bc1a0f1dfced49b88068ec7cb7efb45f3a560dafd839d",
+            "message": "Find a new period from its first day when preparing a pupil\n\nThe screen that prepares a pupil's report also finds a period that ended less\nthan a week ago. Looking that week back moved the start of the period along,\nso a new period was only found from its eighth day on: until then a teacher\nwas sent back to the dashboard."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231063031-9365d5"
+}

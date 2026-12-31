@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Second of three parts towards PHPStan level 7, for sales, vehicles, billing, partners, Car-Pass and the outside services.\n\n- The distance to a garage takes its coordinates as bindings.\n- The answers of RealGarant, AutoConnect and VWE say which shape they have.\n- A device cookie that is not text no longer gives an error page at sign-in; the code is simply asked again.\n\nPrices, option filters, warranty answers and distances were compared before and after on 318,077 random inputs, without a difference. What goes to Mollie, RealGarant and Car-Pass is unchanged. The full suite is green on this part alone.\n",
+            "branch": "workbench/values-2",
+            "title": "The domain modules handle every value they can get"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230160146-fe3f4f"
+}

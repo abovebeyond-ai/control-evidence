@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What a teacher does with projects, evaluations and score sheets stood in three places: `app/Services/Scoring`, `app/Support/Scoring` and `app/DTOs/Scoring`. It moves to a module of its own, `app/Domain/Scoring`.\n\n**Only moved**\n\nFourteen classes move. Every other file changes only the name or the path it asks for.\n\nThe scoring engine and the exceptions of this area follow in pull requests of their own.\n",
+            "branch": "workbench/modules-scoring",
+            "title": "Give projects, evaluations and scores a module"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230194912-21de74"
+}

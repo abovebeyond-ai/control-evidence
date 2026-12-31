@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Second of six steps that bring every screen onto one design: all forms, the reports, the pupil pages, report preparation and the class council.\n\n**What people see**\n- Every page to add or edit something has the same shape: \"Annuleren\" and \"Opslaan\" at the bottom, and a way back at the top. Several had no way to cancel.\n- Titles follow one pattern: \"Klasgroep toevoegen\", \"Klasgroep bewerken\".\n- A coloured cell in a report also says its colour in words, so nobody depends on colour alone.\n- The reports and the class council fit a phone; the term report used to hide its second column there.\n- The form for a new period offers lists for grade, year and stream, and date fields instead of dates to type by hand. Editing a period always offers stream A and B; it used to offer only streams that another period already had.\n\n**What does not change**\n- What is counted and saved, and the printed reports.\n\n**Between the steps**\n- The lists, projects, evaluations and the score sheet follow. Until then some buttons there still say \"aanmaken\" where the form says \"toevoegen\".\n\n**Checked**\n- What each form sends, untouched, compared with main on 34 pages. The only differences are two notations the server reads the same way: `PUT` for `put`, and `1` for `on` in the role boxes.\n- `EveryFormCanBeSentTest` opens the pages to add or edit and checks for one button to save and a way out.\n- The full suite, unit tests, static analysis and lint. Scores behind a cell opened by tap, mouse and keyboard.\n- Pictures of the screens on a computer and on a phone.\n\nPortal: Alle formulieren in Naviskore werken nu op dezelfde manier, en de rapporten en de klassenraad zijn goed leesbaar op een telefoon.\n",
+            "branch": "workbench/design-2-forms",
+            "title": "Forms, reports, pupils and class council (redesign 2 of 6)"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230093843-be8f66"
+}

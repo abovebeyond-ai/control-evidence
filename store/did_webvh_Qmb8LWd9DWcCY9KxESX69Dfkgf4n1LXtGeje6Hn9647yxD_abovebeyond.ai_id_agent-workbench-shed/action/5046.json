@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing behaves differently for a garage, a partner or the office.\n\n- The three long jobs (`ProcessImage`, `ProcessVehiclePhoto`, `BuildShowroomZip`) and the long commands are split into steps with a name. The file names, the disks and the order in which photos are written are the same. Job classes, constructors and properties did not change, so jobs that are on the queue during the deploy still run.\n- Methods say what they take and return where the code proves it, and docblocks that only repeated the signature are gone.\n- Dutch comments in the console, mail, integration and support classes are short English ones.\n\nOne difference in a command that is run by hand: `forceUpdateWebhook --withOldVehicles` skips a log row it cannot read, where it used to stop with an error.\n\nThe commands without a test (`CarpassSmoke`, `VweSmoke`, the old-cars option of `ForceUpdateWebhooks`) were run old against new on faked answers: output, exit codes and calls are identical.\n",
+            "branch": "workbench/tidy-jobs-and-commands",
+            "title": "Tidy the long commands and photo jobs"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230121331-05d271"
+}

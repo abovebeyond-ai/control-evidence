@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "After an update, `kubo deploy` looks whether the sign-in page opens. On a server whose `APP_URL` is `http://localhost` it said it could not see the page, while KUBO worked: nginx sends that address on to the school's own name, and the check then looked for that name outside the server.\n\nEvery name on the way now leads to the server itself. A page that says KUBO is closed still does not count as the sign-in page.\n\nA new test sends the check on to a name that cannot be looked up. It fails with the old check and passes with this one. The full suite passes, and these tests also pass on bash 3.2, the version macOS has. kubo becomes 0.31.2.\n",
+            "branch": "workbench/sign-in-check",
+            "title": "kubo deploy finds the sign-in page where the server sends it"
+        },
+        "resource": "kubo-global/kubo-school-platform"
+    },
+    "run": "workbench-20261230173546-01c6ea"
+}

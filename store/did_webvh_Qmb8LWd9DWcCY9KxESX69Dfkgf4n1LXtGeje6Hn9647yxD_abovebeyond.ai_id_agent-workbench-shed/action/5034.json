@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the full store the forms found inside wide acts (#694) are the best list so far, and it showed three faults:\n\n- one shift came out as several forms: turning down AI-made work was four of them, with 16 to 24 signals each;\n- the bar of 50 signals let through fan theories and lip-syncs, which fans have always done, and stopped forms that 14 to 19 sources show;\n- only a measured rise counted, while most forms have too few signals a week to measure one.\n\nSo `bin/big-trends.mjs` ends with one more step, and `write-trends.mjs` follows it:\n\n- a model puts together the forms that are one shift and leaves out what is ordinary. It is asked twice, apart from each other, and only what both readings say counts. Tried on 58 forms from the full store: 21 were called a shift by both readings, one by only one of them;\n- the bar is 15 signals from 10 sources over 8 weeks (`SHIFT`). It was chosen after seeing that list, so it is provisional: the editors' answers have to decide it;\n- a shift is \"rising\" only when `trendState` measured that, and otherwise \"emerging\". What was measured to fade is left out. For an emerging shift the writer is told never to say that it grows;\n- `--show` names the forms under a shift, and says when one source brings more than 40% of it.\n\nA list made with #694 goes on where it was: only this last step is still to do. No trend is changed.\n\nOn the copy with 3,286 signals one shift passes the bar: concerts and evenings with friends where phones are kept away, 24 signals from 14 sources, 3 of them from platforms. Tested: the full suite, with three new tests. Not yet run over all forms of the full store.\n",
+            "branch": "workbench/shifts",
+            "title": "Put forms that are one shift together, and say emerging where nobody counted"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230120140-2c10c9"
+}

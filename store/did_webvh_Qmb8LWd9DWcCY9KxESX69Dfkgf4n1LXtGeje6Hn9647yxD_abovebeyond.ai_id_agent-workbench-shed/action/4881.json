@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A garage that proposes a car to a customer sends a mail in the language of the garage. The button in it opened a page that existed only in Dutch, so a customer of a French-speaking garage went from a French mail to a Dutch page.\n\nThe page now follows the same language as the mail: its words, the facts of the car, the equipment, the page of an expired proposal, and the message when the question form is refused. The browser's language plays no part, as in the mail. The remark stays as the garage wrote it.\n\n- The words are in `lang/*/proposal.php`; the facts share theirs with the mail.\n- A value without a name in that language falls back to the Dutch one, as in the mail.\n- The Dutch page reads as before, except that a car's year, mileage and other facts take their words from the mail, which are the same words.\n\nProposals are still behind `features.relation_proposals`, off by default; a page that was already mailed stays open. New rule R S4-2.21. The translations have not been read by a native speaker.\n",
+            "branch": "workbench/proposal-language",
+            "title": "Show the proposal page in the language of the mail that leads to it"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230094953-9a7bdc"
+}

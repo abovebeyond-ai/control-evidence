@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shapes behind the dashboards and the report preparation stood in `app/DTOs/Dashboard` and `app/DTOs/Reporting`. They move to the reporting module, `app/Domain/Reporting/DTOs`.\n\n**Only moved**\n\nEight classes move. Every other file changes only the name or the path it asks for.\n",
+            "branch": "workbench/modules-reporting-overviews",
+            "title": "Move the shapes of the overviews to the reporting module"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230201542-01453f"
+}

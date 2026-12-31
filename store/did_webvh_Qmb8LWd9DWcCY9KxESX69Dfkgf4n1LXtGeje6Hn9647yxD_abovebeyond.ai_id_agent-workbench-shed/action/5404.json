@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A teacher who opened a pupil in \"Rapporten voorbereiden\" during the first seven days of a period was sent back to the dashboard: no period found. The page of the class did show the period.\n\n**Cause**\n\nThe screen also finds a period that ended less than a week ago. `subDays()` changes the date it is called on, so looking a week back moved the start of the period along with it. The date is now copied first.\n\n**Tests**\n\nFor test dates and for exam dates: a period that starts today, one of three days old, one that ended five days ago, one that ended nine days ago and one that starts tomorrow. On the old code the first two fail. Nothing changes for the other three.\n",
+            "branch": "workbench/first-week-of-a-period",
+            "title": "Find a new period from its first day when preparing a pupil"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231063031-9365d5"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`suggest.mjs` starts from patterns and takes at most eight signals of a concept, so a trend rests on a handful. `bin/big-trends.mjs` (#692) finds what people do together with every signal of the last half year that shows it. This turns such an act into a trend.\n\n`packages/pipeline/write-trends.mjs`:\n\n- writes only an act that stands on enough and that `trendState` calls a trend; what is of all times, or only a burst, is left out;\n- gives the writer up to eighty signals, spread over the half year, and keeps all of them as the trend's evidence, which `judge-support.mjs` then reads one by one as for every trend;\n- passes the rules every trend passes: the claims check with one rewrite, the headline and house voice, the day's births, a lane's share, the website's own condition;\n- when a live trend already rests on the same signals or says the same, the signals join it and its text stays as it is.\n\nBy default it only says what it would write and why the rest is left out, without a model call. `--write` prints the texts and stores nothing, `--apply` stores drafts. No cron line yet: nothing runs by itself.\n\nThe lines about place and people that the writer reads moved from `suggest.mjs` to `core/trend-context.mjs`, unchanged, so both writers use the same.\n\n`bin/big-trends.mjs` now waits and tries again every ten minutes when every account has spent its share or is at its limit. It used to stop after five failed calls.\n\nTested: the full suite, with five new tests, and one real text from 136 signals on a copy (one rewrite, because a loose figure was not a claim; $0.13 at list price). For that try the act was marked as rising by hand. Not yet run on the full list, and the waiting itself was not tried against a real limit.\n",
+            "branch": "workbench/big-trends-write",
+            "title": "Write a trend from everybody who shows it"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230082808-7835af"
+}

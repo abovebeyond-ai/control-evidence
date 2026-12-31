@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"ws\",\"to\":\"8.23.4\",\"lock\":\"package-lock.json\"},{\"pkg\":\"@vitest\\/mocker\",\"to\":\"5.0.3\",\"lock\":\"package-lock.json\"},{\"pkg\":\"postcss-selector-parser\",\"to\":\"6.1.6\",\"lock\":\"package-lock.json\"}]"
+            },
+            "packages": 3,
+            "plan_sha256": "28e6216384709a8492700f71f8f18247cc35089d7638a6195b8cfa28a110674e",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "01MB4TMXKMXSAQA3J60D6VZWFS"
+}

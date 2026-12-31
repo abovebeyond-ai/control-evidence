@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`stocklist:warm` fills the caches the first visitor after a deploy would otherwise pay for, and measures what each cache key costs. That bookkeeping stood between the parts it warms.\n\n**What changes**\n\n- `App\\Support\\Caching\\CacheMeter` measures milliseconds, queries and the slowest query per cache key.\n- The command goes from 504 to 407 lines: what to warm, for whom, and the check afterwards.\n- One file over 500 lines fewer (3 to 2). The two left are the car itself and its sheet.\n\n**What stays the same**\n\nWhat is warmed, the options and the report, including the run every ten minutes and the one after a deploy.\n\n**Checks**\n\nOld and new were run side by side with a cold and with a warm cache, over seven combinations of options. Apart from the measured times, the reports were identical.\n",
+            "branch": "workbench/warm-caches",
+            "title": "Measure what a cache key costs in a class of its own"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230083838-73ef8e"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An agent can now prepare which specific and complementary courses a class has, and Naviskore carries out exactly what a person approved.\n\n- `naviskore.class_courses` lists the courses a class has, and those the school can still give it.\n- `naviskore.class_course_add` and `class_course_remove` link one course or take it off, through the service of the page.\n- Only a course of the school itself can be linked, as in the lists on the page. Taking a course off leaves the course and its scores.\n- Whoever is asked reads of how many pupils the report can change, and sees the courses of the class before and after.\n\nNo screen changes, and an agent still sees no pupil.\n\n**What it does not do**\n- A course that is linked or taken off leaves no line on the page Wijzigingen, by an agent as little as by a person. The receipt keeps what was approved and by whom.\n\n**Checked**\n- The protocol's own checker, with writes, on an invented school: 142 passed, none failed.\n- The full suite, static analysis and code style.\n",
+            "branch": "workbench/agent-actions-courses",
+            "title": "Let an agent link a course to a class and take it off after a yes"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230112146-073475"
+}

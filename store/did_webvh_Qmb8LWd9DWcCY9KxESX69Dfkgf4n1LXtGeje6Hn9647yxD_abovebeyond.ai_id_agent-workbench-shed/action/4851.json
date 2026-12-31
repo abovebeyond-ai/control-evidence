@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was wrong\n\n`stack backup` copied seven paths of a company set up with `stack setup`. The rule book, what is remembered about people, agreements, drafts and documents were not among them, and nothing said so: `stack doctor` answered \"backups ok\". There was no command to put a backup back.\n\nOn a throwaway company the same moment gives 31 files before this change and 88 after it.\n\n## What it does now\n\n- **`stack backup`** takes all a stack is known to keep, also when `stack.json` was written before this change. It writes a manifest with the fingerprint of every file, copies a file again that changed underneath it, and names every file it does not know. `stack doctor` names those too.\n- **Keys are never copied and always named**: `keys.json`, `gate/secrets`, `gate/config.json`, `gate/store-keys`. A backup without them holds the data and cannot run. They have to be kept apart, by hand, in another place.\n- **`stack restore <backup>`** checks every file first, refuses while a service runs or when a file is damaged, sets aside what is there, and says which keys are still missing.\n- **`stack export <folder>`** writes conversations, rules, approvals and the signed record in files anybody can open. It only reads.\n\nThe second commit repairs `TestEveryPageFitsTheWindow`, which fails on `main` since a date in it is a day old.\n\n## Tried\n\nA throwaway company was backed up while it ran, its folder was taken away, and the backup was put back in an empty one with the keys and programs from elsewhere. It started, and all 12 records of its chain verified. A restore under a running company and one with a damaged file were both refused. `go vet` and all tests pass.\n\n## Limits\n\n- A backup made before this change has no manifest. `stack restore` refuses it; copy it back by hand.\n- Backups stay on the same disk until somebody copies them elsewhere.\n- What happened after the backup is only in the folder that was set aside.\n",
+            "branch": "workbench/backup",
+            "title": "Back up all a stack keeps, restore it, and export it for the company"
+        },
+        "resource": "bextrust/bextrust"
+    },
+    "run": "workbench-20261230092907-413a9f"
+}

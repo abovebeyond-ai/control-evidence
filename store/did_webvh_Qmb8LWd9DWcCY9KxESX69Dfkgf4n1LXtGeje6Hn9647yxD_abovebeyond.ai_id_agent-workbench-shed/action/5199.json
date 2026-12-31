@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The logic of the application is spread over `app/Services`, `app/Support`, `app/DTOs` and `app/Exceptions`, each with the same areas inside. What belongs together stands in four places, and nothing says which area may use which.\n\nThis starts a folder per module in `app/Domain`, with `Changes`: the trace of who changed what. The connection with Smartschool goes to `app/Integrations/Smartschool`.\n\n**Only moved**\n\nNine classes move. In the other application files only the import changes, apart from one line that names the path of a moved file.\n\n**What guards it**\n\n- `ModulesKnowEachOtherOneWayTest`: modules use each other one way, also through a third one\n- The layer rule covers `app/Integrations`, and the count of services that know the screens covers `app/Domain`\n- `CLAUDE.md` says where things go and the rules for a module\n\nThe other areas follow in pull requests of their own: schools, school management, curriculum, scoring, reporting.\n",
+            "branch": "workbench/modules-changes",
+            "title": "Give changes and Smartschool a place of their own"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230165823-648752"
+}

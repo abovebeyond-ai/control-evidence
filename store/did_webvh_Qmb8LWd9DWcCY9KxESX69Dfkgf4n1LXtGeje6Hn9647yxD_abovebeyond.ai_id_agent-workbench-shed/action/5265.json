@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The services for goals, clusters and courses are in `app/Domain/Curriculum`. What checks, compares and repairs a curriculum still stood in `app/Support/Curriculum`, and the exceptions in `app/Exceptions/Curriculum`.\n\nBoth join the module, and with that `Curriculum` is complete.\n\n**Only moved**\n\nFifteen classes move. Every other file changes only the name or the path it asks for, the rule book included.\n",
+            "branch": "workbench/modules-curriculum-support",
+            "title": "Complete the curriculum module"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230193821-434cbe"
+}

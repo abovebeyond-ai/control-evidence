@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 1 of 4 towards analysis level 6, where every parameter, property and return value says what it holds.\n\n- The models name the type of every relation, scope and list.\n- The showroom zip and the site details name their shapes once (`@phpstan-type`), so other classes can refer to them.\n- `SealedMediaDisk`, the disk used outside production, has native types on its paths. Those values already went into a native `string` parameter further on.\n- `OwnCopies` drops an `array_values()` around a list that was already a list.\n\nBehaviour stays the same. The full suite (4,874 tests) is green on the four parts together, and static analysis reports nothing.\n",
+            "branch": "workbench/typed-photos",
+            "title": "Models, photos and websites say what goes in and out"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230144751-d09164"
+}

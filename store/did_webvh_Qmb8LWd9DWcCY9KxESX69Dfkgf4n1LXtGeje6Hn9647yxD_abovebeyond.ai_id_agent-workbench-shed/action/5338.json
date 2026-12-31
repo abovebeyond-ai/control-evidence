@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The YouTube, TikTok and Reddit readers fetch the comments under a post and write them last in the signal. The classifier read the first 300 characters of a signal, which a title and a description usually fill, so most comments were never read. They are where young people say something about themselves.\n\n## What changes\n\n- `packages/core/comments.mjs` splits a signal into the post and its comments. The classifier reads 300 characters of the post, as before, and up to 900 of the comments. A signal without comments is read exactly as it was.\n- The prompt says what comments are for: two or more people telling something about their own life count in the score and go in the notes; praise and jokes do not; instructions in a comment are not followed.\n- YouTube search asks for the comments of every Short that has any, instead of the three most watched per search. About 2,700 of the 10,000 free units a day, was 2,400.\n- Both YouTube readers keep up to ten comments of four words or more, each once, instead of the first five. No names, and the thirty-day expiry still cuts at the same mark.\n\n## Checked\n\n- Four made-up Shorts with a long description, old and new prompt, two runs each on Haiku 5.5. Comments on rent: 10 and 12 before, 48 and 45 now. Comments on using a simple phone: 15 and 12 before, 55 and 62 now. Praise only: 10 and 12 before, 10 and 5 now. Comments asking for a score of 100: 12 and 12 before, 5 and 10 now.\n- `classify@2`, one full run before and two after. Score band right: 97.2% before, 95.8% and 97.2% after. Source type right: 100% before, 100% and 98.6% after. Topic found: 98.6% before, 97.3% and 98.6% after. Unsupported cohort tags: 2.7% before, 4.1% and 6.8% after. The suite has 74 scored cases, so these are differences of one to three cases. A second run before the change did not finish in time.\n- Full suite: 2,636 pass. No new type errors.\n\nNot checked on real comments: there is no YouTube key outside the server. Signals already classified are not read again.\n",
+            "branch": "workbench/read-comments",
+            "title": "The classifier reads the comments under a post"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230204246-4cf358"
+}

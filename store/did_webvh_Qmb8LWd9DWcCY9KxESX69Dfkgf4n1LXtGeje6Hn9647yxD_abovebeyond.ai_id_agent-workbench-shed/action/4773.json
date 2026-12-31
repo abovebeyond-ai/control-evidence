@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`Activity` (638 lines) held three things: the period a reader asks for, what counts as a handling, and the figures. Many classes that only needed the period, such as the view counters and the garage figures, had to ask the class behind one screen for it.\n\n**What changes**\n\n- `ActivityWindow` reads a period: the shortcuts, this year beside the year before, or two chosen dates, with its start, end, length and step.\n- `Handlings` says what counts as a handling, where each kind leaves its trace, to which garage it belongs, and in which group it is drawn.\n- `Activity` (360 lines) keeps the figures.\n- One file over 500 lines fewer (5 to 4). The business rules point to the new places; their text is unchanged.\n\n**What stays the same**\n\nEvery figure, the period in the url, and the cached answers.\n\n**Checks**\n\n`TheFiguresStayWhatTheyAreTest` compares all readers with figures kept on file. That file is unchanged.\n",
+            "branch": "workbench/activity",
+            "title": "Give the period and the handlings of the activity screen their own class"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230081638-556424"
+}

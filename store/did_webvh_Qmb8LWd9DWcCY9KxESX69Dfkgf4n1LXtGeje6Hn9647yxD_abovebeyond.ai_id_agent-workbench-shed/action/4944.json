@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "eafd0714f7a06ed3c2d32149981b952090b36fb9",
+            "branch": "workbench/score-sheet-by-question",
+            "files_sha256": "989b88fcf9c6f3082bad4d9293fb3abc97285179244034cdfe01ab6edce29c96",
+            "message": "Scores without empty decimals, and a test by question on the React score sheet\n\nThe database keeps two decimals, so a 7 came back as 7.00 in the fields of the\nscore sheet and in the lists on a report. One way to write points now, Points\nin PHP and points.js in the browser. What is saved does not change.\n\nThe React sheet, on trial for whom SCORING_REACT_SHEET names, now holds a test\nby question too. What the browser names and types is read in one place for\nboth sheets, QuestionSheet, so they keep the same rules."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230103832-65afaa"
+}

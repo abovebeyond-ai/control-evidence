@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first full list of shifts (90,642 signals, 18 shifts) had fifteen that stood on enough signals and sources. Among them were one wave of school protests in France, dear housing, and a subject of which 48% came from one source. Numbers tell what is too thin, not what is old news.\n\n- **Reading**: the prompt now also leaves out one running news story and a circumstance people are in. The shifts are read a second time the same way, which puts kindred ones together.\n- **Bar**: more than 40% of the signals from one source falls short.\n- **Cards**: when `bin/big-trends.mjs` finishes, what stands goes into `shift_cards`. The editors get these first on `/yardstick/trends`, in rounds of their own. A new list keeps the card, the answers and the words that were answered; it recognises a shift by its signals.\n- **Writing**: `write-trends.mjs` reads the cards instead of the file, and only writes what more editors call a trend than do not, once.\n- **Texts**: a figure only together with who counted it.\n\nChecked: 2,622 tests pass, types are clean. The new prompt was put to the shifts of the real list twice, four readings in all: both times the protests, housing, overtime and dear degrees fell away, and the two shifts about AI and work or study were joined. The whole chain ran on 3,286 real signals up to the card. The first reading with the new prompt has not run on the full store yet.\n\nAfter the merge: `node bin/big-trends.mjs --budget 10` reads the forms again and fills the cards. The two tables are made when first used.\n",
+            "branch": "workbench/shift-cards",
+            "title": "Let an editor say on a card which shifts are a trend, before one is written"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230165346-75dd5f"
+}

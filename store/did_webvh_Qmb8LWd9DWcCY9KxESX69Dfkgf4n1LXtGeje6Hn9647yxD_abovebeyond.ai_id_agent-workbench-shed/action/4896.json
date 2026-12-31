@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "e7c77d6516225515837a48f214b6531afcdd4cfb",
+            "branch": "workbench/new-password-signs-out",
+            "files_sha256": "74455e0bd3096f6a1b8a96f631d7d35f4c5b3d7c3b314fe1d6e66af5fde801ed",
+            "message": "Sign out the other browsers when a password changes\n\nA new password, on the profile or through the link in the mail, ends every other\nsession of that user and makes the \"stay signed in\" cookies of those browsers\nuseless. \"Sign out everywhere else\" did this already; the three share it now."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230100822-05e4bd"
+}

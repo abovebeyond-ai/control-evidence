@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "5b20224c0b204d0f4106441da14bd23923281423",
+            "branch": "workbench/smartschool-refusals",
+            "files_sha256": "7ec202c1bec1fe60adcfce16641a86de53332940ba702c890cd69c876ffddcde",
+            "message": "Say it when Smartschool refuses a part of the sync\n\nA wrong password or an unknown class code comes back as a bare number. The sync\npassed over it and reported success. A school with a refusal now counts as\nfailed, with Smartschool's own explanation. The other classes and the other\nschools still go through.\n\nThe class that talks to Smartschool gets its first tests, and loses five methods\nthat nobody calls."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230143456-fea647"
+}

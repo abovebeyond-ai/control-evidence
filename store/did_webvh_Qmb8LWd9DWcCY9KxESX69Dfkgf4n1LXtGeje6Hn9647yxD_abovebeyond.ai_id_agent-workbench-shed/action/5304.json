@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "ca01b665d385469933e68ba3bb2a6aa0f5af6eb9",
+            "branch": "workbench/modules-scoring-without-reports",
+            "files_sha256": "b4653c9578130ff020254118d73a6a30f3db115fb924f9012af9dbae24be6378",
+            "message": "Let scoring and curriculum stand without the reports\n\nThe scoring engine named each report it works for, and CurriculumService\nbuilt the courses of a report. The engine now asks for a level with\nscores (LevelWithScores), and the courses of a report are made by\nCoursesOnReport. The shapes and the percentage both use move to\napp/Domain/Scoring.\n\nEvery report stays the same."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230200806-8ffc94"
+}

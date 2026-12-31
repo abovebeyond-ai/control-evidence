@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A trend card now shows what the posts under it look like and where they come from.\n\n- **Pictures**: up to six per shift, out of its own signals: what came with the signal, else the picture its page names (og:image). Every site gives one before any gives a second, posts before news. Too small, a banner, a flat logo or the same picture twice is left out. Nothing is made up by a model.\n- **Logos**: of every site under a card, as the site gives them. No SVG. A site without one, or a report, keeps its name.\n- **Kept small and short**: copies of at most 640 pixels in `store/card-pictures/`, served only to editors and admins, thrown away by the next `--fill` when their card is gone or written. None goes to gentells.com. A page that refuses is left alone for two weeks.\n- **All trends**: `GET /yardstick/trends/all?from=0`, twelve at a time, with what the editor said of each.\n\n`node bin/trend-swipes.mjs --fill` fetches them, after the translations. Addresses go through the same check on the public web as pasted links.\n\nChecked: 2,628 tests pass, types are clean. On three trends of real signals: 15 pictures and 29 logos in 12 seconds, 0.7 MB. Zhihu, Bilibili and most other Chinese platforms give no picture.\n\n**Also: a doubt goes to the editors.** The second full list kept 8 shifts, 6 of them about AI, and lost buying secondhand first (28 signals, 18 sources). Only what two readings both called a shift counted. Now what neither calls a shift is out, and where they differ it goes on a card. The bars on signals, sources, weeks and one dominant source stay. Two different things done with the same tool are two shifts.\n\nTried on the shifts of the real list, twice: secondhand stays both times, the school protests and dear housing stay out both times. One of the others, queueing as an outing, fell away in one of the two: the readings still vary.\n\nAfter the merge: `node bin/big-trends.mjs --budget 10` reads the forms again, then `node bin/trend-swipes.mjs --fill`.\n",
+            "branch": "workbench/shift-pictures",
+            "title": "Show pictures and source logos on a trend card, and leave a doubt to the editors"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230172848-7e7cc3"
+}

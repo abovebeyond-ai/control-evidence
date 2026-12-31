@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Language.** The login page and the \"forgotten password\" pages were Dutch for everybody, because the platform only knows somebody's language after signing in. The error pages already look at the language of the browser. Every page before signing in does the same now: login, forgotten password, new password, invitation and the second step with a code. Dutch, French, English and German; any other browser gets Dutch. A language the visitor chose goes first.\n\n**A wrong password says so.** The login page came back without any message. It now says \"Het e-mailadres of het wachtwoord klopt niet.\" and keeps the address that was typed. The sentence is the same for an address without an account.\n\nUnchanged: who may sign in, the limits on the number of tries, and the one answer of the \"forgotten password\" form for every address. After signing in the language of the user counts, as before.\n\n`ErrorLocale` is now `VisitorLocale`, since it no longer serves only error pages. Test requests present themselves as a Dutch browser; they used to be an American one by default.\n\nThe translations have not been read by a native speaker. The privacy policy and the platform terms the footer links to exist as they are; only the names of the links are translated.\n",
+            "branch": "workbench/guest-language",
+            "title": "Let the pages before signing in follow the language of the browser"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230101500-dc1061"
+}

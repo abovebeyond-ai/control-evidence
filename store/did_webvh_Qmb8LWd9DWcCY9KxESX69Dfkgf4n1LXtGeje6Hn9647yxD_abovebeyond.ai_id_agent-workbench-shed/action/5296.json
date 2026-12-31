@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The exceptions about projects, evaluations and scores stood apart in `app/Exceptions/Scoring`, in a folder per subject. They move to the module they belong to, `app/Domain/Scoring/Exceptions`.\n\n**Only moved**\n\nEighteen exceptions move. Every other file changes only an import. The messages stay the same.\n",
+            "branch": "workbench/modules-scoring-exceptions",
+            "title": "Move the exceptions of scoring to their module"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230195859-9095de"
+}

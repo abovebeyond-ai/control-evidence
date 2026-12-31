@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Choosing a new password is meant to sign out every other browser: the profile page says so and rule P2-3.20 asks it. It did not happen. The profile used a Laravel call that only works together with a middleware this platform does not run, and the link in the \"forgotten password\" mail did not end sessions either.\n\nNow both end every other session of the user, and the \"stay signed in\" cookies of those browsers no longer work. \"Sign out everywhere else\" on the profile already did this correctly, so its code moved to `SignIn` and the three places share it.\n\nWhat somebody notices:\n\n- after changing the password on the profile: this browser stays signed in, the others ask for the new password;\n- after the link in the mail: every browser asks for the new password.\n\nNobody is signed out by the deploy itself.\n\nThe new test uses real sessions in the database and two browsers with their own cookies. It failed on the old code for both ways and passes now. It also checks that the sessions of a colleague stay.\n",
+            "branch": "workbench/new-password-signs-out",
+            "title": "Sign out the other browsers when a password changes"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230100822-05e4bd"
+}

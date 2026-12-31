@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing behaves differently: this takes out lines that said nothing.\n\nIn 80 models:\n\n- comments that were empty or only repeated the type of the property under them, and headers with a class name and package that repeat the file, some of them copied from another class;\n- `$primaryKey = 'id'`, which is Laravel's own default;\n- `public $errors`, which nothing filled or read, together with `isValid()`, `getRules()` and `getMessages()` on the base model, which nothing called.\n\nAbout 1,700 lines go and none are added. The PHPStan baseline loses 141 of its entries, because most of them were about those comments.\n",
+            "branch": "workbench/models-say-what-they-mean",
+            "title": "Take what says nothing out of the models"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230111824-8f149d"
+}

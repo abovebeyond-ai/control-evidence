@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3250b134c453556975a987267984f477b7a6d4f6",
+            "branch": "workbench/modules-complete",
+            "files_sha256": "efb53a346114af6759edc56c98d730203ec32a9bfbb551e422ed3e2a649efc0c",
+            "message": "Complete the modules: reporting has its services\n\nThe thirteen services that make the reports and statistics move to\napp/Domain/Reporting, and CampusScoreTransferService to app/Domain/Scoring.\nNothing they do changes.\n\napp/Services, app/Support and app/DTOs no longer hold an area of the\napplication; the checks and the documentation name the modules only."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230202531-0f3bf0"
+}

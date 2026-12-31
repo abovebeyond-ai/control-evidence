@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When Smartschool refuses a part of the synchronisation, the run now says so.\n\nSmartschool answers a wrong password or an unknown class code with a bare number. The sync passed over it and reported success, so a run that fetched nothing looked like a run with nothing to do.\n\n**What changes**\n- A refused class or teacher group is named in the output and in the log, with Smartschool's own explanation, or the number when that explanation cannot be fetched.\n- That school then counts as failed. The other classes and the other schools still go through, as before.\n- A class code that Smartschool does not know makes the hourly run of that school fail until the code is corrected.\n- Rule K1-3.1 describes this.\n\n**Tests for the connection itself**\n- The class that talks to Smartschool had none. The SOAP client now comes through the container, so a test can answer in the place of Smartschool. What is sent stays the same.\n- Five methods that nothing calls are gone: `getAllAdmins`, `getAllGroups`, `getAllStudents`, `getClassList` and `getPlatformUrl`.\n\n**Checked**\n- The full suite, static analysis and code style. Not checked against the real Smartschool.\n",
+            "branch": "workbench/smartschool-refusals",
+            "title": "Say it when Smartschool refuses a part of the sync"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230143456-fea647"
+}

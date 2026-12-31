@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "899913da8b447d5d1ca07ab7a7540196cfac4f53",
+            "branch": "workbench/pupil-lists-and-boxes",
+            "files_sha256": "9e50e3233625c4886d4cea63158dcfd41b9244a55121d290b3b312d258eb6a03",
+            "message": "Repair the pupil lists, the repeated years and two forms\n\n- The pages under five lists led nowhere after a search. A new search starts\n  on the first page again, and the schools of each row are loaded at once.\n- The boxes for repeated years opened empty, whatever was saved.\n- An admin could delete a complementary course every school shares, past the\n  button.\n- A username that is taken, also by a removed account, gives a message in\n  place of an error of the database."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231072428-8e335b"
+}

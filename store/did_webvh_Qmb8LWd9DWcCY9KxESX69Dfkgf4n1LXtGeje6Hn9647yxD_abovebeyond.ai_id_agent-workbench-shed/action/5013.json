@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1407ed12060da3b19eddc03a123d6fa7183c68a9",
+            "branch": "workbench/descriptions-in-full",
+            "files_sha256": "40961e3c407ac950821e3b03edb7cc3432df714204ec6525737c2107b8b5acee",
+            "message": "Keep the description of a cluster and a student group in full\n\nThe columns held 255 bytes and the database dropped the rest without a word,\nwhile the form of a cluster accepts 1000 characters and that of a student group\nsets no limit. Both columns are text now."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230114349-74c349"
+}

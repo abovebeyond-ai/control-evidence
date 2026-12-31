@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "47b74fe424eb49fa7d9b09a78c63c3f44a2937a6",
+            "branch": "workbench/activity",
+            "files_sha256": "8f9ac249b5214e34d2c6c5606cb2ba4ba9d2bd93a781219926d62daecfa1f092",
+            "message": "Give the period and the handlings of the activity screen their own class\n\nActivity held three things: which period a reader asks for, what counts as a\nhandling, and the figures themselves. ActivityWindow and Handlings now answer\nthe first two, which some fifteen other classes ask as well. No figure moves."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230081638-556424"
+}

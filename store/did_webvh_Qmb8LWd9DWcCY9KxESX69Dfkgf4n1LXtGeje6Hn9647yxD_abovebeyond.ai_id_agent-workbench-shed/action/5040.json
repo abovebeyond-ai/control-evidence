@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing behaves differently: every figure, page and answer is the same.\n\n**The modules**\n\nEight pairs of modules used each other both ways, mostly through one or two classes. Two modules that know each other are one module in two folders: neither can change without the other. Five of those links are gone:\n\n- signing in dispatches `SignedIn`, and the Events module listens to it, instead of the Access module writing to the counters itself;\n- the sources of a lead stand on `Lead`, no longer in a read model of Insights that Events had to ask;\n- the kinds of a lead, the facts for the advert text and the margin of a garage's website stand in Sales, where they are decided;\n- the cache key of what a garage has stands with the action that forgets it.\n\n`ModulesKnowEachOtherOneWayTest` keeps it that way. It names the three links that are still there; that list can only get shorter.\n\n**The figures**\n\nThe long methods of Insights and Events are split into named steps, and the charts of the activity share one time axis. The old and the new versions were compared on random data at eight moments, New Year and a leap day among them: 2,690 comparisons, all equal, without extra queries. The fixture with the figures of all readers did not change.\n\nDutch comments in the touched code are in English now, and shorter.\n",
+            "branch": "workbench/module-order",
+            "title": "Let the modules know each other one way, and split the long figures"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230120333-80e3f3"
+}

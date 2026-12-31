@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Replaces #378: the same change, now on the current main.\n\nOn a phone, tapping a score on the progress report or on the term report showed nothing. The window with the scores behind it opened and closed again at once.\n\n**Why.** One tap on a phone sends the pointing and the press right after each other. The pointing opened the window, and the press then closed it, because a press toggles.\n\n**Now.** A finger only presses: a tap opens the window, a second tap or a tap elsewhere closes it, and a tap on another score takes over. A tap inside the window leaves it open. A mouse still opens the window by pointing.\n\nOne difference with a mouse: a click inside the window, for example on \"nog 3 scores\", no longer closes it.\n\n**Checked** in a browser on both reports, as an administrator and as a pupil, at phone size with taps and at computer size with a mouse. The same check fails on `main`. It was a simulated phone, not a real one. The full test suite passes, apart from BuildStampTest and PrintCheckTest, which also fail without this change in a separate worktree.\n\n**To try after the deploy:** open a progress report on a phone, unfold a course and tap a coloured score.\n\nPortal: Op een telefoon tonen het vooruitgangsrapport en het rapport nu de scores achter een beoordeling wanneer je erop tikt.\n",
+            "branch": "workbench/scores-on-a-phone-2",
+            "title": "Open the scores behind a judgement with a tap"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230081631-df4d38"
+}

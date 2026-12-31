@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two changes on the score sheet.\n\n**Scores without empty decimals, for everybody**\n- The boxes on the score sheet show \"7\" where they showed \"7.00\". Half points stay: \"7.5\" in a box, \"7,5\" in a text. The list of scores on a report and the exported deliberation follow.\n- There is one way to write points now, `Points` in PHP and `points.js` in the browser. What is saved does not change.\n\n**A test by question on the score sheet in React, for the trial only**\n- The React sheet, for whom `SCORING_REACT_SHEET` names, now also takes a test by question: the questions and their points, a score per line, the sums per attainment level, and the switch between the two ways of entering.\n- `QuestionSheet` reads what the browser sends for both sheets, so they keep the same rules.\n\n**Checked**\n- The same work done on both sheets, 38 things compared: same stored scores, questions and history. One difference: after two refused entries the React sheet shows both messages, the usual sheet only the last.\n- An ordinary test, on main and on this branch: 16 things compared on each sheet, all the same.\n- The full suite, unit tests, static analysis, lint and the design check.\n\nPortal: Op het scoreblad van Naviskore staan scores nu zonder overbodige nullen.\n",
+            "branch": "workbench/score-sheet-by-question",
+            "title": "Scores without empty decimals, and tests by question on the new score sheet"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230103832-65afaa"
+}

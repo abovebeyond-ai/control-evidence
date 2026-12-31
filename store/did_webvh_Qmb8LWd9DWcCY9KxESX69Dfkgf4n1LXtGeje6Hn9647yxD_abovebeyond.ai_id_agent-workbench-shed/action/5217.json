@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a trend card: pictures from the posts under it and the logos of its sources. And a list of all trends to scroll through.\n\n- Three pictures on a phone, six on a computer; each opens its post.\n- The logos of all sites. Pressed, they show their names and how many posts each gave.\n- **Scroll through all**, on the first screen and after a round: every trend under each other, more as you scroll. An answer can be given or changed there.\n- The button on Trends stays when everything is judged, to look back.\n\nNeeds the pipeline change of the same branch name; before that, the list says it did not come through and the cards look as they did.\n\nChecked: 254 tests pass, the build works, used and looked at on 390 and 1440 wide.\n",
+            "branch": "workbench/shift-pictures",
+            "title": "Show pictures and source logos on a trend card, and all trends in one list"
+        },
+        "resource": "Trendwolves/gentells-studio"
+    },
+    "run": "workbench-20261230172920-575341"
+}

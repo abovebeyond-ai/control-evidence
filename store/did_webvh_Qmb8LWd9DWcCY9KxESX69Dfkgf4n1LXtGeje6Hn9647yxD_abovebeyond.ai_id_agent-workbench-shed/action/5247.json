@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The type check read 14 files. Dozens of others said `@ts-check` at the top without anything checking them, and new modules were called type-clean while nobody had looked, #696 and #697 among them.\n\n- **Everything is read**: all of `bin/` and `packages/`, 353 files in about 4 seconds, in the existing Type check step.\n- **Known errors stand in `types-baseline.json`**: 3,007 in 182 files, counted per file and kind. One more fails and prints the lines it can be. A new file starts at none.\n- **Only down**: with fewer errors the check asks to write it down, `node bin/check-types.mjs --lower`. That command never writes a higher number.\n- **First 74 solved** by saying what a few shared functions take: the call to a model, the claims gate, folding into a trend. `write-trends.mjs` and `big-trends.mjs` have none left.\n\nThe strict check of the command line stays as it is. No behaviour changes.\n\nOf the known errors the kinds that most often hide a fault were read through: missing names, wrong numbers of arguments, impossible sums. No real fault was found there. Most are database rows without a type, which is the next step.\n\nChecked: the full suite passes; a deliberate mistake in a clean file and broken compiler settings both fail the check.\n",
+            "branch": "workbench/type-baseline",
+            "title": "Check the types of every file, and let no file get worse"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230181633-0740eb"
+}

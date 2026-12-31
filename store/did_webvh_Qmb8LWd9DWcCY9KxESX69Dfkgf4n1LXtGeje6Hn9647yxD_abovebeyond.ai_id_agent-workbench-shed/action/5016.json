@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A long description of an attainment level cluster or a student group is now saved in full.\n\nThe form of a cluster accepts 1000 characters and that of a student group sets no limit, but both columns held 255 bytes. The database dropped the rest and nobody was told.\n\n- One migration makes both columns `text`. It runs with the deploy and leaves existing descriptions as they are.\n- Text that was cut before cannot be brought back.\n- Rolling back leaves the columns wide, because narrowing them would cut the descriptions again.\n- An agent no longer refuses a description between 255 bytes and 1000 characters.\n\n**Checked**\n- A test that saves 1000 accented characters through both forms. It failed before the change and passes now.\n- The full suite, static analysis and code style.\n",
+            "branch": "workbench/descriptions-in-full",
+            "title": "Keep the description of a cluster and a student group in full"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230114349-74c349"
+}

@@ -1,0 +1,15 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Updated within semver, so the calls keep working:\n\n- js-yaml to 3.15.3\n- ws to 8.23.2\n\n## Evidence\n\n- the project's own tests were green before the change, and again after\n- the judge was `npm test`\n- the lockfiles were read back: what stands above is what they carry\n\nProposed by Elixir. A human merges.",
+            "branch": "elixir/security-2026-12-30-2250",
+            "packages": 2,
+            "title": "Security: update 2 package(s)"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "01MB4J89J4NYQPPM79EWQQ5KHJ"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`StaffMemberService` and `StudentService` took the form request itself, so only that one screen could use them. The lists of periods and clusters, and the search for a goal, held their queries in the screen.\n\n**One class for one thing**\n\n- Actions: add, change and remove a staff member or a pupil, mark a repeated year, delete a cluster. They take values, not a request\n- Read models: `TermList`, `ClusterList` and `GoalsForACluster` answer what a screen asks\n\n`StaffAccess` stays the one place that writes which schools and roles somebody has, and the trace of it stays the same.\n\n**Guarded from now on**\n\nAn architecture rule: a class in `app/Domain` does not know the screens. The count of services that did goes from two to zero.\n\n**Tests first**\n\nWhat adding a pupil does, how the list of periods filters and what the search for a goal finds were pinned in tests on the old code, before it moved.\n\n**Gone, because nothing used them**\n\n`StudentEnrollmentService`, six exceptions, and a few methods on a class, a pupil group and a cluster.\n",
+            "branch": "workbench/staff-and-pupils",
+            "title": "One class for each thing done with staff, pupils and clusters"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230210309-87029c"
+}

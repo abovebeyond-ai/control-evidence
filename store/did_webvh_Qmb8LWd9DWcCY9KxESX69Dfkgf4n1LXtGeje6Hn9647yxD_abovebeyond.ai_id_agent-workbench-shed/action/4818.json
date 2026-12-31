@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "9b752e58410bfc47c3b45b684a491cabcd94cfbe",
+            "branch": "workbench/scores-window-on-a-phone",
+            "files_sha256": "070064e9c6aae1f4731c8ebe2bd4b5a559efa48265e732fb6808c1dba057bd41",
+            "message": "The scores behind a judgement fill a phone and leave the score in sight\n\nOn a phone the window was as narrow as its words, did not say which attainment\nlevel it was about, had no way to close, and covered the score that was tapped.\nIt now takes the full width, names the level, has a close button, and the page\nmoves up when the score would be covered.\n\nThe class council and report preparation still opened it by pointing only. All\nfour tables now share tapForScores.js, so there it works with the keyboard as\nwell. On the class council one score opened a window in every unfolded course;\neach cell now has its own key."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230085925-d7ab86"
+}

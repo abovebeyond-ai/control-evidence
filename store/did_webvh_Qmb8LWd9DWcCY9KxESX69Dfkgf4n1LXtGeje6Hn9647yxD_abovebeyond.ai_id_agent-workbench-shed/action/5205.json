@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Which school the code works in, the rules of that school and which schools a person sees are asked by every other area. They stood among the services for classes, periods and pupils, which build on them.\n\nThey now have a module of their own, `app/Domain/Schools`: `SchoolContext`, `SchoolRules`, `VisibleSchools` and the two exceptions about the selected school.\n\n**Only moved**\n\nFive classes move. In the other application files only the import changes, apart from one line that names the path of a moved file: the check that spots a query without a school skips `SchoolContext` itself.\n\n`SchoolService` belongs here too and follows in a pull request of its own, to keep each one small enough to read.\n",
+            "branch": "workbench/modules-schools",
+            "title": "Give the school that is asked a place of its own"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230172415-66fd42"
+}

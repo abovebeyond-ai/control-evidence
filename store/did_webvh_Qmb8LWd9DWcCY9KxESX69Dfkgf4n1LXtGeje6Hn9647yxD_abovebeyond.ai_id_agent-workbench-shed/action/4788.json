@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "2d117b0bf736317d3ec9cb5e1ac9b3ced7428f49",
+            "branch": "workbench/hexon-models",
+            "files_sha256": "3c426360b6ebaa58d40b6bdacb1dca12446982ae3572fc8a64264128819cb9ba",
+            "message": "Split the Hexon import into fetching, deciding and reporting\n\nThe command fetched the reference list, worked out what we lack, wrote it and\ntold about it. Fetching is an integration now, matching and writing a part of\nthe vehicle domain, and the command keeps its options and its report."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230083218-e5cf3d"
+}

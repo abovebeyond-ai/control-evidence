@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Fourteen files wrote the table of trends, each with its own SQL, in some forty places. \"Replaced by another trend\" was written in six slightly different ways.\n\n- **One file writes it now**: `packages/core/insight-writes.mjs`, with `setInsight` for changing fields, `addInsight` for a new trend, `supersede` for one carried on by another, and the order on the site. The fields are checked against the row types.\n- **A test keeps it that way**: another file with an UPDATE, INSERT or DELETE on the table fails. Eight files go over several tables by name (retagging, record edits, a new version of the Standard); they are listed in the test and a new one fails too.\n- **A trend cannot be written over**: saving one replaced the whole row when the id was there already, and with it the approval, the photo and the place in the order. Every trend gets a new id today, so this did not happen; it is now refused.\n- **The same trap for sources**: saving an existing source emptied what a person had set, such as \"for inspiration only\" and the perspective, and only the country was put back. The Sources page only adds, so this is not known to have happened. A save now leaves those fields alone.\n\nWhat changes otherwise: merging near-identical trends (`consolidate.mjs`) now also sets `updated_at` on the ones it replaces, as the other places did. Whether a change sets `updated_at` is unchanged everywhere else, because trends lapse by it.\n\nChecked: the full suite passes and there are no new type errors. Writing 20,000 trends takes 45 ms against 36 ms before.\n",
+            "branch": "workbench/one-writer",
+            "title": "One file writes the table of trends"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230195446-34bf11"
+}

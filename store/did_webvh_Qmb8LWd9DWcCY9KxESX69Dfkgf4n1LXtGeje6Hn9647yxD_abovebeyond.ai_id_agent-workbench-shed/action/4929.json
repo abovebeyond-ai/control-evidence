@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Follows #1539, which stopped new cars from taking a customer of another garage along. Production still has 18 older ones: nine made in the same second in February 2022, nine bought from a colleague.\n\nA migration sets the customer of those cars to none. It runs once with the deploy, looks only at cars whose customer belongs to another garage, and first writes the car and customer numbers to `storage/app/repairs`, so they can be put back. If that file cannot be written nothing changes and the deploy stops there.\n\nThe customers themselves are untouched, and so is everything else about the cars: no portal, webhook or list hears of it.\n",
+            "branch": "workbench/clear-foreign-customers",
+            "title": "Clear the customers of another garage from older cars"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230103032-0524e8"
+}

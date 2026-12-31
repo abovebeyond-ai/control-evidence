@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"ws\",\"to\":\"8.23.4\",\"lock\":\"sanity\\/package-lock.json\"}]"
+            },
+            "packages": 1,
+            "plan_sha256": "b267afb4956516eeab6284c8dc760d1f054225277020035603102a301e99eafb",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "kubo-global/afrodidact-website"
+    },
+    "run": "01MB5DHC38C33RDCTM1W4QKZ4F"
+}

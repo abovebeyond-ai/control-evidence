@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Some 150 places on the screens took for granted that somebody is signed in and has a garage, each in its own words (`Auth::user()`, `$request->user()`, `auth()->user()`). They now ask `CurrentUser::get()` or `CurrentUser::garage()`.\n\nFor everybody who is signed in with a garage nothing changes. The difference is in what used to be an error page: without a sign-in the visitor goes to the sign-in page, and a user without a garage gets \"no access\" on a screen that needs one.\n\nWhere a screen may be opened without signing in, `Auth::user()` stays. Parameters nobody read any more are gone.\n\nThe full suite is green.\n",
+            "branch": "workbench/current-user",
+            "title": "Screens ask one place who is signed in and for which garage"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230162222-c64983"
+}

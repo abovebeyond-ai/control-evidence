@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The activity screen shows one measure at a time and reads it from `MeasureFigures`. Six older readers of `Activity` stayed behind (`week`, `series`, `perDay`, `pattern`, `busiest`, `signIns`), called by nothing but tests, together with the texts of the sections they once filled.\n\n**What changes**\n\n- The six readers and their two constants are gone. `Activity` goes from 360 to about 160 lines.\n- Their tests now check the readers the screen really uses: a quiet day is a zero, a handling belongs to a garage, a long period is drawn per month, and the screen names the period it measured.\n- 62 texts that nothing shows are gone, in all four languages.\n- Three business rules described the old screen. The hourly rhythm was said to look back ninety days; it follows the chosen period. R P3-16.2, R P3-16.6 and R P3-16.7 now say what the screen does.\n\n**What stays the same**\n\nThe screen itself. The figures kept on file lost only the three removed readers; every other figure in it is identical. The remaining texts are identical in every language.\n",
+            "branch": "workbench/activity-readers",
+            "title": "Remove the activity readers and texts no screen shows"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230082556-ff7a88"
+}

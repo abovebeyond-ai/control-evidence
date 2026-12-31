@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When a service we depend on is slow, refuses or does not answer, the platform sometimes recorded the wrong outcome. Each part below has a test that fails on the old code.\n\n**Photos**\n- A copy on Stocklist stays hidden from other garages, and off quotes, orders and lease papers, until its plate is blurred. A cut-out that waited for Blurit, or that Blurit refused, used to count as finished.\n- The cut-out that is there is sent again for about a day, without buying a new one. After that the copy is removed and made again at the next save.\n\n**Nederland Mobiel**\n- A refused removal, or an update without an answer, leaves the car marked as advertised, so a later sale still takes the advert down.\n- A change made while a send is under way is sent afterwards.\n\n**Car-Pass**\n- A finished report that could not be fetched is asked for again every quarter of an hour, for three days at most.\n- One paid document request per car at a time. When Car-Pass does not answer, a new request is possible from the next day, because the first may have been registered and paid.\n\n**Payments**\n- A monthly debit without an answer from Mollie stays open. The next run looks for the payment before it asks again, and nobody is told that the debit failed.\n- One garage that cannot be charged no longer stops the others.\n- A transport payment that is reported twice at once counts once. Its mails leave after the payment is stored, so a mail that fails does not undo it.\n\n**Other**\n- Saving a car waits five seconds at most for FlexLease and always succeeds.\n- One user who cannot be mailed no longer stops the daily worklist mail for the rest.\n\n**Not changed**\n- Copies whose blur failed before this change cannot be told apart from copies left unblurred on purpose. They stay as they are.\n\nNo migration. The business rules are updated.\n",
+            "branch": "workbench/silent-failures",
+            "title": "Keep photos, adverts and payments right when another service fails"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231062812-04966a"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing behaves differently: the document that goes to Nederland Mobiel is the same, byte for byte.\n\n`AutomotiveFeed::build` was one method of 342 lines. It now reads as the document it makes: the garage, and per car the main data, the options, the colours and dates, the prices, the photos, the description and the portals. The options have a class of their own, `AutomotiveFeedOptions`.\n\nThe old and the new version were compared on 3,000 documents of random cars, with empty fields, odd characters, every kind of fuel and the options that fill a second one: 24 million characters, all equal.\n\nTwo tests are more reliable as well. They look for amounts that must not show in an answer of the API, and the signature in a photo address could contain those digits by chance. They leave the signatures out now.\n",
+            "branch": "workbench/partner-feed",
+            "title": "Split the Nederland Mobiel feed into the parts of its document"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230115614-500945"
+}

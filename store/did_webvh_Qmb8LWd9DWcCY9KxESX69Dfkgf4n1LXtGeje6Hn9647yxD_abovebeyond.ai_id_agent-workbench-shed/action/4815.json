@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The API documentation named `trade_price` (\"Handelsprijs, inclusief btw\") without saying what it is for or what to do when a partner's software has none.\n\nIn the partner API log of the last days, 931 of 1,054 create calls carried a trade price equal to the asking price. A car needs a trade price to enter the shared stock, so such a car passes the check while another garage would pay what a consumer pays.\n\nWhat changes, documentation only:\n\n- **Guide**, section \"Een wagen aanmaken\": a short part on the asking price and the trade price. A partner sends `trade_price` only when the garage keeps that price in its software, and otherwise leaves the field out, so the garage fills it in before it shares the car.\n- **Reference**: the same in the description of `trade_price`.\n\nNo behaviour changes. The documentation and OpenAPI tests pass (44 tests).\n",
+            "branch": "workbench/trade-price-docs",
+            "title": "Docs: say what the trade price is and when a partner leaves it out"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230085721-414eab"
+}

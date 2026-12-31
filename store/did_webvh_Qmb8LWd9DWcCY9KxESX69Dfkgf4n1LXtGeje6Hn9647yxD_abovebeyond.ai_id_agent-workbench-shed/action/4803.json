@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A disk answers `null` both for a picture that does not exist and for a storage that does not answer. The code that serves pictures took both for \"not there\": the visitor got a 404, and nobody heard that the storage was down. The background run that makes photo sizes already kept the two apart.\n\n**What changes**\n\n- `StoredFile` reads a file and, only when no bytes come, asks whether it exists.\n- Not there, or an empty file: a 404, as before, and nothing is reported.\n- There, or the storage cannot say: a 503 that a browser may ask again, and at most one report per hour per disk. This holds for car photos, logos, backgrounds and icons.\n- Quotes, PDFs and mails still go on without the picture. The reason is now reported when the storage, or a picture that cannot be read, was to blame.\n- The dry run of `stocklist:fotos-afgeleid` counts photos it could not ask about separately from missing ones.\n- New rule R S1-6.50. Broad catches go from 139 to 136.\n\n**Good to know**\n\n- Failures that stayed silent until now can show up in Nightwatch.\n- The extra question costs one request, and only after a read that failed. While the storage is down, such a request can therefore take longer before it fails.\n",
+            "branch": "workbench/photo-outage",
+            "title": "Tell a missing picture apart from a storage that does not answer"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230084910-4c296c"
+}

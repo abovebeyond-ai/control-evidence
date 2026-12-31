@@ -1,0 +1,17 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "workflow.dispatch",
+        "params": {
+            "inputs": {
+                "plan": "[{\"pkg\":\"js-yaml\",\"to\":\"3.15.3\",\"lock\":\"studio\\/package-lock.json\"},{\"pkg\":\"ws\",\"to\":\"8.23.2\",\"lock\":\"studio\\/package-lock.json\"}]"
+            },
+            "packages": 2,
+            "plan_sha256": "f5932027e88bd4c4dddd11fb23d4796f2778ba0609ae71b7a077831ae919242c",
+            "ref": "main",
+            "workflow": "elixir-fix.yml"
+        },
+        "resource": "stocklistdealer-eu/stockcars-website"
+    },
+    "run": "01MB4J89J4NYQPPM79EWQQ5KHJ"
+}

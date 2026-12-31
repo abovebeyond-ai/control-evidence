@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The type check could say little about what comes out of the database: every row was of an unknown type, or marked as anything goes.\n\n- **Row types from the tables**: `node bin/row-types.mjs` writes `packages/core/rows.d.ts` for a signal, a trend, a source and a card to judge. A test fails when a column is added or changed without it.\n- **Used where rows are read**: about 165 reads of these tables now say which row, or which columns, they give. A field that does not exist, or that can be empty, is now an error there.\n- **Known type errors**: 3,007 to 2,471, with none added in any file.\n\nWhat it found:\n\n- Merging trends (`consolidate.mjs`) stopped with an error on a trend without a semiotic reading.\n- Four columns of the trend table were added before the table was made, so a new database had them only from its second start. The server's database has them.\n- The list of recent signals gave a source type read from a column that does not exist, so it was always empty. It is gone; nothing in the dashboard or the Studio reads it.\n\nChecked: the full suite passes. Both versions were compared with comments and redundant brackets taken out: 54 of 72 changed files hold the same code, and the others differ only where an empty value is now handled and in the points above.\n",
+            "branch": "workbench/row-types",
+            "title": "Rows of the main tables have a type, written from the tables"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230193940-e7d921"
+}

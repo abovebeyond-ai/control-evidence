@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four repairs on the screens for pupils, staff and schools. Each has a test that fails on the old code.\n\n- **Pages under a list.** After a search or a filter, page 2 led to an error, on the lists of pupils, teachers, admins, schools and school years. A new search now starts on the first page\n- **Repeated years.** The boxes on the page of a pupil opened empty, whatever was saved. They show what is saved\n- **Shared courses.** An admin of one school could delete a complementary course that every school shares, by its address. That is for a superadmin, as changing it was already\n- **Usernames.** A username that is taken, also by a removed account, gives a message in place of a server error\n",
+            "branch": "workbench/pupil-lists-and-boxes",
+            "title": "Repair the pupil lists, the repeated years and two forms"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231072428-8e335b"
+}

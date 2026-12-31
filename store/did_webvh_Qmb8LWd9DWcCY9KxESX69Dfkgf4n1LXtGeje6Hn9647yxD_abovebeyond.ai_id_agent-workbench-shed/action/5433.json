@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "When an admin removed a pupil who still stood in a class at Smartschool, the hourly sync of that school stopped at that pupil. The rest of the class, every later class and the numbers of the teachers were not processed.\n\n**Cause**\n\nA removed account keeps its row, but the sync did not see it and tried to make it again. The database refuses the same username twice in one school.\n\n**Now**\n\n- A removed pupil stays removed, is passed over, and is counted in the summary\n- One pupil that cannot be saved no longer stops the others. The sync of that school still counts as failed, and says in which class it went wrong, without data of the pupil\n\nBoth are in the rule book as K1-3.2 and K1-3.3, each with a test that fails on the old code.\n",
+            "branch": "workbench/sync-goes-on-past-one-pupil",
+            "title": "Let the Smartschool sync go on past one pupil"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231070300-d481b5"
+}

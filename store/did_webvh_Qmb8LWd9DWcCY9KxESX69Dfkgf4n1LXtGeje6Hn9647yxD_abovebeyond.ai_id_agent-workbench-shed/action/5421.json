@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The dependency audit fails on every pull request since four new advisories for `ws` up to 8.23.3 (memory exhaustion and denial of service through crafted WebSocket frames).\n\n`ws` comes in through Puppeteer, which uses it to talk to the browser that prints the reports. The lock file goes from 8.23.1 to 8.23.4. Nothing else changes.\n\n**Checked**\n\n- `npm audit --audit-level=high`: no vulnerabilities.\n- `npm ci` and the frontend build succeed.\n- Puppeteer with the new version starts a browser over a WebSocket and makes a PDF.\n",
+            "branch": "workbench/ws-security-update",
+            "title": "Update ws to 8.23.4"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231063820-89e115"
+}

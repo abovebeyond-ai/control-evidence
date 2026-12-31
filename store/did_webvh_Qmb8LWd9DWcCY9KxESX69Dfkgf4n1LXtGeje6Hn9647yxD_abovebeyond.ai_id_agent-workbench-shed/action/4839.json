@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "First of six steps that bring every screen onto one design. This one changes the colours and the shared parts; the pages themselves follow, group by group.\n\n**What people see**\n- Softer colours throughout.\n- At most one filled button in the head of a page. \"Delete\" there is a white button with red words.\n- A message is as wide as its words. An error stays until somebody closes it; it used to disappear after three seconds.\n- The score colours differ in lightness as well as in hue. On the old set, red and green were nearly the same for somebody without green cones. The score sheet now uses the same set as the reports.\n- Bigger buttons on a phone.\n\n**What does not change**\n- What is counted and saved, and the score colours on printed reports.\n\n**Between the steps**\n- Old and new look stand side by side for a while. A few old buttons keep their own colour until their page moves.\n- The form parts (`form/form`, `form/row`, `card/form`) keep their old version until the forms move, because the new ones draw their own save button.\n- Some comments point to `design/`, which arrives with the last step.\n\n**Checked**\n- The full suite, unit tests, static analysis and lint. `scoreColour.test.js` measures how far apart the score colours are, also as somebody who is colour-blind sees them.\n- Pictures of the screens on a computer and on a phone.\n\nPortal: Naviskore krijgt rustigere kleuren en duidelijkere knoppen, en de scorekleuren zijn beter uit elkaar te houden voor wie kleurenblind is.\n",
+            "branch": "workbench/design-1-parts",
+            "title": "Calmer colours and shared parts (redesign 1 of 6)"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230091637-ecfe63"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Faults in quotes, orders and RealGarant policies, each with a test that failed before.\n\n- **A car marked sold gets its order.** \"Sold\" on the list opens the order form, and sending it answered that the car was sold already. The garage's own car now gets its first order. Still refused: a car that ever had an order, that came from or went to a colleague, or that was won in a bidding.\n- **One policy per order.** A second request opens the policy there is. After a time-out the platform remembers the attempt and asks RealGarant whether it was made before asking again. The server also checks the start date: at most 14 days back.\n- **Two extras with the same name are two lines.** The second one replaced the first, and its amount was gone from the document.\n- **A refused order changes nothing.** It moved the delivery date of the first customer.\n- **The sold price follows the order** when the price of the order changes. The date of the sale stays.\n- **A lease formula that is removed from a quote is gone.** It stayed when another formula had the same mileage.\n- **Two orders for one car at the same moment** wait for each other; the second hears that the car is sold.\n\nPartners hear nothing new: no second \"sold\" message, withdrawal or mail. Existing rows are not changed.\n",
+            "branch": "workbench/sales-faults",
+            "title": "Give a car marked sold its order, and mend six faults around it"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231063004-742011"
+}

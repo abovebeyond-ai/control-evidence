@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Several messages and labels showed the name of a text, or a loose word, instead of a text. Most of it hit French, English and German users, but the messages under a refused field were broken in Dutch as well.\n\n**Messages under a refused field, in all four languages**\n\n| Refused because | It said | It says (Dutch) |\n|---|---|---|\n| too short | `validation.min.string` | wachtwoord moet minstens 8 tekens bevatten. |\n| too long | `validation.max.string` | naam mag niet meer dan 255 tekens bevatten. |\n| the two passwords differ | bevestigen | De bevestiging van wachtwoord komt niet overeen. |\n| address already used | `:x moet uniek zijn` | e-mailadres is al in gebruik. |\n| no valid address | email | e-mailadres moet een geldig e-mailadres zijn. |\n\nThe language files now hold real sentences, so the same list of overrides, copied into 19 controllers and requests and one Livewire screen, is gone. Which values are refused does not change.\n\n**Labels and questions**\n\n- About a hundred texts are translated, such as \"on_website eng\", \"monthly_amount\" and \"Toon enkel wagens waarbij leasing mogelijk is en\". They stand on the car sheet, the order form, the lease block, the settings and in the Excel exports.\n- The euro sign is right again in English and German texts that read \"\u00e2\u201a\u00ac\".\n- The German question before buying a car over names the car. It showed \":Fahrzeug\".\n- The French refusal \"Acc\u00c3\u00a8s\" is a sentence.\n- 17 texts that nothing uses are removed from the four languages.\n\n**So it stays that way**\n\n`ATextIsNeverACodeWordTest` fails on a leftover marker, a code word, broken letters, or a refusal that is not a sentence. New rule R P2-10.61.\n\nThe translations were written with this change and have not been read by a native speaker.\n",
+            "branch": "workbench/untranslated-texts",
+            "title": "Say what is wrong with a field, and finish the texts left untranslated"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230092608-8f6063"
+}

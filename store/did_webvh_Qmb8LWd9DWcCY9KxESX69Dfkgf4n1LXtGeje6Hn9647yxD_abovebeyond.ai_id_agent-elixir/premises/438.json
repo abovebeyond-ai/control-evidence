@@ -1,0 +1,48 @@
+{
+    "certificate": "@[package:js-yaml]{js-yaml} moves from %[from]{4.3.2} to %[to]{4.3.3}, closing %[advisories]{1} advisory, ?[safe: FIX_WITHIN_SEMVER]{within semver}.",
+    "errors": null,
+    "provenance": {
+        "package:js-yaml.advisories": "inferred",
+        "package:js-yaml.from": "inferred",
+        "package:js-yaml.name": "inferred",
+        "package:js-yaml.semverSafe": "gateway",
+        "package:js-yaml.to": "inferred"
+    },
+    "registry": {
+        "FIX_WITHIN_SEMVER": {
+            "field": "semverSafe",
+            "label": "the update stays within semver",
+            "op": "eq",
+            "value": 1
+        }
+    },
+    "requiredControls": [
+        "FIX_WITHIN_SEMVER"
+    ],
+    "requiredGrades": {
+        "advisories": "inferred",
+        "attempt": "gateway",
+        "ciRun": "inferred",
+        "coverage": "inferred",
+        "filesChanged": "inferred",
+        "from": "inferred",
+        "headersToSet": "gateway",
+        "heavyHeadersMissing": "inferred",
+        "missingHeaders": "inferred",
+        "model": "inferred",
+        "safeHeaders": "gateway",
+        "semverSafe": "gateway",
+        "testsAfter": "inferred",
+        "testsBefore": "inferred",
+        "to": "inferred",
+        "underTests": "gateway"
+    },
+    "store": {
+        "package:js-yaml.advisories": 1,
+        "package:js-yaml.from": "4.3.2",
+        "package:js-yaml.name": "js-yaml",
+        "package:js-yaml.semverSafe": 1,
+        "package:js-yaml.to": "4.3.3"
+    },
+    "verified": true
+}

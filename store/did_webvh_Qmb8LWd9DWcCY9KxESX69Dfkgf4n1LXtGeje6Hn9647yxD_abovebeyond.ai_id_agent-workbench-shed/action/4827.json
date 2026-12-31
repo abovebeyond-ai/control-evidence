@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four commands could only be run by hand on the server. Nothing in the code, the schedule or the deploy calls them, and none of them has a dry run.\n\n| Command | What it did |\n|---|---|\n| `stocklist:fetchRequiredFieldsByChassisNumber` | Without an argument it asked paid chassis lookups for every unsold car that has no kept answer. |\n| `stocklist:AddWidgetsToUsers` | Without an argument it replaced the widget choice of every user by all active widgets. |\n| `stocklist:refreshExpiredOauthTokens` | Gave one user per garage a new API token without telling whoever uses it. |\n| `vehicles:insertTemps` | Imported cars from the table `temp_vehicles`, and used chassis tokens for it. |\n\n**Use on production, checked on 30 December 2026**\n\n- `temp_vehicles` is empty and its numbering never started.\n- The token command last made tokens on 7 March 2024, for 42 users in one run. Those tokens are valid for ten years. Partners who sign in through `oauth/token` do not depend on it.\n- The shell history of the server names none of the four. That is a hint and no proof, as it only keeps recent commands.\n\n**What replaces them**\n\n- The chassis lookup on a finished sheet already fills only empty fields.\n- A new user gets the widgets on creation.\n- A token is renewed on the user's own page.\n- Nothing replaces the import from `temp_vehicles`.\n\n**Also**\n\n- The model `TempVehicle` goes with the import. The table itself stays, with whatever is in it.\n- `ChassisLookup::fill` is private again.\n- Rules R S1-2.16, R P1-2.5 and R P3-1.8 have lapsed; R S1-2.19 and R S1-11.6 no longer name a removed command.\n- The static analysis baseline loses eight entries, and broad catches go from 132 to 128.\n",
+            "branch": "workbench/manual-commands",
+            "title": "Remove four hand-run commands that nothing starts"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230090405-1bc8db"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An agent can now prepare a school's own attainment level clusters and its specific and complementary courses, and Naviskore carries out exactly what a person approved.\n\n- `naviskore.clusters` lists what the school made itself, and shows one with its attainment levels.\n- `cluster_add`, `cluster_change` and `cluster_remove` make, rename and remove one, through the services of the pages.\n- `levels` finds attainment levels by code, text or programme. `cluster_levels_add` and `cluster_levels_remove` move several at once, all of them or none.\n- A shared cluster, one of another school and a philosophy course are not found.\n- Nothing is removed that a class, a teacher, feedback or a score hangs on, and the agent hears so before anybody is asked.\n\n**Also changed, without a difference on screen**\n- The rules of the three forms and the list of levels that can be picked each live in one place, used by the page and by an agent.\n\n**What to know**\n- A cluster made by an agent has no maker, so afterwards only an admin changes it on the page.\n- The form accepts a description of 1000 characters, but the column keeps the first 255 bytes and drops the rest without a word. An agent is refused instead. The page is not changed here.\n- Making, renaming or filling a cluster leaves no line on the page Wijzigingen, by an agent as little as by a person. The receipt keeps what was approved and by whom.\n\n**Checked**\n- The protocol's own checker, with writes, on an invented school: 208 passed, none failed.\n- The full suite, static analysis and code style.\n",
+            "branch": "workbench/agent-actions-clusters",
+            "title": "Let an agent handle a school's own clusters and courses after a yes"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230113658-ff9488"
+}

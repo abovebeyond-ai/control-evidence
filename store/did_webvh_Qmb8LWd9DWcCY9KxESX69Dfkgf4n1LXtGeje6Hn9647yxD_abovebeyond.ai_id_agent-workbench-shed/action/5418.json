@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "db949e679b06a88d0d362664f439195102eb443e",
+            "branch": "workbench/ws-security-update",
+            "files_sha256": "b796a70cd28b8ef80195e2f2b4cfb909fefeb4e56049838aa9eafe7ce2309681",
+            "message": "Update ws to 8.23.4\n\nFour security advisories for ws up to 8.23.3 fail the dependency audit. ws\ncomes with Puppeteer, which prints the reports. Only the lock file changes."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231063820-89e115"
+}

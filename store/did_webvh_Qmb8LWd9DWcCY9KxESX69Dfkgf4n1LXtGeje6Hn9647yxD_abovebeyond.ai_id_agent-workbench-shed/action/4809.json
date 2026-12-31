@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "In several places the code caught a failure, carried on and told nobody. Carrying on is right, but the silence hid real trouble. For example, when the Leonardo balance could not be read, the warning that the tokens run out did not go out either, and nothing said so.\n\n**Now reported, at most once an hour per kind**\n\n- A Car-Pass request for a car delivered by a partner that breaks.\n- The Leonardo balance that cannot be read, including an answer with an error status.\n- Showroom slides: a photo, a logo or a kept slide that cannot be read, and old slides that cannot be removed. The same goes for the list that belongs to the zip.\n- The platform's own photo copies, when the storage fails.\n- The integration status screen, when the queue or webhook figures cannot be read.\n\n**Also**\n\n- Looking up the last Car-Pass request number returns nothing when there is none, instead of throwing an exception that was caught right away.\n- The slide reads its logo through `StoredFile`, which already tells a missing file from a silent storage.\n- Two date readers catch only a date that cannot be read, not every error.\n- Rule R P3-13.9 names the new places. Broad catches go from 136 to 132.\n\n**Good to know**\n\nWhat a dealer or visitor sees does not change. Failures that stayed silent until now can show up in Nightwatch.\n",
+            "branch": "workbench/silent-rest",
+            "title": "Report failures that were handled without anyone hearing of them"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230085511-8af6dd"
+}

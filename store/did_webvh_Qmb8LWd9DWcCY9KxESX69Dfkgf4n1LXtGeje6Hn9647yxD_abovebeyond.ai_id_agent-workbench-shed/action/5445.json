@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The dependency audit fails on every pull request since a new advisory for `openspout` (medium, 31 December 2026): reading an XLSX file with a crafted number format can keep the reader busy for seconds. There is no fixed release yet; the advisory says it comes in the first release after 5.20.2.\n\n**Why it can wait here**\n\nThe advisory is about the reader. The app only uses the writer, for the export of scores. The reader is used in one test, on a file the test has just made.\n\n**Change**\n\nOne advisory, by its number and with the reason, under `config.audit.ignore` in `composer.json`. The audit keeps showing it as ignored.\n\n**Checked**\n\n- `composer audit --locked` passes and lists the advisory as ignored.\n- With an old, vulnerable version of another package in the lock file, the audit still fails.\n\n**To do later**\n\nUpdate `openspout` once a release after 5.20.2 is out, and remove this entry.\n",
+            "branch": "workbench/openspout-advisory",
+            "title": "Set aside one openspout advisory until a fixed release exists"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231070954-b8de9b"
+}

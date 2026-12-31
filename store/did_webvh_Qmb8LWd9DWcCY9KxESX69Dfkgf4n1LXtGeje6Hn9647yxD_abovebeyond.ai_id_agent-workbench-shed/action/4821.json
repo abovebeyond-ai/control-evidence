@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a phone, the window with the scores behind a judgement was only as wide as its words, did not say which attainment level it was about, had no close button, and often covered the score that was tapped.\n\n**What changes on a phone**\n- The window takes the full width, names the attainment level and has a close button.\n- When the window would cover the tapped score, the page moves up. The last score of a page gets room below it for as long as the window is open.\n\n**What changes everywhere**\n- The class council and report preparation opened the window by pointing only. They now follow the same rules as the progress report and the term report: a mouse points, a finger and the keyboard press. The shared part is `resources/js/tapForScores.js`.\n- On the class council, one score opened a window in every unfolded course, because only the row number was compared. Each cell now has its own key.\n\nNothing changes in what is counted, saved or printed, or in how the pages look on a wide screen.\n\n**Checked**\n- Taps at eight heights on each of the four screens, simulated at 390 pixels wide. On main, 4 of 8 taps on the class council and 4 of 8 on the term report left the score covered; on this branch none do.\n- Mouse and keyboard on the class council and report preparation.\n- New unit tests in `tapForScores.test.js`; the full suite, static analysis and lint.\n\nPortal: Op een telefoon vult het venster met de scores achter een beoordeling nu het scherm, met de naam van de eindterm en een sluitknop.\n",
+            "branch": "workbench/scores-window-on-a-phone",
+            "title": "The scores behind a judgement fill a phone and leave the score in sight"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230085925-d7ab86"
+}

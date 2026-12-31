@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "136d7933400e5b7d90ba7c975b01a08b31c20c77",
+            "branch": "workbench/design-5b-check",
+            "files_sha256": "a50e96040e30752afb1a7b35eca6339532dd6b4bc6fc4608d7556af34ad2da0b",
+            "message": "The other parts of the design system, and the check that keeps the screens on it\n\nCI compares the app with design/: what differs may go down, never up. The\nparts are drawn from the app's own components, so a part cannot drift from\nwhat people see. Two tests hold what a drawing cannot: the calm of a screen,\nand every part still drawn as documented. docs/design-system.md goes; its\ncontent lives in design/.\n\nA seeder makes an invented school to look at the screens with."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230103014-f62441"
+}

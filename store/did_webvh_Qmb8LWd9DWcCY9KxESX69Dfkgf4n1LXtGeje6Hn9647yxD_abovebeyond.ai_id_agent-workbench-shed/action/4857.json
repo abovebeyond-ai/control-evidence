@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first acts weighed on the full store stand on 66 to 367 signals, so the evidence is no longer thin. But they are of all times: \"gaming fans discuss games\", \"people watch viral food videos\". Of the first 16 that stand on enough, one rises, and that is the release of a game.\n\nWhat can be new is a form such an act takes: not less screen time, but concerts where the phones are kept away. `bin/big-trends.mjs` now takes one more step after weighing the acts:\n\n- a model reads the signals of an act (up to 400, spread over time) and names the specific forms in it. A form names who does what and how it differs from the usual way, and must be shown by at least four signals from three sources; an empty list is a good answer;\n- each form is then looked for in the whole store, judged, weighed and held against the weeks before, the same way as an act;\n- the list, the texts and `write-trends.mjs` now rest on the forms. `--show` names the act each was found in.\n\nA list made with the previous version goes on where it was: the acts already weighed are looked into, nothing is done twice. No trend is changed.\n\nTried from start to end on the copy with 3,286 signals: 24 acts looked into, 38 forms, 22 different ones, about $0.90 at list price on top of the acts. Among them: gigs where phones are banned (17 signals, 8 sources), characters worn as make-up, nails or tattoos (18, 14), screens at home swapped for vinyl, VHS and toys (29, 20). None reaches the bar of 50 there and none is shown to rise; that set is too small for it. Some forms are still ordinary, such as fans posting cosplay photos.\n\nTested: the full suite, with one new test.\n",
+            "branch": "workbench/rising-first",
+            "title": "Look inside an act for the new forms it takes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261230093853-8f2712"
+}

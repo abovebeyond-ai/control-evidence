@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "1b0ee167924c4b5536b04842039546794122f1a1",
+            "branch": "workbench/activity-readers",
+            "files_sha256": "450aee0fdca0d3aed7371200308d4a03c22ead7bea574df0759c49e41cbb8f85",
+            "message": "Remove the activity readers and texts no screen shows\n\nSix readers of Activity were called by tests only: the screen has asked\nMeasureFigures since it shows one measure at a time. Their tests now guard the\nreaders the screen uses. 62 texts per language had no screen left either."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230082556-ff7a88"
+}

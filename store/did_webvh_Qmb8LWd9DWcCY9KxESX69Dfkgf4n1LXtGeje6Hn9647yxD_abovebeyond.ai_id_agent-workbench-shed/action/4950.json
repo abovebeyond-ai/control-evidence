@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "8f089e7a55bb8f7a5fb178c8b8b32e2d1af738a4",
+            "branch": "workbench/address-change-asks-password",
+            "files_sha256": "3b2be3d7e3169366716d8aa5c38727c2c32f9ab44db987ef41dfe354c8d9623a",
+            "message": "Ask for the password when somebody changes their own address\n\nThe address opens the account through \"forgotten password\". Changing it on the\nown profile now takes the current password, the user screen no longer changes\nthe own address, and the address an account had until now gets a mail."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230104843-65fade"
+}

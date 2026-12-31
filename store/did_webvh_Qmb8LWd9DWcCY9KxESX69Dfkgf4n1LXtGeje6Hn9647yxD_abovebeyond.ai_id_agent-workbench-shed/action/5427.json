@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Measured on a database with 24,507 cars.\n\n**Faster**\n\n| What | Before | After |\n|---|---|---|\n| Search on Stocklist | 1,780 ms | 80 ms |\n| Kept answers about a chassis number | 2,000 ms | 1 ms |\n| Full list of one garage through the older API | 4,349 queries, 9.3 s | 26 queries, 3.2 s |\n\n- The lists of loans, orders, offers, links, requirements, options and bids ask the database as much for many rows as for a few.\n- The older API gives the same answer. Ten answers were compared in JSON and XML, and differ only in the time and signature of the photo links.\n- Cars on Stocklist with the same sort value now keep one order, the newest first. Before, such a car could show up on two pages.\n- The scheduled warming of the cache renews every count of the Stocklist filters.\n\n**Open again**\n- The list of loans gave an error when the colleague who made a loan was removed. The name now stays empty.\n- The page of a proposal gave an error when its car was removed. The customer now reads that the car is no longer there, with the details of the garage.\n\n**Tidying**\n- What a partner answered to a car is kept for thirty days, like the other delivery log.\n\nOne migration adds two indexes to `autoConnect_requests`. It changes no data.\n",
+            "branch": "workbench/faster-lists",
+            "title": "Open the lists faster and keep them open when something is gone"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231064654-7a35cc"
+}

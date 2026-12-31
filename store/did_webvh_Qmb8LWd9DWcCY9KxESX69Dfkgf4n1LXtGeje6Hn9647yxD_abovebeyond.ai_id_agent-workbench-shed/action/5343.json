@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`UsageAnalytics` answered every question of the usage page in one class of 592 lines: per week, per class, per teacher, across the years. To change one question you read them all.\n\nEach question is a class now, in `app/Domain/Usage/ReadModels`. `UsageWindow` holds what they share: the period, the school, and what is remembered in the cache.\n\n**The figures stay the same**\n\n- The existing tests on the figures only call the new names\n- `WhatIsRememberedKeepsItsShapeTest` was written on the old class first. It pins the keys and the shapes in the cache, so what is remembered before the update is still read after it\n\nThe number of files over 500 lines goes from four to three.\n",
+            "branch": "workbench/usage-classes",
+            "title": "Give each question of the usage page a class"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230204208-a796b7"
+}

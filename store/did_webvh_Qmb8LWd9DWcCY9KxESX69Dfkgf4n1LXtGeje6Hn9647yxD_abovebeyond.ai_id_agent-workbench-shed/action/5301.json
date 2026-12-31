@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What turns scores into an average, a colour and \"achieved\" stood in `app/Services/ScoringEngine`. It moves into the scoring module, as `app/Domain/Scoring/Engine`.\n\n**Only moved**\n\nTwelve classes move. Every other file changes only the name or the path it asks for. Nothing in a calculation changes.\n\nThe weekly mutation run names the folder of the engine in `infection.json5`; that path moves along.\n",
+            "branch": "workbench/modules-scoring-engine",
+            "title": "Move the scoring engine into the scoring module"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230195859-d8d824"
+}

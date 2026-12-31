@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "c49168cd0833fc940d597e265fe9e4d7d29ee2f0",
+            "branch": "workbench/more-factories",
+            "files_sha256": "dd092ff3cb79932465b4954dd605ad58d8d529d94557c3f05e1aabafab28a134",
+            "message": "Give customers, traders, biddings, bids, orders and quotes a factory\n\nThe tests of Sales and Biddings no longer write these rows out themselves, and\nneither do they for garages, users and cars. A count that may only fall keeps\nnew ones out."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230110026-047446"
+}

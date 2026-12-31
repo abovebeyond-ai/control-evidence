@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3ad679361684b03d70209a82d6cc3f24c67a67db",
+            "branch": "workbench/photo-outage",
+            "files_sha256": "1ab4aaa8eaba5d69f00927dddcd5c7a04f7431d91d5f821778e5882b803b4ba5",
+            "message": "Tell a missing picture apart from a storage that does not answer\n\nBoth came back as \"not there\": a visitor got a 404 and nobody heard of the\noutage. When no bytes come, the storage is now asked whether the file exists. A\nmissing picture stays a 404; a silent storage is a 503, reported once an hour."
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230084910-4c296c"
+}

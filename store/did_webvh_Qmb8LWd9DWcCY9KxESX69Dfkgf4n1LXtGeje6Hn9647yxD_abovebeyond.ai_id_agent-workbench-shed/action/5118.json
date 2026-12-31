@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Part 2 of 4 towards analysis level 6, where every parameter, property and return value says what it holds.\n\n- Car-Pass, sales, vehicles, partners, transport and the smaller modules, plus `app/Integrations` and `app/Support`.\n- The private steps of the Car-Pass flow take a `Vehicle` instead of anything. Every caller already hands them one.\n- Request bodies to outside services, and the order of their keys, are untouched.\n\nBehaviour stays the same. The full suite (4,874 tests) is green on the four parts together, and static analysis reports nothing.\n",
+            "branch": "workbench/typed-domain",
+            "title": "The domain modules and integrations say what goes in and out"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230144924-52603f"
+}

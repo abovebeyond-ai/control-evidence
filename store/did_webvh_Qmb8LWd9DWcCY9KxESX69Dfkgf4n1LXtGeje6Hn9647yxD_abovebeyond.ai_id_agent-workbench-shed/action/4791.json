@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`stocklist:hexon_import` did everything itself in 508 lines: fetch Hexon's reference list, match it with our makes and models, write what we lack, and report.\n\n**What changes**\n\n- `Integrations\\Hexon\\ReferenceList` fetches the list, with `HexonFailed` when Hexon gives none, like the other platforms.\n- `Domain\\Vehicles\\Makes\\MakesImport` compares the list with our makes, says which ones a person has to decide on, and writes. `ListedMake` and `PlannedMake` replace an array shape that was written out six times.\n- The command (286 lines) keeps its options and its report.\n- Only a failed connection counts as \"Hexon is unreachable\" now. A mistake in our own code used to be reported as that too.\n- Three budgets go down: files over 500 lines (4 to 3), broad catches (140 to 139) and outside calls beside the integrations (9 to 8).\n\n**What stays the same**\n\nThe command, its options, its output and the rows it writes, including the weekly run.\n\n**Checks**\n\nOld and new were run side by side 150 times on random makes, models and lists, with every option and with Hexon failing in several ways. Output, exit code and written rows were identical.\n",
+            "branch": "workbench/hexon-models",
+            "title": "Split the Hexon import into fetching, deciding and reporting"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230083218-e5cf3d"
+}

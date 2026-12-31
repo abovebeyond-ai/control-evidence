@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Nothing behaves differently. After this no module reaches itself again, not directly and not through another one. `ModulesKnowEachOtherOneWayTest` has no exceptions left and now finds longer rings too.\n\n- **Biddings:** how long a bidding runs and who may bid are said on `ExportVehicle` itself, beside the bidding types and the default duration they are made of. The class `BiddingRound` is gone.\n- **Car-Pass:** which cars have a Car-Pass to check stands with the expiry of a report, in `ReportExpiry::toCheck`, next to the cars to renew.\n- **Partners:** the history of a car asks the request whose key made the call (`ChangedBy`), without knowing the Partners module.\n- **Garage:** who answers for the safety of a vehicle in the EU is on the sheet of the garage, so `EuResponsible` stands in Garage. That closes the ring over Garage, Partners and Vehicles.\n",
+            "branch": "workbench/modules-in-order",
+            "title": "Close the last rings between the modules"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261230124035-b96736"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "3ea1dda632f6ccddee95b5de4470737347c89eca",
+            "branch": "workbench/modules-changes",
+            "files_sha256": "776cf438018a7f9f3893bfd9fef9d4003b9c7a7e0c1f22b8bd8028995037979b",
+            "message": "Give changes and Smartschool a place of their own\n\nThe trace of who changed what moves to app/Domain/Changes, the first\nmodule, and the connection with Smartschool to app/Integrations. Nothing\nthey do changes.\n\nA test keeps the modules from knowing each other in a ring."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261230165823-648752"
+}
