@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three faults on two forms of the school. The new tests fail on the old code.\n\n- **A member of staff could be saved without a role.** The lists of teachers and admins go by role, so that person was on neither and nobody could open the record to mend it. The form now asks for at least one role. Someone's own admin role and the superadmin role are not on the form and stay as they are.\n- **A teacher could link their own group to any class of the school** with a request made by hand; the form shows that field to admins only. Whoever changes the pupils of a linked group changes the class, so the server now asks for an admin too.\n- **A teacher who saved their own linked group lost the link.** Their form does not carry the class, and that silence was stored as \"no class\". The link now stays.\n\nTwo existing tests relied on the old behaviour and were adapted: one linked a class as a teacher, one saved a colleague without any role.\n\nRules B3-1.7 and B11-1.7 are new. No migration.\n",
+            "branch": "workbench/staff-role-and-class-link",
+            "title": "A member of staff keeps a role, and only an admin links a group to a class"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231101009-542e4a"
+}

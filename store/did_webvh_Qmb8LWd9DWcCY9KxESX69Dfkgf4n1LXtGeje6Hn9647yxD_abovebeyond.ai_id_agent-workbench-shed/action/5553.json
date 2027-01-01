@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The activity tab of Inzichten took long to open. The figures are kept for five minutes, so most visits count everything again.\n\n## Why it was slow\n\n- None of the tables behind the handlings had an index on the day. `autoConnect_requests`, `carvwe_requests`, `carpass_requests` and `vehicles` keep long texts, so each count read all of those too.\n- The blocks of the screen each counted the same rows again: the measure list, the garage table, the chart and the weekdays.\n- For every row of six years the screen asked whether an administrator was working in the account of the garage. That log starts on 15 September 2026.\n\n## What changes\n\n- Indexes that hold what a count asks for, on seven tables. The deploy adds them.\n- `MeasureFigures::perGarage` counts each measure once; the measure list and the garage table both read it. The chart and the weekdays of the handlings come from counts the screen already has.\n- `Staff::notDelegated` leaves rows from before the first log alone.\n\nNo figure changes: old and new code gave the same output for every period and measure compared, on a database of production size with made-up rows.\n\n## Measured locally (24,507 cars, 59,000 lookups)\n\n| | before | after |\n|---|---|---|\n| Activity, 30 days | 10.9 s | 0.7 s |\n| Activity, whole history | 12.3 s | 1.5 s |\n\nProduction has other hardware and was not measured.\n\n## Tests\n\n`TheActivityScreenCountsOnceTest`: every block says what it says on its own, a count without a garage is in the total and has no row, and the number of reads stays down. Full suite and static analysis pass.\n",
+            "branch": "workbench/usage-speed",
+            "title": "Count the activity figures once and index what they read"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231111856-ba4e0a"
+}

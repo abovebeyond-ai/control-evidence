@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four faults in what comes from Smartschool. Each new test fails on the old code.\n\n- **An empty or unreadable answer counted as success.** `collect(null)` made an empty class of it, so a run that fetched nothing reported that all was well. The run of that school now fails and names the class or the teacher group. The other classes and schools go on. A class without pupils is an empty list and stays fine.\n- **A damaged photo ended the photo run of the school.** The original was also written before the avatar failed, so it replaced a good photo. The bytes are now read first and nothing is written when they cannot be.\n- **Bytes that are no image counted as a saved photo.** They are now counted as unreadable in the report.\n- **An alias kept out pupils of other schools.** A second username noted for one pupil blocked everybody with that username, at every school. It now counts for the schools that share the same Smartschool platform, where a username is one person.\n\nWhat Smartschool did not answer moved out of the command into `MissedAnswers`, which keeps the command under the budget of 500 lines.\n\n**To watch after the merge:** if Smartschool answers nothing at all (not an empty list) for a class without pupils, that school's sync will be reported as failed on every run. The message names the class.\n\nRules K1-3.4, K1-3.5 and K1-3.6 are new.\n",
+            "branch": "workbench/sync-says-what-went-wrong",
+            "title": "The Smartschool sync says when it got no answer, and one photo no longer stops the rest"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231100942-d455fd"
+}

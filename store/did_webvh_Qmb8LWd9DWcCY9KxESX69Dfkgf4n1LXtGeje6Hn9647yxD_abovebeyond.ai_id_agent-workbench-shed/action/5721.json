@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Comparing cohorts took up to 24 seconds on the Observatory's database and held the server for all of it. It read every signal of the window three times for each cohort, with the signal's whole text.\n\nIt now copies the few columns it counts into a temporary table once, and counts from there. The server runs it beside its own thread, so other requests go on meanwhile.\n\n**Checks**\n- Old and new gave the same answer to 10 different questions on a made-up database of 60,000 signals. Questions that took 2 to 3.4 seconds there take 0.3 seconds or less.\n- Not measured on the real database.\n- 2,979 tests pass, 0 fail, and every coverage floor holds.\n\nFifth of five, on top of the desk and customers modules.\n",
+            "branch": "workbench/cohorts-once",
+            "title": "Cohorts: read the window's signals once, beside the server's own thread"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231162840-8b3b77"
+}

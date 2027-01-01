@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Five faults around deliberation, periods and archiving. No migration.\n\n| Before | Now |\n|---|---|\n| Any teacher could mark an attainment level as achieved for a pupil of their school, or undo it, by sending the request. Only the button was hidden | Both routes are in the administrator group |\n| After \"Overschrijven\" the cross stayed until the page was opened again, and a save that failed said nothing | The mark changes at once, and a failed save says so |\n| Deleting a period with feedback gave a server error, and one with archived reports would lose their records | Refused, with how much there is |\n| A report that could not be written to disk was still recorded as archived | An error, and no record |\n| The deliberation of a class showed no feedback once the last test date was past, which is when class councils meet | It shows the feedback of the last period that ran |\n\nThe override button was checked in a browser with the old and the new code, on attainment levels placed in the basic literacy section, as the demo school has none there.\n\nThree existing tests let a teacher override and now use an administrator.\n\nRules S4-7.6 and B11-3.7.\n",
+            "branch": "workbench/nothing-lost-in-silence",
+            "title": "Let only administrators override a goal, and stop silent failures"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231124715-a47051"
+}

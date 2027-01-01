@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The quote a customer receives was titled \"Offerteaanvraag\" (a request for a quote) instead of \"Offerte\", and a few labels on the documents were not the words a customer knows.\n\n| | Was | Now |\n|---|---|---|\n| Title of the quote (nl, fr, en, de) | Offerteaanvraag, Demande de devis, Quote request, Zitat anfrage | Offerte, Devis, Quotation, Angebot |\n| Power (nl) | Power | Vermogen |\n| Advance payment (fr) | Verser | Acompte |\n| Power (de) | Energie | Leistung |\n| Gearbox (de) | \u00dcbertragungsart | Getriebe |\n| \"Quote\" elsewhere (de) | Zitat, Zitate, Zitat machen | Angebot, Angebote, Angebot erstellen |\n\nThe same labels stand on the order form, the test drive agreement, the bidding print and the screens, so they read the same there. Layout and amounts are unchanged.\n\nRule: R S4-3.1.\n",
+            "branch": "workbench/words-on-the-quote",
+            "title": "Use the right words on the quote"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231160430-8e1a36"
+}

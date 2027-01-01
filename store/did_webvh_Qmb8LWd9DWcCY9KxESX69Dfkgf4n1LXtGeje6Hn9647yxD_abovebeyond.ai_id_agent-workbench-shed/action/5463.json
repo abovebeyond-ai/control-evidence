@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`packages/core` held 163 modules side by side: trends, reports, concepts and sources in one list. This gives trends a folder of their own, `packages/trends`, as the first of a few such moves.\n\n## What moves\n\nThe thirteen `trend-*.mjs` files, and four that belong with them: `big-trends`, `shift-cards`, `card-pictures` and `yardstick`. File names stay the same. `packages/core` goes to 146 modules.\n\nEvery import, comment and document that named the old path names the new one. The type baseline moves with the files. The README lists the folder. No other line changes, apart from one import in `bin/row-types.mjs` that built its path from parts.\n\nFive files in `core` still import from `trends` (`expert-feedback`, `insight-economy`, `post-sources`, `publishers`, `report-doubles`). They did before; now it shows.\n\n## Checked\n\n- Full suite: 2,639 pass. No new type errors.\n- `big-trends`, `trend-swipes` and `write-trends` start and answer on an empty database.\n- The commands and scheduled jobs keep their paths.\n",
+            "branch": "workbench/trend-folder",
+            "title": "The trend files have a folder of their own"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231083834-8bcbe8"
+}

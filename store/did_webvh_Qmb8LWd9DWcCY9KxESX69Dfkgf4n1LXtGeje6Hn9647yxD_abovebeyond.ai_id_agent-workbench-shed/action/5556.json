@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "283e9c1cf7989de8c16e6347cade55b3d6f5a59e",
+            "branch": "workbench/scores-stay-what-they-were",
+            "files_sha256": "5e8bd0a5a60c0db02b2284a44615fa50c536de8aa053fcac2db05bf74777b0ff",
+            "message": "Keep entered scores from getting lost or changing meaning\n\nNo switch between scores and values once a score exists, no pupil with scores\ntaken off a company evaluation, no deleting a test by question with entries.\nA score is held against the maximum of now, lifts an absence, and \"present\nagain\" leaves no empty row. Administrators can change an evaluation between\ntwo periods."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231115217-541b9f"
+}

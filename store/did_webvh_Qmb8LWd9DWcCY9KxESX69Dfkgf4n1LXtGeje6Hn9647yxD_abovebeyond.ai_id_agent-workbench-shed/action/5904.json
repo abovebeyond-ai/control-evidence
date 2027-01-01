@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On a slow phone the large photo of the urn and the candle came only after the script had run, and on every product page the row of small photos pushed the text down when it arrived.\n\n- The converter writes the first photo of a board into the page, with its own position. Before, it was lazy and only the script knew its address.\n- The first four tiles of the shop load at once, the very first before the others. The rest stay lazy.\n- Empty frames hold the place of the small photos until the script draws them, and are then removed.\n\nTime until the largest photo shows, median of five loads on a local copy slowed down to 1.6 Mbit, 150 ms and a processor four times slower:\n\n| Page | Before | After | Shift before | Shift after |\n|---|---|---|---|---|\n| Shop | 1.23 s | 0.99 s | 0.001 | 0.001 |\n| Letters | 1.05 s | 1.04 s | 0.109 | 0.000 |\n| Vase | 1.20 s | 1.19 s | 0.072 | 0.002 |\n| Urn | 1.88 s | 0.84 s | 0.056 | 0.012 |\n| Candle | 2.24 s | 0.82 s | 0.073 | 0.002 |\n\nLoading the fonts ahead and giving the script a lower priority were tried as well. The first made the photos later and the second made no difference, so neither is in here.\n\nAll tests pass, with a new one. On all eight products the small photos are all there, no empty frame stays behind, and pressing one changes the large photo.\n",
+            "branch": "workbench/first-photo",
+            "title": "Show the first photo of a page without waiting for the script"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101065953-e2a64c"
+}

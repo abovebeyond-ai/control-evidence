@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Whether a car gets an order was decided in two places: part in the controller, part in the action. A second screen would have to repeat the controller's half, and writing the extras was a step every caller had to remember.\n\n**What changes**\n\n- `MakeOrder` asks every question itself: is the car in option, is this a customer of the garage, may the garage order this car, is it sold already. It makes the order with its extras.\n- A refusal is an `OrderRefused` with a reason (`WhyNoOrder`). The controller turns each reason into the same answer as before.\n- `ChangeOrder` writes the extras along with the order.\n- The forms read their own extras (`ReadsExtras`, shared by quote and order). `DocumentExtras` gets finished lines and no longer knows the web request.\n\n**One difference**\n\nA form that names a trade-in car of another garage is now refused for that first, with a 403. Before, a car in option, a wrong customer, a car out of reach or a sold car was answered first. Nothing is stored in either case, and the order window only offers the garage's own trade-in cars.\n\n**Tests**\n\nThe sales tests pass as they were, apart from the one that calls `MakeOrder` directly: it now expects the refusal instead of an empty answer. Full suite, static analysis and the rule check are green. The rule sources name the new places.\n",
+            "branch": "workbench/orders-decide-in-the-domain",
+            "title": "Decide whether a car gets an order in the sales code, not in the screen"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101054201-2e04b7"
+}

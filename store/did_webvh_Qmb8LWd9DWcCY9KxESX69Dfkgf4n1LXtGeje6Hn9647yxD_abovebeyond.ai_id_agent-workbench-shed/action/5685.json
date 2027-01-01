@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Merge the second part into this branch first.** The change is too large for one upload, so it comes in two: this part adds the module, the second switches everything over to it and removes the old files. On its own this part fails its checks, because its tests already expect the second.\n\nEverything about posts stood in one large store and a dozen loose files in `core`. It is now one module, `packages/posts`: strict TypeScript, one entrance (`index.ts`), and the database as the first argument.\n\nIt covers keeping a post and its versions, its sources and figures, suggestions and claims, and which trends and posts gentells.com shows.\n\n**What else moved**\n- `core/articles-store.mjs` and `core/suggestions.mjs` are gone.\n- `core/post-tables.mjs` makes the tables posts lean on. A program that reads posts imports it.\n\n**What stays the same**\nWhat an editor sees and what the site gets. An unknown kind of source now gives a clearer error.\n\n**Checks**\n- With both parts: 2,907 tests pass, 0 fail, and every coverage floor holds. `packages/posts` gets one of 95%.\n- Known type errors are down to 1,790. The module itself has none.\n- Not tested: a run with a real model.\n\nSecond of five, on top of the trends module.\n",
+            "branch": "workbench/posts-module",
+            "title": "Posts is a module: strict TypeScript, one entrance, the database as its first argument"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231154006-be3b93"
+}

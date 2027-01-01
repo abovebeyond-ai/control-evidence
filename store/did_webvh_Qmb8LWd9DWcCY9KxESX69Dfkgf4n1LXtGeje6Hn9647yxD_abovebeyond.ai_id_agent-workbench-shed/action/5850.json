@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Moves `enrich` into the typed steps module and fixes the faults found on the way. No migration, no crontab change.\n\n## Fixes\n\n- **A rejected concept leaves nothing behind.** When the second model rejected a new concept the concept was not written, but its mentions, edges and tensions were.\n- **A signal the model passes over is counted.** It went back to `classified` without a failure, so every run claimed it and paid for it again. It counts as a failed reading now and is given up after three runs, as the Standard has it.\n- **One odd answer no longer stops a run.** An empty or oddly shaped entry, when reading signals or when naming patterns, ended the process after the calls were paid for.\n- **An answer only reaches a signal that was asked about.**\n- **Signals are given back** after a dry run and after a run that breaks.\n- **`enrich_model` is the model that read the signal.** It was a fixed name.\n- **Related and opposing concepts are written by id**, also when the model gives a name.\n\n## The move\n\n`packages/pipeline/enrich.mjs` goes from 717 to 65 lines: it claims, hands over the tools and stops. In `packages/steps`: `enrich.ts` (the run), `enrich-concepts.ts` (which concepts are kept, how they relate), `enrich-patterns.ts` and `enrich-prompts.ts`. The steps module now also stands on `concepts`.\n\n## Checked\n\n- 3,202 tests pass; 16 of them are new, in `step-enrich`. The ones for the faults above fail on the old code, except for the last point.\n- Old and new were run on the same made-up database (420 concepts, 320 signals, 20 of them to read): the prompts, signals, concepts, mentions, graph, tensions and patterns are identical. One kind of quality score differs: a concept the model names twice on a signal counts once.\n- Known type errors 1,298 to 1,272; every coverage floor holds.\n\nHow often these faults occurred in production was not measured.\n\n## After the deploy\n\nThe count of signals enrich could not digest may rise: those are the ones that used to come back in every run.\n",
+            "branch": "workbench/enrich-module",
+            "title": "enrich becomes a typed step, with seven fixes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101060741-adfe57"
+}

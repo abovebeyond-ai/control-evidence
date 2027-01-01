@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`reddit-eu` brought in nothing on 1 January 2027 while six runs were paid for. Apify aborted each one just past its $0.60 ceiling (`maxChargeUsd`), after 41 to 52 pages. An aborted run was treated as a failed one, so everything it had read was thrown away.\n\n## What changes\n\n- **A run Apify aborted is read for what it had stored by then** (`keepPartial` in `readRun`). The round is recorded as delivered, with \"read in part\" and how the run ended as its reason. A run that stored nothing, or that broke, still fails. Only for `reddit-eu` and `tiktok-search`, which read separate posts: half a chart is not a chart, so the chart readers keep the old rule.\n- **The Reddit run fits under its ceiling.** Five posts a subreddit instead of eight, which makes about 48 pages. At $0.60 a day that is about $18 a month, under the reader's $20.\n\nReddit brings fewer posts a day than before, so compare its share of useful posts with earlier weeks, not its totals.\n\n## After the deploy\n\n`src-reddit-eu` is muted. It has to be unmuted by hand, and the first run looked at: no real Apify run was made with this change.\n\n## Checks\n\nWhole collect rounds against a stand-in for Apify: cut short with new posts, with known posts only, with nothing, and a run that broke. Full suite: 3,213 pass, 0 fail. Types and coverage floors hold.\n",
+            "branch": "workbench/cut-short",
+            "title": "Keep what a run had read when Apify stops it at its ceiling"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101070116-388c3a"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A goal that an admin adds on the page Eindtermen could not be used. It was marked for neither the new nor the old curriculum, and everything that offers or counts goals asks for that mark:\n\n- the page itself left it out of the list it returns to,\n- it could not be found to put in a cluster or a project,\n- a report of a class counts only goals marked for her curriculum.\n\nA new own goal is now marked for both, as an own course already does for the goal it brings. A copy of an official goal is unchanged: it takes the marks of the original.\n\n#430 let own goals into the list for a cluster, but its tests used goals that had the marks, so it did not help a goal made on this page.\n\nNo goal in production lacks the marks (counted on 31 December 2026), so nothing has to be repaired.\n",
+            "branch": "workbench/own-goals-count",
+            "title": "Let a goal a school adds itself count from the start"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231171236-f5c908"
+}

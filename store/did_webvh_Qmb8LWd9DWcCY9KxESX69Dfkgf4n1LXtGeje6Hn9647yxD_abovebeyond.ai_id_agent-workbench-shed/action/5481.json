@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Node 22, which the server runs, gets no more security fixes after 30 April 2027. Node 24 is supported until April 2028.\n\nThe test suite now runs on both versions for every pull request, so a problem on 24 shows up here before the server moves. Nothing changes on the server.\n\n- The three parts of the suite run on 22 and on 24, six machines at once. The waiting time stays about the same, and the test minutes double while both are in the list.\n- Coverage is still measured on 22, so the figure stays comparable.\n- The `test` check still decides: it needs all six parts and the type check.\n\nOnce the server runs 24, 22 leaves the list.\n",
+            "branch": "workbench/node-24",
+            "title": "The suite runs on Node 22 and 24"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231091738-0807f0"
+}

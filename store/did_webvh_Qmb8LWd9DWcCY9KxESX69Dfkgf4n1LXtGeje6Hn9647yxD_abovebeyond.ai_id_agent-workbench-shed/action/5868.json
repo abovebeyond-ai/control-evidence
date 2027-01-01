@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four more places in the modules looked up by themselves who is signed in. They are told now, as the warranty code is since #1601.\n\n- `StartSheet` gets the user a new sheet is made for.\n- `AdFacts` gets the garage whose order of options counts for the ad text.\n- `CarTransport` and `RequestTransport::isPossible()` get the user who wants to have a car transported.\n- `Invitations::send()` gets who invites, and no longer falls back on the session.\n\nThe screens hand over the user that was looked up before, so rights, texts and mails are the same. The count `modules_asking_who_is_signed_in` goes from 44 to 38. Most of what is left records who did something.\n\nThe tests that call these classes directly name the user now. Full suite, static analysis and the rule check are green.\n",
+            "branch": "workbench/prices-and-sheets-are-told-who-asks",
+            "title": "Tell a new car sheet, the ad text, the transport and an invitation which user asks"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101062056-dfbc1b"
+}

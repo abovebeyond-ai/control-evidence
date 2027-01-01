@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nOn the page of a colleague's car in the shared stock, a garage could only call. Under the phone number there are now two buttons:\n\n- **Mail** opens a mail to the colleague.\n- **WhatsApp** opens a chat, only when the garage's number is a mobile number (Belgium, the Netherlands, France, Germany, Luxembourg). A landline or a number we cannot read gives no button.\n\nBoth messages already name the car (make, model, year) and hold a link to its page. The garage reads the message and sends it itself; the platform sends nothing.\n\nThe buttons are not there in customer mode, on the garage's own car, on a sold car or on a bidding car.\n\n## Counting\n\nEach click is kept like a click on the phone number: once a day per garage, per car and per kind, without anything about the person. In the history of the car the owner reads how many clicks by colleagues there were and on what, not which garage. A page that was still open during the deploy sends no kind and counts as the phone, as before.\n\n## Checked\n\n- Tests for the links, the number in its many spellings, the places without buttons, and the counting per kind.\n- Looked at on a wide screen and on a phone, with and without a mobile number; both clicks reach the server.\n- Rule R S5-3.19 is new, R P3-16.29 is extended. No migration.\n\nPortal: Bij een wagen in de gedeelde stock kan een garage de verkoper nu ook mailen of een WhatsApp-bericht sturen, met de wagen al in het bericht.\n",
+            "branch": "workbench/contact-a-colleague",
+            "title": "Mail or WhatsApp a colleague about a shared car"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101025824-162520"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Copying scores to another campus and merging two accounts of one pupil were each one large class. They are now small parts in the scoring module. No change in behaviour; only administrators use this.\n\n| Before | Now |\n|---|---|\n| `CampusScoreTransferService`, 457 lines | `CampusCopyPreview` (what would be copied), `CopyScoresToCampus` (copies it), `CampusCopy` (what both share) |\n| Merging inside `ConsolidateSmartschoolDuplicateStudents` | `MergeAccountsOfStudent`, with `ScoresOfTwoAccounts` for what clashes; the command only asks and prints |\n\nProof: every check of the old service test is kept in `CopyScoresToCampusTest`, with new ones for courses the new class does not follow, a pupil without a class, a second run, and the screen after confirming. The test of the merge command is unchanged.\n\nBudgets go down: scope escapes 40 to 39, files over 500 lines 3 to 2, phpstan baseline 17 to 16.\n",
+            "branch": "workbench/copy-and-merge-as-actions",
+            "title": "Split the campus copy and the merging of accounts into parts"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231122628-52e356"
+}

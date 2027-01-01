@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Modules asked the framework who was signed in, or read the session. The same code also runs without anybody signed in: on a garage's website, on the page of a bidder, in a job, in a command. What came out then depended on who happened to be there. The caller now says for whom it asks.\n\n- **Price.** `CustomerModePrice::forViewer` gets the viewer, and works out the trade and retail price in their VAT once. The two accessors on `Vehicle` that did this behind the scenes are gone.\n- **Garage of a car.** `Vehicle::dealer()` is a plain relation. It calculated the distance to the viewer every time a garage was loaded, while only the card on Stocklist prints it. The card now asks for it.\n- **Warranty.** The programmes get the garage whose legal year counts.\n- **Who did it.** Saving a sheet and looking up a chassis number get the user from the screen or the job.\n- **Menu.** Built for the user it is handed, on every level.\n- **Chat.** The controller keeps the session; the module answers a question with the conversation it gets.\n\nNothing changes on the screens. The one difference is in the office check of the RealGarant connection: for a garage without any user it used the legal-year setting of the administrator who ran the check, and now that of the garage itself.\n\nTests written against the old code first pin the conversation of the chat, the kilometres on the card, the legal year and who is recorded on a sheet and a lookup. The budget for modules that ask who is signed in goes from 38 to 27, and the one for modules that read the request from 42 to 35.\n",
+            "branch": "workbench/modules-know-no-viewer",
+            "title": "Hand the signed-in user to the modules that work for them"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101071803-6a63c7"
+}

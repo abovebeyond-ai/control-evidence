@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Everybody of a garage is a customer and the plan of the garage says what they may do, so the user sheet no longer asks for a role.\n\n**Adding and changing a user**\n\n- Whoever is added becomes a customer. A garage adds people to itself only, as before.\n- The administrator sees one choice, \"Beheerder van Stocklist\", which stands on \"Nee\". The old list had nothing chosen beforehand, so the browser picked the first role in it.\n- \"Nee\" on somebody who is no administrator leaves the role as it is, so the premium trader stays one. An administrator cannot take the office away from himself.\n- A role posted along by a garage is ignored instead of refused: the form does not have the field any more.\n\n**The representative (role 6)**\n\nIt could read the list of all garages and change the options, colours, categories and links every garage uses. It is no longer in use. The list of garages is now for the administrator only, and a migration removes the role and its rights. As long as somebody still has the role the migration leaves it, so that account has to be removed first.\n\nRules: R P2-1.11, P2-2.6, P2-4.10.\n",
+            "branch": "workbench/no-role-choice",
+            "title": "Stop asking for a role when a user is added, and drop the representative"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231131213-5293a5"
+}

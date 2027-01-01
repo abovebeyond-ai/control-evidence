@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The owner can now keep the photos of a product: add them from a phone or computer, put them in order, describe them, take one away, and draw a circle around what has to stay in view.\n\n**In the backoffice** (Producten, a product, card \"Foto's\")\n- The circle is dragged and resized on the whole photo, by finger, mouse or arrow keys. Beside it stand the tile and the product page as they will look. If a frame cannot show the whole circle, a sentence says so.\n- The first photo is the one on the tile. A personalised product keeps at least one photo, and at most twelve.\n- For the urn there is a field for the words on the photo.\n\n**What happens to a photo**\n- The browser makes it smaller than 1 MB before it is sent, so the server needs no other upload limit.\n- The server draws it anew, upright and without camera data such as the place, and makes WebP copies of 400 to 1600 wide. What was sent is kept out of reach of the web.\n- `shop:product-photos` does the same from the command line: preview, digest, apply, receipt.\n\n**The product pages** took their photos from a list in the design, so a change would only have shown on the tile. They now take the product's photos; the migration gives each product the photos its page had, with a description of what is on them.\n\n**What looks different**\n- The coffee cup and the candle open with the photo of their tile, because there is now one order.\n- The tiles of the letters and the bowls are cropped slightly lower or higher.\n- The words on the photo of the urn no longer run under the button that enlarges it.\n\nCode that is still running during the deploy ignores the new columns. The photos on the home page and the gifts page stay part of the design.\n\nTested with a photo of 19 megapixels on a wide screen and at phone size: added, pointed at, moved to the front, saved and looked at in the shop. Not tried on a real iPhone or Android phone.\n",
+            "branch": "workbench/photo-upload",
+            "title": "Let the owner add photos to a product and point at what stays in view"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101073255-d63c6c"
+}

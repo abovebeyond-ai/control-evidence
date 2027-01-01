@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every click on \"Betaal\" started a new payment at Mollie, also while the checkout of the first click was still open. With two tabs there were two checkouts for one transport, and both could be paid. The second payment was only written to the log.\n\n- As long as the payment that was started is open and for the same amount, the garage goes back to that checkout.\n- A payment that is under way at the bank gets no second one: the overview says it is being processed.\n- When the amount is no longer the same, the old checkout is withdrawn before a new one is made.\n- A payment that failed, expired or was cancelled leads to a new checkout, as before. Two clicks at the same moment wait for each other.\n\nRule: R S4-10.9.\n",
+            "branch": "workbench/one-transport-payment",
+            "title": "Give a transport one checkout"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231153250-112bae"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The pipeline's steps each had their own tests, but nothing tested that one step hands its work to the next. A change could leave every test green and still stop the day halfway.\n\nThis test runs the real scripts, each as its own process, on one test database: collect, classify, enrich, promote and write-trends. YouTube is made up, the `claude` command is a stand-in, and every other network call is refused.\n\nIt checks that:\n\n- a signal is collected once, and nobody is stored by name\n- an unreadable model answer leaves the signals ready for the next run\n- the comments under a post reach the classifier\n- a source on trial never counts as evidence, and does once it is admitted\n- promoting loses no signals\n- a trend is written only after an editor's yes, once, with all its signals\n\nFour hand-overs were broken on purpose while writing it, and each was caught. The test takes about two seconds.\n\nNot covered: `bin/big-trends.mjs`, which needs a local meaning model. Its result is put on the cards directly.\n",
+            "branch": "workbench/daily-run",
+            "title": "A test runs the day from collecting to a trend"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231091026-3aea50"
+}

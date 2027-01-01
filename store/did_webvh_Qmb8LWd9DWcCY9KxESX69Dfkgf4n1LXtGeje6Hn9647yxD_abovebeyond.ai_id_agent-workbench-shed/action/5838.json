@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three controllers still held decisions that a second screen would have to repeat: for which garage a customer is saved, which car may be lent to whom, and when an order can get its warranty policy.\n\n**What changes**\n\n- `SaveCustomer` keeps a customer with the user's own garage (only the office may name another) and gives a company without a name the name of the person.\n- `LendCar` asks itself whether the customer is the garage's own and whether the garage may see the car. A refusal is a `LoanRefused` with a reason. That the customer, the car and the maker of a rental stay fixed is decided there too.\n- `MakePolicy` refuses an order with something missing and a start date too far back, besides the refusals it already had. Each is a `PolicyRefused` with a reason.\n- `PolicyWindow` says what a garage can do about the policy of an order: choose a programme, fill in, make it, add the history.\n- `ChooseWarrantyProgramme` holds which fields belong to a programme.\n\nThe controllers turn each reason into the same answer as before.\n\n**Tests**\n\nWhat is kept of a customer, a loan and a policy is now tested from request to outcome. Those tests were written first and pass on the old code as well. Full suite, static analysis and the rule check are green. The rule sources name the new places.\n",
+            "branch": "workbench/customers-decide-in-the-domain",
+            "title": "Decide about customers, loans and warranty policies in the sales code, not in the screen"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101055504-44a859"
+}

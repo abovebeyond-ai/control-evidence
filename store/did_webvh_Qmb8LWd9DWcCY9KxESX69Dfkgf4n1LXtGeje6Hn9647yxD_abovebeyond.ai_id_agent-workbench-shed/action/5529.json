@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The thirteen files that hold the Gentells Standard move from `packages/core` to `packages/standard`, the second module in strict TypeScript, with the same rules as `packages/concepts`. It stands on nothing else in the pipeline, so everything may stand on it.\n\nWhat it brings:\n\n- A topic, region or need that does not exist is refused by the type check in any TypeScript module: `topic-5` gives \"Did you mean `topic-05`?\". So is a rule whose name is misspelled. The older `.mjs` files are still checked less strictly.\n- One entrance, `packages/standard/index.ts`, instead of thirteen files that 74 others imported from directly.\n- 15 known type errors fewer in the baseline.\n\nWhat it does not change: no term, threshold or query. The old and the new code were asked the same 14,378 questions (every spelling of every term, the ladders, the cohort rules over the years) and gave the same answers, and 33 lists and constants are equal. `bin/sync-standard.mjs` writes to the new place; running it on the pinned version leaves the files as they are.\n\nTwo things now stop with a message where they used to go on without an answer: a ladder in the standard that has no last step, and a standard that names no voices for a signal. Neither is the case in 0.23.0.\n",
+            "branch": "workbench/standard-module",
+            "title": "The standard is a module in strict TypeScript"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231100648-7f50e1"
+}

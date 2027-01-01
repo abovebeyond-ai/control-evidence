@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Before merging: the server needs Node 22.18 or newer (`node --version`).** There is no build step, Node runs the `.ts` files as they are. On an older version enrich does not start.\n\nThe nine concept files in `packages/core` become `packages/concepts`, the first module in strict TypeScript. The aim is that a part of the pipeline can be changed without reading all of it.\n\nA module:\n\n- has one entrance, `index.ts`; nobody imports a file beside it\n- stands only on what `test/modules.test.mjs` names, here `core`\n- gets the database as an argument; `graph` used to open it itself\n- has no type errors under strict, and no `any` (`bin/check-modules.mjs`, part of `npm run typecheck`)\n\nEach of these rules was broken once on purpose, and each time a check failed.\n\nWhat else changes:\n\n- The callers import from the entrance. The four that use the graph pass the database.\n- Four existing tests that guard the whole code base read only `.mjs` files. They now read `.ts` as well, otherwise a module would escape them.\n- `package.json` says `\"type\": \"module\"` and names the Node version.\n- 21 known type errors fewer in the baseline.\n\n`concept-id` and `jaccard` stay in `core`, because most of their users are outside concepts. No rule, threshold or query changes.\n",
+            "branch": "workbench/concepts-module",
+            "title": "Concepts is a module in strict TypeScript, with one entrance"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231091109-167834"
+}

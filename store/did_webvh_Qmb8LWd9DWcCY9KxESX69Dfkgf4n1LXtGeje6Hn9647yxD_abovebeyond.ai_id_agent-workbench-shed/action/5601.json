@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Dealers M1\", \"Traders M2\" and \"Dealers en Traders\" become one role, \"Klant\". What somebody of a garage may do already followed from the plan of the garage; the role only said the same thing a second time, and whoever added a user had to pick the one that matched the plan.\n\n**What changes**\n\n- A migration gives role 5 every menu and every add, edit and delete flag one of the three roles had, names it \"Klant\" and moves the users of roles 3 and 4 to it.\n- `GarageRights` no longer derives three sets of menus by comparing the roles. `Feature::menus()` says which menus a part of the plan opens, own stock and trading included. A menu no part names is for every customer.\n- The switch `module_rights` goes: it is on for everybody. Its row in the database stays, because the running version still reads it while this one is put in place.\n- The two old roles are no longer offered in the user sheet, the roles screen or the access screen. Their rows stay until a later release for the same reason, and somebody who still has one follows the plan like everybody else.\n\n**What a garage notices**\n\nOne thing. Users with the old role 5 had a menu \"Beheer\" that nobody else in a garage has, with two links: all garages, which refuses everybody but the office, and the locations, which every garage has as a tab under Instellingen. That menu goes. The own garage sheet stays where it is.\n\n**How it was checked**\n\n`TodaysRightsAreRecordedTest` puts production's role table in place, runs the migration and compares every role on every kind of plan with the recording from before. For the three garage roles the rights and Gates are the same, apart from the keys `dealer` and `verhicle` behind that menu. The administrator and roles 6, 7 and 8 are unchanged. A new test covers the migration itself, running it twice included.\n\nRules: R P2-4.10, P2-4.2, P2-4.11, P2-2.6.\n",
+            "branch": "workbench/one-customer-role",
+            "title": "Give everybody of a garage one role: what they may do comes from the plan"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231123202-d8d63e"
+}

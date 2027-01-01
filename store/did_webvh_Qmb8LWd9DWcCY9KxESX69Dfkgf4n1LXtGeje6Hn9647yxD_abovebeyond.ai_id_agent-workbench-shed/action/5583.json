@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Which sources there are, how they do, and which count: nineteen loose files in `packages/core` become the module `packages/sources`, in strict TypeScript, with one entrance.\n\n- It takes the database as its first argument, and admits a source only through `moveSource`. New tests hold that, and that a source from a list or a citation comes in proposed and unread.\n- `inspiration` and `coverage` each did several jobs and are split. The key of an address, the site of an address and the reading of stored JSON each exist once now.\n- Same behaviour: 15,860 results of the old and the new code on one database were equal but one, the wording of an error when a model answers with an object instead of a list. 52 requests to the server and 34 commands gave the same answers, apart from times and free memory.\n- 34 known type errors fewer.\n\nSmall differences: the table for wishes about the mix is made at first use instead of when the file loads. The preview of `sources import` reads through a read-only connection; it used to open the writing one. A program that uses the module starts 50 to 80 ms later, because it loads the module as a whole.\n",
+            "branch": "workbench/sources-module",
+            "title": "Sources is a module in strict TypeScript"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231121308-5ba5a9"
+}

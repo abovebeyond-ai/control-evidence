@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A reader rested only after a run that delivered or found nothing new. A run that failed or came back empty was followed by another one the next round, also when each run was paid for. `reddit-eu`, meant to run once a day, took six runs of about $0.62 in the first hours of 1 January 2027 and brought nothing. The Apify account stood at $180.60 of $200 with a week of its cycle to go, and once it is at its limit every paid reader stops.\n\n## What changes\n\n- **A paid run that brings nothing counts as a turn**, from the second one in a row (`lastTurnAt`). One failure is tried again the next round; after that the reader waits its whole cadence. A run that cost nothing is tried again every round, as before.\n- **A run Apify refused to start costs nothing.** It was booked at the reader's declared price, so a reader could reach its month ceiling without having run.\n- **The budget check counts the readers that start a run this round.** With the resting and switched-off ones in the sum, a few dollars left stopped them all.\n- **A run that was already started is read**, also when the budget or the ceiling has been reached since: it is paid for.\n- **An error at Apify is no longer read as an empty account.** It gave $0.00 left and held every paid reader back. The key now goes in a header instead of in the address.\n\n## Not in here\n\nWhy the Reddit runs bring nothing. That needs the reasons in `adapter_runs` on the server.\n\n## Checks\n\n`test/paid-readers-rest.test.mjs` runs whole collect rounds against a stand-in for Apify that counts the runs it is asked to start. Full suite: 3,210 pass, 0 fail. Types and coverage floors hold.\n",
+            "branch": "workbench/paid-rest",
+            "title": "A paid reader whose runs bring nothing waits its turn"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101064021-6376a6"
+}

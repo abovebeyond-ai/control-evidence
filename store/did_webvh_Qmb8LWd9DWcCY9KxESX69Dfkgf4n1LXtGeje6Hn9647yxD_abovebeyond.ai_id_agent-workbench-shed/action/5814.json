@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Saving a car carries two choices that are not columns of it: the switch of Nederland Mobiel and who may bid. `VehicleObserver` read both from the web request. The sheet does not post a form, so it wrote them into the request just before the save. Any new way to save a car had to know that, or both choices were silently lost.\n\n**What changes**\n\n- `AskedWithSave` holds the two choices. It travels on the car (`Vehicle::$asked`, never stored) and the observer reads it there.\n- `SaveSheet` takes the switch as an argument, and the circle of bidders from the form it already gets.\n- The window that offers an own car for bidding passes its choice the same way.\n- `FollowOnNederlandMobiel` takes `?bool` and `RestartBidding` takes `int|string|null`, both were `mixed`.\n\nNothing changes for a garage. An import, a list action and a job still send no choice, so the advert and the bidding stay as they stand.\n\nOne difference on paper: a field with one of these two names in a call to the older API no longer reaches the observer. Neither field is in the API documentation, its rules or its field list.\n\n**Tests**\n\nTwo paths had no test from screen to outcome, so they were written first and pass on the code before this change too: the switch of Nederland Mobiel on the sheet, in both directions, and the choice in the window that offers a car for bidding. Full suite, static analysis and the rule check are green.\n",
+            "branch": "workbench/wishes-with-the-car",
+            "title": "Send the choices of the sheet along with the car, not through the web request"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101053458-1db1cf"
+}

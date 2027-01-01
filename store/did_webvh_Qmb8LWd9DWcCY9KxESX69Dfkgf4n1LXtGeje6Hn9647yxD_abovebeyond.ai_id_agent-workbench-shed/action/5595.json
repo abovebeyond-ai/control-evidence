@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A report from file to cited pages: sixteen loose files in `packages/core` become the module `packages/reports`, in strict TypeScript, with one entrance.\n\n- It takes the database as its first argument. The model call, the way a signal is added and the trends rule for doubles are passed in, so it stands on core, sources and the standard only.\n- `bin/cite-report-sources.mjs` keeps the command line; citing, undoing and checking a plan live in the module.\n- Files with several jobs are split: the line reports wait in, the lines of a source list, where a link sits on the page, and the pages that hold pictures.\n- Same behaviour: 270 results, 28 requests and 11 commands were compared between old and new. One differed, the size of a stamped PDF by 9 bytes; with chance and the clock fixed the files are equal to the byte.\n- More than 150 known type errors fewer, and five rules that no test noticed when broken have a test now.\n\nSmall differences: `PUBLIC_SITE_BASE` is read when an address is made, not when the file loads. Holding sources uses one database throughout. Taking a source off no longer fails when a table that could cite it does not exist. Not tried here: a whole report read by a model.\n\n`bin/cite-report-sources.mjs` and `bin/read-report-visuals.mjs` had no test as the programs they are. The code that was tested moved out of the first, and the floor for `bin` noticed. Both have one now, and `bin` goes from 37 to 40% tested.\n",
+            "branch": "workbench/reports-module",
+            "title": "Reports is a module in strict TypeScript"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231122542-931bcb"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Ten methods did several things in one go, with variables that changed along the way. Each now reads as its steps, in the same class. Nothing changes in what they do.\n\n- **Paid Car-Pass request:** may it be requested, was it paid already, register. The row is still written before the call and the answer still kept before anything is read from it.\n- **Mollie report:** charged back, paid or failed, each in its own step.\n- **Later save of a sheet:** what is written and who may bid, apart.\n- **Open Car-Pass request:** read from the last request and what followed it, instead of two loops with running variables.\n- **Transport row, sales headline and chart, a month beside the year before, the lease price on a website, the plan of a showroom zip:** the same treatment.\n\n## How it was checked\n\nOld and new were run side by side on thousands of combinations for nine of the ten. For the paid request, the Mollie report and the sheet, every query, outside call and log line was compared in order. The showroom zip rests on its existing tests.\n\nNew tests, written against the old code first: the ways out of a paid Car-Pass request, a Mollie report, and what a later save of a sheet does beside its fields.\n",
+            "branch": "workbench/long-steps-short",
+            "title": "Cut the longest steps into named ones"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101072629-af69a4"
+}

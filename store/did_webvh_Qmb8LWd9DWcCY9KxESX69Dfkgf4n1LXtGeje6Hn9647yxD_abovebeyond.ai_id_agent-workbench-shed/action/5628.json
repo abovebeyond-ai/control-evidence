@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "6e4e37d6c496281884f8b1353d5ba2e8aa883777",
+            "branch": "workbench/caught-before-review",
+            "files_sha256": "5326cf97238aa3316b179aa0f57d0d55aa9be8f843d770f90e2ac6e70e0eac76",
+            "message": "Catch hidden buttons, lost writes and silent failures in CI\n\nOnly administrators see the button that sets an attestation, but the route\ntook the request from any teacher. It is now in the administrator group.\n\nFour checks find faults of this kind before review: which teacher may use each\nwrite route, what the database deletes along, disks that keep a failed write\nto themselves, and names a Vue component does not have."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231125916-6022f3"
+}

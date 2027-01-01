@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The engine decides what runs, when, and on which account, and its two main programs were loaded by no test at all. This adds the safety net before anything in `packages/engine` is refactored. No production code changes.\n\n- `worker.mjs` and `supervisor.mjs` run as the real programs, each with a database of its own, a stand-in for the stages and a stand-in for the `claude` command. No model is ever called. The clock is held, so an hour of waiting costs no time.\n- Covered now: which stage starts, a failing or hanging stage, claims, rate limits, refused logins, reports, the stop signal, how many workers run and on which account, a dead worker, scaling down and rebalancing.\n- Lines covered: `worker.mjs` 0 to 96%, `supervisor.mjs` 0 to 100%, `engine.mjs` 90 to 100%, `scoring.mjs` 98 to 100%.\n- The scorecard test counts how often it reads the insights. It had a limit in seconds, which failed on a busy machine and could hold back a deploy.\n- The tests were tried by breaking the code on purpose, 160 times in two rounds. Nine of those breaks still go unnoticed; five of them change nothing in what the engine does.\n\nStill without a test: the limit of 60 seconds on promote, a stage that cannot be started at all, two races in the report line, the safety valve in `self-improve.mjs`, and `worker-china.mjs`.\n",
+            "branch": "workbench/engine-tests",
+            "title": "The engine's worker and supervisor are tested as the programs they are"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231115938-cd2038"
+}

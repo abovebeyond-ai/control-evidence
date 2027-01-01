@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three more steps move into the typed module `packages/steps`, and five faults found on the way are fixed.\n\n## Moved\n\nThe programs cron, the server and the engine start stay where they are, with the same arguments and exit codes. Each now reads its arguments, opens the database and calls the module.\n\n| Program | Was | Now | The step |\n|---|---|---|---|\n| `discover.mjs` | the scout | start file | `scout*.ts` |\n| `ingest-report.mjs` | 845 lines | start file | `ingest-report.ts`, `report-text.ts`, `report-answer.ts`, `report-prompts.ts` |\n| `suggest.mjs` | 885 lines | start file | `suggest.ts`, `suggest-room.ts`, `suggest-patterns.ts`, `suggest-signals.ts`, `suggest-prompts.ts` |\n\nHow trends are proposed does not change. Every prompt the step tests send to the model was compared between the old and the new code: 80 for reports and 71 for trends are identical, and the 45 of the scout differ only in the clock time in two of them.\n\n## Fixed\n\n- **Reading a report:** one empty finding, or a citation without a name, stopped the whole reading. Findings and citations in another shape are now read or left out one by one.\n- **The scout's review:** two proposals could each be folded into the other, and both were gone. A proposal is now only folded into one that stays.\n- **The scout's review:** an answer that breaks off is used as far as it goes.\n- **The scout's review:** a score that is no number no longer wipes the one that was there.\n- **The support judge:** a trend that lists a signal which no longer exists stayed in the queue for good and took one of the six places of every hourly run. Such a signal is no longer waited for.\n\n## Also\n\n- Tests for `process.mjs` (promoting signals, 22% covered before) and `judge-support.mjs`, each run as its own process with a stand-in for the model.\n- `feedback.mjs` loses a second form of corrections that nothing produces.\n- Known type errors go from 1,417 to 1,310.\n\n## Checked\n\nThe full suite passes (3,159 tests), the types pass, and every coverage floor holds. No migration and no change to the crontab.\n",
+            "branch": "workbench/steps-module-2",
+            "title": "Scout, report reading and trend proposals become typed steps, with five fixes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101040555-71ca4a"
+}

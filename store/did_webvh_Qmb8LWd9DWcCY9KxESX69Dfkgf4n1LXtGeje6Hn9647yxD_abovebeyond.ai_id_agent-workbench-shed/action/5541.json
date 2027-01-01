@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Own stock was one feature. With it came the shared stock, offering cars for bidding, the documents, the AI texts, the website widget and the showroom, so a plan with only own cars could not be made: Basis would have given nearly everything Professional gives.\n\n## What changes\n\n- Six new features beside own stock: shared stock, biddings, documents, AI texts, website and showroom. The office ticks them per plan under Beheer > Formules, or gives one as an extra.\n- Each part opens its own menus (`Feature::menus`, `GarageRights::menusFor`). Buttons and routes that no menu guards ask the part too: quote, order and loan buttons, AI texts, the widget, a car for bidding, taking a car over.\n- Customers stay with own stock, because a sale and an option name one. A garage opens the page of its own car without the shared stock (`OwnCarDoors`).\n- A plan with a part that works on own cars cannot be saved without own stock.\n\n## Existing garages\n\nThe migration gives every plan and every extra with own stock all six parts. Basis and Basis+ become own stock only, unless a garage is on them. On production no garage is on Basis, Basis+, Professional or Professional+, and there is no extra with own stock.\n\nThe recorded rights, built from production's own role table of 16 December, are the same for Legacy dealer, Trader and no plan. The one difference is the group menu for biddings with own stock but no trading, which no plan on production is.\n\n## Known limits\n\n- The public showroom link of a garage keeps working when the showroom part is taken away.\n- Own cars appear in the shared stock only with trading, as before.\n\n## Tests\n\n`APlanIsMadeOfPartsTest` covers each part alone, the doors without a menu, and the migration. Rule R P2-14.10. Full suite and static analysis pass.\n",
+            "branch": "workbench/plan-parts",
+            "title": "Split own stock into parts, so the office composes a plan from what it ticks"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231103557-565bc5"
+}

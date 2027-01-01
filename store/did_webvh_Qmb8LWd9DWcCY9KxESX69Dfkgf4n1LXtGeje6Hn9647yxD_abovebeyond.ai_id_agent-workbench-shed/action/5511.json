@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Coverage was measured, but nothing happened when it went down. Now every part has a floor in `coverage-floor.json`, and the `test` check fails when a part comes under it.\n\n- Per part and not for the whole, because a well-tested part would hide one that slips.\n- A file no test loads counts as lines nobody ran. Left out, deleting the only test of a file would raise the figure.\n- The floor is a whole percent, about a point under what is measured, because runs differ slightly. GitHub and a local run were within 0.2 points of each other for every part.\n- Floors only go up: `node bin/coverage-floor.mjs coverage/lcov.info --raise`.\n\nThe weakest parts today: `bin` 37%, `packages/engine` 41%, `packages/pipeline` 55%, `packages/server` 68%. This changes nothing on the server.\n",
+            "branch": "workbench/coverage-floor",
+            "title": "No part of the pipeline may be tested less than it was"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231100628-f7e974"
+}

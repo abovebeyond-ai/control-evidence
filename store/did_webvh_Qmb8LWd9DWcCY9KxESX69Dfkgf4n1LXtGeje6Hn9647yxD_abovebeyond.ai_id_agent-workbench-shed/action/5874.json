@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Some screens looked up their own lists while they were drawn: countries, languages, makes, the users of a garage, the backgrounds of a photo. Such a lookup is out of reach for a screen that is not a blade, and one written in the attribute of a component ran twice.\n\n**What changes**\n\n- The controller, the Livewire component or the view composer looks these up and hands them over: the trader form, the quotes and the orders, both order windows, the car sheet with its photo tab, the takeover agreement and the page editor.\n- On the car sheet the list of portals that only take VAT cars is asked once, and no longer once for each portal.\n- `PhotoTabComposer` replaces `SettingComposer`, which read the whole settings table for a variable that no screen used.\n- A guard test, `NoBladeAsksTheDatabaseTest`, keeps new lookups out of the blades. Ten screens, mostly of the settings, still ask; they are named in the test and can only leave that list.\n\nThe screens are the same. 47 pages and states were drawn before and after the change and compared: the HTML is equal and no page asks the database more often than before.\n\n**Not in here:** a relation that loads when a blade first reads it. The guard does not see those.\n\nFull suite, static analysis and the rule check are green.\n",
+            "branch": "workbench/views-without-queries",
+            "title": "Hand the lists to the screens, so that no blade asks the database"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101062247-ca490f"
+}

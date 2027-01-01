@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An advisory published today (GHSA-g5f9-xc77-6mhq, medium) covers `spomky-labs/cbor-php` 3.5.0, which `web-auth/webauthn-lib` uses to read passkeys. It makes the check \"Dependencies carry no new advisory\" fail on every branch.\n\nOnly `composer.lock` changes: 3.5.0 becomes 3.5.2, the release that solves it. `composer audit --locked` reports nothing new after it.\n",
+            "branch": "workbench/cbor-advisory",
+            "title": "Update cbor-php to 3.5.2 (security advisory)"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231165625-210927"
+}

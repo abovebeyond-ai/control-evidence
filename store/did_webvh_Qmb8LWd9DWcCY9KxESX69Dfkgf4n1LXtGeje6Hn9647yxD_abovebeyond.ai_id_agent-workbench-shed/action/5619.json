@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An assistant can ask Gentells for a change, a person sees exactly what it would do, and a yes does that and nothing else. Gentells answers the four calls of the Bextrust Action Protocol (`bextrust/0`) for its first changes: `node bin/bextrust.mjs describe | preview | apply | state`.\n\n**What can be asked for:** stop reading a source or read it again, hold a report back or put it out, merge two concepts, and look up sources and reports. Putting a trend on the site, admitting a source and shaping the text of a trend are not in the list.\n\n**How it holds**\n\n- The change itself is the function the desk already calls. The new module `packages/bextrust` describes it, binds the yes to it and keeps the receipt.\n- A yes is bound to a digest over the whole effect. At apply the effect is computed again; when anything differs, nothing is written and the answer says what changed.\n- Checking, changing and writing the receipt is one transaction. The same yes twice changes nothing twice.\n- A preview opens the database read-only.\n- The change stands in the desk's own book of receipts with who approved it, and `receipts undo` or `unfold` puts it back.\n\n`applyFold` read and wrote by turns. Its reads now stand apart in `readFold`, so the preview of a merge shows exactly what the merge works from.\n\n**Checked:** `bextrust protocol verify --writes` on a filled test store gives 69 passed, 0 failed, 7 skipped (optional parts, and one rule that has no test hook yet). `test/fixtures/bextrust-example.mjs` makes that store. The full suite passes.\n\n**To know**\n\n- A merge is bound to every mention it moves, so a new signal on either concept between the question and the yes asks again.\n- An assistant cannot ask to undo a merge yet.\n- Nothing calls this until a gate is connected to it. New table, made at the first apply: `bextrust_applied`.\n",
+            "branch": "workbench/bextrust",
+            "title": "Gentells speaks the Bextrust Action Protocol for its first changes"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231124813-9064fc"
+}

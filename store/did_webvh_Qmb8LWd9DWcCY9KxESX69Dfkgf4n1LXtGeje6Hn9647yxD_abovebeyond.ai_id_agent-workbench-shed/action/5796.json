@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The first five pipeline steps move into a module in strict TypeScript, `packages/steps`. The programs cron and the engine start keep their place and name in `packages/pipeline`; they now read the arguments, open the database and call the module.\n\n**Moved, working as before**\n- `tag-elements`, `derive-cohort`, `consolidate`, `deepen` (with the velocity of patterns in a file of its own) and `ingest-drive`.\n- The module never opens a database. The model call, the store functions, curl and the report reader are handed to it.\n\n**One fault fixed**\n- `tag-elements`: a signal the model left out of its answer was stored as one without elements, and never looked at again. It now stays open and is asked about another time. Where the critic says nothing of a signal, the writer's tags stand. Signals already stored that way are not changed.\n\n**Deleted**\n- `imply-generations` and `retag-cohort`, two one-off corrections nothing starts. Their undo commands go with them; the old tags they kept stay in the database.\n\n**Checks**\n- 3,140 tests pass, 0 fail. `tag-elements` and `derive-cohort` got their tests before they moved.\n- The tests cover every line of the new module, and every coverage floor holds.\n- The 61 prompts that the tests of `consolidate` and `deepen` send to the model are byte for byte the same before and after.\n- Known type errors go from 1,488 to 1,417.\n",
+            "branch": "workbench/steps-module",
+            "title": "The first five pipeline steps are a module in strict TypeScript"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101032724-c19dd1"
+}

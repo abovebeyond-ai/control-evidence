@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "On the page of a bidding car the section \"Overig\" (cleanliness, state of the engine, notice) stood near the bottom, after the equipment, the dates and the taxes. Traders missed remarks on the engine there, and disputed them afterwards.\n\n**The place.** The section now stands directly under the damage, above the equipment. A car without damage shows it in that place on its own. On the page of a car in the shared stock the order stays as it was.\n\n**The name.** \"Overig\" did not say what the section holds. It is now called \"Staat en opmerkingen\", on the page of a car and on the step of the vehicle form where the garage fills it in. The engine was labelled \"Netheid toestand motor\" on the page and \"Toestand motor\" on the form; both now say \"Toestand motor\". French, English and German follow. The steps of the form stand a little closer together below 1333 pixels, so the longer name fits on a tablet.\n\nRule R B1-2.31 describes the order, and the tests pin it for a bidding with damage, a bidding without damage and the shared stock.\n\nNo migration.\n\nPortal: Bij een biedingswagen staan de staat van de wagen en de opmerkingen over de motor nu meteen onder het schadeplan. De rubriek \"Overig\" heet voortaan \"Staat en opmerkingen\".\n",
+            "branch": "workbench/other-beside-damage",
+            "title": "Show the state of a bidding car under its damage"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101033900-c237c8"
+}

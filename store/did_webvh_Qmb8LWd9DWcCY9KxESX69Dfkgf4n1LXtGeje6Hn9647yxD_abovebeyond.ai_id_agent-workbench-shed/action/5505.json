@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three faults found while reading the code. Each has a test that fails on the old code.\n\n**A VWE equipment code of only digits.** PHP turns such a code into a number as an array key, and `array_merge` counted it anew, so it was lost. The query then compared that number with our text codes, and MySQL reads every code that does not start with a digit as 0. One such code in an answer could therefore match options the car does not have. The codes keep their number now and are compared as text.\n\n**The name of a winning trader.** A trader has no `name` column, so the rating window and the message after it always said \"buyer\". `ExportBid::bidderName` gives the garage, or the trader's name, or the company when there is no name.\n\n**A damaged Car-Pass on the showroom poster.** Base64 that does not decode was passed on as an empty PDF, and the whole poster ended in an error. That page is left out now, and the poster prints.\n\nThe business rules are updated. No migration.\n",
+            "branch": "workbench/three-small-faults",
+            "title": "Read all-digit VWE codes, name a winning trader, and print a poster past a damaged Car-Pass"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231095540-56fccb"
+}

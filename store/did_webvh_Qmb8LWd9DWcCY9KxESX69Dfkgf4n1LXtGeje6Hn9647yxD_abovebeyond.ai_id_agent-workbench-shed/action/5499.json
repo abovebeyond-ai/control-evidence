@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The delete right of a role was checked on the delete routes, but not in the lists of own cars, customers and offers.\n\n- Deleting from those lists, one row or a selection, asks the delete right on that menu. Without it the request is refused.\n- The delete button of own cars and customers shows only with that right. The offers already hid theirs.\n- The worklist hides the delete button of an unfinished car as well. Without the right it did nothing.\n\nNothing changes for users who have the right. The new tests fail on the old code. No migration. The business rules are updated.\n",
+            "branch": "workbench/delete-right",
+            "title": "Ask the delete right when a list deletes a car, a customer or an offer"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231094452-e64013"
+}

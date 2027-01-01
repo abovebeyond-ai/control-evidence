@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two small faults that garages ran into.\n\n**Equipment that is not there was printed.** A list with \"Absent\" or \"None\" chosen counted as equipment. The showroom poster printed \"Parking camera: Absent\" and gave it one of its twenty places. The car page on a garage's website only hid the Dutch word \"Afwezig\", so \"Geen\" and every other language came through.\n\n- `OptionValues::isAbsentEquipment` decides it once, by id, from the list the partner API already uses. The poster and the website both ask it.\n- A paper that is missing (service book, COC) still prints: a buyer should read that.\n- The partner API, the ads and the order documents are unchanged.\n\n**The notice of a new version read like a download.** It said that a new version runs and asked to reload the page, without a button. It now says that Stocklist was updated, that there is nothing to install, and to save first. A button refreshes the page. It still never reloads by itself and is said once per page.\n\n- `ui.notify` can carry one action button.\n- The comments of the build guard are in English now.\n\nTests: `EquipmentThatIsNotThereIsNotPrintedTest` (fails on the old code in Dutch and in French), and `build-guard.test.js`, which runs the real notice. Rule S2-8.13 is new.\n\nNo migration.\n",
+            "branch": "workbench/absent-equipment",
+            "title": "Leave out equipment a car does not have, and say plainly that Stocklist was updated"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231092551-610be6"
+}

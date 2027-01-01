@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was wrong\n\nA paid Car-Pass document is registered first; after that the platform asks how the request stands and fetches the document. When the registration succeeded and one of those later calls failed (no answer, an error at Car-Pass), the row kept its request number but counted as neither open nor unanswered. A new request for the same car was then registered as a second one, and could be charged a second time.\n\n## What changes\n\n- A request that has a number and no outcome yet counts as open (`PaidDocument::isPending`). The window says Car-Pass is still busy and offers \"look again\", which costs nothing, instead of the form for a new request.\n- The same holds when the document is ready and only fetching it failed.\n- Unchanged: a request Car-Pass refuses, or whose number it does not know (404), may be sent again at once. A request that got no answer at all still waits until the next day.\n\nRule R S3-9.9 names this case now. No migration.\n\n## Tests\n\n`ThePaidCarPassDocumentTest` walks through five ways the later calls can fail, asks again five minutes and a day later, and counts one registration each time. Looking again then brings the document. The test fails on the code before this change.\n",
+            "branch": "workbench/a-car-pass-is-paid-once",
+            "title": "A Car-Pass request that was registered is never paid twice"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101072935-0c86cb"
+}

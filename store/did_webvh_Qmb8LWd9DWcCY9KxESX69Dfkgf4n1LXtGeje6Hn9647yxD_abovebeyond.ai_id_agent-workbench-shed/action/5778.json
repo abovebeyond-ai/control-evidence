@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Faults in the pipeline steps that their new tests (#723) brought up.\n\n**Trends**\n- **Suggest, cohort and Chinese runs:** they stop when there are too few signals about that group, instead of going on with any signals.\n- **Suggest, evidence:** signal ids the model made up are dropped, and a made-up `supersedes` counts as a new trend. Asking for patterns by status now really filters, so archived ones are no longer used.\n- **Suggest, dry run:** it writes nothing.\n- **Consolidate:** a pair that is already waiting for the editors is not proposed again. One editor decision counts once in the ledger, also for duplicates already recorded. A merge without a headline or texts is refused, and a merged trend keeps its generation, life stage, region, sector and driver tags.\n\n**Sources**\n- **Discover:** topic coverage counts the hints it used to miss. An unknown command exits 1, a dry run leaves no trace, and the list shows only proposals that are still waiting.\n\n**Reports**\n- **Reading a report:** an unreadable date no longer loses the report, and answers in a slightly different shape are kept. A rate limit does not count as one of the three tries. A stop signal is heard between parts.\n- **Drive:** a download that is not a PDF is removed and fetched again, never read as a report.\n\n**Deepen**\n- The re-scoring of archived signals is removed: it never worked. Its line in `CLAUDE.md` goes too.\n- A pattern or trend the model cannot handle backs off, so it no longer blocks what comes after it.\n- At most two topics per item, and the poles of a tension must be two different known concepts.\n\n**What to expect:** fewer new trends may appear, mostly from the cohort and Chinese runs.\n\n**Not in here:** when the newest Drive report keeps crashing, the older ones still wait behind it.\n\n**Checks**\n- 3,118 tests pass, 0 fail, and every coverage floor holds.\n- The type and module checks pass, with one known type error fewer.\n- The new tests for these fixes fail on the old code and pass on the new.\n- The engine tests now wait for what a worker or supervisor prints, instead of reading it the moment it rests. That race made CI fail once on #724; with the output delivered late on purpose the old worker test fails and the new one passes.\n\nReplaces #724, which holds the same fixes without the last point.\n",
+            "branch": "workbench/step-bugs-2",
+            "title": "Faults in the pipeline steps, found by their new tests"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101025829-fa0c81"
+}

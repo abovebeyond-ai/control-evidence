@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An evaluation without scores stayed open for a teacher after the end date of its period. The first score was accepted, and then the evaluation locked with the rest of the class still empty. Reports are made from what is there at the end of the period, so nothing should be added after it.\n\n**Now**\n\n- After the end date a teacher adds and changes nothing, also on an evaluation without scores. The server refuses it on every save\n- A teacher cannot give a closed evaluation another date, which would have opened it again\n- An administrator can still change everything, and a school with \"Evaluaties blijven open na de periode\" keeps its evaluations open. Both as before\n- An evaluation whose day is yet to come stays open, also when no period runs today. An exam prepared before the exams locked after its first score\n\nThe classes of the pupils are loaded at once when the period of an evaluation is looked up, in place of one query for each pupil.\n\nRule book: S3-5.1 and S3-5.3 changed, S3-5.6 and S3-5.7 new, each with a test that fails on the old code.\n",
+            "branch": "workbench/closed-after-the-period",
+            "title": "Close an evaluation for teachers once its period is over"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231082215-3c582b"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A quote, an order and a loan belong to a garage through their customer. When a garage removed a customer from its list, the row went, and with it the way to every paper made for that customer: they left the lists and could no longer be opened, printed or changed.\n\n- A removed customer now leaves the customer list and the pickers, and stays behind its papers with name and address. The papers stay in their lists and open, print and save as before. A car that was traded in keeps the name of its former owner on the takeover papers.\n- A customer without a quote, an order, a loan or a traded-in car is still really deleted, so nothing of a person is kept without a reason.\n- Another garage gets no further than before: the owner check is the same one.\n\nThe migration adds one column to `dealer_relations`. Customers removed before this change are gone from the database and do not come back.\n\nRule: R P2-5.11 (new).\n",
+            "branch": "workbench/papers-of-a-deleted-customer",
+            "title": "Keep the papers of a removed customer"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20261231140827-c09c4c"
+}

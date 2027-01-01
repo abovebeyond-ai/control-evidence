@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The editors' daily work and what Gentells sends to and counts about people outside each get a module: `packages/desk` and `packages/customers`. Strict TypeScript, one entrance each (`index.ts`), and the database as the first argument.\n\n**Desk:** what waits for a person, the guide to the tool, questions for development, a source added by its link or as a file, and what posts and reports cite.\n\n**Customers:** the weekly letter's first version, newsletters others send, gentells.com in figures, and the testers of the Observatory.\n\nThey come together because they touch the same routes.\n\n**What stays the same**\nWhat the desk, the letter and the figures show. Two errors are clearer: a source that was never read, and `report_sources` asked without a report.\n\n**Checks**\n- 2,978 tests pass, 0 fail, and every coverage floor holds. Both modules get one of 97%.\n- Known type errors are down to 1,489. The modules themselves have none.\n- Not tested: a run with a real model.\n\nFourth of five, on top of the Ask module.\n",
+            "branch": "workbench/desk-customers-modules",
+            "title": "The desk and the customers are modules: strict TypeScript, one entrance each"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231162006-407cae"
+}

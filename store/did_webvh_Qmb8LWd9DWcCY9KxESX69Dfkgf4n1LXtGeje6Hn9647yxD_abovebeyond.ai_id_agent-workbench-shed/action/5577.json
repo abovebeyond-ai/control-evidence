@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The suite ran on Node 22 and 24 so that nothing could break while the server moved from one to the other. The server runs Node 24 since 31 December 2026, so 22 leaves the checks: three test jobs in place of six, and coverage comes from the version that runs.\n\n`engines` in `package.json` now asks for Node 24, and the workflow that prepares fixes uses it too.\n\nGoing back to Node 22 on the server would mean undoing this first.\n",
+            "branch": "workbench/node-24-only",
+            "title": "The checks run on Node 24 only, as the server does"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231121130-6c5ac2"
+}

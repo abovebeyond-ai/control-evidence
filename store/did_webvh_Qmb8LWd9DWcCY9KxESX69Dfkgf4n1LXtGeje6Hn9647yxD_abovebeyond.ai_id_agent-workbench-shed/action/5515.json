@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "07a0b5bd5d9c91f85289db56173c0f1d59587984",
+            "branch": "workbench/sync-says-what-went-wrong",
+            "files_sha256": "49ad42b3a5edf0d1e15b04f2534810b820c1bbbd1816930860f52eaf8882a31a",
+            "message": "The Smartschool sync says when it got no answer, and one photo no longer stops the rest\n\nAn empty or unreadable answer for a class or the teacher group now fails the\nrun of that school; it was read as an empty class. An alias counts on its own\nSmartschool platform only. A damaged photo is counted as unreadable, replaces\nnothing, and the next photos are still loaded."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231100942-d455fd"
+}

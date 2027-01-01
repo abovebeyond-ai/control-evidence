@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "48027966e837022f4da3a786216be49edb979c38",
+            "branch": "workbench/closed-after-the-period",
+            "files_sha256": "24ca802dc3f9a07349d38dd3a12ab59b9d0cfef248eacf6d84184ae21ea015bf",
+            "message": "Close an evaluation for teachers once its period is over, also without scores\n\nAn evaluation without scores stayed open after the end date of its period. A\nteacher could still enter one score, and was locked out after that one. It is\nclosed now, so the reports are made from what is there. An administrator can\nstill change it, and a school that keeps its evaluations open keeps them open.\n\nAn evaluation whose day is yet to come stays open, also when no period runs,\nand a closed one takes no new date from a teacher. The classes of the pupils\nare loaded at once when the period is looked up."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231082215-3c582b"
+}

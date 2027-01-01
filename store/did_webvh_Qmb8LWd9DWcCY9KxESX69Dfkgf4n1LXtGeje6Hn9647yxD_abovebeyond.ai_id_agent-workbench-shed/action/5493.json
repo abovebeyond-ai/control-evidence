@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "An evaluation without scores is closed for a teacher once its period is over, like every other one. That left a teacher who had prepared one and not used it with nothing to do but make it again.\n\n**Now**\n\n- The page of such an evaluation says that its period is over and that it can still be used with a date in the new period. \"Evaluatie bewerken\" is there again\n- With that new date the evaluation is open, and scores can be entered. On the old date nothing can be entered\n- \"Scores bewerken\" on a closed, empty evaluation leads to the form with the date, in place of an error page\n- An evaluation with a score, an absence or feedback on it, also on a line of a test by question, stays where it is. The reports of the old period do not change\n- For an administrator, and for a school that keeps its evaluations open, nothing changes\n\nRule book: S3-5.7 changed, S3-5.8 new, each with tests.\n",
+            "branch": "workbench/move-an-empty-evaluation",
+            "title": "Let a teacher move an empty evaluation to the running period"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20261231092613-12301d"
+}

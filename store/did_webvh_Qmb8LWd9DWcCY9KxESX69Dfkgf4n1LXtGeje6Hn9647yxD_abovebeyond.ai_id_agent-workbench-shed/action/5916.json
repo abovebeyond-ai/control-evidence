@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`packages/pipeline/collect.mjs` was about 480 lines that started collecting on import, so only whole rounds could be tested. It is now a start file of 70 lines; the work is in `packages/steps/collect*.ts`, strict, with the database and its tools handed in.\n\n## Faults fixed on the way\n\nEach has a test that failed on the old code.\n\n- **One reader could end the round for everyone.** A reader that gave back nothing, that waited for something that never came, or that brought a signal the database refused, stopped the process before the sources' health and the convergence pass. It now costs only its own turn.\n- **A round of a few readers moved the shared clock.** After the 06:00 round for the Chinese lists, the full round of 06:05 found itself \"not due\". `--only` leaves the clock where it stood.\n- **Signals that were held already counted as new**, and their hashtags were counted again. A reader whose signals all belong to a muted source was recorded as delivered.\n- **Hashtags were cut off or missed.** `#Caf\u00e9` was stored as \"caf\", hashtags in Chinese were skipped, and Instagram's accompanying hashtags, one line with commas, were read letter by letter.\n- `--only` with a name nobody has now stops with the list of readers, instead of running an empty round.\n\n## What to expect\n\nMore hashtags are followed, so more signals can be flagged as seen across platforms, which lowers the score they need to be promoted. Best live before the comparison week of 6 January, or after it.\n\n## Checks\n\nOn a made-up round and a round of the real register without network, the old and new code stored the same sources, signals, runs and hashtags. Full suite: 3,233 pass, 0 fail. Known type errors from 1,272 to 1,229. Coverage floors hold.\n",
+            "branch": "workbench/collect-module",
+            "title": "collect becomes a typed step, with its faults fixed"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101070729-915bd2"
+}

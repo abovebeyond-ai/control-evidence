@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Ask in the Observatory and Gen on gentells.com share one module now, `packages/ask`: strict TypeScript, one entrance (`index.ts`), and the database as the first argument.\n\nIt covers the tools an assistant gets, what a guest may read through them, the links and sources in a conversation, and the router that picks the model.\n\n**What else changed**\n- Ask's tables are made by `ensureAskTables`, which a program calls, instead of by an import.\n- New tests for figures behind the Operations and Quality pages, report citations and evals. Nothing tested them, and with Ask's files gone from `core` that would have weighed on its coverage.\n\n**What stays the same**\nThe answers, the tools and what a guest can reach. Loading Ask takes slightly longer, under 0.1 second.\n\n**Checks**\n- 2,943 tests pass, 0 fail, and every coverage floor holds. `packages/ask` has one of 97%.\n- Known type errors are down to 1,616. The module itself has none.\n- Not tested: a run with a real model.\n\nThird of five, on top of the posts module.\n",
+            "branch": "workbench/ask-module",
+            "title": "Ask is a module: strict TypeScript, one entrance, the database as its first argument"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231160537-ed5486"
+}

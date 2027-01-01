@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Small faults that were already there, found while the modules were made.\n\n- **Citing a source:** when the store passed over a new signal, the post could be cited to an id that was never saved. It now cites the signal held at that address, or tells the writer it could not be kept.\n- **Posts list:** it left out the sector tags, so the Studio's sector filter found nothing.\n- **Topic names:** the cohorts and signals tools looked them up in a table nobody makes and showed ids. They come from the Standard now.\n- **Cost per trend:** the daily evals read `cost`, a column that does not exist, and never recorded the figure. It is `cost_usd`.\n- **Changing a post:** an unknown status is passed over instead of taking the post out of every list, and so is a field named like something every object has.\n- **Tools over HTTP:** `constructor` and the like answer 404, as any other unknown tool.\n- **Site overview:** the always empty `signals` field is gone. `signal_count` beside it holds the number.\n\n**Checks**\n- 2,983 tests pass, 0 fail, and every coverage floor holds.\n- New tests cover the citation, the sector tags, the topic names, the post status and the unknown tool. The cost query was only run by hand.\n",
+            "branch": "workbench/found-bugs",
+            "title": "Seven small faults found while making the modules"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231170716-ce01e2"
+}

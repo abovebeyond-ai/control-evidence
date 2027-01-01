@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "**Merge the second part into this branch first.** The change is too large for one upload, so it comes in two: this part adds the module, the second switches everything over to it and removes the old files. On its own this part fails the coverage check, because the old and the new files are both there.\n\nEverything about trends stood in 30 loose files spread over `core` and `trends`. It is now one module, `packages/trends`: strict TypeScript, one entrance (`index.ts`), and the database as the first argument of whatever reads it.\n\nIt covers finding trends in many signals, measuring them over the weeks, checking them (the evidence, the cards, the editors' word) and what a trend's page shows.\n\n**What else moved**\n- The tables that came with an import are made by `ensure\u2026` functions, which a program calls.\n- The two settings of the site rule sit in `core/on-site.mjs`, beside the rule.\n- Fetching an image and the label of comments stand apart from the database, so a module that opens no database can use them.\n\n**What stays the same**\nWhat the pipeline finds, writes and shows. Two small differences: loading the module on an empty database makes more tables at once, and a feedback kind named like something every object has (`constructor`) is now refused.\n\n**Checks**\n- With both parts: 2,893 tests pass, 0 fail, and every coverage floor holds. `packages/trends` gets one of 98%.\n- Known type errors are down to 2,156. The module itself has none.\n- Not tested: a run with a real model.\n\nFirst of five: posts, Ask, desk with customers, and a faster cohorts read follow, each on top of the one before.\n",
+            "branch": "workbench/trends-module",
+            "title": "Trends is a module: strict TypeScript, one entrance, the database as its first argument"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20261231144833-8fb08c"
+}
