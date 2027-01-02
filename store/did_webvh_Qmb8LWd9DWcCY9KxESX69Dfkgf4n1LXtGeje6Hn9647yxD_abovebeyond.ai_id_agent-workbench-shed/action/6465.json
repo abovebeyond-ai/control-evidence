@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The five faults of #460 had gone unseen because nothing looked at their kind. These checks do, and each fails on the code from before #460.\n\n| Check | What it would have caught |\n|---|---|\n| `EveryPageOpensForAHalfEmptySchoolTest` opens every page that needs no more than the school has, as a teacher, an admin and a superadmin, with and without periods, for records that miss what most have | the error page of a group without a class |\n| `EveryMessageIsInDutchTest` reads the messages in the code; the walk above reads those on the screen | two messages in English |\n| `EvaluationStudentScore::judged()` says which rows judge a pupil, and `OneHomeForARuleTest` refuses a second copy of that rule | a number and a list that disagreed |\n| The same test refuses `&&` and `\\|\\|` in one condition without parentheses | the search for the team in an earlier year |\n\nThe walk also found that the dashboard of an admin asked the database separately for each class. It asks once now.\n\nThere is no general check for a name that goes missing because another school is open, as in the campus transfer. That one has its own test.\n\n**Checked:** the full suite and static analysis. Nothing changes on a screen. There is no migration.\n",
+            "branch": "workbench/caught-earlier-2",
+            "title": "Catch four kinds of fault before they are live"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101205001-64ca5a"
+}

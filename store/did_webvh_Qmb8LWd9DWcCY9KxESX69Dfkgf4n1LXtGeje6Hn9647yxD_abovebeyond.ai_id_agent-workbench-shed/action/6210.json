@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "7e1d0b568a8326c5cf8e714011df594da292682b",
+            "branch": "workbench/small-faults",
+            "files_sha256": "47501fbd2e92cbe73def85fec38992c6317576c39c122c0ce48893286f3ccb9d",
+            "message": "Repair four small faults: my report, the curriculum preview, the class dashboard and lost messages\n\n- Someone with the pupil role who is in no class got a server error on their own\n  period report. They now go to their dashboard, which says why.\n- The preview of a curriculum copy always said 0 goals. It now counts what the\n  copy brings over.\n- A course with the same name in another study programme counted as already there\n  and was left behind. The programme now counts too.\n- The evaluations behind a figure on the class dashboard left out every evaluation\n  of a year one pupil did over, also when a classmate was scored in it. The year is\n  now left out for that pupil only, as the figure itself already did.\n- A message sent along to the start page was lost, as that page sends everybody on\n  to their dashboard. It now travels along."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101155712-fd4fa3"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A paid reader that did not finish in time leaves its run at Apify and picks it up in a later round. Since paid failures count as a turn, such a reader rests after the second one in a row. That rest was checked before the started run, so a run we had already paid for stayed unread until the rest was over.\n\nA reader with a started run is now called regardless of its rest. It reads that run and starts no other one; afterwards it rests as before.\n\n## Checks\n\nA new test fails on the old code and passes on this. Full suite: 3,234 pass, 0 fail. No new type errors, coverage floors hold.\n",
+            "branch": "workbench/read-paid",
+            "title": "A run that is paid for is read, also while its reader rests"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101082004-76a447"
+}

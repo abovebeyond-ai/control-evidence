@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "d76bea38c47a80d887d57bf1b0627af93ea916f8",
+            "branch": "workbench/tests-built-once",
+            "files_sha256": "006c21185f29f0bf64596481048a5443c52bb8d740ffaaa437f4bfee8a389614",
+            "message": "Build the school a test starts from once, and read the configuration once\n\n- The configuration and the routes are read once per test process, not for every test.\n- The school most tests start from is built once; its rows are put back inside the\n  transaction of each test, with new models.\n- The test files are dealt over the three runners by the time they take."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101201311-cf50a1"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The photos on the pages were fixed in the design, so a new photo on the home page needed a developer.\n\n**What the owner can do now**\n- In the tab Website every photo of the pages home, her story and gifts stands among the texts, with \"Foto vervangen\", as on the board.\n- A new photo opens with the circle from the product photos: what is in it stays in view. The large photo on the home page is shown as it will be on a computer and on a phone.\n- \"Aanpassen\" moves the circle or changes the words later. \"Eerste foto terug\" brings back the photo of the design.\n- Nothing changes on the page before \"Foto opslaan\". Leaving with an unsaved photo asks first.\n\n**What cannot go wrong**\n- A photo takes over the frame, the size and the way of loading of the one it replaces, so the page keeps its look.\n- Too small, too large or no photo is refused with the reason. The large photo needs 1200 pixels in width.\n- Photos are drawn anew, without the place they were taken. The files of a replaced photo are removed.\n\n**How it works**\n- `App\\Shop\\PagePhotos` reads the places from the board and puts her photos in when the page is drawn (table `page_photos`).\n- `App\\Operations\\ReplacePagePhoto` is a photo list of one, with the same preview, digest and receipt as the other photos. On the server: `php artisan shop:page-photo <page> [<place>]`.\n- What a photo shows is translated into English like her other texts.\n\n**Not in here**\nThe opening page, the image used when a link is shared, the menu and footer, and the texts on the product pages.\n\n`PagePhotosTest` covers the places, replacing and bringing back, what is refused, rights and the command. Walked through in a browser at 390 and 1440 wide with a photo of 6240 x 4160.\n",
+            "branch": "workbench/page-photos",
+            "title": "Let the owner replace the photos on the pages"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101180524-b2e571"
+}

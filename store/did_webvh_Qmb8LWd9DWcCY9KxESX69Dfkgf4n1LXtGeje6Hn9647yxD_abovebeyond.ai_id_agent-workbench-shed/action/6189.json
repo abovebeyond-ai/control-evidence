@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The order list showed the step as a line of text. Moving an order meant opening it, and moving a full kiln of orders meant doing that one by one.\n\n**In the list**\n- The step of each order is a menu in its row. Choosing another one first asks, under that row: the new step, the mail the customer gets, and a tick to leave that mail out.\n- Ticked orders have a button \"Naar de volgende stap\". Each goes to its own next step after one confirmation that lists them all with their mails. Orders that are already finished are left out.\n- An order that is being sent can get its DPD tracking number in the same question. A number that was already there is kept.\n- Going back a step has the mail switched off by default.\n\n**How it works**\n- `App\\Operations\\MoveOrders`: a preview with a digest, then apply, with a receipt. If an order changed since the preview, nothing moves and the page asks to look again, so a double click cannot move or mail twice.\n- If a mail cannot be sent, the other orders still move, and the page names the orders whose mail failed.\n- On the server: `php artisan shop:step 1012 1016`, then `--apply --digest=`.\n\n**Look**\nThe menu in the row is part of OrderList in the design system. On a phone, the way of delivery now stands on the first line beside the date.\n\n**Tests**\nMoving one, moving several, going back, a wrong tracking number, an order changed in between, a failing mail and the command are covered in `OrdersTest`. Walked through in a browser at 390 and 1440 wide. No migration.\n",
+            "branch": "workbench/order-steps",
+            "title": "Choose the step of an order in the list, and move several at once"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101153629-944ab6"
+}

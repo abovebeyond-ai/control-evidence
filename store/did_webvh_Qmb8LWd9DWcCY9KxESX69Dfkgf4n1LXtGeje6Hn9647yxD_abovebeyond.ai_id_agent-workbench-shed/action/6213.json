@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four small faults found while cleaning up. No score, average or report changes.\n\n**My report.** `/mijn-rapport/{term}` failed with a server error for anyone with the pupil role who is in no class this year, for example a teacher who also has that role. They now land on their dashboard with a message that there is no report because they are in no class.\n\n**Copying a curriculum.**\n- The preview always said 0 official and 0 own goals. It now gives the same numbers as the copy itself.\n- A course counted as \"already there\" when name, category, grade and stream were the same, even in another study programme, so it was left behind. The study programme now counts too. This also holds for `naviskore:curriculum-import`, which uses the same check.\n\n**Class dashboard.** The list of evaluations behind a goal leaves out a year that a pupil did over. It dropped the whole evaluation, also when a classmate who did not repeat was scored in it. It now leaves the year out for that pupil only, the way the count next to it already worked.\n\n**Lost messages.** The start page sends everybody on to their own dashboard, and a message such as \"Dit rapport is nog niet opengesteld.\" was lost on the way. It now arrives.\n\n**Worth knowing:** copying a curriculum a second time can now add a course that was wrongly skipped the first time. The preview shows that before anything is written.\n\n**Checked:** every fault has a test that failed on the old code. Rule book B2-3.2 and B11-2.3 are updated. There is no migration.\n",
+            "branch": "workbench/small-faults",
+            "title": "Repair four small faults: my report, the curriculum preview, the class dashboard and lost messages"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101155712-fd4fa3"
+}

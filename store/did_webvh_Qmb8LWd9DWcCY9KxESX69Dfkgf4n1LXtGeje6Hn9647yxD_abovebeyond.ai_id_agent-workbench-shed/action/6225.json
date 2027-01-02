@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The script that gives live trends the posts that show them moves into `packages/steps/widen-evidence.ts`, strictly typed. The start file keeps its name and its options.\n\n## Faults fixed\n\n- **An undo threw away other evidence.** It put the whole old list of signals back, so what another step had added since was lost too. What widening added is now kept in `widen_undo.added`, and an undo takes back exactly that. Rows from before this change have no such list and are put back as before.\n- **An undo left the trend's strength at the widened value.** It is counted again.\n- **A reviewed file could be folded into a trend that another one had replaced since the review.** That trend is now skipped, and the log says by which one it was replaced.\n- **Folding the same file twice left an empty undo on top of the real one.** Nothing new now leaves nothing to undo.\n- **An answer without a list counted as \"no post shows this trend\".** It now counts as no answer. Three trends in a row without an answer end the run, and a run in which no trend could be judged exits 1.\n- **A `--shard` that does not exist** is refused instead of quietly doing nothing.\n\n## Checked\n\n- New tests were run on the old code first: the six for the undo, the reviewed file and the unreadable answers failed there.\n- Old and new were run on 40 made-up trends and 600 posts with the same model answers, in five ways of starting it: same questions, same file, same signals and strength, same undo lists.\n- Full suite: 3,289 pass. Seven known type errors fewer.\n",
+            "branch": "workbench/widen-evidence",
+            "title": "widen-evidence becomes a typed step, and an undo takes back only what it added"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101160814-2b4748"
+}

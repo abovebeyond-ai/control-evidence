@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The two services behind projects and evaluations become one action per change. No change in behaviour.\n\n## Projects\n\n`ProjectService` and the writing half of the `Project` model become one action per change. The project list and the dropdown for attainment levels read through read models. No change in behaviour.\n\n- **Actions:** create, update, delete and clone a project, clone an evaluation, and link or take off a level, cluster, pupil, class group or teacher.\n- **Read models:** `ProjectList`, `LevelsToLink`, `LevelFilterChoices`, `CloneDefaults`.\n- **Removed:** `removeAttainmentLevel` and `removeAllAttainmentLevels` on the project page. No view called them.\n- **Left for later:** the methods on `Project` that the reports use.\n\nProof: 345 screens and actions compared between the old and the new code on the demo school, with no difference: the list with its filters and groups, every project page for three kinds of users, the dropdown with its filters, linking, cloning and deleting, including what is written to the database. New tests: `WhoAndWhatIsInAProjectTest`, `WhatTheLevelDropdownFiltersTest`.\n\nBudget goes down: `DB::` in Livewire components 2 to 0.\n\n## Evaluations\n\n`EvaluationService` and the unused half of the `Evaluation` model become small parts. No change in behaviour.\n\n| Part | What it does |\n|---|---|\n| `CreateEvaluation`, `UpdateEvaluation`, `DeleteEvaluation` | One action per change |\n| `EvaluationContents` | What the form holds: attainment levels and pupils, and what may not leave because something was entered |\n| `EvaluationPeriod` | The running period an evaluation falls in |\n| `ExamRelease` | From when a pupil sees an exam on the progress report |\n\nMethods on `Evaluation` that nothing called are gone, with the six exceptions only they used.\n\nThe seven faults fixed in #426 are carried over; their tests are unchanged except for the name of the delete action.\n\nProof on the demo school, old against new, with no difference: every evaluation page for three kinds of users, and saving, moving, switching between scores and values, removing attainment levels, deleting and creating, as teacher and administrator, on three dates, with and without scores, including what is written to the database. The reports of all pupils on six dates are equal as well, because two report classes now call `ExamRelease`.\n",
+            "branch": "workbench/projects-and-evaluations-as-actions",
+            "title": "Split the project and evaluation services into one action per change"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101073718-11d42a"
+}

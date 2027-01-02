@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Three faults in scoring. The first has to be live before the trial of the React score sheet starts on 4 January.\n\n**The React score sheet on a company evaluation.** Opening it gave a server error as soon as the evaluation named a pupil. Only those who chose the new sheet saw it; the ordinary sheet was never affected.\n\n**A form that is sent back keeps what was chosen.** When an evaluation was refused, for example because the title was missing:\n- a new evaluation lost its type, and the browser then showed the first in the list. An exam could be saved as an ordinary evaluation without anybody noticing.\n- an existing evaluation showed what was saved before: type, scores or values, and date. Goals and pupils that were just unticked came back ticked.\n\n**The blank form (pdf).** The word \"hi\" stood in the table, once per goal.\n\n**Checked:** each of the first two has tests that failed on the old code. There is no migration, and no score or average changes.\n",
+            "branch": "workbench/before-the-trial",
+            "title": "Open the React sheet on a company evaluation, and keep the choices on a refused form"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101184602-54a475"
+}

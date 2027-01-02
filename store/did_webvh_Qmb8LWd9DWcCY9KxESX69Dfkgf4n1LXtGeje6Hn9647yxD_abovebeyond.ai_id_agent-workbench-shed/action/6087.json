@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\nEight artisan commands were written to set something right by hand. Nothing starts them: no schedule, no screen, no other code. They still had to be read, tested and kept working with every change around them.\n\n## What goes\n\n| Command | What it was for |\n|---|---|\n| `stocklist:resend-accident-flag` | Send cars again that stood on Nederland Mobiel as accident cars by mistake. Carried out in October 2026. |\n| `stocklist:resend-swallowed-updates` | Offer changes again that had not reached a receiver. Carried out in October 2026. |\n| `stocklist:resendAllVehiclesToNederlandMobiel` | Send every car on Nederland Mobiel again. |\n| `stocklist:removeAllFailedVehiclesToNederlandMobiel` | Remove every car that Nederland Mobiel had refused. |\n| `stocklist:empty-damage-rows` | Count empty damage rows. It changed nothing. |\n| `stocklist:detach-copied-purchases` | Clear the purchase a copied car had inherited. Copies no longer inherit it, and the daily `stocklist:check-transactions` names a car that still does. |\n| `stocklist:chassisnummers` | Write older chassis numbers in capitals. Every new one is written that way by the model. |\n| `stocklist:complete-buy-over` | Complete a bought car whose photos stopped halfway. |\n\nTheir tests go with them, and so does the dry run in `BoughtVehicleCopy`, which only the last command used.\n\n## What to use instead\n\n- A buy-over whose photos stop halfway tries twice more by itself. After that the job stands with the failed jobs, and starting it again completes what is missing.\n- `stocklist:forceUpdateWebhook` still sends the cars of a garage again, and `stocklist:nederland-mobiel-orphans` still clears adverts that should be gone.\n\n## Documentation\n\nRules R S2-10.15 and R P3-5.17 only described two of these commands and are now marked as lapsed. Four other rules and the README no longer name them. The decisions and findings of the time are left as they were written.\n\n## Checked\n\n- The full test suite\n- PHPStan without remarks\n- The rules documentation check\n",
+            "branch": "workbench/old-repairs-removed",
+            "title": "Remove eight repair commands that did their work"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101093248-2fd681"
+}

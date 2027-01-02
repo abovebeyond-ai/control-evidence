@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What the engine does next, and how many workers run on which account, is now a typed module: `packages/schedule`. It only decides. It is given what is known and gives an answer, without a database, a file or the clock. `packages/engine` keeps gathering what is known and acting on the answer.\n\n- `next-work.ts` replaces `engine/scoring.mjs`: one function for each kind of work, in place of one function of 250 lines.\n- `workers.ts` replaces `engine/supervisor-decide.mjs`: how many workers, on which accounts, and when one moves.\n- The supervisor's own state now has a type. That and the move take seven known type errors off the list.\n\nNothing is decided differently.\n\n## Checked\n\n- Old and new gave the same answer on 300,000 made-up states: the whole ordered list of work with its scores and reasons, the line in the log, the number of workers, their accounts and the moves.\n- `account-split.test.mjs` tested a copy of the rule. It now tests the rule itself.\n- Full suite: 3,316 pass. New tests for what stays in the engine and was hardly tested: how the trust in a source is adjusted each week, and the daily and weekly figures.\n- `CLAUDE.md` said classifying stops at 200 classified signals. The code has no such limit, so it no longer says so.\n",
+            "branch": "workbench/engine-module",
+            "title": "What the engine does next, and with how many workers, is a module in strict TypeScript"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101184659-b20f77"
+}

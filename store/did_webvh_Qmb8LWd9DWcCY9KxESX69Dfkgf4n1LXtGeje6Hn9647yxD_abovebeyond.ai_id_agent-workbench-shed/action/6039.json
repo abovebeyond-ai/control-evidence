@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The design system held the letter sizes, but some 300 places in the pages wrote them out as a number. Those numbers were right and would not have followed a change. Every size now stands once, in `design/system/tokens.json`; everything else names its role.\n\n- `tools/parts.mjs` gives each role a name (`--size-body`). The converter of the boards and the hand-written pages use it.\n- The menu of the shop and that of the back office share one new role, `menu`: 18 px and firm. Both were 16 px and thin.\n- Between 821 and 1023 wide the account and the basket are their drawing, as on a phone, so the menu stays on one row.\n- CI runs `design.mjs check`, with a new rule against a letter size that is written out.\n\n**What moves:** only the menus. Eleven pages at 1440 and 390 wide were compared before and after, and nothing differs outside the menu at the top.\n\n**Not in it:** the mails, because mail programs do not read such names; three places with a size of their own (the number on the basket, the test payment page, the page for workshops that is not shown yet); and the example of a Google result in the back office, which follows Google.\n",
+            "branch": "workbench/sizes-from-system",
+            "title": "Write every letter size once, in the design system"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101085037-18b78e"
+}

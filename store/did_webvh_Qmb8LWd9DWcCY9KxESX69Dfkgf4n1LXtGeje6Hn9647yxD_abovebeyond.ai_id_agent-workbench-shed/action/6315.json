@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Four faults in the engine, fixed where they are. Moving the engine into modules comes after this.\n\n- **Two workers could end up on one account while the other stood idle.** A new worker got its account by its place in the list. When the worker on the first account ended, its replacement went to the second, and with a difference of one nothing corrected that. A new worker now goes to the account that lacks one, and an account with room that should have a worker and has none gets one.\n- **Moving workers only knew the accounts `a1` and `a2`.** Workers on accounts with another name were never moved when their account ran out. It now works for any account, and also for a single worker. Small differences are left alone, so workers do not go back and forth.\n- **An error in the daily or weekly checks ended the worker.** The check was not marked as run, so the next worker started with the same one. An error is now logged and counted, the check is marked as run like any other phase, and the worker goes on.\n- **A report with a space in its path could not be read.** The path was cut at the space. It is now passed on whole.\n\nHow many workers run, and how the accounts are divided, is decided as before.\n\n## Checked\n\nThe new tests run the real worker and supervisor as programs, with a database of their own and stand-ins for the stages and the model. All six failed on the old code. Full suite: 3,304 pass.\n",
+            "branch": "workbench/engine-faults",
+            "title": "The engine gives a new worker the account that lacks one, and a failed check no longer ends a worker"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101183555-52f05a"
+}

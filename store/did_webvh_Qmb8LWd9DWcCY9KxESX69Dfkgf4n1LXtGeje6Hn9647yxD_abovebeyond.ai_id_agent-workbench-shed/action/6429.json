@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The same tests and checks, in about two thirds of the time. Only tests and their division over the runners change.\n\n- **Configuration and routes** were read again for every test, about half the cost of starting the application. Two traits of Laravel read them once per process.\n- **The starting school** was built with a few hundred queries in every test. `BuiltOnce` keeps the rows of the first time and inserts them again in the transaction of the test. A test that wrote something first gets the full build, as before. `AStartIsBuiltOnceTest` guards this.\n- **The three parts** are divided by the time a file takes, for the five files that are short but slow.\n\n**Measured:** 244 classes with coverage, on the same machine in turns: 139 and 140 seconds before, 97 and 85 after.\n\n**No check got weaker:** the number of tests and assertions per class is the same, and so is the coverage, line for line. With the school scope switched off on purpose the same 61 tests fail before and after, and with the exam weighting off the same 4.\n",
+            "branch": "workbench/faster-tests-pr",
+            "title": "Build the school a test starts from once, and read the configuration once"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101200202-ebc9d9"
+}

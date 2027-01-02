@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The daily job that links new public trends to the ones already there becomes a typed step: `packages/steps/link-trends.ts`. The start file keeps its name and options, so the crontab stays as it is.\n\n## What was wrong\n\n- Links were written only at the end of a run. One answer from the model that could not be read stopped the run, and everything judged before it, up to ten trends, was lost. Nothing was noted, so the next morning it began again with the same trends.\n- An answer without a list in it was taken as \"no links\". The trend was marked as judged and never looked at again.\n\n## What it does now\n\n- Each trend is written as soon as it is judged, its links and the note that it was judged together.\n- A trend with an answer that cannot be read is left for the next run, and the log says which one. The others go on.\n- When no trend at all could be judged, the job ends as failed.\n\n## Checked\n\n- Old and new were compared on 30 made-up trends with answers that can be read: the same 70 questions, the same 32 links. The instructions to the model are unchanged.\n- New tests for an answer with no list, one that breaks off halfway, and a run in which nothing can be read.\n",
+            "branch": "workbench/link-trends",
+            "title": "link-trends becomes a typed step, and keeps what it judged when one answer cannot be read"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101131022-188945"
+}

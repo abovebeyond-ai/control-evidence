@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Naviskore was light only, also on a phone that is set to dark.\n\n- **Without a choice** a page follows the device. A device that is set to light shows what it showed before.\n- **With a choice** it stays light or dark. The menu of the person has Licht, Donker and Zoals dit toestel, kept for that device. The server writes it on the page, so a page does not flash white first.\n- The pages that wrote white by hand use `surface`, and the design check refuses a hard white from now on.\n- The pages for an error follow as well. Everything that is printed stays on white.\n\nContrast of all parts and of the screens is measured in light and dark, and the screens were walked at 390 and 1440 wide.\n",
+            "branch": "workbench/dark-in-the-design-system",
+            "title": "Show Naviskore in the dark on a device that is set to dark"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101092852-8c99ac"
+}

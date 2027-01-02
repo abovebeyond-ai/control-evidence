@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The English of pages could be corrected by hand, but the English of products and mails was only made automatically. A wrong word in a title, a choice or a mail could not be mended.\n\n**What the owner can do now**\n- \"Engels aanpassen\" on a product opens its title, tile text, description, properties, choices and texts for Google in English, each under the Dutch it belongs to. For the products with a live design the texts of their page follow on the same screen.\n- \"Engels aanpassen\" on a mail does the same for its subject and text.\n- It works as for the pages: her English goes before the automatic translation, can be put back, and when the Dutch changes that text is translated again.\n\n**What cannot go wrong**\n- A mail refuses a field between braces that it does not fill in, such as `{firstname}`.\n- A name that stands on a piece itself is not translated, so it is not in the list.\n\n**How it works**\n- `App\\Translation\\OwnerEnglish` lists the texts of a page, a product (`product:<slug>`) or a mail (`mail:<mail>`). `CorrectEnglish` keeps its preview, digest and receipt. No migration.\n- On the server: `php artisan shop:page-text product:<slug> --english`.\n- The menu keeps \"Producten\" or \"Mails\" marked on this screen.\n\n**Good to know**\nA correction belongs to the Dutch text, so the same word reads the same everywhere.\n\n**Not in here**\nDescriptions of photos, names of colours, and the title inside a mail, which is part of the design.\n\n`OwnerEnglishTest` covers a piece in stock, a personalised product, a mail, the command and the menu. Walked through in a browser at 390 and 1440 wide.\n",
+            "branch": "workbench/english-products",
+            "title": "Let the owner correct the English of products and mails"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101183533-b14d72"
+}

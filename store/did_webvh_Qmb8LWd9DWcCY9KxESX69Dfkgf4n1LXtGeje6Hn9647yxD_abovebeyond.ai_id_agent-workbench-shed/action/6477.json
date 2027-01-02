@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The daily copy of the server stands at the same provider as the server, and nothing in the repository makes another or says how to put one back. This adds the copy at a second provider, the way to test it, and the runbook.\n\n**Nothing runs after the merge.** As long as `BACKUP_REPOSITORY` and `BACKUP_PASSWORD` are empty, the command says so and stops, and Elixir hears what it hears today.\n\n**What it does once it is set up**\n\n- `stocklist:backup`, every night at 02:15 on production: the database as it is at one moment, `storage/app`, and the settings. restic encrypts them before they leave. It only adds. Secrets go through the environment, never on a command line.\n- `stocklist:backup-rehearse <name>_restore`: puts the last copy in an empty database of its own and counts what came back against what was there when it was made. It refuses a database that is in use or not empty.\n- Elixir hears when the last complete copy was made. Older than 26 hours, or one part that failed, is not in order.\n- `docs/back-up.md`: how to set it up, which rights the key may have, the restore test, and what to do when the server, data, photos or a key is lost. Rule R P1-1.34.\n\n**Not in here:** the photos in the object storage. They follow once their size is known.\n\n**How it was checked**\n\n- For real on a workbench: a test database kept in an encrypted folder and put back. All 177 tables have the same checksum.\n- A dump that breaks off halfway makes the backup fail and leaves no copy behind. A wrong password fails too, and a copy with fewer rows than expected is reported.\n- `TheNightlyBackupTest` holds what leaves the server, that no secret is on a command line, and when it counts as in order.\n- Not checked yet: the second provider itself. That needs the account.\n\nrestic must be 0.17 or newer on the server; the package of Ubuntu 24.04 is older.\n",
+            "branch": "workbench/off-site-backup",
+            "title": "Keep a nightly copy at a second provider"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101210450-e25ad5"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "How the Studio's writing partner behaves, and the piece and the conversation as it reads them, move from `packages/pipeline/piece-prompt.mjs` to `packages/posts/partner.ts`. The functions around it (a piece's paragraphs, suggestions and versions) already live in that module, and the server now takes it from the same entrance.\n\n## What stays the same\n\nEvery word the model is given. Old and new were compared on 763 texts, over posts, articles and both kinds of deck, with and without sources, a selection and earlier versions: all identical.\n\n## What changes\n\n- Asking for another version of a suggestion, or flipping to one, on a piece that does not exist answers \"Article not found\". It used to say that only the author may change the piece. The stricter types pointed at it.\n- Ten known type errors fewer: 1,124 left.\n\n## Tests\n\n- Asking for another version had no test through the server. There are three now: a piece that does not exist, a piece somebody may not see, and a new version that is stored next to the earlier one.\n",
+            "branch": "workbench/piece-words",
+            "title": "The writing partner's instructions move to the posts module, typed"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101104121-3f1507"
+}

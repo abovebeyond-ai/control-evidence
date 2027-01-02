@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "| Where | Was | Is |\n|---|---|---|\n| Campus transfer | The new project was called \"Overzet campuswissel\" when the admin had the old campus open | Always \"Overzet\" with the name of the new school |\n| Page of a class | The list behind a goal also held evaluations left empty, with only feedback, or with a score on another goal. The number beside it did not count those | The list holds what the number counts |\n| Preparing reports, list of classes | \"Geen actieve periode\" as soon as a period ended, while the page of a pupil stays open for feedback for a week | Both keep the period for that week |\n| Project of an earlier year | Its maker and team still saw the search for colleagues, an admin did not | Nobody does, as with pupils and goals |\n| Preparing the report of a pupil | Two messages in English | In Dutch |\n\nThe page of a group without a class gave an error under preparing reports. It opens now.\n\nNo score, average or report changes. Projects of earlier transfers keep their name.\n\n**Checked:** tests for each fault, which fail on the earlier code. The full suite and static analysis pass. There is no migration.\n",
+            "branch": "workbench/five-older-faults",
+            "title": "Fix five older faults in lists, periods and the campus transfer"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101204108-557151"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The tab Cijfers of the back office was drawn but not built, and nothing counted the visitors.\n\n**What the owner sees**\n- Who is on the site now and on which page, visitors per period, orders, turnover, the average order, what was sold per product, the way from visit to order, where visitors come from and the pages they look at most.\n- It follows the board. \"30 dagen\" is \"4 weken\", so every bar holds as many days. Sales in the studio join when there is a till.\n\n**How visitors are counted**\n- The shop counts them itself: no cookies, no other company, so no cookie banner for this.\n- Each page reports itself to `/bezoek`. A visitor is a hash of address and browser with a random salt that is deleted after its day. The address is never stored.\n- The owner, robots and everything before the opening do not count. Only names of pages are kept, never an address with an order in it, and nothing older than 25 months.\n- Somebody who comes back another day counts again. Two people with the same browser on one connection count as one.\n\n**Money**\n- Turnover is what was paid, with VAT and shipping, less what was paid back. An order that was paid back in full does not count.\n\n**Also**\n- The privacy page says how visitors are counted, in Dutch and English.\n- On a phone the menu of the back office takes two lines again.\n- `php artisan shop:figures week --json` gives the same figures on the server. It only reads.\n- A migration adds three tables. A daily task deletes the salts and old figures.\n\n`FiguresTest` covers counting, what does not count, sources, refunds and access. Walked through in a browser as a visitor and as the owner, at 390 and 1440 wide, with made-up figures.\n",
+            "branch": "workbench/figures",
+            "title": "Show the maker who visits the shop and what is sold"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101161105-51645a"
+}

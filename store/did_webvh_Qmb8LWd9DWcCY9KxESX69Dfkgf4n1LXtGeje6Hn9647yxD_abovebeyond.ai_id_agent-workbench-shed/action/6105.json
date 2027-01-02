@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What changes\n\nWho may do what stood in about eighty places, each with its own list of role names: `hasRole('admin|superadmin')` in a view, the same in the controller, once more on the route. A new kind of user, a secretariat or a parent, meant finding all of them.\n\n- `App\\Enums\\Right` names nineteen rights, such as `ManagePupils` and `ChangeWorkOfOthers`, and says in one place which roles have them.\n- Code asks `$user->may(Right::ManagePupils)`, or `$user->mayAt(Right::ManageStaff, $schoolId)` for a record of one school. A route asks with `Right::ManagePupils->middleware()`.\n- The menu was 408 lines of markup with its own role checks. It is now a list in `App\\View\\Components\\Menu\\MainNavigation`, each item with the right it asks for.\n- The start page after a wrong school was written out three times in the exception handler, and is there once.\n\nNobody gains or loses anything. Where a role is a fact about somebody (who is enrolled is a pupil) the code still names it; the test lists those files with the reason.\n\n## How it was checked\n\n- Every page behind the login, opened by eight kinds of user before and after: the same 736 answers, and the same HTML apart from Livewire's internal keys.\n- The route table is the same: 219 routes, each open to the same roles.\n- `WhoMayDoWhatTest` holds the table of rights per role and the menu per person, and fails when new code names a role instead of a right.\n",
+            "branch": "workbench/rights-in-one-place",
+            "title": "Ask for a right and not for a role"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101101450-69d4c0"
+}

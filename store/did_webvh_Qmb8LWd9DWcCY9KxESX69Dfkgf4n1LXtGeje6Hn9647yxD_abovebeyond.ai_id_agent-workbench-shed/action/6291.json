@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Laravel drops a field that is no column of the table without a word. A typing mistake in the name of a field then loses what a garage typed, and no test notices. The tests now throw when that happens (`Model::preventSilentlyDiscardingAttributes()` in `tests/TestCase.php`), next to the guard on relations that are loaded per row.\n\n**Code**\n\nForms send more than the columns of one table, and the code relied on the silent drop to get rid of the rest. The names that are not columns are now left out where they come in:\n\n- the vehicle sheet: the name of the original owner, who may bid, the portals, the excepted garages, the extra equipment and the videos. Each is stored in its own place, as before.\n- a quote: its lease formulas and its extras, which are rows of their own.\n- a rental, an option of the sheet, a value of an option and a garage: the number of the open tab, the VWE codes and the two boxes a rental stores under another name.\n- the copy of a photo: the id of the original.\n\nOne line goes: the sheet worked out `stocklist_date_available` from `start_date`. Neither is a column, and nothing read the result.\n\n**Tests**\n\nTest data named columns that do not exist, so makes, body styles, colours and the like were made without a name, and models without a make. They now use the real columns.\n\nWhat is stored stays the same, and in production an unknown field is still dropped and not refused.\n\n**How it was checked**\n\nThe suite was first run with a handler that wrote down every dropped field instead of stopping at the first one. That gave the full list; after this change it is empty.\n",
+            "branch": "workbench/no-field-dropped-silently",
+            "title": "Refuse a field that is no column of its table, in every test"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101182228-6b672e"
+}

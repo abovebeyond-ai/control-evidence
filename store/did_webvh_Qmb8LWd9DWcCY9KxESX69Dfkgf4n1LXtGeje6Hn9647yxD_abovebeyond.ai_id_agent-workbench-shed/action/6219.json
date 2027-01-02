@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Ticked orders could only go to their own next step. A batch that stands on different steps still had to be set one by one.\n\n- The bar above the list has \"Zet op stap\u2026\": every ticked order goes to the chosen step. Orders that are there already stay out of it.\n- As before it asks first. Orders with the same step and the same mail now stand together in that question, so a long list stays readable, and DPD numbers can be filled in when they go on their way.\n- If one of them goes back a step, the mails are switched off by default.\n- \"Alles aanvinken\" stands above the list. On a phone there was no way to tick all orders, because the row with that box is not shown there.\n- More than 100 orders in one go are refused with a message. Before, the rest was left out without a word.\n\n`OrdersTest` covers one step for all, going back, orders that are there already and too many at once. Walked through in a browser at 390 and 1440 wide. No migration.\n\nThe lines in the README about the steps, which were lost in the merge of #91, are back.\n",
+            "branch": "workbench/same-step",
+            "title": "Put all ticked orders on one step at once"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101160128-c353d7"
+}

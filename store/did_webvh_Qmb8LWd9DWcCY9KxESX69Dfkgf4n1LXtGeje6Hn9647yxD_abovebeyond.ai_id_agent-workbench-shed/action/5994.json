@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why\n\n`CustomerModeState` was two things at once: the inputs of customer mode, and the code that reads and writes them in the browser session. That put the session inside the sales module, and made the price of a car depend on something no caller could see or hand over.\n\n## What changes\n\n- `App\\Http\\CustomerModeSession` now reads and writes the session. The keys and their values are the same.\n- `CustomerModeState` is only the value that is handed over, with the reading of a typed margin.\n- `CustomerModePrice::forViewer` receives that value instead of fetching it. The views ask `CustomerModeSession::priceOf($vehicle)`.\n- The number of places where a module reads the request or the session goes from 35 to 27, and the quality test holds it there.\n- The rules documentation names the new place.\n\n## Also: one red test on main\n\n`ThePaidCarPassDocumentTest` fails on main since #1610 and #1611 came together. #1610 recorded the answer for a request that is cut off after it was registered as an error; #1611 made that answer \"still running\", as rule R S3-9.9 says. The code is right, the test still expected the old answer. It now follows the rule.\n\n## What stays the same\n\nEvery price on every screen, with customer mode on or off, with a margin or a typed price. A dealer who has customer mode on during the deploy keeps it on.\n\n## Checked\n\n- The full test suite, including the tests that compare the price on every screen\n- PHPStan without remarks\n- The rules documentation check\n",
+            "branch": "workbench/customer-mode-is-handed-over",
+            "title": "Hand customer mode over instead of reading the session in the module"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101082417-31a3a8"
+}

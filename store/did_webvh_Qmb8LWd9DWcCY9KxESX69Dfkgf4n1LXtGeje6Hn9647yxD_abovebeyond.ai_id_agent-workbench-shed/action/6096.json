@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "64c8bac9c3cc52837d7d9379953ca597378f19c0",
+            "branch": "workbench/slimmer-models",
+            "files_sha256": "36c1ba67111d8a02448af3c5f469547df4c0a1fc896f4cf0ed1c209a07272952",
+            "message": "Keep three big models to their tables\n\nTerm, AttainmentLevelCluster and AttainmentLevel hold their columns, relations\nand scopes. Which period runs, which periods are for a class, taking a goal out\nof a cluster and the evaluations behind a dashboard figure now live in the\nmodule they belong to. Code nobody called is gone. Nothing changes on a screen\nor on a report."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101095506-202745"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "43edcf7c47cd2ac89d6da3584d8020ccd3fc8bb4",
+            "branch": "workbench/nothing-unused-styled",
+            "files_sha256": "b58ab4da4a7e3b1c2c4d35093d37ab96a75d402e191019b8374297be909a61a4",
+            "message": "Remove what nothing uses, and repair eight analysis exceptions\n\n- Twelve methods, an exception and a report shape that nothing calls.\n- Two packages nothing asks for: doctrine/dbal and http-factory-guzzle.\n- Five files nothing serves or names: login-na.png, favi.ico, web.config and two old\n  logo pictures.\n- A catch around the visibility of a score that could never catch anything.\n- Eight of the thirteen exceptions in the PHPStan baseline are repaired."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101183609-91ecd4"
+}

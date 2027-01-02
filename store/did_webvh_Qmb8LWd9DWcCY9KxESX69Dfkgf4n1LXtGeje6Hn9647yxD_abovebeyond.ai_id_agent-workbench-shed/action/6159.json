@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Every page of the platform loaded plugins of the bought theme that no screen calls any more: iCheck, the jQuery Steps wizard styles and the range slider, and the iframe layout loaded Select2 on top. Together about 240 KB of scripts and styles per page of the main layout, before compression.\n\n**What changes**\n\n- The layouts no longer load a plugin of the theme. The range slider is still used by one screen, the mileage of a trader, so `merchants/index` loads it itself.\n- The stub that swallowed the `.select2()` calls is gone, together with the calls.\n- The style rules for iCheck, Select2 and the wizard are removed from `refresh.css` and the legacy sheets. The one iCheck rule that still had an effect, the 20 px tick box on a photo and on the Spoticar label, is now our own `ui-tick`.\n- 261 files leave `public/` (2 MB): these plugins, Dropzone, lightSlider, Waves, perfect-scrollbar, and the Less, Sass and unused CSS copies of the icon sets. The icon fonts stay.\n\nNothing changes on screen.\n\n**How it was checked**\n\n- The old and the new stylesheets were put on the same loaded page, 20 addresses at 1440 and 390 px wide plus the trader window, the relation window, the car page and the showroom screen, and the computed style of every element was compared. What differed was the background of the tick box, which a native checkbox does not draw, and values that move by themselves, such as the photo carousel.\n- The trader window is the same picture, pixel for pixel, as before the change, and the slider works in it. No page logs a script error.\n- The purged theme loses only rules of these plugins.\n- New test: every script and stylesheet a view names exists in `public/`, and the layouts load no theme plugin.\n",
+            "branch": "workbench/old-plugins-nobody-calls",
+            "title": "Stop loading theme plugins that nothing calls"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101132633-858cf6"
+}

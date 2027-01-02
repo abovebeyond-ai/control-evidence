@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`process`, `feedback` and `post-evidence` were the last scripts in `packages/pipeline` with their own work in them. It moves into `packages/steps`, strictly typed: `process.ts`, `corrections.ts` and `find-post-evidence.ts`. The start files keep their names, commands and options; `feedback.mjs` was only used by `process` and is gone.\n\n## Faults fixed\n\npost-evidence\n- **An option without its value did far more than was asked.** An empty `--ids=` searched for every published post, and an empty `--from=` next to `--apply` did the same instead of citing what was reviewed. Both are now refused.\n- **An undo took off a whole day.** Every time of citing on one day got the same name. Each time now has its own.\n- **An answer without a list counted as \"nothing supports this\".** It now counts as no answer; three in a row end the run.\n\nprocess\n- **`reclassify` left out a filter that had no value,** and so sent back more signals than was asked. A filter without a value, one it does not know, and a score that is no number are now refused.\n- **The dry run of `reclassify` promised a count and gave none.** It does now.\n- **`write` counted a signal without a score as archived** in its summary, while it was not archived.\n- **`sync-feedback` suggested that editors' corrections reach the classifier.** They do not, as the architecture paper also says. The screen now says so. Nothing changes in what the classifier is told.\n\n## Checked\n\n- New tests were run on the old code first, and the ones for these faults failed there.\n- Old and new were run on 25 made-up posts with 500 passages, in four ways of starting it: same questions, same plan. And on 15 made-up sets of 30 corrections: same examples and same recurring patterns.\n- Full suite: 3,298 pass. 27 known type errors fewer.\n",
+            "branch": "workbench/last-steps",
+            "title": "The last pipeline scripts become typed steps, and an option without its value is refused"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101182020-3ed734"
+}

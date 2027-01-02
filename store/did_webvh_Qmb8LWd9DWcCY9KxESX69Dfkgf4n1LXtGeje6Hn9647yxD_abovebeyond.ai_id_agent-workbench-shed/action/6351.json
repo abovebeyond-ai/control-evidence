@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The document of a sale between two garages has a part for the damage of the car, and it never showed. The view asked whether the sale was \"with damage\". That choice exists on a quote and on an order, where the garage makes it. A sale between garages does not keep it, so the answer was always no.\n\nThe damage is now on the document when the car has damage, with the place, the note and the photos, in the same layout as on an order. It follows the same definition as the screens (`Vehicle::visibleDamage()`, R S1-6.44): a place without a note or a photo is no damage. A car without damage gives the same document as before.\n\nThe document is made when it is opened, so it also changes for a sale from before this version.\n\n`Vehicle::damageWithTrashed`, which also read damage that was removed, had no other use and is gone. New rule: R S5-3.20.\n\n**How it was checked**\n\n- A new test in `OrderHistoryOwnSideTest` reads the text of the PDF: damage with a note is there, an empty place and removed damage are not. It fails on the old view.\n- The PDF was looked at with a damage with three photos.\n",
+            "branch": "workbench/damage-on-sale-document",
+            "title": "Show the damage of the car on a sale between garages"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101190257-294ca7"
+}

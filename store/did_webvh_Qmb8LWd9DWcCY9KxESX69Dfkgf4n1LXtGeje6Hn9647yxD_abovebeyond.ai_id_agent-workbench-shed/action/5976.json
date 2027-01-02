@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`packages/pipeline/consensus.mjs` (the second model that checks a reading, and the judge between them) was 620 lines. The work is now in `packages/steps/check*.ts`, strict, with the database, the models and the writes handed in. `consensus.mjs` stays as the 32 lines that hand them over, so classify, enrich and the benchmark call it as before.\n\n## Faults fixed on the way\n\n- **A judge who gave no verdict still changed the reading.** When the judge could not be reached, or its answer could not be read, the signal got the lower score and the topics of both readers, and was counted as a mistake of the first. The first reading now stands, recorded as an unsettled difference. A judge who says it cannot choose still leads to that careful middle.\n- **Mistakes the judge found were never counted.** They were marked on the quality record before that record existed. They are marked after it now.\n- **One odd entry in the second model's answer undid the check of the whole batch.** An empty entry, or topics that are not a list, is now passed over.\n- **Dollar signs in an example could garble the prompt** (`$'` and `$&` were read as instructions to the text replacement).\n\n## What to expect\n\nThe error rate of classify in the quality figures goes up from nothing, because the judged mistakes are counted from now on. Older ones are not added.\n\n## Checks\n\nOn 60 made-up batches the old and new code sent the same prompts, gave the same results and stored the same rows, apart from the examples, which are drawn at random. Full suite: 3,238 pass, 0 fail. Known type errors from 1,229 to 1,213. Coverage floors hold.\n",
+            "branch": "workbench/consensus-module",
+            "title": "The second reader becomes a typed step"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101081140-872b17"
+}

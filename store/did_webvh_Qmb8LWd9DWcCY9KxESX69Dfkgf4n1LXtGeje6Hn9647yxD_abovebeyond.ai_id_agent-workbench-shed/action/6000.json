@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Two corrections to what reports count. No migration. Colours and verdicts do not change.\n\n## The first day of a period\n\nAn evaluation has a day and no hour, but a period starts at an hour. A period that started at 08:00 left out its first day: a teacher could not plan anything on it, and no report counted it.\n\n`Term::firstDay` now decides this in one place, for reports, planning, exams and the moment a pupil sees an exam:\n\n- **A start before noon** counts that day.\n- **A start from noon on** means the day after, so a period that starts at 21:00 or 23:00 works as before.\n\nAn exam on such a first day also waits for its release now. Before, a pupil could see it at once.\n\nThe check that named a morning start is gone, as there is nothing left to mend. The check for two periods on one day also sees a period that ends the morning the next one starts.\n\n**Effect on existing reports:** a count on production on 31 December 2026 found no evaluation that a report missed through a start hour. Days two periods share stay on both reports, as before.\n\nRule B11-3.6.\n\n## Figures that add up\n\nThree figures that were wrong, and one sentence an agent showed. No migration. Marks, colours and verdicts do not change.\n\n| Where | Before | Now |\n|---|---|---|\n| Progress card of a pupil | The share of goals reached is taken over the goals that count, and was then multiplied by every goal of the course, also basic literacy and additional goals that do not count there | The same goals in both (rule B5-1.1) |\n| Progress of a class | A goal counted as evaluated through an empty row or one with only feedback | It takes a score or an absence (rule B4-1.1) |\n| A course with an average of 0% | The colour without its number, on the screen and on the printed report | \"0%\", as a goal already showed |\n| Agent sets a school rule for every year | \"voor elk schooljaar\", also where a later rule takes over | Says from which year the later rule applies (rule B13-3.2) |\n\nThe printed report changes only for a course with an average of exactly zero, at schools that show percentages per course.\n\nThe first three have a test that failed on the old code.\n",
+            "branch": "workbench/a-period-counts-and-figures",
+            "title": "Count the first day of a period, and the goals that count"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101082442-5120c0"
+}

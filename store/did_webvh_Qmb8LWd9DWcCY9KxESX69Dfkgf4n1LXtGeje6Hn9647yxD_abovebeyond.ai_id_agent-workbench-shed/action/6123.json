@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The script that writes a trend from a card an editor said yes to becomes a typed step in `packages/steps`. The start file keeps its name and its options (`--write`, `--apply`, `--limit`).\n\n## What was wrong\n\nWhen something is wrong with the first text, the writer is asked once more. Three things could then cost a good trend:\n\n- The second answer always replaced the first. If the first only had a weak headline and the second made a claim that does not hold, nothing was stored.\n- If the second request failed or timed out, the first text was lost with it.\n- A region given as one word instead of a list stopped the writing of that trend.\n\n## What it does now\n\n- A text whose claims hold goes before one whose claims do not. Between two that are equal in that, the one with the fewest faults is kept, and the later one when they are as good.\n- When the second request fails, the first text is used if its claims hold. If they do not, the failure is reported as before.\n- A single tag is read as a list of one.\n- An empty \"why it matters\", brand part or semiotic part counts as a fault, so it is asked for again.\n\n## How it is built\n\n- `packages/steps/write-trends.ts` chooses the cards and writes the trend; `write-trends-prompt.ts` holds what the writer is asked. The wording of the prompt is unchanged.\n- The step takes the database as its first argument. The model, the claims check and the limits on new trends are handed to it, as with `suggest`.\n\n## Checked\n\n- Old and new were compared on 300 made-up cases, 53 of which ended in a stored trend: the same prompts, the same rows and the same outcomes. Cases that meet the faults above were left out of that comparison and have their own tests.\n- Five new tests for the changed behaviour.\n",
+            "branch": "workbench/trend-writer",
+            "title": "write-trends becomes a typed step, and a good first text is no longer lost"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101102923-204352"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A worker now runs in one way: it chooses the next step, runs it, and chooses again.\n\n- **Removed:** starting a group of workers (`--workers`, `--classify`, `--enrich`, `--ingest`) and workers with one task (`--phase=\u2026`), with the server's start commands `engine-balanced` and `engine-ingest`. Nothing in cron, the supervisor, the deploy script, the dashboard or the Studio used them. `--no-collect`, `--no-scout` and `--no-suggest` stay.\n- **An unknown option stops a worker at once.** It used to be ignored, and an extra ordinary worker ran.\n- **A classify or enrich run that is stopped gives its signals back at once.** The worker did release them, but under its own name, while the run had claimed them under another, so they stayed blocked for ten minutes. A run now claims under the name of its worker. The old test missed this because it claimed under the worker's name itself.\n\n`test/what-is-started.test.mjs` checks that every file cron, the deploy script, the supervisor, the worker, the server and `package.json` start is there, and that workers only get options they take.\n\n## Checked\n\n- The tests for the claims fail on the old code. The new test fails when one of the removed options is put back.\n- Full suite: 3,337 pass.\n",
+            "branch": "workbench/worker-loop",
+            "title": "A worker runs in one way, and gives back what a stopped run still held"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101203438-615b87"
+}

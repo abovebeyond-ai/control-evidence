@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The texts on the pages of the personalised products were fixed in the design, and so was their lead time: another lead time in the settings reached the basket and the shop, but not these seven pages.\n\n**What the owner can do now**\n- On the page of a personalised product, \"Teksten op de productpagina aanpassen\" opens its title, texts and buttons, in Dutch and English. It works as in the tab Website, with the same way back to the first text or the automatic translation.\n\n**What is mended**\n- The product pages show the lead time of the settings, also in English.\n\n**What cannot go wrong**\n- The choices, the prices and the live design are not touched: only the words around them are replaced.\n- A text keeps its links, and a title or button cannot be left empty.\n\n**How it works**\n- `App\\Shop\\Pages::PRODUCTS` adds the seven boards to the pages whose words can change. Same table, operations and receipts. On the server: `php artisan shop:page-text product-mug`.\n\n**Not in here**\nThe names of the choices, which also stand in the basket and on orders, and short marks such as \"Vaatwasbestendig\".\n\n`PageTextsTest` covers a product page in both languages and the lead time on every product page. Walked through in a browser at 390 and 1440 wide.\n",
+            "branch": "workbench/product-texts",
+            "title": "Let the owner change the texts of the product pages, and show the lead time of the settings"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101182819-458bc0"
+}

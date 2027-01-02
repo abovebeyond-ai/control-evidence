@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The texts of the pages were written into the design, so changing a sentence needed a developer.\n\n**What the owner can do now**\n- The tab Website has the pages of the board: home, her story, gifts, contact, shipping, returns, terms and privacy. Each title, text and button has its own box. An empty text takes that paragraph off the page.\n- Shipping, returns, terms and privacy are one text, as drawn: `#` is a heading, `-` a point of a list.\n- \"Nederlands | Engels\": the English is made by itself as before and can be corrected, with the Dutch beside it. When the Dutch changes, the new text is translated again.\n- \"Eerste tekst terug\" and \"Automatische vertaling terug\" undo a change.\n\n**What cannot go wrong**\n- The look stays: only words are replaced, and everything typed is escaped.\n- The link to withdraw cannot be taken off the page Retourneren, and a link can only go to a page of the shop.\n- A text that is too long, or that lost its link, is refused with the reason beside its box.\n- Pages without changes look exactly as they did.\n\n**How it works**\n- `App\\Shop\\Pages` puts her words in when a page is drawn, before the English. They are kept by the text of the design they replace (table `page_texts`).\n- Corrected English is a new column `corrected` in `translations` and goes before every other English.\n- Both are operations with a preview, a digest and a receipt: `PageTexts` and `CorrectEnglish`, on the server `php artisan shop:page-text <page> [--english]`.\n\n**Not in here**\nThe photos of these pages, the menu and footer, and the texts on the product pages.\n\n`PageTextsTest` covers every page in both languages, what is refused, translation and the command. Walked through in a browser at 390 and 1440 wide.\n",
+            "branch": "workbench/page-texts",
+            "title": "Let the owner change the words on the pages, in Dutch and English"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101163141-0b2f88"
+}

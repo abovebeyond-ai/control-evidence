@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A post cites sources, and a person judges each one on the review page. That page is built from ProveML markup, in which a brace ends a name. A few ordinary texts broke it.\n\n- **The review page crashed, and the post could not be published.** This happened when a cited source had a `}` near the start of its text, when it had no text at all, or when the sentence above it held something like `%[...]{...}`. The publish gate runs the same code. A brace is now written as a parenthesis there, and a source without text is shown as one that holds no text.\n- **Raw markup could end up in a stored trend.** A pattern with a `]` in its name was declared in a form the verifier cannot read, so the markup stayed in the text and no error was given. Such names are now declared in a readable form, and markup left in a text is an error, which leads to a second attempt.\n- **A claim about a source with a brace in its name could never check out.** It can now.\n\nA citation without these characters keeps its claim to the letter. Judgements are tied to that text, so nothing already judged has to be judged again.\n\n## Checks\n\nEight new tests fail on the old code and pass on this. Full suite: 3,248 pass, 0 fail. No new type errors, coverage floors hold.\n",
+            "branch": "workbench/review-odd-sources",
+            "title": "A cited source with a brace or no text no longer breaks the review of a post"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101084440-1f3d10"
+}

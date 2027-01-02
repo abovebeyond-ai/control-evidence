@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The check on what a text claims sat in three files in `packages/pipeline` (`proveml-bridge`, `article-writer`, `article-review`, 820 lines), each with its own database handle or the global one. It is now the module `packages/proof`: strict TypeScript, one entrance, the database as the first argument. It holds the facts a claim is checked against, the gate on a written trend, the draft of a post, the review page and the publish gate. The Studio routes, `suggest` and `write-trends` import it from there.\n\n## What changes\n\n- **The better of two drafts is kept.** A first draft without any markup cannot be checked. Until now it was kept over a second draft that could be checked but had one claim wrong. The second is now kept, with that claim shown.\n- The facts for a trend are read once per check instead of once for every field.\n- Code for facts from a `meta` column on signals is gone. That column does not exist, so it never gave anything.\n\nNothing else should differ.\n\n## Checks\n\n120 made-up posts and trends, with odd names, missing sources and competitors among them, gave exactly the same output from the old and the new code: the review page, the reasons to hold a post, the instructions for the writer and the checks. New tests cover the two attempts at a draft, and run `link-trends` and `academic-follow` as cron does, since those wrote to the database untested. Full suite: 3,253 pass, 0 fail. Known type errors from 1,213 to 1,137. Coverage floors hold.\n",
+            "branch": "workbench/proof-module",
+            "title": "Proof is a module: the check on what a text claims"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101085903-d6d0ff"
+}

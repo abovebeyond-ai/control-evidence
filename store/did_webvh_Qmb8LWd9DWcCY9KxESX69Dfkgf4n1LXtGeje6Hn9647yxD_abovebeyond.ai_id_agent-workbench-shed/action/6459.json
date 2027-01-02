@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Reading the next report in line was some eighty lines in the middle of the worker's loop. It is now `packages/reports/turn.ts`, a typed part of the reports module: take the next one, have it read, and write down how it ended when the reading did not do that itself. The worker only hands it the means. Nothing else about a worker changes.\n\nOne fault goes with it: a report whose file is gone now says which file that was (\"File not found on disk: Youth 2026.pdf\"). The worker meant to keep the path, but taking the report out of the line had already overwritten it.\n\n## Checked\n\n- The worker's own tests for reports run the real program and pass; only the one that expected the old words changed.\n- New tests for the turn itself, including the rests and the time a report gets by its size, and for the report of the Ask evaluation, which had none.\n- Full suite: 3,342 pass.\n",
+            "branch": "workbench/report-turn",
+            "title": "A turn at the line of reports is part of the reports module"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101204626-e5ee41"
+}

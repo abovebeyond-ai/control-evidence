@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`packages/pipeline/plain-edit.mjs`, the script that puts the readings of trends in plainer words, had no tests. It now has nine, and its work moved to `packages/steps/plain-edit.ts` in strict TypeScript. The commands stay the same.\n\n## Faults fixed on the way\n\n- **An editor's change could be written over.** With `--apply` the script read a trend, waited for the model and wrote the result, whatever had happened to the text meanwhile. It now leaves such a trend alone and says so.\n- **One broken entry in the approved file stopped the rest.** It is now reported and skipped.\n\n## Checks\n\nThe tests ran on the old code first: seven passed, the two for these faults failed. Full suite: 3,262 pass, 0 fail. Known type errors from 1,137 to 1,134. Coverage floors hold.\n",
+            "branch": "workbench/plain-module",
+            "title": "plain-edit becomes a typed step, and leaves alone what somebody changed meanwhile"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101091059-1d596f"
+}

@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The weekly upkeep (how much a source is trusted, which patterns are archived) and the daily and weekly figures for the Evals tab are now typed files of the steps module: `packages/steps/upkeep.ts` and `packages/steps/checks.ts`. `packages/engine/self-improve.mjs` and `packages/engine/evals.mjs` only hand them the store.\n\nFour things change:\n\n- **Pattern survival was always 100%.** It looked for the status `declined`, which no pattern gets. It now counts `archived`, so the figure on the Evals tab will drop.\n- **One trend with an empty pattern reference stopped old patterns from being archived.** Such a reference is now skipped.\n- **The upkeep no longer archives concepts.** It had a rule of its own for the status `active`, which new concepts never get. `packages/concepts/lifecycle.ts` does this after every enrich, by the standard.\n- **An empty list of scores from the model** is no longer written down as a score.\n\n## Checked\n\n- Old and new gave the same result on 1,500 made-up stores, apart from pattern survival and the order of names in one log line. In one of them a link's weight differed in the fifth digit, because it fades by the clock.\n- New tests for the changes above.\n- Full suite: 3,331 pass. 69 known type errors fewer.\n",
+            "branch": "workbench/upkeep",
+            "title": "The weekly upkeep and the daily figures are typed steps, and pattern survival counts"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101195131-ce4730"
+}

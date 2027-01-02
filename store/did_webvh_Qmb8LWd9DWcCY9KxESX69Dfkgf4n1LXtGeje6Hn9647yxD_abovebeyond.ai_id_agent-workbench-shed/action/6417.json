@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A new rental (the screen \"Testritten\") needs a start and an end that are real dates. When a rental was changed, nothing looked at them: an empty or unreadable date was saved as no date, the old one was lost, and the screen said it was saved.\n\nChanging a rental now asks the same of the two dates as making one. The window shows the message below the field, as it does for a new rental, and nothing is saved until the date is right. With valid dates nothing changes. The garage that owns the rental is still checked first.\n\nThe message names the field in the language of the user (\"startdatum is geen geldige datum.\"), also for a new rental.\n\n**How it was checked**\n\n- A new test types an empty date, a date in another notation and a day that does not exist, for both fields, and finds the old dates in place. It fails on the old code.\n- In a browser: the end date emptied and saved, the message stands below the field and the row in the database is unchanged.\n- Rule R S4-9.1 says it.\n",
+            "branch": "workbench/rental-dates-are-checked",
+            "title": "Ask for valid dates when a rental is changed"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101195116-376500"
+}

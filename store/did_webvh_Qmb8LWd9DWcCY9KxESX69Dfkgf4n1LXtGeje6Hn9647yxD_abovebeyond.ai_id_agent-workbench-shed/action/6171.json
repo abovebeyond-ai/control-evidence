@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "\"Bekijk je bestelling\" in the confirmation mail opened the thank-you page again, which promises the mail the customer is reading.\n\n- The button now opens the order itself: its state, the steps, the expected delivery and every choice. It is the card of the account page, without signing in.\n- The same link is used in the other mails to customers without an account (steps, delay, refund) and in the mail about a withdrawal.\n- The link needs its signature, works while the cover is on, and stays out of search engines. An order that was not paid goes to the page after the payment, as before.\n- A paid order that is not started yet is now called \"Bevestigd\" (Confirmed) and no longer \"Ontvangen\", which read as if the parcel had arrived.\n- The first paid order of somebody with an account puts the delivery address, the billing address and the phone number in the account, where those are still empty. What the customer saved there is never changed, and a guest's order touches no account.\n\nThe order page was looked at on a computer and a phone, for an order that is confirmed and one that is being made.\n",
+            "branch": "workbench/order-link",
+            "title": "Show the order behind the mail link and keep its address in the account"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101145216-59baf7"
+}

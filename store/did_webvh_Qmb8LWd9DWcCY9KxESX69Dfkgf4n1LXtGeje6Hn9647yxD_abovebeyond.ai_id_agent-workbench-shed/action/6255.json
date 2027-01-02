@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "A sweep for what no code, view, style or script names any more.\n\n**What goes**\n\n- Four functions: `Vehicle::getTotalPurchasePriceAttribute`, `VehicleProposal::creator`, `LedgerState::isFinal` and `ActivityEvents::lastSignIns`. The last two were only called by their own tests, which now check the part the platform uses.\n- Nine pictures in `public/images` and `public/img`.\n- Four icon fonts in `public/template/css/fonts`, and the font declarations in the theme for icon sets no screen draws an icon from. Some of those declarations pointed at files that no longer exist.\n- Five files of browser tool output in `.playwright-mcp`, committed before the folder was put in `.gitignore`.\n\nNothing changes on screen.\n\n**How it was checked**\n\n- Every name was searched in the whole repository, including names that are put together in code, such as the icons on the showroom poster.\n- The built theme was compared before and after: six font declarations are gone, every other rule is the same.\n- `EveryNamedAssetExistsTest` confirms that every script and stylesheet a view names is still there.\n",
+            "branch": "workbench/functions-nobody-calls",
+            "title": "Remove functions, pictures and icon fonts nothing uses"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101163704-23f906"
+}

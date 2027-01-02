@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## What was wrong\n\nA number of lists, mails and nightly tasks fetched something from the database again for every row they handled: the photo of each damage, the portal behind each tick, the role of each user, the make and model of each car on the worklist. With two cars nobody notices. With hundreds of rows it means hundreds of extra queries for one page.\n\nThe places were found by running the whole test suite with a handler that wrote down every relation that was fetched row by row.\n\n## What changes\n\n- What a list needs is now loaded together with the list. This covers the worklist, the bidding screens and bidding mails, the daily worklist mail, expired options, the monthly charge, the garage websites and their feed, the older API lists, the rights screen and the portals on a car.\n- The tests now throw when a relation is fetched row by row (`Model::preventLazyLoading()` in `tests/TestCase.php`), so a new place like this fails before it is merged.\n\nThe guard only runs in the tests. Production does not refuse anything it did not refuse before.\n\n## What stays the same\n\nPages, mails and API answers show the same things in the same order. Only the number of queries behind them goes down.\n\n## Checked\n\n- The full test suite, with the guard on\n- PHPStan without remarks\n- The rules documentation check\n",
+            "branch": "workbench/relations-loaded-with-the-page",
+            "title": "Load what a list needs together with the list"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101080226-e7c259"
+}

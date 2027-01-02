@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Simplifies the curriculum and the actions an agent can ask for. Screens, rights and sentences stay the same.\n\n- **Subvakken and complementary courses** are made, checked and deleted by one `CourseService`. The two services say only what differs. The course models share `KeepsToOneCategory`.\n- **Agent actions.** Fourteen of them each looked up the school and worked inside it. `InOneSchool` does that now. Names, inputs, previews, digests and receipts are unchanged.\n- **Deleting a cluster:** the edit page worked out the rule again that its policy already holds.\n- **Reading a GO! curriculum** is split in three steps. Old and new gave the same result on 29,006 texts.\n\n**Worth knowing:** a preview of an agent action that waits for approval during the deploy lapses, as after any change to these files. It has to be asked for again.\n\n**Checked:** tests written and passed on the old code first, the full suite and static analysis. There is no migration.\n",
+            "branch": "workbench/swarm-curriculum-1",
+            "title": "Share what subvakken, complementary courses and agent actions have in common"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101192212-fd5a2e"
+}

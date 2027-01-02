@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "542b9410c5ed3db87675ff9a82f692e12104151e",
+            "branch": "workbench/pupil-is-a-student-pr",
+            "files_sha256": "987cd93aa307c4b675f8167211277476b733e8a1eb5f08a2c37d9be53720905d",
+            "message": "Give a pupil as a Student, wherever they come from\n\nA pupil of a class was a Student and a pupil of an evaluation, a score or an\nenrolment a User, so code that got both broke on one of them. The relations now\nuse Student::asRecorded(), which hides nobody, and every relation says what it\nholds, so static analysis sees a mix. APupilIsAStudentTest keeps it so."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101194034-e3d30e"
+}

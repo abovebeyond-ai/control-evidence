@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "## Why main is red\n\nThe test run on main stopped halfway four times in a row, each time in a different test, with \"Maximum execution time of 120 seconds exceeded\". No test failed: the PHP process was ended.\n\nThe chat gives each of its answers a limit of two minutes (`set_time_limit(120)`). In production that limit ends with the request. In the tests thousands of requests share one process, so it stayed for every test after the chat, until another test happened to switch it off. New test files moved the order, and that luck was gone. The run on main measures coverage and is the longest one, so only that one ran out of time. Pull requests run in four shorter parts and did not notice.\n\n## What changes\n\n`tests/TestCase.php` takes the time limit off before every test. Nothing in the application changes.\n\n## Checked\n\n- With a temporary test after the chat tests: the limit was still 120 before this change, and is 0 with it\n- The full test suite\n- PHPStan without remarks\n",
+            "branch": "workbench/a-test-starts-without-a-time-limit",
+            "title": "Start every test without the time limit of another"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101084647-16e0e5"
+}

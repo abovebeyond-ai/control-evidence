@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Thirteen pages gave an error for a class whose study programme has no grade or no stream. The form has always asked for both, and a count on the live database on 1 January 2027 found none without. The database allowed it all the same.\n\n- The columns `grade_id` and `stream_id` of `degree_programmes` no longer take an empty value.\n- The code that allowed for an empty one is gone: in three controllers, two views and two agent actions.\n- The test for a programme without a grade makes way for one that sees the database refuse it.\n\n**Migration:** it changes two columns and no rows. If there were a programme without a grade or stream after all, it would stop with an error and leave the table as it was. Tried forwards, back and forwards again on a local database; the rows and the links to grades and streams stayed.\n\n**Checked:** the full suite and static analysis. Nothing changes on a screen.\n",
+            "branch": "workbench/programme-has-a-place-pr",
+            "title": "A study programme always has a grade and a stream"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101213430-26ab11"
+}

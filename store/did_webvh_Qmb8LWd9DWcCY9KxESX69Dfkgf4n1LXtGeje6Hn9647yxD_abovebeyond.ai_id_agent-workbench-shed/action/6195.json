@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The back office could change products but not add one, so every new piece in stock needed a developer.\n\n**What the owner can do now**\n- Producten has a button \"Nieuw product\": title, price, number in stock, and if wanted a text for the tile, a description, a weight and properties (name and value, as the product page shows them).\n- The new piece starts hidden and opens on its own page. There the photos go in, and \"Zichtbaar in de shop\" puts it in the shop.\n- The page of a piece in stock now also changes the number and the properties. Every product can be shown or hidden from its own page.\n\n**How it works**\n- `App\\Operations\\NewProduct`: a preview with a digest, then apply, with a receipt. On the server: `php artisan shop:new-product \"vaas klein\" --price=5500`, then `--apply --digest=`.\n- The address in the shop comes from the title, with a number behind it when it is taken.\n- The number in stock is only written when it was changed on the page, and only if no order took a piece in the meantime. Otherwise the page shows the number of now and asks to look again, so a sold piece is not put back on sale.\n- A piece of which there are more than one no longer says that it is unique and available once. The new sentence has its English.\n\n**Not in here**\nProducts made to order with choices for the customer, and selling in the studio only.\n\n**Tests**\n`NewProductTest` covers adding, what is missing, equal titles, changing number and properties, a sale in between, access and the command. Walked through in a browser at 390 and 1440 wide, from the empty form to the product page in the shop. No migration.\n",
+            "branch": "workbench/new-product",
+            "title": "Add a piece in stock in the back office"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101154243-fda234"
+}

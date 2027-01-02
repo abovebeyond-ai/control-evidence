@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "After a payment the ordered pieces left the cart, but the customer's note stayed and went along with the next order.\n\n- The note is now cleared when its order is paid. The order keeps it.\n- Until then it stays, so a payment that failed can be tried again with the note in place.\n- A note written after the checkout is for the next order and stays.\n",
+            "branch": "workbench/clear-note",
+            "title": "Clear the note once its order is paid"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101145837-c50f9f"
+}

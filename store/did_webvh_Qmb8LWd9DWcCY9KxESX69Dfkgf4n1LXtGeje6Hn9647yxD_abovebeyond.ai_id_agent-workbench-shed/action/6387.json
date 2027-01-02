@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "What the engine and the supervisor find out before they choose is now part of the typed module `packages/schedule`.\n\n- `known.ts` gathers what a worker knows: what waits, what the store lacks, how long ago each timed phase ran, and how much room there is to ask a model. It gets the database and the places to look as arguments.\n- `headroom.ts` works out the room per account for the supervisor.\n- Both counted unread patterns and failing sources with their own copies of the same queries. There is one now (`lacking`).\n- `engine.mjs` goes from 223 lines to about 40, and the supervisor loses about 80.\n- Gone, because nothing read them: average time to promotion, session percentage, burn rate, number of calls today. Also the \"insight deficit\", which had been 0 since September, with the rule that depended on it.\n\nNothing is decided differently. The supervisor's log line no longer says `deficit:0`. 17 known type errors fewer.\n\n## Checked\n\n- Old and new gave the same state, choice and log line on 1,500 made-up stores with marker files that were present, missing or broken, and the same headroom in 100,000 cases.\n- Full suite: 3,326 pass.\n",
+            "branch": "workbench/engine-state",
+            "title": "What the engine knows before it chooses is part of the schedule module"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101192758-54069c"
+}

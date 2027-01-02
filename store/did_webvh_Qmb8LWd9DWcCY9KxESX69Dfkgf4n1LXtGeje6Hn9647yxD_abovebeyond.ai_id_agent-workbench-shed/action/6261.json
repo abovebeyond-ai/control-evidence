@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The weekly jobs that offer research searches and journals move into `packages/steps`, strictly typed: `academic-follow.ts`, `academic-fit.ts` and `academic-venues.ts`. The two start files keep their names, options and place in the crontab.\n\n## Faults fixed\n\n- **The list could get stuck.** Each week only the ten strongest concepts that were never offered were tested, and a rejection is not remembered. Once those ten did not land in research about people, the same ten were tested every week and nothing below them got a turn. The job now goes down the list until it has ten to offer, within the same top 40.\n- **A refusal counted as a rejection.** When the index refused without an `error` field, the concept was written off as \"nothing published on it\". Any answer without a list of papers now counts as no answer.\n- **An index that does not answer was asked all the same.** Three questions in a row without an answer now end the asking until next week.\n\nWith six seconds between questions, going down the whole top 40 takes about four minutes at most, plus the time the index needs.\n\n## Checked\n\n- New tests were run on the old code first, and the ones for these faults failed there.\n- Old and new were run on 12 made-up sets of concepts, dry and with `--apply`, with the same answers from the index: same questions, same stored sources. Some log lines come in another order, because each answer is now logged as it arrives. The eleven journals are stored the same.\n- Full suite: 3,291 pass. One known type error fewer.\n",
+            "branch": "workbench/academic",
+            "title": "The academic steps become typed, and a rejected concept no longer keeps the next one waiting"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101180523-e33af6"
+}

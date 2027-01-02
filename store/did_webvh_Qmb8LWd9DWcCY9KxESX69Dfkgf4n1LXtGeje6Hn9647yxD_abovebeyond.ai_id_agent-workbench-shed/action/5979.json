@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "4f9559af8e087716fd713b8ff8f50b1f5e23a24a",
+            "branch": "workbench/reports-as-read-models",
+            "files_sha256": "c2c50f0d062e00dfc7a38460cfe8a602654602a57c632e1da3feec142d6ac102",
+            "message": "Split the report service into one read model per report\n\nReportService becomes TermReport, ProgressReport, FeedbackReport and\nDeliberationReport; the goals and scores a report counts move out of the\nAttainmentLevelCluster model into GoalsWithScores, and writing feedback into\nactions. No change in behaviour."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101081319-ffec75"
+}

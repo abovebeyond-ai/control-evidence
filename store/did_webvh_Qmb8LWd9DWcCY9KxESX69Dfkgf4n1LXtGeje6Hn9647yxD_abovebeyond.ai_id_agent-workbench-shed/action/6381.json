@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "`$sale->buyer_phone` is null without a word when the column is called `buyer_phone_number`. That is how the address on a sale between garages lost a phone number (#1624) and how its damage never showed (#1626). In a view nothing else notices: the static analysis does not read them.\n\nEvery test now refuses such a read (`tests/Support/UnknownField.php`), next to the guard on writing from #1625. Code that asks whether something is there, with `getAttribute()` or `??`, still gets its null. So does a field the table has but the row did not fetch, because many tests make a user or a car by hand with only what they need.\n\n**What it found**\n\nNone of these changes what a garage sees.\n\n- The order form also opens from a quote, and read five fields a quote does not have. The controller now sets them to empty.\n- The price table of an order is shared with the quote, and looked for a car that is taken over. It now only does so for an order.\n- A sale between garages shares a part with the order, and was asked for its customer.\n- Three documents printed the house number addition of a customer. Customers have no such field.\n- The title above a release note asked for a name that does not exist. It reads the same as before.\n\n**How it was checked**\n\nThe suite was first run with a handler that wrote down every such read. `AnUnknownFieldIsRefusedTest` holds the guard itself, and with the old views the tests of the quote, the order and the sale fail on it.\n",
+            "branch": "workbench/no-unknown-field-read",
+            "title": "Refuse a read of a field no table has, in every test"
+        },
+        "resource": "stocklistdealer-eu/platform"
+    },
+    "run": "workbench-20270101192528-fef548"
+}

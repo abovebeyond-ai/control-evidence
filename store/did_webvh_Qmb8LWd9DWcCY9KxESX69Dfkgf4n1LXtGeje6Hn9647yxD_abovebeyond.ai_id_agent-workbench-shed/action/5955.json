@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "branch.push",
+        "params": {
+            "base_sha": "438e970cd08eb4c9c868adaf0a82e09aa9bc7305",
+            "branch": "workbench/projects-and-evaluations-as-actions",
+            "files_sha256": "3e1ab0e1de41a9dd3125b64d9db7386ef24edf4cc0a5b68c7e7ba5e635ffe027",
+            "message": "Split the project and evaluation services into one action per change\n\nProjectService, EvaluationService and the writing half of the Project and\nEvaluation models become actions. The project list, the attainment level\ndropdown and what the evaluation form holds read through their own classes.\nNo change in behaviour."
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101073718-11d42a"
+}

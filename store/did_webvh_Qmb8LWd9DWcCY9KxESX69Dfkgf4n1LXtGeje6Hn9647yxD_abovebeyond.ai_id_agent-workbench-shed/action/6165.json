@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The shop mailed the customer about a paid order, but not the owner. The owner only got a mail when something was wrong with an order.\n\n- Every paid order now sends one mail to `SHOP_OWNER_EMAIL`: the pieces with every choice, delivery or pickup, the total, the customer's note, and a link to the order in the back office.\n- Answering the mail writes to the customer.\n- It goes out once, after the payment is stored. A mail that fails is reported and never touches the payment.\n- An empty `SHOP_OWNER_EMAIL` now falls back to the studio's address. Before, an empty line in `.env` left these mails without an address.\n\nTests: a failed payment sends nothing, the paid one sends one mail with the right contents, and a second call from Mollie sends no second mail.\n",
+            "branch": "workbench/new-order-mail",
+            "title": "Mail the owner when a paid order comes in"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101143859-e3c26e"
+}

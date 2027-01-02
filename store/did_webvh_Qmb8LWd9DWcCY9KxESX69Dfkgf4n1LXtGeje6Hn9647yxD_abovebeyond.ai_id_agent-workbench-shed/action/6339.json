@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "Rules of scoring that stood in several places now stand in one. Nothing changes for a teacher or a pupil: no score, average, right or text is different.\n\n| Rule | Was in | Is now in |\n|---|---|---|\n| Was anything entered on this evaluation? | three queries | `EvaluationContents::isEntered` |\n| What a test by question allows | both sheets and the question editor | `SheetAccess` |\n| The sum comes back when a pupil is present again | both sheets | `ScoreEntry::absence` |\n| Pupils and class groups of a sheet, order of its goals | both sheets, the blank form and the page of an evaluation | `SheetAccess`, `ScoreSheet` |\n| Is this a company evaluation? | four times in two forms | `EvaluationContents::namesItsPupils` |\n| Who may change a project? | written out in the project pages | `Project::isAdmin` |\n\nThe calculation of averages, rounding and grading models is not touched.\n\n**Checked:** tests for each rule, written and passed on the old code first; the full suite and static analysis. There is no migration.\n",
+            "branch": "workbench/swarm-scoring-1",
+            "title": "Say each rule of the score sheet once"
+        },
+        "resource": "ShaneDeconinck/naviskore"
+    },
+    "run": "workbench-20270101185849-23c3c4"
+}

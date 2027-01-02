@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The hourly step that decides which of a trend's signals are its evidence moves out of its start file into `packages/steps/judge-support.ts`, strictly typed. The start file keeps its name, its options and its place in the crontab.\n\n## Faults fixed\n\n- **A bracket cost a whole batch.** The step counted `[` and `]` without looking at quotes, so one bracket in a reason, or `[0]` in a sentence before the list, made the answer unreadable and up to 30 verdicts were lost until a later run. It now reads answers with the trends module's own reader (`trends/model-answer.ts`), which learned to skip brackets in the text around the JSON. An answer that stops halfway still counts as unreadable.\n- **A dry run stopped too early.** It counted a trend that lost one batch as a trend without any answer, and gave up after three of those.\n- **`--id` without an insight judged the whole queue.** It now says what is missing and exits 1.\n\nThe other readers in the trends module share the sturdier reader. What they could read before, they read the same; some answers they had to drop can now be read.\n\nThe log line now says how many of the waiting signals were judged, where it used to call all of them judged.\n\n## Checked\n\n- New tests were run on the old code first: the three for these faults failed there, the rest passed.\n- Old and new were run on 40 made-up trends with the same model answers, in four ways of starting it. Questions, stored verdicts and claim readings are the same; the dry run differs only by the early stop, and is the same once that one fix is put in the old version.\n- Full suite: 3,277 pass. No new type errors.\n",
+            "branch": "workbench/judge-support",
+            "title": "judge-support becomes a typed step, and a bracket in an answer no longer costs its verdicts"
+        },
+        "resource": "Trendwolves/gentells-pipeline"
+    },
+    "run": "workbench-20270101155053-3720e2"
+}

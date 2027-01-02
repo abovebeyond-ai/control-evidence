@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The owner could only add pieces in stock. A product made to order needed a developer, also when it asks no more than a name and a colour.\n\n**What the owner can do now**\n- \"Nieuw product\" asks what kind it is: \"Op voorraad\" or \"Op bestelling\", as on the board.\n- For a product made to order she sets up to ten choices for the customer: a text with a most number of characters, a list, or a colour of her colour card. Each can be optional.\n- She can change the choices, the description and the properties later on the page of the product.\n\n**What customers see**\n- The page of a piece in stock, with the choices in the same parts as on the other personalised products, and the delivery time.\n- A choice that is missing is named beside its box. Nothing is chosen for them.\n- The basket, the order and the mails list the choices, with the dot of the colour.\n- While it cannot be ordered, the choices can be kept in the basket, as with the other products.\n\n**What cannot go wrong**\n- The server checks every choice and sets the price (`MadeType`), for the basket and again at checkout.\n- It counts as personalised for the delivery time and withdrawing, so at least one choice is required.\n- When a choice in a basket is not offered any more, checkout says so and asks to choose again. This now holds for every product.\n\n**How it works**\n- Type `made`, with the choices in the product's config (`App\\Shop\\Catalog\\Choices`). No migration.\n- `NewProduct` takes a kind and choices; changing them is the operation `ProductChoices`. On the server: `shop:new-product --choices=file.json` and `shop:product-choices`.\n- Names of choices and options are translated like her other texts; what a customer types is not.\n\n**Not in here**\nA price per option, \"Waar te koop\" (that comes with the till), and a drawing that moves along, which stays custom work.\n\n`MadeToOrderTest` covers setting up, choosing, ordering, a paused product, what is refused and the commands. Walked through in a browser at 390 and 1440 wide, from making the product to the basket.\n",
+            "branch": "workbench/made-to-order",
+            "title": "Let the owner add products made to order, with choices for the customer"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101181719-e2c363"
+}

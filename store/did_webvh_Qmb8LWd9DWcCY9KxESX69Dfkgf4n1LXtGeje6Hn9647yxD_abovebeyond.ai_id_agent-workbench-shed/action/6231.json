@@ -1,0 +1,14 @@
+{
+    "action": {
+        "classification": "public",
+        "kind": "pull.open",
+        "params": {
+            "base": "main",
+            "body": "The gifts under \"Realisaties\" on the page Geschenken were written into the design, so a new one needed a developer.\n\n**What the owner can do now**\n- The back office has the tab \"Website\", with the gifts: add photos, change the order, take one away, and fill in the name, what it is and what the photo shows.\n- It is the photo screen of the products, with the same circle for what has to stay in view. Here every photo is shown in the arch it gets on the page.\n\n**On the page**\n- The eight gifts of the design are the first ones, so the page looks the same after the deploy. New ones follow her pattern, in which every other photo hangs lower.\n- A name is the same in every language. What the gift is gets its English like the other texts of the owner.\n\n**How it works**\n- A new table `realisations`, filled by its migration. Code that is still running does not use it.\n- `App\\Operations\\Realisations` and `ProductPhotos` are now two kinds of one `PhotoList`: preview with a digest, apply, receipt. The back office shares its side too (`EditsPhotos` and the view `photo-editor`).\n- On the server: `php artisan shop:realisations`, with the options of `shop:product-photos`.\n- The converter puts the owner's list where the board has its eight figures.\n\n**Not in here**\nThe texts and the other photos of the pages.\n\n**Tests**\n`RealisationsTest` covers the page as designed, adding, ordering and removing, access, a change in between and the command. Walked through in a browser at 390 and 1440 wide, and the page compared before and after.\n",
+            "branch": "workbench/realisations",
+            "title": "Let the owner keep the gifts on the page Geschenken"
+        },
+        "resource": "ShaneDeconinck/atelier-mau"
+    },
+    "run": "workbench-20270101160748-e5864f"
+}
